@@ -1,0 +1,14 @@
+{
+  "name": "gonka-truth-agent-v1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gonka Truth Agent V1 CLI/API fact verification loop",
+  "scripts": {
+    "verify": "node src/cli.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
