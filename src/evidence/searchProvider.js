@@ -6,7 +6,7 @@ const execFileAsync = promisify(execFile);
 
 export function createSearchProvider(config, warnings = []) {
   if (config.useMocks) return new MockSearchProvider();
-  if (config.searchProvider === 'api') return config.tavilyApiKey ? new TavilyApiSearchProvider(config.tavilyApiKey, warnings) : new MockSearchProvider();
+  if (config.searchProvider === 'api') return config.tavilyApiKey ? new TavilyApiSearchProvider(config.tavilyApiKey, warnings) : new EmptySearchProvider(warnings, 'Tavily API key is missing.');
   if (config.searchProvider === 'cli') return new TavilyCliSearchProvider(config.tavilyCommand, warnings);
   return new AutoSearchProvider(config, warnings);
 }
@@ -26,7 +26,6 @@ class AutoSearchProvider {
   constructor(config, warnings) {
     this.cli = new TavilyCliSearchProvider(config.tavilyCommand, warnings);
     this.api = config.tavilyApiKey ? new TavilyApiSearchProvider(config.tavilyApiKey, warnings) : null;
-    this.mock = new MockSearchProvider();
     this.warnings = warnings;
   }
 
@@ -39,8 +38,7 @@ class AutoSearchProvider {
       if (apiResults.length > 0) return apiResults;
     }
 
-    this.warnings.push(`Falling back to mock search results for query "${query}".`);
-    return this.mock.search(query, options);
+    return [];
   }
 }
 
@@ -64,8 +62,6 @@ class TavilyCliSearchProvider {
       const payload = JSON.parse(stdout);
       return normalizeTavilyResults(payload.results || []);
     } catch (error) {
-      const message = error.stderr || error.message || String(error);
-      this.warnings.push(`Local Tavily CLI search failed for query "${query}": ${String(message).slice(0, 300)}`);
       return [];
     }
   }
@@ -94,10 +90,25 @@ class TavilyApiSearchProvider {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || `Tavily request failed: ${response.status}`);
       return normalizeTavilyResults(payload.results || []);
-    } catch (error) {
-      this.warnings.push(`Tavily API search failed for query "${query}": ${error.message}`);
+    } catch {
       return [];
     }
+  }
+}
+
+class EmptySearchProvider {
+  constructor(warnings, reason) {
+    this.warnings = warnings;
+    this.reason = reason;
+    this.warned = false;
+  }
+
+  async search() {
+    if (!this.warned) {
+      this.warnings.push(this.reason);
+      this.warned = true;
+    }
+    return [];
   }
 }
 
@@ -139,6 +150,8 @@ function normalizeTavilyResults(results) {
     domain: getDomain(result.url),
     snippet: result.content || result.snippet || '',
     publishedAt: result.published_date || result.publishedAt,
+    score: result.score,
     retrievedAt,
   })).filter((result) => result.url);
 }
+

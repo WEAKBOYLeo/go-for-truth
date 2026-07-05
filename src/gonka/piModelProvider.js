@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { hashObject } from '../audit/hash.js';
-import { parseModelJson } from './parseModelJson.js';
+import { parseModelJson, repairJsonPrompt } from './parseModelJson.js';
 
 const ROLE_MODEL_ALIASES = {
   claim_extractor: 'ds-v4-flash',
@@ -60,13 +60,42 @@ export class PiModelProvider {
       raw = payload.choices?.[0]?.message?.content || JSON.stringify(payload);
       if (!response.ok) throw new Error(payload.error?.message || `Pi model request failed: ${response.status}`);
 
-      const json = parseModelJson(raw);
-      return { json, raw, trace: this.trace(role, resolved, requestId, inputHash, raw) };
+      const { json, repaired } = await this.parseOrRepairJson({ role, messages, resolved, raw });
+      return { json, raw, trace: this.trace(role, resolved, requestId, inputHash, raw, false, repaired) };
     } catch (error) {
       this.warnings.push(`Pi model ${role} call failed (${resolved.providerId}/${resolved.modelId}): ${error.message}`);
       const fallback = piFallbackJsonForRole(role);
       raw = JSON.stringify(fallback);
       return { json: fallback, raw, trace: this.trace(role, resolved, requestId, inputHash, raw, true) };
+    }
+  }
+
+  async parseOrRepairJson({ role, messages, resolved, raw }) {
+    try {
+      return { json: parseModelJson(raw), repaired: false };
+    } catch (parseError) {
+      const repairResponse = await fetch(this.resolveChatCompletionsEndpoint(resolved.provider), {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${resolved.provider.apiKey}`,
+        },
+        body: JSON.stringify({
+          model: resolved.modelId,
+          messages: [
+            ...messages.slice(0, 1),
+            { role: 'user', content: repairJsonPrompt(raw) },
+          ],
+          temperature: 0,
+          max_tokens: 2000,
+          response_format: { type: 'json_object' },
+        }),
+      });
+      const payload = await repairResponse.json();
+      const repairedRaw = payload.choices?.[0]?.message?.content || JSON.stringify(payload);
+      if (!repairResponse.ok) throw parseError;
+      this.warnings.push(`Pi model ${role} output needed JSON repair (${resolved.providerId}/${resolved.modelId}).`);
+      return { json: parseModelJson(repairedRaw), repaired: true };
     }
   }
 
@@ -101,7 +130,7 @@ export class PiModelProvider {
     return `${baseUrl}/chat/completions`;
   }
 
-  trace(role, resolved, requestId, inputHash, raw, fallback = false) {
+  trace(role, resolved, requestId, inputHash, raw, fallback = false, repaired = false) {
     return {
       role,
       provider: `pi:${resolved.providerId}`,
@@ -109,6 +138,7 @@ export class PiModelProvider {
       requestId,
       requestIdUnavailable: !requestId,
       fallback,
+      repaired,
       inputHash,
       outputHash: hashObject(raw),
       createdAt: new Date().toISOString(),

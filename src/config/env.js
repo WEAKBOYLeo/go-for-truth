@@ -43,7 +43,7 @@ export function loadConfig(options = {}) {
 
 export function validateRuntimeConfig(config) {
   const warnings = [];
-  if (!config.useMocks && !config.tavilyApiKey) warnings.push('TAVILY_API_KEY is missing; will try local Tavily CLI before mock fallback.');
+  if (!config.useMocks && config.searchProvider === 'api' && !config.tavilyApiKey) warnings.push('TAVILY_API_KEY is missing for API search provider.');
   if (!config.useMocks && config.modelProvider === 'gonka' && (!config.gonka.baseUrl || !config.gonka.apiKey || !config.gonka.defaultModel)) {
     warnings.push('Gonka configuration is incomplete; falling back to mock model provider.');
   }

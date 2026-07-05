@@ -1,0 +1,2550 @@
+{
+  "schemaVersion": "v1-refine",
+  "id": "20260705T093658Z_0cf0oa",
+  "createdAt": "2026-07-05T09:36:58.157Z",
+  "runMode": "pi_models",
+  "searchMode": "mixed",
+  "input": {
+    "inputType": "text",
+    "rawInput": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。",
+    "normalizedText": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。",
+    "fetchedAt": "2026-07-05T09:36:58.157Z",
+    "warnings": []
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "某项目昨天被黑客攻击",
+        "category": "event",
+        "importance": "high",
+        "hash": "f06ccc482b53043a87b047302487309fdc3503932deaf9f3895555bd621e19e3",
+        "atomicity": "atomic",
+        "checkability": 0.85,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天被黑客攻击"
+        ],
+        "timeScope": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.85,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天被黑客攻击"
+        ],
+        "timeScope": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "某项目昨天被黑客攻击",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "某项目昨天被黑客攻击 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "某项目昨天被黑客攻击 fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_004",
+            "priority": 4,
+            "query": "某项目昨天被黑客攻击 denied clarified debunked false no evidence",
+            "type": "contradiction",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 4 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 5,
+          "followUp": 2
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_002",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_002_fq_01",
+              "priority": 1,
+              "query": "某项目昨天被黑客攻击 直接支持 claim 核心事实的来源",
+              "type": "time_check",
+              "expectedEvidenceType": "timeline",
+              "generatedFrom": "challenge"
+            },
+            {
+              "id": "ch_002_fq_02",
+              "priority": 2,
+              "query": "某项目昨天被黑客攻击 contradiction OR denied OR clarified",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved time risk.",
+          "expectedResolution": "reduce_uncertainty"
+        },
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "某项目昨天被黑客攻击 官方公告",
+              "type": "official",
+              "expectedEvidenceType": "primary",
+              "generatedFrom": "challenge"
+            },
+            {
+              "id": "ch_001_fq_02",
+              "priority": 2,
+              "query": "某项目昨天被黑客攻击 contradiction OR denied OR clarified",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved source risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "某项目昨天被黑客攻击",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:37:01.875Z",
+            "resultCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "某项目昨天被黑客攻击 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:37:07.059Z",
+            "resultCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "某项目昨天被黑客攻击 fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:37:12.239Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "q_004",
+            "query": "某项目昨天被黑客攻击 denied clarified debunked false no evidence",
+            "type": "contradiction",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:37:14.352Z",
+            "resultCount": 0
+          },
+          {
+            "queryId": "ch_002_fq_01",
+            "query": "某项目昨天被黑客攻击 直接支持 claim 核心事实的来源",
+            "type": "time_check",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_002",
+            "searchedAt": "2026-07-05T09:38:08.647Z",
+            "resultCount": 4
+          },
+          {
+            "queryId": "ch_002_fq_02",
+            "query": "某项目昨天被黑客攻击 contradiction OR denied OR clarified",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_002",
+            "searchedAt": "2026-07-05T09:38:11.697Z",
+            "resultCount": 4
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "某项目昨天被黑客攻击 官方公告",
+            "type": "official",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-05T09:38:12.967Z",
+            "resultCount": 4
+          },
+          {
+            "queryId": "ch_001_fq_02",
+            "query": "某项目昨天被黑客攻击 contradiction OR denied OR clarified",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-05T09:38:15.620Z",
+            "resultCount": 4
+          }
+        ],
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "事實查核報告 - HKBU Fact Check",
+            "url": "https://factcheck.hkbu.edu.hk/home/fact-check",
+            "domain": "factcheck.hkbu.edu.hk",
+            "snippet": "#### 網傳「美軍用膠帶修復E-3空中預警機」的圖片 為人工智能生成，並非真實圖片. #### 網傳「人寵共遊」的飛機客艙圖片並非真實場景，極可能為AI生成圖片. #### 網傳「科羅拉多美洲獅躺在寵物店」圖片，疑篡改自加拿大便利店搶劫影片. #### 網傳「律師提醒克林頓不要笑」影片，實為後期篡改，非真實畫面. #### 網傳「崔美娜秀獲Five Guys贊助」的新聞截圖 實為內容創作頻道發布的惡搞娛樂內容. #### 網傳「銅鑼灣跨年倒數取消」影片來自山西太原，與香港無關. #### 網傳「自動理髮機」影片為人工智能生成，非真實影像. #### 「接種新冠疫苗的女性流產率較高」錯誤，說法與實際研究結果相悖. #### 網傳「am730報道容海恩倡殯儀館發展成旅遊打卡點」錯誤，為挪用篡改報道配圖. #### 網傳「台積電南京工廠宣布停產關閉」說法並無根據，工廠目前仍正常運作. #### 網傳「世衞承認猴痘是新冠疫苗的副作用」說法錯誤. #### 網傳「馬斯克比較中美救災效率」內容不實，影片經深度偽造. #### 網傳「西藏地震兒童被埋」並非真實場景，圖像實由人工智能生成. #### 網傳「羅淑佩陳卓賢擁抱」畫面並非真實場景，影片實由人工智能生成. #### 網傳「巴西飛機失火迫降」影像並非真實場景，實為遊戲畫面. #### 網傳「美國太空人登月不戴氧氣面罩」，圖片實於阿波羅16號發射前訓練時拍攝. #### 網傳「大亞灣核電站爆炸」，保安局澄清屬謠言，核電站運作正常. #### 網傳「飛機身著訂造外套」並非真實場景，畫面實為服飾品牌廣告創意特效. #### 網傳「特朗普乘坐橡皮艇向災民發放物資」，圖片實經後期修改. #### 網傳「男子誤吃狗屎狂長高」帖文實際由惡搞帳號發布. #### 網傳「三星撤回對巴黎奧運的十億美元贊助」不實，消息實際源自時事諷刺網站. #### 網傳「2022年世衞長壽秘訣第一是吃肉」不實，世衞並無發布相關排名. #### 網傳「俄羅斯全部奧運運動員加入北韓國籍」不實，相關政策並不存在. #### 網傳「一粒必理痛會在體內殘留五年」說法不實，一般7至28小時可全部排出體外. #### 網傳「歐盟取消對香港的免簽證政策」不實，實為60個免簽證地區旅客需申請旅行許可. #### 網傳「內地獨生子女不能繼承父母全部遺產」具誤導性，實際只適用於部分情況. #### 網傳「中國輪椅劍擊選手造假」不實，影片中選手確為右腿截肢的殘疾人士. #### 網傳「莎蓮迪安坐輪椅參加兒子婚禮」不實，片中人物實為美國一漸凍人症患者. #### 網傳「吹頭髮可導致腦動脈瘤破裂」說法不實. #### 網傳「日本官員喝下核廢水後死於骨髓瘤」不實，園田康博本人已否認死訊. #### 網傳「香港前特首董建華病逝」不實. #### 網傳「法國7月3日開始全面宵禁包括斷網」不實，法國當局已澄清未發布網傳文件. #### 【錯誤】網傳的俄羅斯西伯利亞炸雞餐廳圖片是改圖. #### 【錯誤】影片中烏克蘭軍官假扮被俘俄羅斯軍人認罪？. #### 【錯誤】影片顯示烏克蘭空襲俄軍？. #### 【錯誤】影片顯示，俄烏戰爭期間一名烏克蘭小女孩罵跑俄羅斯軍人？. #### 【錯誤】影片顯示，白羅斯支援俄羅斯的戰機剛起飛便起火？. #### 【錯誤】圖片顯示，俄烏戰爭中烏克蘭人使用紙板槍作戰？. #### 【錯誤】影片顯示中國東方航空MU5735航班失事畫面？. #### 【錯誤】PCR核酸檢測所驗出的新冠病毒假陽性率可以達到97%？. #### 【錯誤】國際紅十字會警告新冠肺炎疫苗接種者不能捐血？. #### 【錯誤】影片顯示，俄羅斯總統普京演奏中國歌曲？. #### 【錯誤】西方媒體擺拍俄軍轟炸烏克蘭平民的場景？. #### 【錯誤】影片顯示俄烏開戰後烏克蘭士兵與女朋友告別的場景？. #### 【錯誤】俄羅斯駐美國大使館所在街道改名為澤連斯基路？. #### 【錯誤】南韓宣布由2022年3月起停止接種新冠疫苗？. #### 【錯誤】網傳的中國女足合照經後期修改. #### 【錯誤】影片顯示，首批烏克蘭難民到達德國慕尼黑？. #### 【錯誤】圖片顯示，俄烏戰爭期間，烏克蘭基輔兩輛貼有中國國旗的汽車被砸？. #### 【錯誤】圖片顯示，日本駐烏克蘭大使穿戴武士刀及盔甲留守基輔？. #### 【錯誤】圖片顯示，烏克蘭總統澤連斯基在俄羅斯與烏克蘭開戰後身穿軍裝親赴前線？. #### 【錯誤】圖片顯示，俄烏開戰後有一位烏克蘭女子持槍上戰場？. #### 【錯誤】圖片顯示，俄烏開戰後烏克蘭基督徒跪在雪地上禱告？. #### 【錯誤】違反限聚令罰款增至一萬港元？. #### 【錯誤】照片顯示內地醫護全副武裝待發支援香港？. #### 【錯誤】影片顯示，已故阿根廷球王馬勒當拿當時正在對中國足球提出建議？. #### 【錯誤】中國宣布將中國稀土集團註冊地改爲新疆？. #### 【誤導】美國自2022年2月2日起停止上報新冠肺炎每日死亡人數？. #### 【錯誤】影片顯示，女乘客因歧視他人未接種新冠疫苗而被趕下飛機？. #### 【錯誤】網傳本港140間涉新冠確診者到訪過的食肆名單正確嗎？. #### 【錯誤】影片顯示，法國警察因抗議政府的新冠疫苗政策而集體拋掉手銬？. #### 【錯誤】輝瑞行政總裁的妻子因爲新冠疫苗併發症去世？. #### 【誤導】科興疫苗含有超標甲醛？. #### 【錯誤】巴基斯坦的新冠疫苗全部都是中國給的？. #### 【錯誤】美國和俄羅斯沒有日本人學校？. #### 【錯誤】圖片顯示，中國太空人在太空船內燒烤？. #### 【錯誤】服用伊維菌素可以治療新冠肺炎？. #### 【錯誤】影片顯示，粵跨港大橋倒塌？. #### 【錯誤】新冠疫苗接種者感染新冠病毒的機會率高於未接種者？. #### 【部分真實】美國新澤西州立羅格斯大學禁止未接種新冠疫苗的學生上網課？. #### 【真實】巴黎奧運將刪減舉重項目？. #### 【部分真實】飲食集團大快活為長者提供每月300港元用餐津貼？. #### 【真實】被蜈蚣咬傷後不可以用碘酒消毒？. #### 【部分真實】以色列衛生部發現輝瑞mRNA疫苗會引起心肌炎？. #### 【錯誤】《紐約時報》曾報道新冠疫苗安全性排名，且首四位都是中國疫苗？. #### 【真實】日本政府表示新冠肺炎可能會被分類為新型流感？. #### 【部分真實】美國航母羅斯福號已經有四分之一人感染新冠病毒？. #### 【部分真實】Google行政總裁稱不會服務中國客戶並對撐美國政府感自豪？. #### 【部分真實】治療脊髓性肌萎縮症的諾西那生鈉注射液的中國內地價格是澳洲三千多倍？.",
+            "sourceType": "fact_check",
+            "retrievedAt": "2026-07-05T09:37:14.351Z",
+            "searchScore": 0.19282834,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.039,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.855,
+            "independenceKey": "factcheck.hkbu.edu.hk",
+            "usedBy": [],
+            "hash": "e0d5a7c89c4f515ef5839c50a2b99dd20ad96a67994e007460aeaed38545ad4e",
+            "existing": true
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "Factcheck Lab 事實查核實驗室(@FactcheckLabHK) - Facebook",
+            "url": "https://www.facebook.com/FactcheckLabHK",
+            "domain": "facebook.com",
+            "snippet": "結論 網傳圖片使用真實的直播影片截圖，再自行加上字幕， 該圖及相關帖文未有準確反映潘焯鴻於節目中的言論。 完整報告︰ factchecklab.org/20251203 ⛽️ 訂閱支持︰",
+            "sourceType": "social",
+            "retrievedAt": "2026-07-05T09:37:14.351Z",
+            "searchScore": 0.10071066,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.02,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.418,
+            "independenceKey": "facebook.com",
+            "usedBy": [],
+            "hash": "e2210341729e4411e78506f076a244fdfd90415f9c22b4824364fcf9a6b63cd1",
+            "existing": true
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Fact Check - FactWire News Agency 傳真社",
+            "url": "https://www.factwire.org/en/category/fact-check",
+            "domain": "factwire.org",
+            "snippet": "Through in-depth, impartial and factual investigative reporting, we uncover the truth, give voice to the voiceless and hold power to account.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:37:14.351Z",
+            "searchScore": 0.08042261,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.016,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.456,
+            "independenceKey": "factwire.org",
+            "usedBy": [],
+            "hash": "7b07e5a22500043fac556364c1f33858d7fe822e6e993386017556f591c1e7b4",
+            "existing": true
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "Who's Hacked? Latest Data Breaches And Cyberattacks",
+            "url": "https://cybersecurityventures.com/intrusion-daily-cyber-threat-alert",
+            "domain": "cybersecurityventures.com",
+            "snippet": "The global photography, print and imaging firm confirmed a data breach in a [statement to Bleeping Computer](https://www.bleepingcomputer.com/news/security/kodak-confirms-data-breach-claimed-by-shinyhunters-extortion-gang/), which said: “Kodak recently discovered that an unauthorized third party temporarily accessed a limited set of company data. [BleepingComputer](https://www.bleepingcomputer.com/news/security/nottingham-university-data-breach-affects-over-450-000-students/) reports that after analyzing the leaked data, breach notification service [Have I Been Pwned](https://haveibeenpwned.com/Breach/UniversityOfNottingham) said Jun. 10 that the breach affects 454,600 former and current students, including their email addresses along with extensive personal information including names, addresses, phone numbers, ethnicities, disabilities, passport numbers and information relating to academic enrolments and fee payments. [Charter told BleepingComputer](https://www.bleepingcomputer.com/news/security/charter-communications-data-breach-affects-49-million-accounts/) it was “aware of the situation, following security protocols, and in the process of alerting appropriate authorities.\" ShinyHunters claims to have nabbed 40 million records with personal information of both consumer and business customers. Now, according to BleepingComputer, hackers who gained access to the databases of the Spanish fast-fashion retailer Zara stole data belonging to [more than 197,000 customers](https://www.bleepingcomputer.com/news/security/zara-data-breach-exposed-personal-information-of-197-000-people/), tracked by data breach notification service Have I Been Pwned.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:37:14.351Z",
+            "searchScore": 0.07177981,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.014,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.456,
+            "independenceKey": "cybersecurityventures.com",
+            "usedBy": [],
+            "hash": "6aa54061c0ad272113a22d5e9c24bc93391b856c1651fff819aa7fdccc098cd4",
+            "existing": true
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "首页- 辟谣吧|海外华人事实核查网",
+            "url": "https://www.piyaoba.org",
+            "domain": "piyaoba.org",
+            "snippet": "## 战争结束后油价会回到之前吗？核查川普关于油价的说法. 油价的上涨，普通民众在加油站感受最为直接，NPR报道称，在沃尔玛(Walmart)的加油站，近几周出现了一种新现象——人们每次加注的汽油量已降至不足10加仑——这是自2022年以来的首次，说明民众正承受着巨大的经济压力；即便不开车，人们路过时也难免注意到价格牌上攀升的数字。在这一背景下，川普近期围绕油价发表了一系列表态：他提出考虑暂停联邦汽油税，并宣称战争结束后油价将迅速回落。这些说法究竟站不站得住脚？. ## 两党愈加剧烈的选区划分博弈怎样才能收场. ## 汉坦病毒游轮疫情信息传播观察：后新冠仍未消散的集体焦虑. ### 深度核查 In-depth Fact-checking. 国会则是另一回事。它无疑拥有采取行动的权力。问题是，它会不会用自己的权力？现在从共和党方面透露的信息看，即便他们有反对意见，也只是在研究如何为该基金设置限制措施，而不是废除该基金。. 《新闻周刊》提到，部分专家认为，新冠时期的公共机构沟通失误（例如早期关于“人传人”风险的表述不清），以及社交媒体长期放大的“危机叙事”，共同削弱了公众对于传统医学机构与公共卫生系统的信任。在此背景下，错误信息、阴谋论更容易获得传播空间。. 戴利说，我们早就该正视一个基本且令人震惊的事实：共和党已将美国民主改造成了一场他们不可能输的游戏。难怪共和党领导人对选民的政策偏好、曾被视为不可剥夺的基本权利，甚至关于我们历史的基本事实都如此漠不关心。他们只需要靠划分选区来决定胜负。. 此次事件的特殊性在于：现场有数百名职业记者实时报道，信息供给从未中断，却仍未能阻止阴谋论的大规模传播。美联社指出，实时报道“既有利也有弊”：一方面，一些推测在萌芽阶段便被现场记者的核实所扼杀；另一方面，海量、快速、有时相互矛盾的信息流，也在客观上为阴谋论提供了可供截取利用的素材。. 少数意见还说：“今天的裁决使第2条几乎死亡。本案裁决涉及路易斯安那州第6选区。但同样涉及路易斯安那州第2选区。更涉及过去半个世纪以来赋予少数族裔公民——尤其是非裔美国人——实质性政治话语权的众多其他选区，特别是南方各州。从今天起，这些选区仅能勉强维持，且恐怕时日无多。”. 整体来看，围绕伊朗战争的海外中文圈，并不只是对现实战况的同步反应，更像是一个持续搭建的叙事系统。“胜利属于谁”往往比战事本身更具传播优先级。. 让人关注的是，这份报告还未包含2026年2月爆发的伊朗战争成本。如果算上350亿美元，平均每位纳税人将为伊朗战争支付130美元，是2025年普通纳税人支付全年家庭取暖和能源补助的16美元的8倍之多，全年家庭取暖和能源不住帮助数百万户有长者、有残障人士和有幼儿的家庭。 这样算下来，出现越来越多因为反战而拒缴联邦税的人并不难理解。“罢税”的支持者表示，涉及美国的战争、尤其是最近的伊朗战争，正在提升公众对于税务抗议作为一种政治抗议形势的关注。但是，我们再次提醒想要参与“税务抗议”的读者，请充分了解风险和后果，确保自己能够承担。. 不同叙事不仅塑造公众对事件的理解，也影响情绪与价值判断，甚至影响后续舆论走向和决策。有的报道强调美国军事实力独霸一方，有的突出领导者个人作用，有的强调道德批判，有的关注外交角力或经济影响。换言之，新闻不仅传递事实，也在细微的叙事差异中塑造“你所看到的战争”。. 起诉《SAFE法案》的菲什在谈到联邦的《拯救美国法案》时说：“看到这些数字，看到这么低的成功率，我实在不明白为什么有人会认为在全国范围内推行这一做法是个好主意。” 这个问题问得好！. ## Disinformation Alert 谣言警报. ## Media 媒体. ## Report 报告. ## Contact 联系我们. © 2026 PiYaoBa 辟谣吧 | All Right Reserved. ## Features 专题. ## In-depth Fact-Checking 深度核查. ## About us 关于我们. ## 谣言警报. ## 专题. ## 深度核查.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:37:14.351Z",
+            "searchScore": 0.071235165,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.014,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.456,
+            "independenceKey": "piyaoba.org",
+            "usedBy": [],
+            "hash": "64e2bcccb4e51862d65c9ecd18b690fdc70c6263b4a4fbcd06ef0784a10cfdd9",
+            "existing": true
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "快手被黑客攻擊「涉黃」，誰才是個巨大「草臺班子」？ - Moomoo",
+            "url": "https://www.moomoo.com/hant/news/post/63285429",
+            "domain": "moomoo.com",
+            "snippet": "一夜之間，快手成變爲成年人也不敢隨意點開的平台了。 12月22日晚昨晚10點左右，不少老鐵發現快手平台上出現大量播放包含色情、暴力、恐怖等違規內容。",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:11.697Z",
+            "searchScore": 0.08440987,
+            "queryId": "ch_002_fq_01",
+            "queryType": "time_check",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.267,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.25.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.457,
+            "independenceKey": "moomoo.com",
+            "usedBy": [],
+            "hash": "597939e70873b2a98d01c307a785a561da0ea58121b2cb97a6f2f46d23350562",
+            "existing": true
+          },
+          {
+            "id": "ev_007",
+            "claimId": "claim_001",
+            "title": "快手突然遭黑灰产猛烈攻击！网络安全进入“不对称战争”时代",
+            "url": "https://www.jfdaily.com/news/detail?id=1040118",
+            "domain": "jfdaily.com",
+            "snippet": "# {{title}}. {{editorLabel}}：{{maineditor}} 文字编辑：{{writerName}} 题图来源：{{picSource}} 图片来源：{{imgSource}} 图片编辑：{{picEditor}} 编辑邮箱：{{writerEmail}} {{publicityType}}.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:11.697Z",
+            "searchScore": 0.075619064,
+            "queryId": "ch_002_fq_01",
+            "queryType": "time_check",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.057,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0.042 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.456,
+            "independenceKey": "jfdaily.com",
+            "usedBy": [],
+            "hash": "50c2b814cd43862dbf2cff92d8882a1e89528f2c7d2cd79a84c167058027a73a",
+            "existing": true
+          },
+          {
+            "id": "ev_008",
+            "claimId": "claim_001",
+            "title": "快手遭黑灰产攻击，专家呼吁筑牢双重安全防线",
+            "url": "https://www.ifnews.com/news.html?aid=791590&cid=36",
+            "domain": "ifnews.com",
+            "snippet": "在短短60到90分钟内，黑客组织通过技术手段侵入快手系统，导致整个平台安全体系陷入瘫痪。攻击者利用约1.7万个僵尸账号开设直播间，大量播放包含色情、暴力、",
+            "sourceType": "media",
+            "retrievedAt": "2026-07-05T09:38:11.697Z",
+            "searchScore": 0.07423823,
+            "queryId": "ch_002_fq_01",
+            "queryType": "time_check",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.218,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.083.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.746,
+            "independenceKey": "ifnews.com",
+            "usedBy": [],
+            "hash": "36de3ce93e1410c191192c07374feada1eba1b4746a09eb9c2959b2bdad7cf28",
+            "existing": true
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_001",
+            "title": "快手早已被東南亞黑產盯上，暗網曾多次叫賣快手數據，攻擊籌備時間或有2個月！",
+            "url": "https://www.youtube.com/watch?v=amImpDY2n8E",
+            "domain": "youtube.com",
+            "snippet": "快手早已被東南亞黑產盯上，暗網曾多次叫賣快手數據，攻擊籌備時間或有2個月！\n阿龍說牆內事\n51200 subscribers\n\n235 views\n24 Dec 2025\n快手早已被東南亞黑產盯上，暗網曾多次叫賣快手數據，攻擊籌備時間或有2個月！\n\n",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:11.697Z",
+            "searchScore": 0.049630567,
+            "queryId": "ch_002_fq_01",
+            "queryType": "time_check",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.01,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.454,
+            "independenceKey": "youtube.com",
+            "usedBy": [],
+            "hash": "568da6cd9c0e99b2dde00e5dbe532f1c378ab192ef8cc03a3386b12b5bfb8626",
+            "existing": true
+          },
+          {
+            "id": "ev_010",
+            "claimId": "claim_001",
+            "title": "自动化工具还是业务层对抗？安全专家这样分析快手被攻击 - 第一财经",
+            "url": "https://www.yicai.com/news/102970651.html",
+            "domain": "yicai.com",
+            "snippet": "360数字安全集团专家分析认为，这极有可能是一场有组织、有预谋的外部黑客攻击。从技术路径来看，攻击者可能利用了直播推流接口的底层漏洞，绕过了",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:12.966Z",
+            "searchScore": 0.12814304,
+            "queryId": "ch_002_fq_02",
+            "queryType": "contradiction",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 0.276,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.25.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.51,
+            "independenceKey": "yicai.com",
+            "usedBy": [],
+            "hash": "c358e50e578d1eac6a31201c05661d56c8807d200ca53c04f742a56259054836",
+            "existing": true
+          },
+          {
+            "id": "ev_011",
+            "claimId": "claim_001",
+            "title": "某手遭到黑灰产攻击，大量直播间出现违规内容-【网安资讯】",
+            "url": "https://www.bilibili.com/video/BV13TBhBYE3Z",
+            "domain": "bilibili.com",
+            "snippet": "# 某手遭到黑灰产攻击，大量直播间出现违规内容-【网安资讯】. 【速看 秒删】 直 播 间 大 胆 露 出. 这不又有黑客被抓了！五天狂捞200万！（网络安全|信息安全|黑客技术）. 麻豆传媒涉黄团队被捣毁，期间祸害无数少女，使她们坠入万丈深渊#真实案件#社会#网络安全. 快手23号凌晨事件后期，涉黄直播都被封后，剩余直播间礼物一直不停，开播几秒就被封，几秒内人数暴涨礼物不停，感觉像有人在洗钱.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:12.966Z",
+            "searchScore": 0.077190235,
+            "queryId": "ch_002_fq_02",
+            "queryType": "contradiction",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.099,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.083.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.456,
+            "independenceKey": "bilibili.com",
+            "usedBy": [],
+            "hash": "cba04755246d5976339acc895e8c876c186b8e512ef02c4ef051890a9e9a1842",
+            "existing": true
+          },
+          {
+            "id": "ev_012",
+            "claimId": "claim_001",
+            "title": "追问快手直播间事故：被黑灰产攻击的至暗1小时发生了什么？ - 南方网",
+            "url": "https://news.southcn.com/node_17a07e5926/56bfbd9a6f.shtml",
+            "domain": "news.southcn.com",
+            "snippet": "基于此前黑灰产的攻击行为看，有安全专家推测分析，此次攻击的本质是流量暴力收割，黑灰产通过露骨内容为诱饵快速聚拢人气，并在账号被封禁前的极短时间内，",
+            "sourceType": "media",
+            "retrievedAt": "2026-07-05T09:38:12.966Z",
+            "searchScore": 0.065419644,
+            "queryId": "ch_002_fq_02",
+            "queryType": "contradiction",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.216,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.083.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.745,
+            "independenceKey": "news.southcn.com",
+            "usedBy": [],
+            "hash": "04e593d7f9f5caa8bbb9d314740476ba23c7d227101fb1ab05c2fb4162806ba7",
+            "existing": true
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 12,
+          "supportCount": 1,
+          "refuteCount": 0,
+          "contextCount": 6,
+          "unknownCount": 5,
+          "primarySourceCount": 0,
+          "independentDomainCount": 12,
+          "sourceTypeDistribution": {
+            "fact_check": 1,
+            "social": 1,
+            "unknown": 8,
+            "media": 2
+          },
+          "averageQualityScore": 0.539,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent"
+        },
+        "roomHash": "6658b95607348ac8d236ff4041f620c0cf715430df42078b39bb14ed62005fb1",
+        "newEvidenceCount": 0
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 12,
+        "supportCount": 1,
+        "refuteCount": 0,
+        "contextCount": 6,
+        "unknownCount": 5,
+        "primarySourceCount": 0,
+        "independentDomainCount": 12,
+        "sourceTypeDistribution": {
+          "fact_check": 1,
+          "social": 1,
+          "unknown": 8,
+          "media": 2
+        },
+        "averageQualityScore": 0.539,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent"
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"某项目昨天被黑客攻击\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is context with quality 0.855; ev_002 is unknown with quality 0.418; ev_003 is unknown with quality 0.456",
+            "severity": 0.68,
+            "plausibility": 0.66,
+            "evidenceGap": 0.74,
+            "score": 0.693,
+            "impactOnScore": 0.125,
+            "requiredEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "status": "unresolved",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "某项目昨天被黑客攻击 官方公告",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "某项目昨天被黑客攻击 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "c06ac05c7dd63f974d4a1f569ee8544d23cab461a23789a2fed24386aa244dba"
+          },
+          {
+            "id": "ch_002",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "failureMode": "source",
+            "targetField": "time",
+            "hypothesisIfFalse": "If this challenge is valid, the time aspect of claim \"某项目昨天被黑客攻击\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is context with quality 0.855; ev_002 is unknown with quality 0.418; ev_003 is unknown with quality 0.456",
+            "severity": 0.7,
+            "plausibility": 0.72,
+            "evidenceGap": 0.78,
+            "score": 0.733,
+            "impactOnScore": 0.132,
+            "requiredEvidence": [
+              "直接支持 claim 核心事实的来源",
+              "能对应时间、金额、主体的证据"
+            ],
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "status": "unresolved",
+            "followUpQueries": [
+              {
+                "id": "ch_002_fq_01",
+                "priority": 1,
+                "query": "某项目昨天被黑客攻击 直接支持 claim 核心事实的来源",
+                "type": "time_check",
+                "expectedEvidenceType": "timeline",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_002_fq_02",
+                "priority": 2,
+                "query": "某项目昨天被黑客攻击 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "3cddab94c643484cd3e373e6b6b992a14b84d8b7b255bdff4767b48ba68ff0e9"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "minimax2.7",
+            "position": "uncertain",
+            "reasoning": "证据质量分析显示：1) 证据总数12条，但支持性证据仅1条(ev_010)，且其sourceType为unknown；2) 关键问题在于所有证据的sourceTier均为secondary或unknown，没有任何primary source；3) 证据profile显示primarySourceCount为0；4) 虽然有证据提及快手平台被黑客攻击的事件，但时间点(12月22日)与claim中的'昨天'不完全匹配，且缺乏直接的一手来源(如官方公告、警方报告等)来确认具体项目名称和攻击时间；5) challenge正确指出当前证据缺少明确一手来源，claim的关键事实仍可能依赖二手转述。因此无法确定claim的准确性。",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_010"
+            ],
+            "confidence": 0.35,
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "recommendedStatus": "unresolved",
+            "hash": "8b08519cb9185d1284f3867c3f82bafafaa100adafaaf8b959825cb8d25b68bb"
+          },
+          {
+            "id": "reb_002",
+            "challengeId": "ch_002",
+            "byModel": "minimax2.7",
+            "position": "uncertain",
+            "reasoning": "The Evidence Room contains 12 pieces of evidence, but none directly and specifically support the claim about '某项目昨天被黑客攻击'. Only ev_010 has a 'supports' relation, but it discusses 快手 (Kuaishou) being attacked, not the vague '某项目' mentioned in the claim. The claim uses the non-specific term '某项目' (a certain project), making it impossible to match with any specific evidence. Most evidence (6 context, 5 unknown) relates to general cybersecurity topics or other unrelated incidents. The challenge correctly states that there is no clear evidence supporting the claim - existing materials are either context or unknown relationships. Without specific evidence linking to the exact subject of the claim, the position must be uncertain.",
+            "citedEvidenceIds": [
+              "ev_010",
+              "ev_006",
+              "ev_008"
+            ],
+            "confidence": 0.75,
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "直接支持 claim 核心事实的来源",
+              "能对应时间、金额、主体的证据"
+            ],
+            "resolvedFields": [
+              "time"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "recommendedStatus": "unresolved",
+            "hash": "f7471867a04d706327c0068179bf0b728daa66a7af8bcbaecb04b42f9d71047c"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.693,
+            "impactOnScore": 0.125,
+            "targetField": "source",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ]
+          },
+          {
+            "challengeId": "ch_002",
+            "text": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.733,
+            "impactOnScore": 0.132,
+            "targetField": "time",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ]
+          }
+        ],
+        "ledgerHash": "bc44350df4365e7d315042dbf86e7b9050badaafd4623bba895322025a11590f"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 5,
+            "unresolvedChallengeCount": 2,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 7,
+            "unresolvedChallengeCount": 2,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 4,
+            "stopReason": "max_rounds_reached_after_follow_up"
+          }
+        ]
+      },
+      "truthScore": 40,
+      "verdict": "uncertain",
+      "supportConfidence": 0.209,
+      "falseRisk": 0.713,
+      "scoreBreakdown": {
+        "truthScore": 40,
+        "verdict": "uncertain",
+        "components": {
+          "evidenceSupport": 0.515,
+          "evidenceQuality": 0.539,
+          "sourceDiversity": 0.94,
+          "consistency": 0.8,
+          "challengeRisk": 0.631,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.19
+        },
+        "riskContributions": [
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_002",
+            "description": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "impact": 0.132
+          },
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_001",
+            "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "impact": 0.125
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "claim_ambiguous",
+          "needs_primary_source",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "No clearly primary source was identified.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+          "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent domains."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.515,
+        "evidenceQuality": 0.539,
+        "sourceDiversity": 0.94,
+        "consistency": 0.8,
+        "challengeRisk": 0.631,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.19
+      },
+      "riskContributions": [
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_002",
+          "description": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+          "impact": 0.132
+        },
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_001",
+          "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+          "impact": 0.125
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "claim_ambiguous",
+        "needs_primary_source",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "No clearly primary source was identified.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+        "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent domains."
+      ]
+    },
+    {
+      "claim": {
+        "id": "claim_002",
+        "text": "损失5000万美元",
+        "category": "number",
+        "importance": "high",
+        "hash": "85fa6326873615d992418cf3989fb14c0ce4085bd65337f96ae1d8e22c03729e",
+        "atomicity": "atomic",
+        "checkability": 0.61,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.61,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_002",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "损失5000万美元",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "损失5000万美元 amount loss number detected_in_text",
+            "type": "number_check",
+            "expectedEvidenceType": "data",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "损失5000万美元 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_004",
+            "priority": 4,
+            "query": "损失5000万美元 fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 4 claim-aware queries for a number claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 5,
+          "followUp": 2
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_002",
+        "claimId": "claim_002",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "损失5000万美元",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:38:37.732Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "q_002",
+            "query": "损失5000万美元 amount loss number detected_in_text",
+            "type": "number_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:38:40.017Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "q_003",
+            "query": "损失5000万美元 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:38:41.245Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "q_004",
+            "query": "损失5000万美元 fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:38:43.491Z",
+            "resultCount": 5
+          }
+        ],
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_002",
+            "title": "虚拟货币被盗噩梦：损失5000万美元 - 央广网",
+            "url": "http://m.cnr.cn/news/20160620/t20160620_522443388.html",
+            "domain": "m.cnr.cn",
+            "snippet": "# 虚拟货币被盗噩梦：损失5000万美元. 2016-06-20 07:39 新华社   编辑：龙明洁. :   新华社电 一个实验性基金旨在展示虚拟货币安全可靠，不会被盗，结果真被盗了，而且数额超过5000万美元！不明身份的黑客17日攻破这个实验性基金，总价超过5000万美元的以太币“不翼而飞”。. 受此消息冲击，以太币价格当天大幅下挫。一些业内人士惊呼，被视为比特币强劲对手的以太币“前途不妙”。. 作为比特币的竞争对手，以太币正在获得越来越多加密货币支持者的青睐，因此这一实验性项目受到全球投资者的支持。据美国《纽约时报》报道，来自世界各地的投资者共向该项目注资1.6亿美元。. 然而，剧情逆转。仅17日一天，黑客便从该基金中盗走超过5000万美元的以太币，相当于总投资的三分之一。为该项目编写代码的团队成员之一格里夫·格林当天表示：“‘分权自治组织’正在遭受攻击。这不是演习！”. 据了解，由于先前在相关代码中增设一道安全机制，这笔巨资遭黑客盗走后，很快被冻结。尽管如此，不少业内人士还是苦笑称，该项目非但没能论证以太币“牢不可破”，反而第一手演示了虚拟货币同样具有种种缺陷。. 不少人认为，17日黑客盗走资金一事，意味着以太币“前途不妙”。受这一消息冲击，以太币17日交易价格比一天前下跌33%，1个以太币价格降至13美元左右；比特币也受影响，1个比特币价格降至750美元左右。. 此前，不少国家的中央银行和金融机构一直在探索如何借鉴虚拟货币的数据区块链技术来加强资金安全防护。上星期，美国联邦储备委员会主席珍妮特·耶伦在一次贸易会议上呼吁各国央行加快研究如何利用数据区块链技术。今年5月下旬，一些计算机专家提出，虚拟货币的代码存在某些漏洞。. 比特币基金会董事会成员布鲁斯·芬顿17日表示，虚拟货币不应受到人为的“审查、改变、要求或攻击”。业内人士介绍，虚拟货币的治理结构颇为复杂，并非由某家公司或某个人“说了算”，而是所有提供虚拟货币的人进行“共同决策”。. ### 相关新闻. ### 头条推荐. ### 热门图集.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:40.017Z",
+            "searchScore": 0.83290404,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.567,
+            "independenceKey": "cnr.cn",
+            "usedBy": [],
+            "hash": "ef5a5b4535032bfa77df16eb64f831539f36a737a51351b9337b6c2d51a046e0"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_002",
+            "title": "意外的加密货币损失：5000万美元交易失误",
+            "url": "https://www.mexc.com/zh-MY/news/924750",
+            "domain": "mexc.com",
+            "snippet": "3月12日，去中心化金融（DeFi）领域的一笔交易导致一名加密货币用户遭受巨大财务损失，错失了近5000万美元。这起事故是由于用户在移动设备上执行交易时忽略了",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:40.017Z",
+            "searchScore": 0.78631157,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.563,
+            "independenceKey": "mexc.com",
+            "usedBy": [],
+            "hash": "4b9fd1a4868d61e170231c10ab8d3f1e13bf70b9d61f193adb8abcf3d1ff5891"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_002",
+            "title": "受害者损失5000万美元USDT，资金通过Tornado Cash转移 - Binance",
+            "url": "https://www.binance.com/zh-CN/square/post/33966305778401",
+            "domain": "binance.com",
+            "snippet": "**一名加密货币投资者在错误地将资金发送到一个被污染的地址后，成为了一起价值5000万美元USDT诈骗的受害者。区块链安全公司SlowMist透露，在收到5000万美元USDT后，攻击者在30分钟内将整个金额通过MetaMask Swap转换为DAI。**. 区块链安全公司表示，黑客将整个金额转换为16,690 ETH，并通过Tornado Cash转移了16,680 ETH，以隐藏交易痕迹。Etherscan链上数据揭示交易时间戳显示攻击发生在几分钟内。. 0xbaff2f13638c04b10f8119760b2d2ae86b08f8b5… https://t.co/ySGWtg3VIB pic.twitter.com/3BsWndrrJC. 最初，链上数据揭示，用户向正确地址提交了一笔0.005 USDT的小额测试交易。几分钟后，受害者将5000万美元转移到一个被污染的地址0xBaFF2F13638C04B10F8119760B2D2aE86b08f8b5，该地址是从交易历史中复制的。Etherscan揭示，测试交易发生在06:20:35，而大额转账发生在06:32:59。. 该钱包已活跃近两年的链上活动。受害者主要将该钱包用于USDT交易。Web3 Antivirus揭示，5000万美元是在有毒转账之前从Binance提取的。目前，被盗的USDT仍在目标地址。. 此次攻击跟随最近对0G基金会的攻击。0G基金会在12月13日报告称，由于发生在12月11日的定向攻击，激励合约被违反。该公司表示，攻击者通过利用0G奖励合约的紧急提款条款，盗取了520,010个0G代币、9.93 ETH和价值约4,200美元的USDT。. 0G基金会解释说，攻击者通过内部IP地址进行横向移动，因在12月5日被利用的严重Next.js漏洞（CVE-2025-66478）。报告指出，此次泄露影响了校准、验证节点、重力NFT服务、节点销售服务、计算、Aiverse、Perpdex、Ascend等服务。. 报告揭示，基金会立即采取行动，关闭并重建受影响的服务，同时撤销和轮换所有被泄露的密钥。此外，公司购买并实施了增强版的阿里云防火墙 + 安全套件，并解决了关键依赖关系，包括 Next.js。. 5月3日，Web3反欺诈平台Scam Sniffer宣布，一只鲸鱼损失了1,155 WBTC，约合7000万美元。根据Scam Sniffer，7000万美元的损失是由于使用相同地址的钓鱼攻击造成的，该地址具有相同的首尾数字。. 使用链上追踪工具MistTrack的分析显示，黑客将1,155 WBTC兑换为22,955 ETH，并转移到十个不同的地址。. 区块链分析公司Chainalysis表示，从2025年1月到12月初，加密货币盗窃总额超过34.1亿美元。根据该区块链情报公司的数据，该金额超过了去年33.8亿美元的水平。. Chainalysis声称，Bybit交易所的15亿美元黑客攻击约占年度加密黑客总数的44%。该区块链情报公司表示，前三大攻击占所有服务损失的69%，显示出重大漏洞日益严重。. 根据Chainalysis，今年对集中式加密货币服务和个人加密货币钱包的私钥攻击显著增加。该公司表示，个人钱包的泄露迅速从2022年总盗窃价值的7.3%增加到2024年的44%。. 该区块链分析公司声称，至少有80,000名不同的受害者涉及158,000起个人钱包入侵事件。从个人手中被盗的总金额从前一年的15亿美元减少到7.13亿美元。. 免责声明：含第三方内容，不构成任何建议。使用币安 AI 服务不保证其有效性。详见《条款和条件》。. ETH+0.21%WBTC 0.00%. ## 隐私偏好中心. 当您访问任何网站时，该网站可能会在您的浏览器中存储或检索信息，主要以 Cookie 的形式。这些信息可能与您、您的偏好或您的设备有关，主要用于使网站按您的预期运行。这些信息通常不会直接识别您的身份，但可以为您提供更加个性化的网络体验。由于我们尊重您的隐私权，您可以选择不允许某些类型的 Cookie。点击不同类别的标题以了解更多信息并更改我们的默认设置。阻止某些类型的 Cookie 可能会影响您对网站的使用体验以及我们能够提供的服务。. ### 管理许可偏好. #### 绝对必要的 Cookie. 网站运行离不开这些 Cookie 且您不能在系统中将其关闭。通常仅根据您所做出的操作（即服务请求）来设置这些 Cookie，如设置隐私偏好、登录或填充表格。您可以将您的浏览器设置为阻止或向您提示这些 Cookie，但可能会导致某些网站功能无法工作。. #### 功能 Cookie. 这些 Cookie 允许提供增强功能和个性化内容，如视频和实时聊天。我们或我们已将其服务添加至我们页面上的第三方提供者可以进行设置。如果您不允许使用这些 Cookie，则可能无法实现部分或全部功能的正常工作。. 这些 Cookie 由广告合作伙伴通过我们的网站进行设置。这些公司可能利用 Cookie 构建您的兴趣分布图并向您展示其他网站上的相关广告。它们只需识别您的浏览器和设备便可发挥作用。如果您不允许使用这些 Cookie，您将不能体验不同网站上的定向广告。. 使用 Cookie，我们可以计算访问量和流量来源，以便衡量和提高我们网站的性能。Cookie 有助于我们了解哪些页面最受欢迎、哪些最不受欢迎，并查看访问者如何浏览网站。这些 Cookie 收集的所有信息都聚合在一起，因此是匿名处理方式。如果您不允许使用这些 Cookie，我们将不知道您何时访问了我们的网站。. ### Cookie 列表. Image 5: Powered by Onetrust.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:40.017Z",
+            "searchScore": 0.7576693,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.561,
+            "independenceKey": "binance.com",
+            "usedBy": [],
+            "hash": "e0a964400e5910d7f2a8b2b1972030e6773b32f45e6cdb65d7c6e2f091a153a7"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_002",
+            "title": "DeFi史上最昂贵的一键确认：5000万美元链上瞬间蒸发 | PANews",
+            "url": "https://www.panewslab.com/zh/articles/019cec55-b692-726a-a6d1-9acc351ebc60",
+            "domain": "panewslab.com",
+            "snippet": "事件概述：3月12日，匿名巨鲸投资者在Aave协议上试图用5043万美元USDT购买AAVE治理代币，因极端滑点仅获得价值约3.6万美元的AAVE，瞬间损失近5000万美元。 时间线与关键细节：用户操作时界面多次警告“极端滑点风险”，但用户在手机端手动确认，交易上链后部分损失被MEV机器人捕获。 责任归属：事件主要为用户操作失误，忽略警告；Aave创始人强调用户责任，但协议UI和CoW路由器设计有改进空间。 DeFi流动性与滑点风险：滑点因流动性不足导致价格偏差；预防措施包括分批交易、使用限价单、检查池子深度。 MEV影响：约1000万美元被MEV机器人捕获，暴露DeFi公平性问题，需加强反MEV工具。 Aave协议声誉：此前有oracle错误导致清算事件，但Aave的快速回应和部分退费维护了社区信任。. 3 月 12 日，一位匿名巨鲸投资者通过@aave协议的前端界面发起了一笔巨额资产交换：试图用约 5043 万美元的 USDT 购买 AAVE 治理代币。结果却因极端滑点而仅获得价值约 3.6 万美元的 324–327 个 aEthAAVE，瞬间损失近 5000 万美元。此事迅速在 X 和主流媒体上发酵，成为 DeFi 用户的“黑色幽默”警示故事。本文通过数据与事件链条的逐层还原，带你了解一键之差的代价。. ### 事件事实报道：时间线与关键细节. 我们先客观还原整个事件的经过。这起失误发生在 Ethereum 主网上的 Aave V3 协议，该协议是全球领先的 DeFi 借贷平台，TVL（总锁定价值）超过数百亿美元。用户通过#Aave的官方前端界面，使用 CoW Protocol（一个去中心化订单路由器）执行交换。. * 3月12日约12:45 UTC：用户发起交换，输入5043万美元USDT（等值aEthUSDT）。. * 12:47 UTC：界面检测订单规模远超池深，弹出多次警告，标注“异常大额订单”“极端滑点风险”“需手动确认”。. * 12:48 UTC：用户在手机端勾选确认，继续执行。交易上链，Etherscan记录显示部分损失被MEV机器人捕获（约900–1000万美元价差利润）。. * 13:30 UTC左右：Stani Kulechov发帖澄清，强调协议与CoW路由正常运作，用户已接受风险，并表示将联系用户退还60万美元费用。. * 3月13日晨：事件在Crypto Twitter与主流媒体扩散，讨论帖超数百，AAVE 24小时交易量增15%–20%。. 这一时间线基于链上数据和官方声明，事件曝光后不到 24 小时内，AAVE 代币价格短暂波动，但整体上涨超过 6%，显示市场对协议的信心未受太大冲击。. 事件的核心争议在于责任归属。DeFi 的核心原则是“你的钥匙，你的钱包，你的责任”——用户拥有完全控制权，但也需承担所有后果。这位巨鲸显然犯了低级错误：忽略了明显的滑点警告，选择在流动性不足的资产上进行大额一次性交易。. 然而，批评者指出，协议和聚合器（如 CoW）在设计上并非完美。Aave 的 UI 虽有警告，但移动端体验可能不够直观；CoW 的路由算法未能有效规避浅池风险，导致订单被“夹击”。. Stani Kulechov 的回应强调：“用户手动确认了风险，我们不是保姆。”. ### DeFi 流动性与滑点风险，如何预防？. 在 DeFi 中，流动性池（如 Uniswap 或 Aave 的借贷池）不像中心化交易所那样深度无限——尤其是衍生资产如 aEthAAVE，其池子规模有限，一笔 5000 万美元订单相当于鲸鱼撞浅滩。. 如果订单过大，足以击穿池子深度，会导致价格瞬间暴跌。而MEV bot 进一步放大损失，通过 frontrunning（前跑）或 sandwich attack（夹击）捕获部分价值。. 2）使用限价单（limit order）：设定最低接受价格；. 3）检查流动性：通过 DefiLlama 或 Dune Analytics 查询池子深度；. 5）聚合器选择：如 1inch 或 Paraswap，可能提供更好路由。. ### MEV 与链上套利获利：隐形“吸血鬼”的角色. 事件中，损失并非全部“蒸发”——约 1000 万美元被 MEV 机器人捕获。MEV 是 Ethereum 生态的“灰色地带”：矿工或验证者通过重排序交易来提取价值。在本案中，bot 检测到巨额订单，提前买入 aEthAAVE 推高价格，或在后卖出锁定利润。. 这暴露了 DeFi 的公平性问题：普通用户易被专业 bot “猎杀”。解决方案包括 Flashbots（MEV 拍卖系统）或 MEV-Share（共享收益），但目前仍不完善。事件后，社群呼吁 Aave 集成更多反 MEV 工具，以保护大额交易者。. ### Aave 协议声誉与近期事件连锁：连续“乌龙”的警示. 这不是 Aave 的首次风波。就在几天前，Aave V3 的 wstETH oracle 配置错误导致 2700 万美元的过度清算，引发用户不满。尽管 Aave 快速修复并补偿，此次失误进一步考验其声誉。Aave 的 TVL 仍稳居 DeFi 前列，但连续事件暴露了 oracle 配置、CAPO（清算参数）和 UI 设计的潜在漏洞。. 积极一面，Aave 的回应高效：公开透明 + 部分退费，维护了社区信任。相比竞争者如 Compound，这可能强化其市场份额，但若类似事件频发，机构采用（如 Anchorage Digital 的再质押集成）或将放缓。.",
+            "sourceType": "media",
+            "retrievedAt": "2026-07-05T09:38:40.017Z",
+            "searchScore": 0.7293082,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.848,
+            "independenceKey": "panewslab.com",
+            "usedBy": [],
+            "hash": "3112235d7243f33de700ebacbaaf4c858d50070141f84eb4f24b6d70ccdda16c"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_002",
+            "title": "加密交易员在一次失败的DeFi 交易中几乎损失了5,000 万美元",
+            "url": "https://www.coindesk.com/zh/markets/2026/03/12/crypto-investor-turns-usd50-million-into-usd36-000-in-one-botched-move",
+            "domain": "coindesk.com",
+            "snippet": "CD20$1,708.24 CD20 up 3.39 percent 3.39%BTC$61,671.49 BTC up 2.06 percent 2.06%ETH$1,718.44 ETH up 5.89 percent 5.89%XRP$1.10 XRP up 3.60 percent 3.60%SOL$80.96 SOL up 3.33 percent 3.33%. ## Aave 创始人 Stani Kulechov 表示，界面显示了多次滑点警告，用户在移动设备上手动确认了这些警告。. *   Aave 创始人 Stani Kulechov 表示，界面已警告用户关于异常滑点的情况，并要求用户进行明确确认，用户在其移动设备上已确认该操作。. (Jakub Żerdzicki/Pixabay) #### 最终，2.21亿美元流入比特币ETF，结束了持续痛苦的10天资金流出Image 6: CoinDesk #### XRP 多头测试回升至 1.10 美元路径，代币价格快速上涨 4%Image 7: (Shutterstock) #### 以太坊和索拉纳延续涨势，比特币因空头挤压攀升至62,000美元附近. However, blocking some types of cookies may impact your experience of the site and the services we are able to offer. If you do not allow these cookies we will not know when you have visited our site, and will not be able to monitor its performance. If you do not allow these cookies then some or all of these services may not function properly. These cookies are set by a range of social media services that we have added to the site to enable you to share our content with your friends and networks.",
+            "sourceType": "media",
+            "retrievedAt": "2026-07-05T09:38:40.017Z",
+            "searchScore": 0.6296157,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.857.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.84,
+            "independenceKey": "coindesk.com",
+            "usedBy": [],
+            "hash": "26700f62b994aa0c83e8e18792f29c8341bcbef8cac73b5ddd93d0a416891164"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_002",
+            "title": "辣评｜巨鲸滑点损失5000 万；CZ：「富个鸟啊」 - Foresight News",
+            "url": "https://foresightnews.pro/article/h5Detail/95514",
+            "domain": "foresightnews.pro",
+            "snippet": "巨鲸手机就存有5000 万美元。 损失:5039 万美元! 海外网友辣评:他在手机里居然存了5000 多万美元? 有人却用5000 万美元买入山寨币🥹。 说5000 万美元了。 币安估值约1000",
+            "sourceType": "media",
+            "retrievedAt": "2026-07-05T09:38:41.245Z",
+            "searchScore": 0.3408586,
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.817,
+            "independenceKey": "foresightnews.pro",
+            "usedBy": [],
+            "hash": "f77ddfcd112a6bed84c624e9debdd2ecce396f78f33344f46e05c67d7ca9b837"
+          },
+          {
+            "id": "ev_007",
+            "claimId": "claim_002",
+            "title": "虚拟货币被盗噩梦：损失超过５０００万美元-新华网",
+            "url": "http://www.xinhuanet.com/world/2016-06/20/c_129074252.htm",
+            "domain": "xinhuanet.com",
+            "snippet": "首页 时政 国际 财经 高层 理论 论坛 思客 信息化 炫空间 军事 港澳 台湾 图片 视频 娱乐 时尚 体育 汽车 科技 食品. # 虚拟货币被盗噩梦：损失超过５０００万美元. 2016年06月20日 06:45:51   来源：  *新华社*. 一个实验性基金旨在展示虚拟货币安全可靠，不会被盗，结果真被盗了，而且数额超过５０００万美元！不明身份的黑客１７日攻破这个实验性基金，总价超过５０００万美元的以太币“不翼而飞”。. 受此消息冲击，以太币价格当天大幅下挫。一些业内人士惊呼，被视为比特币强劲对手的以太币“前途不妙”。. 作为比特币的竞争对手，以太币正在获得越来越多加密货币支持者的青睐，因此这一实验性项目受到全球投资者的支持。据美国《纽约时报》报道，来自世界各地的投资者共向该项目注资１.６亿美元。. 然而，剧情逆转。仅１７日一天，黑客便从该基金中盗走超过５０００万美元的以太币，相当于总投资的三分之一。. 为该项目编写代码的团队成员之一格里夫·格林当天表示：“‘分权自治组织’正在遭受攻击。这不是演习！”. 据了解，由于先前在相关代码中增设一道安全机制，这笔巨资遭黑客盗走后，很快被冻结。尽管如此，不少业内人士还是苦笑称，该项目非但没能论证以太币“牢不可破”，反而第一手演示了虚拟货币同样具有种种缺陷。. “这是大家担忧的一个噩梦：有人找到代码漏洞，盗走一大笔钱，”美国康奈尔大学计算机科学教授埃明·冈·西雷尔说。. 受这一消息冲击，以太币１７日交易价格比一天前下跌３３％，１个以太币价格降至１３美元左右；比特币也受影响，１个比特币价格降至７５０美元左右。. 此前，不少国家的中央银行和金融机构一直在探索如何借鉴虚拟货币的数据区块链技术来加强资金安全防护。上星期，美国联邦储备委员会主席珍妮特·耶伦在一次贸易会议上呼吁各国央行加快研究如何利用数据区块链技术。. 今年５月下旬，一些计算机专家提出，虚拟货币的代码存在某些漏洞。就在人们对此半信半疑之际，此次黑客攻击事件印证了这一说法。. 这起事件也令人联想２０１４年２月世界最大规模的比特币交易所运营商Ｍｔ．Ｇｏｘ破产一事。当时，该交易平台的８５万个比特币遭黑客盗走，损失估计约４．６７亿美元。. 比特币基金会董事会成员布鲁斯·芬顿１７日表示，虚拟货币不应受到人为的“审查、改变、要求或攻击”。. 业内人士介绍，虚拟货币的治理结构颇为复杂，并非由某家公司或某个人“说了算”，而是所有提供虚拟货币的人进行“共同决策”。（新华社专特稿）（杨舒怡）.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:41.245Z",
+            "searchScore": 0.28906602,
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 0.915,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.857.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.523,
+            "independenceKey": "xinhuanet.com",
+            "usedBy": [],
+            "hash": "e4177f3604f28dad09527af1b2b8d8978b36164e3b2c9e1fd01aca757117011b"
+          },
+          {
+            "id": "ev_008",
+            "claimId": "claim_002",
+            "title": "Web3安全风暴：2025年区块链损失金额突破33.75亿美元",
+            "url": "https://www.baogaobox.com/insights/251231000024406.html",
+            "domain": "baogaobox.com",
+            "snippet": "... 损失案例，其中一起涉及783个BTC（价值约9100万美元）的社会工程学攻击，另一起是5000万美元的\"地址投毒\"攻击。虽然此类攻击并非造成损失金额最大的",
+            "sourceType": "social",
+            "retrievedAt": "2026-07-05T09:38:41.245Z",
+            "searchScore": 0.24587226,
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.48,
+            "independenceKey": "baogaobox.com",
+            "usedBy": [],
+            "hash": "61947e51ab351d6e2ae94283671350c9edada0b76d90b06234a57cf81e9a47c8"
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_002",
+            "title": "Brink's Forfeits $50 Million for Failing to Register as a Money ...",
+            "url": "https://www.justice.gov/usao-sdca/pr/brinks-forfeits-50-million-failing-register-money-transmitting-business",
+            "domain": "justice.gov",
+            "snippet": "An official website of the United States government. A **.gov** website belongs to an official government organization in the United States. Image 6: United States Department of Justice SealU.S. Department of Justice. *   Meet the U.S. AttorneyMeet the U.S. Attorney   Former U.S. Attorneys  Front Office. U.S. Department of Justice. U.S. Attorney's Office, Southern District of California. SAN DIEGO – Brink’s Global Services USA, Inc., a currency transporter and subsidiary of Brink’s, Inc. and The Brink’s Company, agreed to forfeit $50,391,143.22 to settle criminal allegations that it operated as an unlicensed money transmitting business. BGS and two other currency transporters caused the currency importation and subsequent domestic transportation of that money on behalf of a money service business located in Mexico for final delivery to several money service businesses in the United States. SAN DIEGO – Federal prosecutors in the Southern District of California filed 143 border-related cases this week, including charges of bringing in aliens for financial gain, reentering the U.S. after...",
+            "sourceType": "official",
+            "retrievedAt": "2026-07-05T09:38:43.491Z",
+            "searchScore": 0.26252666,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.253,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "justice.gov",
+            "usedBy": [],
+            "hash": "ec9a187d155130d01f3be9f06706317e2b720dca311e344334e24166eb2352b8"
+          },
+          {
+            "id": "ev_010",
+            "claimId": "claim_002",
+            "title": "547 號刊物 (2025), 意外事故、災難以及竊盜 | Internal Revenue Service",
+            "url": "https://www.irs.gov/publications/p547zht",
+            "domain": "irs.gov",
+            "snippet": "A **.gov** website belongs to an official government organization in the United States. **災害相關延期被視為申報延期。.** 於 2025 年 12 月 26 日生效的《災害相關延期申報截止日期法案》，規定了在計算用於確定抵免或退稅申請資格的回溯期時，因災害導致的申報截止日期的延後將被視為截止日期的延期。此項延期適用於 2025 年 12 月 26 日之後提交的申請。欲了解更多資訊，請參閱 1040-X 表格的說明。. **放寬的災害稅務寬免優惠措施。.** P.L. 119-21，通常被稱為《大而美法案》，放寬了在 2020 年 1 月 1 日至 2025 年 9 月 2 日期間宣布的若干重大聯邦災難所致的個人意外事故損失的特別規則和報稅條款。符合條件的災難損失可以在表格 4684 上予以申報。如需詳細資訊，請參閱稍後的*符合資格的災難損失*。. **放寬申報與災難相關的合資格個人意外事故損失的特殊規則和報稅條款。.** 2019 年《納稅人確定性和災害稅收減免法案》、2020 年《納稅人確定性和災害稅收減免法案》和 2023 年《聯邦災害稅收減免法案》放寬了 針對 2018 年至 2025 年 2 月 10 日期間宣佈的某些因重大聯邦災難導致的個人意外事故損失的特殊規則和報稅條款。這些納稅年度的合資格災難損失可以申報在 4684 表上。請參閱下文*符合資格的災難損失*, 以獲取更多資訊。. 如果適用, 您可能必須提交 1040-X 表，修改過的稅表，才能在您上一年度的報稅表中申報這些福利。 1040-X 表可在IRS.gov/Form1040X上找到。4684 表以前的修訂本可在以下網址找到 IRS.gov/Form4684（英文）。请參閱下文*如何在 1040-X 表上申報損失*。. **投資於合格機會基金 (QOF) 的資本利得的特殊規則。.** 如果您在 2025 年有資本利得，您可以將該收益投資於合格機會基金（QOF），並選擇將本應納入收入的部分或全部收益遞延到 2026 年 12 月 31 日。如果持有投資至少 10 年，您也許還能夠永久排除出售或交換 QOF 的收益。有關如何選擇使用這些特殊規則的資訊，請參閱表格 8949 的說明， 資本資產的銷售和其他處置。有關其他資訊，請前往 IRS.gov 上的機會區常見問題（英文） 網頁。. 由總統宣佈的重大災難，其日期在 2020 年 1 月 1 日至 2025 年 9 月 2 日 之間。此外，該場災難的事故期必須在 2019 年 12 月 28 日或之後，2025 年 7 月 4 日或之前開始；並且必須不遲於 2025 年 8 月 3 日結束。. 由於一場風暴，一棵樹在 2023 年 12 月砸在了您的房屋上，並且您遭受了 5,000 美元的損失。總統沒有將該次風暴宣佈為聯邦宣佈的災難。您向您的保險公司提出索賠，並合理預期您的保險公司將承擔全部理賠金額。您的保險公司在 2025 年 1 月向您支付了 3,000 美元，並判定不會賠償您索賠申請金額中剩餘的 2,000 美元。雖然風暴是發生在 2023 年，但是 2,000 美元的個人意外事故損失發生在 2025 年。因此，該 2,000 美元在當前限制下不屬於聯邦意外事故損失，並且無法作為意外事故損失予以扣除。.",
+            "sourceType": "official",
+            "retrievedAt": "2026-07-05T09:38:43.491Z",
+            "searchScore": 0.2414317,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 0.391,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.143.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "irs.gov",
+            "usedBy": [],
+            "hash": "47bbe2df719262219c3f482673cc5424503c116f43e9e3f385a7f23767e6119f"
+          },
+          {
+            "id": "ev_011",
+            "claimId": "claim_002",
+            "title": "Stellantis Resets its Business to Meet Customer Preferences and to ...",
+            "url": "https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth",
+            "domain": "stellantis.com",
+            "snippet": "[Skip to main content](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#main-content-in-page)[skip to footer menu](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#bottom-menu). *   [EN](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth). *   [English](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth). [Overview ![Image 6: Overview News](https://www.stellantis.com/content/dam/stellantis-corporate/icon/menu/icon-stella.svg)](https://www.stellantis.com/en/company). *   [Board of Directors](https://www.stellantis.com/en/company/governance/board-of-directors). *   [Stellantis Leadership Team](https://www.stellantis.com/en/company/governance/stellantis-leadership-team). *   [Corporate Regulations](https://www.stellantis.com/en/company/governance/corporate-regulations). [Code of Conduct & Compliance](https://www.stellantis.com/en/company/code-of-conduct-and-compliance). *   [Board of Directors](https://www.stellantis.com/en/company/governance/board-of-directors). *   [Stellantis Leadership Team](https://www.stellantis.com/en/company/governance/stellantis-leadership-team). *   [Corporate Regulations](https://www.stellantis.com/en/company/governance/corporate-regulations). [Overview ![Image 10: Overview News](https://www.stellantis.com/content/dam/stellantis-corporate/icon/menu/icon-stella.svg)](https://www.stellantis.com/en/sustainability). *   [Overview](https://www.stellantis.com/en/sustainability/engaging-our-stakeholders). *   [Customers](https://www.stellantis.com/en/sustainability/engaging-our-stakeholders/customers). *   [Our CNZ Strategy](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy). *   [Vehicles](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy/vehicles). *   [Supply Chain](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy/supply-chain). *   [Industrial and Sites](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy/industrial-and-sites). *   [Overview](https://www.stellantis.com/en/sustainability/engaging-our-stakeholders). *   [Customers](https://www.stellantis.com/en/sustainability/engaging-our-stakeholders/customers). *   [Our CNZ Strategy](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy). *   [Vehicles](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy/vehicles). *   [Supply Chain](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy/supply-chain). *   [Industrial and Sites](https://www.stellantis.com/en/sustainability/carbon-net-zero-strategy/industrial-and-sites). *   [Careers](https://www.stellantis.com/en/careers). [Overview ![Image 12: Overview News](https://www.stellantis.com/content/dam/stellantis-corporate/icon/menu/icon-stella.svg)](https://www.stellantis.com/en/investors). *   [Financial Reports](https://www.stellantis.com/en/investors/reporting/financial-reports). *   [Financial Reports](https://www.stellantis.com/en/investors/reporting/financial-reports). [](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth)[MEDIA![Image 16: ](https://www.stellantis.com/content/dam/stellantis-corporate/icon/arrow-diagonal.svg)](https://www.media.stellantis.com/). 1.   [Home](https://www.stellantis.com/en). 2.   [News](https://www.stellantis.com/en/news). 3.   [Press Releases](https://www.stellantis.com/en/news/press-releases). [](https://www.stellantis.com/content/dam/stellantis-corporate/news/press-releases/2026/february/06-02-26/primo8-00am/en/EN-20260206-H2-2025-Preliminary-Financial-Results.docx)[](https://www.stellantis.com/content/dam/stellantis-corporate/news/press-releases/2026/february/06-02-26/primo8-00am/en/EN-20260206-H2-2025-Preliminary-Financial-Results.pdf). [](https://www.stellantis.com/content/dam/stellantis-corporate/investors/events-and-presentations/presentations/Stellantis-Preliminary-Financial-Results-H22025-Presentation-20260206.pdf). *   [![Image 17: icon linkedin](https://www.stellantis.com/content/dam/stellantis-corporate/icon/linkedin-share.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). *   [![Image 18: icon X](https://www.stellantis.com/content/dam/stellantis-corporate/icon/twitter-solid.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). *   [![Image 19: icon facebook](https://www.stellantis.com/content/dam/stellantis-corporate/icon/facebook-share.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). *   [![Image 20: share icon](https://www.stellantis.com/content/dam/stellantis-corporate/icon/link-solid.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). [](https://www.stellantis.com/content/dam/stellantis-corporate/news/press-releases/2026/february/06-02-26/primo8-00am/en/EN-20260206-H2-2025-Preliminary-Financial-Results.docx)[](https://www.stellantis.com/content/dam/stellantis-corporate/news/press-releases/2026/february/06-02-26/primo8-00am/en/EN-20260206-H2-2025-Preliminary-Financial-Results.pdf). [](https://www.stellantis.com/content/dam/stellantis-corporate/investors/events-and-presentations/presentations/Stellantis-Preliminary-Financial-Results-H22025-Presentation-20260206.pdf). *   [![Image 22: icon linkedin](https://www.stellantis.com/content/dam/stellantis-corporate/icon/linkedin-share.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). *   [![Image 23: icon X](https://www.stellantis.com/content/dam/stellantis-corporate/icon/twitter-solid.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). *   [![Image 24: icon facebook](https://www.stellantis.com/content/dam/stellantis-corporate/icon/facebook-share.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). *   [![Image 25: share icon](https://www.stellantis.com/content/dam/stellantis-corporate/icon/link-solid.svg)](https://www.stellantis.com/en/news/press-releases/2026/february/stellantis-resets-its-business-to-meet-customer-preferences-and-to-support-profitable-growth#). *   [**Contacts**](https://www.stellantis.com/en/contacts). *   [](https://www.linkedin.com/company/stellantis/). [](https://www.stellantis.com/en/email-alert/welcome). *   [Privacy](https://www.stellantis.com/en/privacy). *   [Accessibility](https://www.stellantis.com/en/accessibility). *   [RSS](https://www.stellantis.com/en/rss).",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:43.491Z",
+            "searchScore": 0.23116307,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.046,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.468,
+            "independenceKey": "stellantis.com",
+            "usedBy": [],
+            "hash": "a839f720cad4664023d0e32eb36acfebc9b55582441f838c2c2c47e02da1d09e"
+          },
+          {
+            "id": "ev_012",
+            "claimId": "claim_002",
+            "title": "美FBI：2025年加密货币欺诈损失达113.6亿美元创新高 - TradingView",
+            "url": "https://www.tradingview.com/news/panews:eb6ed81c7e3f9:0",
+            "domain": "tradingview.com",
+            "snippet": "该中心共收到18.16万起加密货币相关投诉，同比增长21%，平均每起损失6.26万美元。60岁及以上老年人报告了4.45万起投诉，损失达44亿美元，较2024年的28.4亿美元",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:38:43.491Z",
+            "searchScore": 0.098503634,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "supports",
+            "relationScore": 0.877,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.857.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.508,
+            "independenceKey": "tradingview.com",
+            "usedBy": [],
+            "hash": "188e8a647a96c95f20d8fa7029887b1c65160129b85109710705e5cdede56c61"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 12,
+          "supportCount": 8,
+          "refuteCount": 2,
+          "contextCount": 0,
+          "unknownCount": 2,
+          "primarySourceCount": 2,
+          "independentDomainCount": 12,
+          "sourceTypeDistribution": {
+            "unknown": 6,
+            "media": 3,
+            "social": 1,
+            "official": 2
+          },
+          "averageQualityScore": 0.681,
+          "conflictLevel": 0.417,
+          "freshnessSummary": "mostly_recent"
+        },
+        "roomHash": "7799c456251fb328df2e6a89bc6f56c52e8b91aa062089726ac9cf014bdceab7"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 12,
+        "supportCount": 8,
+        "refuteCount": 2,
+        "contextCount": 0,
+        "unknownCount": 2,
+        "primarySourceCount": 2,
+        "independentDomainCount": 12,
+        "sourceTypeDistribution": {
+          "unknown": 6,
+          "media": 3,
+          "social": 1,
+          "official": 2
+        },
+        "averageQualityScore": 0.681,
+        "conflictLevel": 0.417,
+        "freshnessSummary": "mostly_recent"
+      },
+      "challengeLedger": {
+        "claimId": "claim_002",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_002",
+            "raisedBy": "rule-based-challenger",
+            "source": "evidence_conflict",
+            "round": 0,
+            "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+            "failureMode": "source",
+            "targetField": "quantity",
+            "hypothesisIfFalse": "If this challenge is valid, the quantity aspect of claim \"损失5000万美元\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_003 is refutes with quality 0.561; ev_004 is refutes with quality 0.848",
+            "severity": 0.82,
+            "plausibility": 0.78,
+            "evidenceGap": 0.42,
+            "score": 0.673,
+            "impactOnScore": 0.121,
+            "requiredEvidence": [
+              "核对 refutes 证据的原文上下文",
+              "寻找原始来源确认冲突点"
+            ],
+            "citedEvidenceIds": [
+              "ev_003",
+              "ev_004"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "损失5000万美元 核对 refutes 证据的原文上下文",
+                "type": "number_check",
+                "expectedEvidenceType": "data",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "损失5000万美元 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "55bb6fd68239f9da408bc4d5cc587312cee844e884ce8c861468c42969cabc96"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "minimax2.7",
+            "position": "support",
+            "reasoning": "The claim '损失5000万美元' (Loss of $50 million) is supported by multiple independent sources in the Evidence Room. ev_001 (Xinhua News), ev_007 (Xinhua), ev_002 (MEXC), ev_003 (Binance), ev_004 (PANews), ev_005 (CoinDesk), ev_006 (Foresight News), and ev_008 (baogaobox) all report incidents involving approximately $50 million in losses. While ev_003 and ev_004 are marked as 'refutes' in the system, they actually describe different specific incidents (address poisoning theft and DeFi slippage loss respectively) rather than contradicting the existence of a $50 million loss. The challenge mentions potential exaggeration or misrepresentation, but the evidence shows the $50 million figure is consistently reported across multiple sources with different contexts (2016 DAO hack, 2025 address poisoning, 2026 DeFi slippage), indicating the core claim about a $50 million loss is factual. The conflict level of 0.417 reflects different incidents being discussed, not factual disputes about the amount itself.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_007",
+              "ev_004",
+              "ev_005"
+            ],
+            "confidence": 0.85,
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "核对 refutes 证据的原文上下文",
+              "寻找原始来源确认冲突点"
+            ],
+            "resolvedFields": [
+              "quantity"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "recommendedStatus": "upheld",
+            "hash": "95782378db4df821ea7f90dbeb54a1724cfcaa3d1ebefb751ca6cf6ced5559db"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.673,
+            "impactOnScore": 0.121,
+            "targetField": "quantity",
+            "citedEvidenceIds": [
+              "ev_003",
+              "ev_004"
+            ]
+          }
+        ],
+        "ledgerHash": "bf7d5db3e86e39bbfa8d680e2e870deac2bf7698430072ad56402f4e215efafc"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_002",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 12,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 1,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "truthScore": 1,
+      "verdict": "refuted",
+      "supportConfidence": 0.311,
+      "falseRisk": 0.981,
+      "scoreBreakdown": {
+        "truthScore": 1,
+        "verdict": "refuted",
+        "components": {
+          "evidenceSupport": 0.78,
+          "evidenceQuality": 0.681,
+          "sourceDiversity": 0.94,
+          "consistency": 0.623,
+          "challengeRisk": 0.793,
+          "refutationRisk": 0.898,
+          "uncertaintyPenalty": 0.11
+        },
+        "riskContributions": [
+          {
+            "type": "refuting_evidence",
+            "id": "ev_004",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.148
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_003",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.125
+          },
+          {
+            "type": "upheld_challenge",
+            "id": "ch_001",
+            "description": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+            "impact": 0.121
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "conflicting_evidence",
+          "claim_ambiguous",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "At least one evidence item appears to refute or correct the claim.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1."
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent domains."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.78,
+        "evidenceQuality": 0.681,
+        "sourceDiversity": 0.94,
+        "consistency": 0.623,
+        "challengeRisk": 0.793,
+        "refutationRisk": 0.898,
+        "uncertaintyPenalty": 0.11
+      },
+      "riskContributions": [
+        {
+          "type": "refuting_evidence",
+          "id": "ev_004",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.148
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_003",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.125
+        },
+        {
+          "type": "upheld_challenge",
+          "id": "ch_001",
+          "description": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+          "impact": 0.121
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "conflicting_evidence",
+        "claim_ambiguous",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "At least one evidence item appears to refute or correct the claim.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1."
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent domains."
+      ]
+    },
+    {
+      "claim": {
+        "id": "claim_003",
+        "text": "团队试图隐瞒消息",
+        "category": "event",
+        "importance": "medium",
+        "hash": "b8d8f9c7bac95256cc28ae997ff11dbd93288b342e73ea08505b98a66f1c93b0",
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "团队试图隐瞒消息"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "团队试图隐瞒消息"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_003",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "团队试图隐瞒消息",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "团队试图隐瞒消息 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "团队试图隐瞒消息 fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_004",
+            "priority": 4,
+            "query": "团队试图隐瞒消息 denied clarified debunked false no evidence",
+            "type": "contradiction",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 4 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 5,
+          "followUp": 2
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_003",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "团队试图隐瞒消息 具体团队名称或描述",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            },
+            {
+              "id": "ch_001_fq_02",
+              "priority": 2,
+              "query": "团队试图隐瞒消息 contradiction OR denied OR clarified",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved overall risk.",
+          "expectedResolution": "reduce_uncertainty"
+        },
+        {
+          "challengeId": "ch_002",
+          "claimId": "claim_003",
+          "queries": [
+            {
+              "id": "ch_002_fq_01",
+              "priority": 1,
+              "query": "团队试图隐瞒消息 直接目击或内部泄露的证据",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            },
+            {
+              "id": "ch_002_fq_02",
+              "priority": 2,
+              "query": "团队试图隐瞒消息 contradiction OR denied OR clarified",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved overall risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_003",
+        "claimId": "claim_003",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "团队试图隐瞒消息",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:39:30.445Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "q_002",
+            "query": "团队试图隐瞒消息 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:39:32.621Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "q_003",
+            "query": "团队试图隐瞒消息 fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:39:35.066Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "q_004",
+            "query": "团队试图隐瞒消息 denied clarified debunked false no evidence",
+            "type": "contradiction",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T09:39:42.541Z",
+            "resultCount": 5
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "团队试图隐瞒消息 具体团队名称或描述",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-05T09:41:02.606Z",
+            "resultCount": 4
+          },
+          {
+            "queryId": "ch_001_fq_02",
+            "query": "团队试图隐瞒消息 contradiction OR denied OR clarified",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-05T09:41:04.563Z",
+            "resultCount": 4
+          },
+          {
+            "queryId": "ch_002_fq_01",
+            "query": "团队试图隐瞒消息 直接目击或内部泄露的证据",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_002",
+            "searchedAt": "2026-07-05T09:41:06.813Z",
+            "resultCount": 4
+          },
+          {
+            "queryId": "ch_002_fq_02",
+            "query": "团队试图隐瞒消息 contradiction OR denied OR clarified",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_002",
+            "searchedAt": "2026-07-05T09:41:09.849Z",
+            "resultCount": 4
+          }
+        ],
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_003",
+            "title": "大公司有哪些试图隐瞒,但员工都心知肚明的“秘密”?",
+            "url": "https://www.unistrong.com/eel20260426/x4gtjprx2d.htm",
+            "domain": "unistrong.com",
+            "snippet": "高层试图“隐瞒”是为了制造惊喜，避免内部浮动，但员工通过小道消息或财务报表的变化，早早就心领神会了。想象一下，当奖金名单公布时，大家的喜悦多有准备！这启发我们",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:32.621Z",
+            "searchScore": 0.6932451,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.472,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.333.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.505,
+            "independenceKey": "unistrong.com",
+            "usedBy": [],
+            "hash": "d4c87c36428f502f4e038f6407d81dd6e99adfabe8e7e2352719bf813364aabe",
+            "existing": true
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_003",
+            "title": "玩家想对其他玩家隐瞒信息: r/DnD",
+            "url": "https://www.reddit.com/r/DnD/comments/bha7ji/player_wants_to_hide_information_from_other?tl=zh-hans",
+            "domain": "reddit.com",
+            "snippet": "他的角色可以偷偷尝试，但没有理由对其他人隐瞒信息。在大家面前尝试可以最大限度地减少团队被蒙蔽的机会。我将这样处理：. 他",
+            "sourceType": "social",
+            "retrievedAt": "2026-07-05T09:39:32.621Z",
+            "searchScore": 0.595987,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.23,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.111.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.458,
+            "independenceKey": "reddit.com",
+            "usedBy": [],
+            "hash": "881e1a4a8f788679a48aea390263b3a26ba0c44239302542c77dbe21e9cdd789",
+            "existing": true
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_003",
+            "title": "优步前安全主管被控隐瞒数据泄露，安排给黑客十万美元封口费",
+            "url": "https://www.stcn.com/article/detail/228054.html",
+            "domain": "stcn.com",
+            "snippet": "当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步5700万用户的信息被暴露给了黑客。",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:32.621Z",
+            "searchScore": 0.37230033,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.186,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.111.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.48,
+            "independenceKey": "stcn.com",
+            "usedBy": [],
+            "hash": "f7ed1582502a975834e9aefa202ecdfa95cee0250910dea83d18929d4443d855",
+            "existing": true
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_003",
+            "title": "文章 | HireRight 候选人支持",
+            "url": "https://support.hireright.com/zh-APAC/articles/%E8%83%8C%E6%99%AF%E8%B0%83%E6%9F%A5%E5%AF%B9%E5%91%98%E5%B7%A5%E6%9C%89%E4%BD%95%E7%9B%8A%E5%A4%84",
+            "domain": "support.hireright.com",
+            "snippet": "### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好? 不诚实的候选人可能会提供虚假就职经历和学历，如果这些人成功受雇，您可能会在所在的团队中发现无法胜任自己 工作的人。其他候选人可能会试图隐瞒自己的刑事罪行，而不会将其披露给雇主进行评估，这最终可能会对雇主造成 麻烦，并对像您这样的同事构成风险。. 背景调查旨在核实候选人已提供的信息，这是雇主帮助确保自己为相关职位雇佣适当人选的谨慎做法。对您而言， 这意味着您的新雇主已采取措施，致力打造高度诚信、胜任且安全的工作环境。.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:32.621Z",
+            "searchScore": 0.1897015,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "refutes",
+            "relationScore": 0.427,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 0.389.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.515,
+            "independenceKey": "support.hireright.com",
+            "usedBy": [],
+            "hash": "f8422262ba884e067b1ff9746a8c069215dd05c838f6dbfe225fb7d9b9438df8",
+            "existing": true
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_003",
+            "title": "[PDF] Apple 全球检举政策",
+            "url": "https://www.apple.com.cn/compliance/pdfs/cn/Global-Whistleblowing-Policy-cn.pdf",
+            "domain": "apple.com.cn",
+            "snippet": "Apple 全球检举政策 Apple 诚信道德地开展业务，并且遵守适用的法律法规。公司在全球各地做出的所有商业决策，也都秉持 这项原则。Apple 致力于确保公司形成一种文化氛围，即鼓励员工和利益相关者报告他们的顾虑，让他们 不用担心遭到报复。 本全球检举政策适用于与 Apple 存在业务关系，且对可能涉及 Apple 的不当行为存有顾虑的个人。这包括 但不限于 Apple 及其子公司的所有现任和前任员工、董事和高管，以及承包商和分包商。本政策阐明了 Apple 为报告此类顾虑的个人提供保护和支持的承诺。 Apple 董事会的审计和财务委员会负责监督管理层对本政策和相关规程的落实情况。Apple 的 Business Conduct 团队对本政策负有总体运营责任。此外，Apple 董事会的审计和财务委员会还制定了相关规程， 以管理 Apple 会计或审计事务相关投诉的保留和处理。 本政策不构成雇佣合同，Apple 保留随时更新本政策的权利。 勇敢发声 如果你得知，或者基于合理且善意的原因怀疑，有任何与 Apple 相关的不当行为，不论此等行为是违反内 部政策、原则，还是违反法律或监管责任，我们都鼓励你勇敢发声。你应该对表达顾虑感到放心，这将有 助于 Apple 开展调查。 如果你是 Apple 或其子公司的员工，一旦你发现任何违反政策、法规或法律的情况，应通知你的经理、 People 团队、Legal 部门或者 Business Conduct 团队。 报告某些类型的实际或疑似不当行为 (这些行为与影响公共利益的法律、监管或犯罪行为有关) 可能属于“检 举”的范围。根据适用法律，检举报告可以包括但不限于以下方面的实际或疑似不当行为： • 财务舞弊，虚假陈述，不当行为或欺诈，包括会计和审计或披露问题 • 不遵守法律或监管责任 • 公共卫生与产品安全 • 环境风险或破坏 • 犯罪活动 • 贿赂，协助逃税或洗钱 • 隐私和数据保护漏洞 • 反竞争行为和消费者保护 • 内幕交易 • 违反金融和经济制裁或出口管制规则 • 侵犯人权的行为，例如现代奴役和人口贩卖 • 协助或试图隐瞒上述任何不当行为 Apple 全球检举政策 1 2025 年 4 月 报告顾虑 如果你是 Apple 员工，可以通过电话、电子邮件，或者通过 Business Conduct 网站联系 Apple 的 Business Conduct 团队。你还可以向经理，People 团队或 Legal 部门报告这些顾虑。请参阅内部的报告 顾虑和检举页面，以了解有关报告与本政策相关的顾虑的更多信息。 Apple 的外部帮助热线 (secure.ethicspoint.com) 可供内部和外部各方报告顾虑，并在适用法律允许的情况 下提供匿名报告的选项。外部帮助热线全天候开放，不仅提供在线报告途径，还有本地免费电话号码，为 检举人提供多语言报告服务。 有关会计或审计事务的顾虑会通过上述内部和外部渠道直接提交给审计与财务委员会。 在你检举报告时，我们建议你尽可能多地提供有关疑似不当行为的详细信息。这有助于我们迅速、有效地 展开任何调查。 报告 Apple 外部的不当行为 我们鼓励任何个人直接向 Apple 报告他们的顾虑。这样，Apple 就能运用相关资源对顾虑展开调查。但 是，Apple 确认其员工有权向外部提出顾虑，包括根据适用法律向指定人员或机构进行披露。你应该参考当 地指南，以了解向外部报告顾虑的要求。 本政策或任何其他 Apple 政策中的任何内容均不应被解释为限制或干扰你的以下权利或能力：(1) 根据适用 法律，无需通知或获得 Apple 批准，与任何政府机构沟通；(2) 参与任何政府机构可能进行的调查或程序， 包括提供文件或其他信息，且无需通知 Apple；或 (3) 因向任何此类政府机构提供信息而从政府机构获得利 益，除非法律限制或禁止。 你还可以自由地谈论自己的薪酬、工时、雇佣条款和工作环境，包括关于骚扰、歧视或你有理由认为不合 法的任何其他行为的信息，本政策或任何 Apple 政策中的任何内容均不应被解释为限制你的这类权利。 保密 Apple 会以处理保密、敏感信息的方式处理披露的所有可疑不当行为，并维护你的隐私。保密意味着你的 身份信息将仅与那些需要知道的人分享，以便有效地对你的顾虑进行任何调查和后续行动 (包括纪律处分 (如有必要))，或者在法律要求的情况下分享你的身份信息。 你应该仅披露与顾虑相关的信息，同时避免提供与顾虑无关的信息。你在报告顾虑时披露的任何个人信息 都将按照“检举个人信息指南”的规定进行管理。如果你对个人数据的处理有其他疑问，请联系我们，详见隐 私问题问询网站。 进行匿名报告时，请记住：由于难以获得具体细节和/或后续问题的答案，调查顾虑可能会更加困难。有些 地方法律也不鼓励或者会限制匿名举报。 无论以何种方式报告，我们都建议你分享自己对于此等疑似不当行为掌握的全部信息。提供足够的详细信 息将有助于 Apple 展开彻底而有效的调查。 Apple 全球检举政策 2 2025 年 4 月 严禁报复 Apple 不会因为任何个人在 Apple 内部或根据当地法律向相关机构，提出善意且真实的顾虑，或是参与任 何投诉的调查取证，而对此等个人进行报复，也不会容忍任何报复行为。 任何人如果对检举人进行报复，威胁要进行报复，或者参与任何此类行为，均会招致纪律处分，最严重时可 致解除与 Apple 的雇用或合作关系。 地区法律和机构 部分州/省以及国家/地区制定了与检举相关的具体法律。本政策可根据相关法律通过本地指南进行补充。如 需了解任何适用地方法律要求和资源，请访问 People 网站。 Apple 全球检举政策 3 2025 年 4 月.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:32.621Z",
+            "searchScore": 0.18448852,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relation": "refutes",
+            "relationScore": 0.426,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 0.389.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.515,
+            "independenceKey": "apple.com.cn",
+            "usedBy": [],
+            "hash": "04c301ce0338b20abd3dbda30546f21593db990963994898cb22b7a512ca989f",
+            "existing": true
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_003",
+            "title": "外媒称中方打电话要求WHO隐瞒信息中方:根本没通话 - 阿根廷华人网",
+            "url": "https://www.argchina.com/html/show-27131.html",
+            "domain": "argchina.com",
+            "snippet": "赵立坚：中方领导人1月21日根本未曾同世卫组织总干事通话，有关细节世卫组织已做出了详细澄清。希望有关媒体恪守新闻职业道德，不要散播虚假信息。",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:35.066Z",
+            "searchScore": 0.11931599,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.079,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.056.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.46,
+            "independenceKey": "argchina.com",
+            "usedBy": [],
+            "hash": "b0abc7e51a2f55df64b103fbecbe827b7c2b84e71932f93aebdd47dbc092c58e",
+            "existing": true
+          },
+          {
+            "id": "ev_007",
+            "claimId": "claim_003",
+            "title": "部分國際通訊員及成員收到以ANIH名義發送的假冒郵件，為維護您的 ...",
+            "url": "https://www.instagram.com/p/DZ-QwHtnx-3",
+            "domain": "instagram.com",
+            "snippet": "⚠️重要公告：關於偽冒ANIH 名義之郵件說明 今日ANIH團隊接獲通知，部分國際通訊員及成員收到以ANIH名義發送的假冒郵件，為維護您的資訊安全，如收到非ANIH官方",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:35.066Z",
+            "searchScore": 0.09431857,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.019,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.458,
+            "independenceKey": "instagram.com",
+            "usedBy": [],
+            "hash": "d3ccec1c79b72197df89d8d3fb23912ad8163d5fc3ea14240dd75a00f2df751d",
+            "existing": true
+          },
+          {
+            "id": "ev_008",
+            "claimId": "claim_003",
+            "title": "Microsoft Teams 中的公告和选项卡 | Microsoft Support",
+            "url": "https://support.microsoft.com/zh-cn/teams/education/announcements-and-tabs-in-microsoft-teams",
+            "domain": "support.microsoft.com",
+            "snippet": "# Microsoft Teams 中的公告和选项卡. 使用 Microsoft Teams 中的公告和选项卡突出显示内容，供整个班级查看！ @mention在频道的“对话”选项卡中使用 ，或使用“**Files**”选项卡发布重要文档。还可以将邮件标记为“重要”，以确保它不会错过。. ## 在频道中通知整个班级. * 在消息中使用 @team) @ 符号 (或消息中的团队名称向整个类发送通知，并提示他们查看你的消息。 例如： @team 或 @Biology 101。. 选择“ **设置**Teams 格式”图标 以展开撰写框并查看更多文本格式选项。. ## 发布公告. 1. 选择“ **设置**Teams 格式”图标 以展开撰写框。. 3. 选择 **“选择插图** ”或 **“上传图像** ”以修饰帖子。 可选主题包括“常规”、“课堂”和“活动”。. ## 向课堂成员通知新作业. 完成创建新作业后，学生将自动收到通知。 新帖子也会出现在“常规”频道中。 此公告将显示一个作业卡，其中包含截止日期和指向作业详细信息的链接。. ## 检查课堂 @team 团队中是否启用了提及. 3. 选择“**设置**”，然后选择“**@提及**”。. ## 将重要目标固定为选项卡. 通常，在课堂团队中，学生或教师会定期访问多个目的地。 无论是日程安排、教学大纲还是课堂中经常使用或引用的应用，都可以将其固定为课堂频道顶部的选项卡，以便于访问。. 2. 选择 屏幕顶部屏幕图标顶部的“交叉 ”图标。. 4. 命名选项卡，然后选择“**保存**”。 选择“ **发布到有关此选项卡的频道”** ，以通知学生有关新选项卡的信息！. ## 将消息标记为重要. 对于桌面，选择“ **设置 Teams 格式”**图标 ，打开展开的撰写框。 然后选择“**设置传递选项！ >重要。**. 对于 Web，通过选择 **“设置 Teams 格式”**图标 打开展开的撰写框。 然后选择“ **更多选项**>**”“标记为重要**”。. 将公告或帖子标记为 **“重要** ”会在邮件旁边添加红色感叹号和“**IMPORTANT**”一词。. ### 了解更多信息. ## 面向教育工作者的其他资源. ## 谢谢您的反馈!",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:35.066Z",
+            "searchScore": 0.0716238,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.07,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.056.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.456,
+            "independenceKey": "support.microsoft.com",
+            "usedBy": [],
+            "hash": "4a100f270010a5cb388f5750d2e6862ffe74b65b37239dc5302c573a56d9c3da",
+            "existing": true
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_003",
+            "title": "Google News",
+            "url": "https://news.google.com/publications/CAAqBggKMK-yNzCn6gc?ceid=TW%3Azh-Hant&oc=3",
+            "domain": "news.google.com",
+            "snippet": "# 焦點提要. 西北颱易淹水！專家：「巴威size太大」全台都會受到影響 發海警機率曝. 天氣／巴威颱風「怪物強颱」！最新颱風路徑揭侵台、颱風假機率…高溫38度熱到這天，10日報先看. 全台難逃！巴威size太大 專家示警「西北颱」致災後果.",
+            "sourceType": "media",
+            "retrievedAt": "2026-07-05T09:39:35.066Z",
+            "searchScore": 0.033911232,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.127,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.743,
+            "independenceKey": "news.google.com",
+            "usedBy": [],
+            "hash": "4ea307b9d28f30afcd4c3cd0061e5982a8f2966a9fbf4a1487bdfdc37b0d8aed",
+            "existing": true
+          },
+          {
+            "id": "ev_010",
+            "claimId": "claim_003",
+            "title": "诈骗提醒：请保持警惕！ | UNESCO",
+            "url": "https://www.unesco.org/zh/scamalert",
+            "domain": "unesco.org",
+            "snippet": "# 诈骗提醒：请保持警惕！. Last update:1 September 2025. ## 警告. 这些邮件是欺诈性的，需要您高度警惕。它们可能以各种形式出现，通常带有联合国教科文组织的标志或链接至联合国教科文组织官方网站，甚至伪造在职员工的签名。然而，它们并非来自官方或合法的联合国教科文组织邮箱地址，其内容常常前后矛盾，并会索取私人信息和/或信用卡信息或银行转账。请不要回复此类邮件或提交任何个人、财务信息，并应立即向您的电子邮件或互联网服务提供商举报。. 过去也曾发生过类似骗局，但近期此类案件显著增加。我们敦促所有合作网络、国家委员会、合作伙伴及附属机构保持警惕，并协助提高警觉性。在接收到任何来自联合国教科文组织的通信时，务必通过您所在国家的国家委员会或当地联合国教科文组织办事处核实其真实性，特别是当涉及付款请求时。. 各国联系方式请见：https://www.unesco.org/en/countries. 更多信息请访问：https://www.unesco.org/en/scamalert. 无论是电话、信件、邮件、当面接触还是社交媒体，当遇到不请自来的联络时，都要考虑它可能是骗局。记住：看起来好得不像真的，往往就是骗局。. 来电显示的号码或电子邮件“发件人”字段很容易被伪造。绝不要轻信。骗子常会使用与官方域名极其相似的虚假邮箱：john@unesco.org<是有效邮箱，而john@unessco.org则是无效邮箱（注意域名中的两个“s”）。>. 骗子通常会制造紧迫感，并结合“权威”（必须立即执行）、“保密”（这是机密项目）、“赞赏”（依赖你的效率与谨慎）、“施压”（成败全靠你）等手段来诱使你行动。请保持冷静，花时间检查。. 如果您只在网上见过对方，或不确定某事项是否合法，请多做调查。可以使用谷歌图片反查，或搜索其他人与其沟通记录。如果朋友发来的消息看起来反常，请直接联系朋友本人确认。. 如有疑虑，请通过独立来源（电话簿或网络搜索）核实联系人的身份。不要使用邮件或消息中提供的联系方式。. *如您因来自非“unesco.org”域名的实体而遭遇诈骗，请立即向本国相关主管部门报案。*. ## 警惕假冒联合国教科文组织的网站. 联合国教科文组织所有官方内容仅存在于 **unesco.org** 域名及其子域名上，并且总是以**点号（.）**连接，而**非短横线（-）**。. 任何使用“**unesco**”字样但不属于 **[名称].unesco.org** 结构的网站，都**不是官方网站**，可能是欺诈网站。. 如有疑虑，请访问我们的官方网站：www.unesco.org. ### Share. 我们在本网站使用 cookies 以提升您的用户体验。如需了解更多关于我们如何使用 cookies 的信息，请阅读我们的隐私声明.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:35.066Z",
+            "searchScore": 0.030795148,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.006,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.452,
+            "independenceKey": "unesco.org",
+            "usedBy": [],
+            "hash": "bc3203e63a4ac3e8ec4de326490ec18e639995e57ec93b2d83798c5facd1eb9f",
+            "existing": true
+          },
+          {
+            "id": "ev_011",
+            "claimId": "claim_003",
+            "title": "Recent research reveals false rumours really do travel faster and ...",
+            "url": "https://medium.com/1st-draft/recent-research-reveals-false-rumours-really-do-travel-faster-and-further-than-the-truth-389832603073",
+            "domain": "medium.com",
+            "snippet": "New studies from two separate projects looked at how falsehoods circulate on social media — with some worrying conclusions for fact checkers.",
+            "sourceType": "blog",
+            "retrievedAt": "2026-07-05T09:39:42.541Z",
+            "searchScore": 0.24918723,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relation": "unknown",
+            "relationScore": 0.05,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.53,
+            "independenceKey": "medium.com",
+            "usedBy": [],
+            "hash": "150fea2977ab86731b3a72b2cdc590efe6ea23ddd8f8a6357cb75ff30b6715c1",
+            "existing": true
+          },
+          {
+            "id": "ev_012",
+            "claimId": "claim_003",
+            "title": "Detect false external rumors before they cause havoc to your organization - Cutting Edge PR",
+            "url": "https://cuttingedgepr.com/articles/detect-false-external-rumors-before-they-cause-havoc-to-your-organization",
+            "domain": "cuttingedgepr.com",
+            "snippet": "Detect false external rumors before they cause havoc to your organization. Rumors float around your operating environment whether your organization is a public or private company, a government department, a consultancy, or an NGO. The most effective way to start countering false external rumors is to identify them as soon as possible, even identifying vulnerability to potential rumors *before* they happen. Find out in this article why you should *detect false external rumors that could emerge and cause havoc* to your organization – and how you can identify their early signs. Then in my next article to be published shortly on this topic, I will discuss proven strategies to defeat false external rumors about your organization and its management. An organizational rumor is not confirmed; it is perceived as significant by members of the organization, and may or may not be about individuals, as defined by DiFonzo & Bordia in a book chapter.",
+            "sourceType": "unknown",
+            "retrievedAt": "2026-07-05T09:39:42.541Z",
+            "searchScore": 0.2382935,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relation": "context",
+            "relationScore": 0.048,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.469,
+            "independenceKey": "cuttingedgepr.com",
+            "usedBy": [],
+            "hash": "1f5f2c4cb1383e55f6b322e918e67a17de3800a87d26696b80cad3119a74b4f3",
+            "existing": true
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 12,
+          "supportCount": 0,
+          "refuteCount": 2,
+          "contextCount": 7,
+          "unknownCount": 3,
+          "primarySourceCount": 0,
+          "independentDomainCount": 12,
+          "sourceTypeDistribution": {
+            "unknown": 9,
+            "social": 1,
+            "media": 1,
+            "blog": 1
+          },
+          "averageQualityScore": 0.503,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent"
+        },
+        "roomHash": "b2a84007e86d5c47aa740061628440a990f516e555e1638ba40ae9f9cd036b75",
+        "newEvidenceCount": 0
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 12,
+        "supportCount": 0,
+        "refuteCount": 2,
+        "contextCount": 7,
+        "unknownCount": 3,
+        "primarySourceCount": 0,
+        "independentDomainCount": 12,
+        "sourceTypeDistribution": {
+          "unknown": 9,
+          "social": 1,
+          "media": 1,
+          "blog": 1
+        },
+        "averageQualityScore": 0.503,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent"
+      },
+      "challengeLedger": {
+        "claimId": "claim_003",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_003",
+            "raisedBy": "deepseek-v4-pro",
+            "source": "model",
+            "round": 0,
+            "text": "Claim lacks specific identification of the team and the message, making it impossible to verify or fact-check.",
+            "failureMode": "identity",
+            "targetField": "overall",
+            "hypothesisIfFalse": "If this challenge is valid, the overall aspect of claim \"团队试图隐瞒消息\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is context with quality 0.505",
+            "severity": 0.9,
+            "plausibility": 0.95,
+            "evidenceGap": 0.9,
+            "score": 0.917,
+            "impactOnScore": 0.165,
+            "requiredEvidence": [
+              "具体团队名称或描述",
+              "具体被隐瞒的消息内容",
+              "隐瞒行为的时间、地点、方式"
+            ],
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "status": "unresolved",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "团队试图隐瞒消息 具体团队名称或描述",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "团队试图隐瞒消息 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "c01a3c1b0411c7ce63e3fb4de0b506b7ddfc002f32a4afd4d6c4f442674d17db"
+          },
+          {
+            "id": "ch_002",
+            "claimId": "claim_003",
+            "raisedBy": "deepseek-v4-pro",
+            "source": "model",
+            "round": 0,
+            "text": "No direct evidence supports the claim that a team tried to conceal a message; all collected items are either unrelated or refuting.",
+            "failureMode": "other",
+            "targetField": "overall",
+            "hypothesisIfFalse": "If this challenge is valid, the overall aspect of claim \"团队试图隐瞒消息\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is context with quality 0.505",
+            "severity": 0.85,
+            "plausibility": 0.9,
+            "evidenceGap": 0.95,
+            "score": 0.9,
+            "impactOnScore": 0.162,
+            "requiredEvidence": [
+              "直接目击或内部泄露的证据",
+              "报道或"
+            ],
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "status": "unresolved",
+            "followUpQueries": [
+              {
+                "id": "ch_002_fq_01",
+                "priority": 1,
+                "query": "团队试图隐瞒消息 直接目击或内部泄露的证据",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_002_fq_02",
+                "priority": 2,
+                "query": "团队试图隐瞒消息 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "b8ab294c2ac134245b2b64450b9bfc6c627e5f944b358fa69b2b1fcc27175061"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "minimax2.7",
+            "position": "uncertain",
+            "reasoning": "The claim '团队试图隐瞒消息' (The team tried to hide information) is extremely vague and lacks specific identification of which team and what message. The Evidence Room contains 12 pieces of evidence, but none directly verify this specific claim. While ev_003 mentions Uber's former security chief hiding a data breach and ev_004/ev_005 contain 'refutes' relations, these are about different contexts (Uber's case, background checks, Apple policies) and do not provide verification for this specific claim. The challenge correctly points out that without specific identification of the team and message, verification is impossible. The evidence quality profile shows 0 support, 2 refutes, 7 context, and 3 unknown relations, with no primary sources and an average quality score of 0.503. The claim remains unverifiable due to insufficient specificity.",
+            "citedEvidenceIds": [
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "confidence": 0.3,
+            "evidenceSufficiency": "partial",
+            "missingEvidence": [
+              "具体团队名称或描述",
+              "具体被隐瞒的消息内容",
+              "隐瞒行为的时间、地点、方式"
+            ],
+            "resolvedFields": [
+              "overall"
+            ],
+            "remainingUncertainty": "The cited evidence partially addresses the challenge but does not fully resolve all required evidence.",
+            "recommendedStatus": "unresolved",
+            "hash": "fbaf377fc272d0ef123dbfb63656fbcd1659911e47fc44ace3de89c83c7ebcec"
+          },
+          {
+            "id": "reb_002",
+            "challengeId": "ch_002",
+            "byModel": "minimax2.7",
+            "position": "uncertain",
+            "reasoning": "The Evidence Room contains 12 pieces of evidence with 0 supporting, 2 refuting, 7 context, and 3 unknown. No evidence directly addresses the specific claim about a team trying to conceal a message. The two pieces marked as 'refutes' (ev_004 and ev_005) are about general topics (background checks and whistleblowing policies) rather than the specific claim. Most evidence is contextually unrelated to the claim. The challenge's assertion that no direct evidence supports the claim appears accurate, but the evidence does not definitively refute the claim either—it simply lacks relevance. Therefore, the claim remains uncertain.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_004",
+              "ev_005"
+            ],
+            "confidence": 0.65,
+            "evidenceSufficiency": "partial",
+            "missingEvidence": [
+              "直接目击或内部泄露的证据",
+              "报道或"
+            ],
+            "resolvedFields": [
+              "overall"
+            ],
+            "remainingUncertainty": "The cited evidence partially addresses the challenge but does not fully resolve all required evidence.",
+            "recommendedStatus": "unresolved",
+            "hash": "3bc73e33e7ce533792b370b4c8fa7592f9ccac7a0cc5edf660f3270d71caeb29"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "Claim lacks specific identification of the team and the message, making it impossible to verify or fact-check.",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.917,
+            "impactOnScore": 0.165,
+            "targetField": "overall",
+            "citedEvidenceIds": [
+              "ev_001"
+            ]
+          },
+          {
+            "challengeId": "ch_002",
+            "text": "No direct evidence supports the claim that a team tried to conceal a message; all collected items are either unrelated or refuting.",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.9,
+            "impactOnScore": 0.162,
+            "targetField": "overall",
+            "citedEvidenceIds": [
+              "ev_001"
+            ]
+          }
+        ],
+        "ledgerHash": "e33d5e4bde7e07411ec83060847db2e23fa35d7d66223ada602fa5da6f68b342"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_003",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 12,
+            "unresolvedChallengeCount": 2,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 2,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 4,
+            "stopReason": "follow_up_found_no_new_evidence"
+          }
+        ]
+      },
+      "truthScore": 40,
+      "verdict": "uncertain",
+      "supportConfidence": 0.185,
+      "falseRisk": 0.942,
+      "scoreBreakdown": {
+        "truthScore": 40,
+        "verdict": "uncertain",
+        "components": {
+          "evidenceSupport": 0.49,
+          "evidenceQuality": 0.503,
+          "sourceDiversity": 0.94,
+          "consistency": 0.8,
+          "challengeRisk": 0.75,
+          "refutationRisk": 0.715,
+          "uncertaintyPenalty": 0.19
+        },
+        "riskContributions": [
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_001",
+            "description": "Claim lacks specific identification of the team and the message, making it impossible to verify or fact-check.",
+            "impact": 0.165
+          },
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_002",
+            "description": "No direct evidence supports the claim that a team tried to conceal a message; all collected items are either unrelated or refuting.",
+            "impact": 0.162
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_004",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.389.",
+            "impact": 0.121
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_005",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.389.",
+            "impact": 0.121
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "time_scope_is_not_explicit",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "conflicting_evidence",
+          "claim_ambiguous",
+          "needs_primary_source",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "No clearly primary source was identified.",
+          "At least one evidence item appears to refute or correct the claim.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: time_scope_is_not_explicit",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Claim lacks specific identification of the team and the message, making it impossible to verify or fact-check.",
+          "Risk contribution: No direct evidence supports the claim that a team tried to conceal a message; all collected items are either unrelated or refuting."
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "Evidence comes from multiple independent domains."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.49,
+        "evidenceQuality": 0.503,
+        "sourceDiversity": 0.94,
+        "consistency": 0.8,
+        "challengeRisk": 0.75,
+        "refutationRisk": 0.715,
+        "uncertaintyPenalty": 0.19
+      },
+      "riskContributions": [
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_001",
+          "description": "Claim lacks specific identification of the team and the message, making it impossible to verify or fact-check.",
+          "impact": 0.165
+        },
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_002",
+          "description": "No direct evidence supports the claim that a team tried to conceal a message; all collected items are either unrelated or refuting.",
+          "impact": 0.162
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_004",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.389.",
+          "impact": 0.121
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_005",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.389.",
+          "impact": 0.121
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "time_scope_is_not_explicit",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "conflicting_evidence",
+        "claim_ambiguous",
+        "needs_primary_source",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "No clearly primary source was identified.",
+        "At least one evidence item appears to refute or correct the claim.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: time_scope_is_not_explicit",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Claim lacks specific identification of the team and the message, making it impossible to verify or fact-check.",
+        "Risk contribution: No direct evidence supports the claim that a team tried to conceal a message; all collected items are either unrelated or refuting."
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "Evidence comes from multiple independent domains."
+      ]
+    }
+  ],
+  "globalEvidenceSummary": {
+    "evidenceCount": 36,
+    "supportCount": 9,
+    "refuteCount": 4,
+    "contextCount": 13,
+    "unknownCount": 10,
+    "primarySourceCount": 2,
+    "independentDomainCount": 36,
+    "sourceTypeDistribution": {
+      "fact_check": 1,
+      "social": 3,
+      "unknown": 23,
+      "media": 6,
+      "official": 2,
+      "blog": 1
+    },
+    "averageQualityScore": 0.574,
+    "conflictLevel": 0.361,
+    "freshnessSummary": "mostly_recent"
+  },
+  "convergenceSummary": {
+    "totalRounds": 5,
+    "totalFollowUpSearches": 8,
+    "unresolvedHighRiskCount": 5,
+    "stopReasons": [
+      "max_rounds_reached_after_follow_up",
+      "no_high_risk_unresolved_challenge",
+      "follow_up_found_no_new_evidence"
+    ]
+  },
+  "overallVerdict": "likely_refuted",
+  "truthScore": 27,
+  "summary": "Overall Truth Score is 27. 3 claim(s) were reviewed, with 5 suspicious point(s) remaining and 8 follow-up search(es) recorded.",
+  "whyNotHigher": [
+    "No clearly primary source was identified.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Claim ambiguity remains: subject_or_entity_is_underspecified",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+    "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+    "At least one evidence item appears to refute or correct the claim."
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent domains."
+  ],
+  "warnings": [
+    "Using Pi models from local models.json for model reasoning.",
+    "Model returned no challenge for claim_001; generated 2 rule-based challenge(s) from Evidence Room signals.",
+    "Model returned no challenge for claim_002; generated 1 rule-based challenge(s) from Evidence Room signals.",
+    "Pi model challenger output needed JSON repair (deepseek/deepseek-v4-pro)."
+  ],
+  "audit": {
+    "claimHashes": [
+      "f06ccc482b53043a87b047302487309fdc3503932deaf9f3895555bd621e19e3",
+      "85fa6326873615d992418cf3989fb14c0ce4085bd65337f96ae1d8e22c03729e",
+      "b8d8f9c7bac95256cc28ae997ff11dbd93288b342e73ea08505b98a66f1c93b0"
+    ],
+    "evidenceHashes": [
+      "e0d5a7c89c4f515ef5839c50a2b99dd20ad96a67994e007460aeaed38545ad4e",
+      "e2210341729e4411e78506f076a244fdfd90415f9c22b4824364fcf9a6b63cd1",
+      "7b07e5a22500043fac556364c1f33858d7fe822e6e993386017556f591c1e7b4",
+      "6aa54061c0ad272113a22d5e9c24bc93391b856c1651fff819aa7fdccc098cd4",
+      "64e2bcccb4e51862d65c9ecd18b690fdc70c6263b4a4fbcd06ef0784a10cfdd9",
+      "597939e70873b2a98d01c307a785a561da0ea58121b2cb97a6f2f46d23350562",
+      "50c2b814cd43862dbf2cff92d8882a1e89528f2c7d2cd79a84c167058027a73a",
+      "36de3ce93e1410c191192c07374feada1eba1b4746a09eb9c2959b2bdad7cf28",
+      "568da6cd9c0e99b2dde00e5dbe532f1c378ab192ef8cc03a3386b12b5bfb8626",
+      "c358e50e578d1eac6a31201c05661d56c8807d200ca53c04f742a56259054836",
+      "cba04755246d5976339acc895e8c876c186b8e512ef02c4ef051890a9e9a1842",
+      "04e593d7f9f5caa8bbb9d314740476ba23c7d227101fb1ab05c2fb4162806ba7",
+      "ef5a5b4535032bfa77df16eb64f831539f36a737a51351b9337b6c2d51a046e0",
+      "4b9fd1a4868d61e170231c10ab8d3f1e13bf70b9d61f193adb8abcf3d1ff5891",
+      "e0a964400e5910d7f2a8b2b1972030e6773b32f45e6cdb65d7c6e2f091a153a7",
+      "3112235d7243f33de700ebacbaaf4c858d50070141f84eb4f24b6d70ccdda16c",
+      "26700f62b994aa0c83e8e18792f29c8341bcbef8cac73b5ddd93d0a416891164",
+      "f77ddfcd112a6bed84c624e9debdd2ecce396f78f33344f46e05c67d7ca9b837",
+      "e4177f3604f28dad09527af1b2b8d8978b36164e3b2c9e1fd01aca757117011b",
+      "61947e51ab351d6e2ae94283671350c9edada0b76d90b06234a57cf81e9a47c8",
+      "ec9a187d155130d01f3be9f06706317e2b720dca311e344334e24166eb2352b8",
+      "47bbe2df719262219c3f482673cc5424503c116f43e9e3f385a7f23767e6119f",
+      "a839f720cad4664023d0e32eb36acfebc9b55582441f838c2c2c47e02da1d09e",
+      "188e8a647a96c95f20d8fa7029887b1c65160129b85109710705e5cdede56c61",
+      "d4c87c36428f502f4e038f6407d81dd6e99adfabe8e7e2352719bf813364aabe",
+      "881e1a4a8f788679a48aea390263b3a26ba0c44239302542c77dbe21e9cdd789",
+      "f7ed1582502a975834e9aefa202ecdfa95cee0250910dea83d18929d4443d855",
+      "f8422262ba884e067b1ff9746a8c069215dd05c838f6dbfe225fb7d9b9438df8",
+      "04c301ce0338b20abd3dbda30546f21593db990963994898cb22b7a512ca989f",
+      "b0abc7e51a2f55df64b103fbecbe827b7c2b84e71932f93aebdd47dbc092c58e",
+      "d3ccec1c79b72197df89d8d3fb23912ad8163d5fc3ea14240dd75a00f2df751d",
+      "4a100f270010a5cb388f5750d2e6862ffe74b65b37239dc5302c573a56d9c3da",
+      "4ea307b9d28f30afcd4c3cd0061e5982a8f2966a9fbf4a1487bdfdc37b0d8aed",
+      "bc3203e63a4ac3e8ec4de326490ec18e639995e57ec93b2d83798c5facd1eb9f",
+      "150fea2977ab86731b3a72b2cdc590efe6ea23ddd8f8a6357cb75ff30b6715c1",
+      "1f5f2c4cb1383e55f6b322e918e67a17de3800a87d26696b80cad3119a74b4f3"
+    ],
+    "evidenceRoomHashes": [
+      "6658b95607348ac8d236ff4041f620c0cf715430df42078b39bb14ed62005fb1",
+      "7799c456251fb328df2e6a89bc6f56c52e8b91aa062089726ac9cf014bdceab7",
+      "b2a84007e86d5c47aa740061628440a990f516e555e1638ba40ae9f9cd036b75"
+    ],
+    "challengeLedgerHashes": [
+      "bc44350df4365e7d315042dbf86e7b9050badaafd4623bba895322025a11590f",
+      "bf7d5db3e86e39bbfa8d680e2e870deac2bf7698430072ad56402f4e215efafc",
+      "e33d5e4bde7e07411ec83060847db2e23fa35d7d66223ada602fa5da6f68b342"
+    ],
+    "reportHash": "6c67ae3a1b0ee30c0fe673ab88a671bee5281ed92820cfc8623134ccd83ba2b6",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "pi:deepseek",
+        "model": "deepseek-v4-flash",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "32f8cec0e377eb979388146a676c650b778fc9d3ef07257f0d42f80a3e5b40d9",
+        "outputHash": "0868861e468530df02d35bbfdacfe7fae20507725279836d4b24b093fbf7d6f9",
+        "createdAt": "2026-07-05T09:37:01.874Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "pi:deepseek",
+        "model": "deepseek-v4-pro",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "1d33bbcbd283f541a94d97d9bd4c369d440b27e02aa85f81cb4e8e21cd22564b",
+        "outputHash": "ba65a3d7686d170fab9c7edb66be789b14d2a9a2da0361b059fe16429e702991",
+        "createdAt": "2026-07-05T09:37:50.169Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "pi:local-minimax",
+        "model": "minimax2.7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "293dff4a088e279d65cfb505973e7facb62bd117c041e423f39d17bffd834a6b",
+        "outputHash": "0871a6d4ed8cfbbff4d351c5fc19589a9061f8d8f957bc447fb75002de503cbf",
+        "createdAt": "2026-07-05T09:37:59.221Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "pi:local-minimax",
+        "model": "minimax2.7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "9a6a15005352853e91a650caa88ab2d36a7e15a40e0b930909e31f2a98bd1b83",
+        "outputHash": "856a0b83ef484c24958d1fd0887519a9a46ee71efd8a3f823d656fb8dde48f39",
+        "createdAt": "2026-07-05T09:38:08.647Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "pi:local-minimax",
+        "model": "minimax2.7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "26f1034da9f7a75d26bc4a2d68889e0011f2683addbf2ac4261f0fae2c1c85f3",
+        "outputHash": "939d01ed7321930b25fb1ba6cdc6aac9509453e317ac6ed260790231a69cc2c5",
+        "createdAt": "2026-07-05T09:38:27.435Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "pi:local-minimax",
+        "model": "minimax2.7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "ff08c2c30e34f70498c277ab09681d2ebfea4084c25a242233567608e5e1c923",
+        "outputHash": "e09fe447fc2d12627f1f82d41d97fcfda02f77ecf58f65812e188005d36ffa39",
+        "createdAt": "2026-07-05T09:38:37.731Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "pi:deepseek",
+        "model": "deepseek-v4-pro",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "f8eb224d955e196a4a6384e381fb4a88963528e6d47c91f336d3ba9b57ea05c2",
+        "outputHash": "1390a743e78d31d19b489b2c9fb52e4548c2bc49c8f1106cdd8e49e3c362e089",
+        "createdAt": "2026-07-05T09:39:15.333Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "pi:local-minimax",
+        "model": "minimax2.7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "65493cc2e0c0ff7168afb284db7feb7ec7383d6faf3ee09d3f8f5821a44559d3",
+        "outputHash": "95ff882085e5b681fe2dc8796525971374e9d6b840cdbbc6f0cd0b9badd088fc",
+        "createdAt": "2026-07-05T09:39:30.444Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "pi:deepseek",
+        "model": "deepseek-v4-pro",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": true,
+        "inputHash": "dd1e1026081cad9cc2a243cd5189cb3dbfeee0d789273134321680b7c3e04924",
+        "outputHash": "03c52afb4afcbead33ab690cc28dc6a56641144a4049cb25d2fb2109385c60a5",
+        "createdAt": "2026-07-05T09:40:43.970Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "pi:local-minimax",
+        "model": "minimax2.7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "50d33a3677d014ecea907bf88c5fea4e643adc0d5550e27fa1923297757c8e27",
+        "outputHash": "7e1367f57ebb25532460e0378f0b6ba6db55837362cd088cafbff1b6d97f93de",
+        "createdAt": "2026-07-05T09:40:53.490Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "pi:local-minimax",
+        "model": "minimax2.7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "inputHash": "937dbfc70c3892800812728d7767f47716e6650b85b1d712413a34f62f51e606",
+        "outputHash": "9f7d6d0540f80d7af0fd32a8e71baa9a2d42d8d2c4a43961e1dca09f1b8d0efb",
+        "createdAt": "2026-07-05T09:41:02.605Z"
+      }
+    ]
+  }
+}

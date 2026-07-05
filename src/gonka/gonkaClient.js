@@ -1,5 +1,5 @@
 import { hashObject } from '../audit/hash.js';
-import { parseModelJson } from './parseModelJson.js';
+import { parseModelJson, repairJsonPrompt } from './parseModelJson.js';
 import { canUsePiModels, PiModelProvider } from './piModelProvider.js';
 
 export function createModelProvider(config, warnings = []) {
@@ -41,13 +41,41 @@ class GonkaModelProvider {
       const payload = await response.json();
       raw = payload.choices?.[0]?.message?.content || JSON.stringify(payload);
       if (!response.ok) throw new Error(payload.error?.message || `Gonka request failed: ${response.status}`);
-      const json = parseModelJson(raw);
-      return { json, raw, trace: this.trace(role, selectedModel, requestId, inputHash, raw) };
+      const { json, repaired } = await this.parseOrRepairJson({ role, messages, model: selectedModel, raw });
+      return { json, raw, trace: this.trace(role, selectedModel, requestId, inputHash, raw, false, repaired) };
     } catch (error) {
       this.warnings.push(`Gonka ${role} call failed: ${error.message}`);
       const fallback = mockJsonForRole(role);
       raw = JSON.stringify(fallback);
       return { json: fallback, raw, trace: this.trace(role, selectedModel, requestId, inputHash, raw, true) };
+    }
+  }
+
+  async parseOrRepairJson({ role, messages, model, raw }) {
+    try {
+      return { json: parseModelJson(raw), repaired: false };
+    } catch (parseError) {
+      const response = await fetch(this.resolveEndpoint(), {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${this.config.gonka.apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            ...messages.slice(0, 1),
+            { role: 'user', content: repairJsonPrompt(raw) },
+          ],
+          temperature: 0,
+          response_format: { type: 'json_object' },
+        }),
+      });
+      const payload = await response.json();
+      const repairedRaw = payload.choices?.[0]?.message?.content || JSON.stringify(payload);
+      if (!response.ok) throw parseError;
+      this.warnings.push(`Gonka ${role} output needed JSON repair.`);
+      return { json: parseModelJson(repairedRaw), repaired: true };
     }
   }
 
@@ -63,13 +91,14 @@ class GonkaModelProvider {
     return base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
   }
 
-  trace(role, model, requestId, inputHash, raw, fallback = false) {
+  trace(role, model, requestId, inputHash, raw, fallback = false, repaired = false) {
     return {
       role,
       model,
       requestId,
       requestIdUnavailable: !requestId,
       fallback,
+      repaired,
       inputHash,
       outputHash: hashObject(raw),
       createdAt: new Date().toISOString(),

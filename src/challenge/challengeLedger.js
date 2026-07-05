@@ -13,9 +13,11 @@ export function buildChallengeLedger(claim, challenges, rebuttals) {
       challengeId: challenge.id,
       text: challenge.text,
       reason: challenge.status === 'upheld'
-        ? 'The rebuttal supported this challenge.'
+        ? 'The rebuttal supported this challenge or evidence conflict remains strong.'
         : 'The challenge remains unresolved after rebuttal review.',
       riskScore: challenge.score,
+      impactOnScore: challenge.impactOnScore ?? Number((challenge.score * 0.18).toFixed(3)),
+      targetField: challenge.targetField || 'overall',
       citedEvidenceIds: challenge.citedEvidenceIds,
     }));
 
@@ -31,7 +33,11 @@ export function buildChallengeLedger(claim, challenges, rebuttals) {
 
 export function determineStatus(challenge, rebuttal) {
   if (!rebuttal) return 'unresolved';
-  if (rebuttal.position === 'dismiss' && rebuttal.confidence >= 0.65) return 'dismissed';
-  if (rebuttal.position === 'support' && rebuttal.confidence >= 0.55) return 'upheld';
+  if (rebuttal.recommendedStatus) return rebuttal.recommendedStatus;
+  if (rebuttal.evidenceSufficiency === 'insufficient') return 'unresolved';
+  if (rebuttal.position === 'dismiss' && rebuttal.confidence >= 0.65 && rebuttal.evidenceSufficiency === 'sufficient') return 'dismissed';
+  if (rebuttal.position === 'support' && rebuttal.confidence >= 0.55 && ['sufficient', 'partial'].includes(rebuttal.evidenceSufficiency || 'partial')) return 'upheld';
+  if (rebuttal.position === 'dismiss' && rebuttal.confidence >= 0.65 && !rebuttal.evidenceSufficiency) return 'dismissed';
+  if (rebuttal.position === 'support' && rebuttal.confidence >= 0.55 && !rebuttal.evidenceSufficiency) return 'upheld';
   return 'unresolved';
 }
