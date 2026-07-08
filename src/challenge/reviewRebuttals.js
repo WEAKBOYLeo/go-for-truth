@@ -1,6 +1,6 @@
 import { hashObject } from '../audit/hash.js';
 import { createSequenceId } from '../utils/ids.js';
-import { rebuttalPrompt, systemPrompt } from '../gonka/prompts.js';
+import { promptMetadata, rebuttalPrompt, systemPrompt } from '../gonka/prompts.js';
 
 const POSITIONS = new Set(['dismiss', 'support', 'uncertain']);
 const SUFFICIENCY = new Set(['sufficient', 'partial', 'insufficient']);
@@ -13,7 +13,7 @@ export async function reviewRebuttals(claim, challenges, evidenceRoom, modelProv
     const { json, trace } = await modelProvider.completeJson({
       role: 'rebutter',
       messages: [
-        { role: 'system', content: systemPrompt() },
+        { role: 'system', content: systemPrompt('rebuttal_reviewer') },
         { role: 'user', content: rebuttalPrompt(claim, challenge, evidenceRoom) },
       ],
     });
@@ -36,6 +36,7 @@ export async function reviewRebuttals(claim, challenges, evidenceRoom, modelProv
       missingEvidence: normalizeStringArray(json.missingEvidence || challenge.requiredEvidence).slice(0, 5),
       resolvedFields: normalizeStringArray(json.resolvedFields || [challenge.targetField]).filter(Boolean).slice(0, 5),
       remainingUncertainty: String(json.remainingUncertainty || inferRemainingUncertainty(evidenceSufficiency)).trim(),
+      prompt: promptMetadata('rebuttal_reviewer'),
       recommendedStatus: STATUSES.has(json.recommendedStatus)
         ? json.recommendedStatus
         : inferRecommendedStatus({ position, confidence, evidenceSufficiency, citedEvidenceIds }),

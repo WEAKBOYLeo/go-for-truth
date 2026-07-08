@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { homedir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 export function loadDotEnv(cwd = process.cwd()) {
   const envPath = resolve(cwd, '.env');
@@ -18,27 +19,82 @@ export function loadDotEnv(cwd = process.cwd()) {
 
 export function loadConfig(options = {}) {
   loadDotEnv(options.cwd);
-  const modelProvider = options.piModels || process.env.GTA_MODEL_PROVIDER === 'pi'
-    ? 'pi'
-    : process.env.GTA_MODEL_PROVIDER || 'gonka';
+  const explicitProvider = process.env.GTA_MODEL_PROVIDER;
+  const modelProvider = options.modelRouting || explicitProvider === 'routing'
+    ? 'routing'
+    : options.piModels || explicitProvider === 'pi'
+      ? 'pi'
+      : explicitProvider || (process.env.GONKA_BROKER_API_KEY ? 'gonka' : 'routing');
   const useMocks = Boolean(options.mock || process.env.GTA_USE_MOCKS === 'true');
+  const tavilyApiKey = process.env.TAVILY_API_KEY || loadTavilyConfigApiKey();
+  const defaultGonkaBaseUrl = 'https://api.gonkascan.com/v1';
+  const defaultClaimModel = 'moonshotai/Kimi-K2.6';
+  const defaultVerifierB = 'MiniMaxAI/MiniMax-M2.7';
+
   return {
     useMocks,
     modelProvider,
     piModelsPath: process.env.PI_MODELS_PATH || '',
+    modelRoutingPath: options.modelRoutingPath || process.env.GTA_MODEL_ROUTING_PATH || 'model-routing.json',
+    modelSecretDbPath: options.modelSecretDbPath || process.env.GTA_MODEL_SECRET_DB || '',
+    budgetMode: options.budgetMode || process.env.GTA_BUDGET_MODE || 'normal',
+    stageLogLevel: options.stageLogLevel || process.env.GTA_STAGE_LOG_LEVEL || 'summary',
+    cwd: options.cwd || process.cwd(),
     reportsDir: process.env.GTA_REPORTS_DIR || 'reports',
     searchProvider: process.env.GTA_SEARCH_PROVIDER || 'auto',
     tavilyCommand: process.env.TAVILY_COMMAND || 'tavily',
-    tavilyApiKey: process.env.TAVILY_API_KEY || '',
+    tavilyApiKey,
+    searchTimeoutMs: numberEnv('GTA_SEARCH_TIMEOUT_MS', 8_000),
+    modelRequestTimeoutMs: numberEnv('GTA_MODEL_REQUEST_TIMEOUT_MS', 90_000),
+    enableUrlFetch: process.env.GTA_ENABLE_URL_FETCH === '1' || process.env.GTA_ENABLE_URL_FETCH === 'true',
+    urlFetchTimeoutMs: numberEnv('GTA_URL_FETCH_TIMEOUT_MS', 8_000),
+    urlFetchMaxBytes: numberEnv('GTA_URL_FETCH_MAX_BYTES', 1_500_000),
+    urlFetchMaxRedirects: numberEnv('GTA_URL_FETCH_MAX_REDIRECTS', 2),
+    anchorMode: process.env.GTA_ANCHOR_MODE || 'local',
+    anchorTxHash: process.env.GTA_ANCHOR_TX_HASH || '',
+    anchorExplorerUrl: process.env.GTA_ANCHOR_EXPLORER_URL || '',
     gonka: {
-      baseUrl: process.env.GONKA_BROKER_URL || '',
+      baseUrl: process.env.GONKA_BROKER_URL || defaultGonkaBaseUrl,
       apiKey: process.env.GONKA_BROKER_API_KEY || '',
-      defaultModel: process.env.GONKA_MODEL || process.env.GONKA_MODEL_A || '',
-      modelA: process.env.GONKA_MODEL_A || process.env.GONKA_MODEL || '',
-      modelB: process.env.GONKA_MODEL_B || process.env.GONKA_MODEL || '',
-      modelC: process.env.GONKA_MODEL_C || process.env.GONKA_MODEL || '',
+      defaultModel: process.env.GONKA_MODEL || process.env.GONKA_MODEL_CLAIM || defaultClaimModel,
+      modelClaim: process.env.GONKA_MODEL_CLAIM || process.env.GONKA_MODEL || defaultClaimModel,
+      modelVerifierA: process.env.GONKA_MODEL_VERIFIER_A || process.env.GONKA_MODEL_A || defaultClaimModel,
+      modelVerifierB: process.env.GONKA_MODEL_VERIFIER_B || process.env.GONKA_MODEL_B || defaultVerifierB,
+      modelChallenger: process.env.GONKA_MODEL_CHALLENGER || process.env.GONKA_MODEL_B || defaultVerifierB,
+      modelRebutter: process.env.GONKA_MODEL_REBUTTER || process.env.GONKA_MODEL_A || defaultClaimModel,
+      modelAggregator: process.env.GONKA_MODEL_AGGREGATOR || process.env.GONKA_MODEL_C || defaultClaimModel,
+      modelA: process.env.GONKA_MODEL_A || defaultClaimModel,
+      modelB: process.env.GONKA_MODEL_B || defaultVerifierB,
+      modelC: process.env.GONKA_MODEL_C || defaultClaimModel,
+    },
+    v3: {
+      enabled: process.env.GTA_V3_ENABLED !== 'false',
+      selfVetoThreshold: numberEnv('GTA_V3_SELF_VETO_THRESHOLD', 58),
+      juryAdmissionThreshold: numberEnv('GTA_V3_JURY_ADMISSION_THRESHOLD', 62),
+      maxChallengeCycles: numberEnv('GTA_V3_MAX_CHALLENGE_CYCLES', 2),
+      maxSearchCallsPerMetaVerdict: numberEnv('GTA_V3_MAX_SEARCH_CALLS', 0),
+      severityMediumDisagreementGap: numberEnv('GTA_V3_SEVERITY_MEDIUM_GAP', 15),
+      severityHighDisagreementGap: numberEnv('GTA_V3_SEVERITY_HIGH_GAP', 30),
+      finalLowAgreementGap: numberEnv('GTA_V3_FINAL_LOW_GAP', 18),
+      finalDisputedGap: numberEnv('GTA_V3_FINAL_DISPUTED_GAP', 30),
     },
   };
+}
+
+function loadTavilyConfigApiKey() {
+  try {
+    const configPath = join(homedir(), '.tavily', 'config.json');
+    if (!existsSync(configPath)) return '';
+    const parsed = JSON.parse(readFileSync(configPath, 'utf8'));
+    return typeof parsed.api_key === 'string' ? parsed.api_key : '';
+  } catch {
+    return '';
+  }
+}
+
+function numberEnv(name, fallback) {
+  const value = Number(process.env[name]);
+  return Number.isFinite(value) ? value : fallback;
 }
 
 export function validateRuntimeConfig(config) {
@@ -48,7 +104,13 @@ export function validateRuntimeConfig(config) {
     warnings.push('Gonka configuration is incomplete; falling back to mock model provider.');
   }
   if (!config.useMocks && config.modelProvider === 'pi') {
-    warnings.push('Using Pi models from local models.json for model reasoning.');
+    warnings.push('Using Pi models from local models.json for model reasoning; report will be marked pi_dev_fallback.');
+  }
+  if (!config.useMocks && config.modelProvider === 'routing') {
+    warnings.push('Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.');
+  }
+  if (!config.useMocks && config.searchProvider !== 'api' && !config.tavilyApiKey) {
+    warnings.push('Tavily API key was not found in TAVILY_API_KEY or ~/.tavily/config.json; real evidence search may fail unless the Tavily CLI is already authenticated.');
   }
   return warnings;
 }

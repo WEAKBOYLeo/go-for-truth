@@ -1,8 +1,12 @@
 import { execFile } from 'node:child_process';
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import { promisify } from 'node:util';
 import { getDomain, isLikelyUrl } from '../utils/domain.js';
+import { fetchWithTimeout } from '../utils/fetchWithTimeout.js';
 
 const execFileAsync = promisify(execFile);
+const ALLOWED_CONTENT_TYPES = ['text/html', 'text/plain', 'application/xhtml+xml'];
 
 export async function normalizeInput(commandInput, config = {}) {
   const warnings = [];
@@ -15,13 +19,14 @@ export async function normalizeInput(commandInput, config = {}) {
 
     try {
       if (!isLikelyUrl(sourceUrl)) throw new Error('Invalid URL');
+      if (!config.enableUrlFetch) throw new Error('URL fetch disabled by default for local demo stability; set GTA_ENABLE_URL_FETCH=1 to enable guarded fetching.');
       const extracted = await extractUrlText(sourceUrl, config, warnings);
       normalizedText = [extracted.title, extracted.content, sourceUrl]
         .filter(Boolean)
         .join('\n')
         .slice(0, 24_000);
     } catch (error) {
-      warnings.push(`URL content fetch failed; continuing with URL metadata only: ${error.message}`);
+      warnings.push(`URL content fetch skipped; continuing with URL metadata only: ${error.message}`);
     }
 
     return {
@@ -46,11 +51,12 @@ export async function normalizeInput(commandInput, config = {}) {
 }
 
 async function extractUrlText(sourceUrl, config, warnings) {
+  await assertPublicHttpUrl(sourceUrl);
   if (!config.useMocks && config.searchProvider !== 'api') {
     const cliResult = await extractWithTavilyCli(sourceUrl, config.tavilyCommand || 'tavily', warnings);
     if (cliResult.content) return cliResult;
   }
-  return extractWithFetch(sourceUrl);
+  return extractWithFetch(sourceUrl, config);
 }
 
 async function extractWithTavilyCli(sourceUrl, command, warnings) {
@@ -74,12 +80,35 @@ async function extractWithTavilyCli(sourceUrl, command, warnings) {
   }
 }
 
-async function extractWithFetch(sourceUrl) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  try {
-    const response = await fetch(sourceUrl, { signal: controller.signal, redirect: 'follow' });
-    const html = await response.text();
+async function extractWithFetch(sourceUrl, config) {
+  let currentUrl = sourceUrl;
+  const maxRedirects = Math.max(0, Number(config.urlFetchMaxRedirects ?? 2));
+  for (let redirectCount = 0; redirectCount <= maxRedirects; redirectCount += 1) {
+    await assertPublicHttpUrl(currentUrl);
+    const response = await fetchWithTimeout(currentUrl, {
+      timeoutMs: config.urlFetchTimeoutMs || 8_000,
+      redirect: 'manual',
+      headers: { accept: 'text/html,text/plain,application/xhtml+xml;q=0.9,*/*;q=0.1' },
+    });
+
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      const location = response.headers.get('location');
+      if (!location) throw new Error(`Redirect without Location header: ${response.status}`);
+      if (redirectCount === maxRedirects) throw new Error(`Too many redirects (>${maxRedirects})`);
+      currentUrl = new URL(location, currentUrl).toString();
+      continue;
+    }
+
+    if (!response.ok) throw new Error(`URL fetch failed: HTTP ${response.status}`);
+    const contentType = response.headers.get('content-type') || '';
+    if (!ALLOWED_CONTENT_TYPES.some((type) => contentType.toLowerCase().includes(type))) {
+      throw new Error(`Unsupported content-type: ${contentType || 'unknown'}`);
+    }
+    const contentLength = Number(response.headers.get('content-length'));
+    const maxBytes = Math.max(64_000, Number(config.urlFetchMaxBytes || 1_500_000));
+    if (Number.isFinite(contentLength) && contentLength > maxBytes) throw new Error(`Response too large: ${contentLength} bytes`);
+
+    const html = await readLimitedText(response, maxBytes);
     const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/\s+/g, ' ').trim();
     const description = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)?.[1];
     const articleText = htmlToText(html).slice(0, 20_000);
@@ -87,9 +116,69 @@ async function extractWithFetch(sourceUrl) {
       title,
       content: [description, articleText].filter(Boolean).join('\n'),
     };
-  } finally {
-    clearTimeout(timeout);
   }
+  throw new Error('URL fetch failed after redirects');
+}
+
+async function readLimitedText(response, maxBytes) {
+  if (!response.body?.getReader) return (await response.text()).slice(0, maxBytes);
+  const reader = response.body.getReader();
+  const chunks = [];
+  let received = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    received += value.byteLength;
+    if (received > maxBytes) {
+      await reader.cancel();
+      throw new Error(`Response exceeded max bytes: ${maxBytes}`);
+    }
+    chunks.push(value);
+  }
+  return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
+async function assertPublicHttpUrl(value) {
+  const url = new URL(value);
+  if (!['http:', 'https:'].includes(url.protocol)) throw new Error(`Unsupported protocol: ${url.protocol}`);
+  const hostname = url.hostname.toLowerCase();
+  if (hostname === 'localhost' || hostname.endsWith('.localhost')) throw new Error('Localhost URLs are disabled.');
+  if (isPrivateIp(hostname)) throw new Error(`Private IP URLs are disabled: ${hostname}`);
+  try {
+    const records = await lookup(hostname, { all: true, verbatim: false });
+    for (const record of records) if (isPrivateIp(record.address)) throw new Error(`URL resolves to private IP: ${record.address}`);
+  } catch (error) {
+    if (/private IP/i.test(error.message)) throw error;
+    throw new Error(`DNS lookup failed: ${error.message}`);
+  }
+}
+
+function isPrivateIp(value) {
+  const ipVersion = isIP(value);
+  if (!ipVersion) return false;
+  if (ipVersion === 6) {
+    const normalized = value.toLowerCase();
+    return normalized === '::1'
+      || normalized.startsWith('fc')
+      || normalized.startsWith('fd')
+      || normalized.startsWith('fe80:')
+      || normalized === '::'
+      || normalized.startsWith('0:0:0:0:0:0:0:1');
+  }
+  const parts = value.split('.').map(Number);
+  const [a, b] = parts;
+  return a === 10
+    || a === 127
+    || a === 0
+    || (a === 172 && b >= 16 && b <= 31)
+    || (a === 192 && b === 168)
+    || (a === 169 && b === 254)
+    || (a === 100 && b >= 64 && b <= 127)
+    || (a === 198 && (b === 18 || b === 19))
+    || (a === 192 && b === 0)
+    || (a === 198 && b === 51)
+    || (a === 203 && b === 0)
+    || a >= 224;
 }
 
 function htmlToText(html) {
@@ -116,5 +205,5 @@ function stripMarkdownNoise(markdown) {
 }
 
 function pushWarningOnce(warnings, warning) {
-  if (!warnings.includes(warning)) warnings.push(warning);
+  if (Array.isArray(warnings) && !warnings.includes(warning)) warnings.push(warning);
 }

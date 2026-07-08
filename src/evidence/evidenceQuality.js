@@ -25,8 +25,16 @@ export function buildEvidenceQualityProfile(evidences = []) {
   const contextCount = evidences.filter((evidence) => evidence.relation === 'context').length;
   const unknownCount = evidences.filter((evidence) => evidence.relation === 'unknown').length;
   const primarySourceCount = evidences.filter((evidence) => evidence.sourceTier === 'primary').length;
-  const independentDomainCount = new Set(evidences.map((evidence) => evidence.independenceKey || evidence.domain).filter(Boolean)).size;
+  const independentDomainCount = new Set(
+    evidences
+      .filter((evidence) => !evidence.duplicateOf)
+      .map((evidence) => evidence.clusterId || evidence.independenceKey || evidence.domain)
+      .filter(Boolean),
+  ).size;
   const averageQualityScore = average(evidences.map((evidence) => evidence.qualityScore || 0));
+  const averageRelevanceScore = average(evidences.map((evidence) => evidence.relevanceScore ?? 1));
+  const lowRelevanceCount = evidences.filter((evidence) => evidence.relevanceGate === 'low_relevance').length;
+  const duplicateCount = evidences.filter((evidence) => evidence.duplicateOf).length;
   const conflictLevel = calculateConflictLevel({ supportCount, refuteCount, evidenceCount: evidences.length });
 
   return {
@@ -37,10 +45,13 @@ export function buildEvidenceQualityProfile(evidences = []) {
     unknownCount,
     primarySourceCount,
     independentDomainCount,
-    sourceTypeDistribution,
+    duplicateCount,
+    lowRelevanceCount,
     averageQualityScore,
+    averageRelevanceScore,
     conflictLevel,
     freshnessSummary: summarizeFreshness(evidences),
+    sourceTypeDistribution,
   };
 }
 
@@ -60,12 +71,16 @@ function inferQualityScore(evidence) {
     media: 0.68,
     blog: 0.48,
     social: 0.38,
+    low_quality: 0.18,
     unknown: 0.42,
   }[evidence.sourceType || 'unknown'] || 0.42;
   const tierBoost = evidence.sourceTier === 'primary' ? 0.08 : evidence.sourceTier === 'secondary' ? 0.03 : 0;
   const relationBoost = evidence.relation === 'supports' || evidence.relation === 'refutes' ? 0.05 : 0;
   const searchScoreBoost = typeof evidence.searchScore === 'number' ? Math.min(0.08, Math.max(0, evidence.searchScore) * 0.08) : 0;
-  return round3(clamp01(sourceTypeBase + tierBoost + relationBoost + searchScoreBoost + (evidence.freshnessScore || 0) * 0.03));
+  const relevance = typeof evidence.relevanceScore === 'number' ? evidence.relevanceScore : 1;
+  const relevanceFactor = 0.4 + 0.6 * clamp01(relevance);
+  const listingPenalty = evidence.isListingPage ? 0.82 : 1;
+  return round3(clamp01((sourceTypeBase + tierBoost + relationBoost + searchScoreBoost + (evidence.freshnessScore || 0) * 0.03) * relevanceFactor * listingPenalty));
 }
 
 function inferFreshnessScore(dateLike) {
@@ -110,5 +125,5 @@ function clamp01(value) {
 }
 
 function round3(value) {
-  return Number(value.toFixed(3));
+  return Number(Number(value || 0).toFixed(3));
 }

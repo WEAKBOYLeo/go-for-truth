@@ -1,13 +1,14 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { getDomain } from '../utils/domain.js';
+import { fetchWithTimeout, classifyFetchError } from '../utils/fetchWithTimeout.js';
 
 const execFileAsync = promisify(execFile);
 
 export function createSearchProvider(config, warnings = []) {
   if (config.useMocks) return new MockSearchProvider();
-  if (config.searchProvider === 'api') return config.tavilyApiKey ? new TavilyApiSearchProvider(config.tavilyApiKey, warnings) : new EmptySearchProvider(warnings, 'Tavily API key is missing.');
-  if (config.searchProvider === 'cli') return new TavilyCliSearchProvider(config.tavilyCommand, warnings);
+  if (config.searchProvider === 'api') return config.tavilyApiKey ? new TavilyApiSearchProvider(config.tavilyApiKey, warnings, config) : new EmptySearchProvider(warnings, 'Tavily API key is missing.');
+  if (config.searchProvider === 'cli') return new TavilyCliSearchProvider(config.tavilyCommand, warnings, config);
   return new AutoSearchProvider(config, warnings);
 }
 
@@ -22,33 +23,67 @@ export function buildQueriesForClaim(claim, input) {
   return [...new Set(queries)].slice(0, 5);
 }
 
+export function normalizeSearchResponse(response, fallbackProvider = 'unknown') {
+  if (Array.isArray(response)) {
+    return {
+      status: response.length > 0 ? 'ok' : 'empty',
+      provider: fallbackProvider,
+      results: response,
+      resultCount: response.length,
+    };
+  }
+  const results = Array.isArray(response?.results) ? response.results : [];
+  return {
+    status: response?.status || (results.length > 0 ? 'ok' : 'empty'),
+    provider: response?.provider || fallbackProvider,
+    results,
+    resultCount: response?.resultCount ?? results.length,
+    errorType: response?.errorType,
+    errorMessage: response?.errorMessage,
+    latencyMs: response?.latencyMs,
+    attempts: response?.attempts,
+  };
+}
+
 class AutoSearchProvider {
   constructor(config, warnings) {
-    this.cli = new TavilyCliSearchProvider(config.tavilyCommand, warnings);
-    this.api = config.tavilyApiKey ? new TavilyApiSearchProvider(config.tavilyApiKey, warnings) : null;
+    this.cli = new TavilyCliSearchProvider(config.tavilyCommand, warnings, config);
+    this.api = config.tavilyApiKey ? new TavilyApiSearchProvider(config.tavilyApiKey, warnings, config) : null;
     this.warnings = warnings;
   }
 
   async search(query, options = {}) {
-    const cliResults = await this.cli.search(query, options);
-    if (cliResults.length > 0) return cliResults;
+    const attempts = [];
 
     if (this.api) {
-      const apiResults = await this.api.search(query, options);
-      if (apiResults.length > 0) return apiResults;
+      const apiResponse = normalizeSearchResponse(await this.api.search(query, options), 'tavily_api');
+      attempts.push(stripResults(apiResponse));
+      if (apiResponse.results.length > 0) return { ...apiResponse, provider: 'tavily_api', attempts };
     }
 
-    return [];
+    const cliResponse = normalizeSearchResponse(await this.cli.search(query, options), 'tavily_cli');
+    attempts.push(stripResults(cliResponse));
+    if (cliResponse.results.length > 0) return { ...cliResponse, provider: 'tavily_cli', attempts };
+
+    const failedAttempts = attempts.filter((attempt) => attempt.status === 'failed');
+    if (failedAttempts.length === attempts.length) {
+      const lastFailure = failedAttempts.at(-1) || {};
+      return { status: 'failed', provider: 'auto', results: [], resultCount: 0, errorType: lastFailure.errorType, errorMessage: lastFailure.errorMessage, attempts };
+    }
+    return { status: 'empty', provider: 'auto', results: [], resultCount: 0, attempts };
   }
 }
 
 class TavilyCliSearchProvider {
-  constructor(command = 'tavily', warnings) {
+  constructor(command = 'tavily', warnings, config = {}) {
     this.command = command || 'tavily';
     this.warnings = warnings;
+    this.timeoutMs = config.searchTimeoutMs || 30_000;
+    this.apiKey = config.tavilyApiKey || process.env.TAVILY_API_KEY || '';
   }
 
   async search(query, options = {}) {
+    const startedAt = Date.now();
     try {
       const args = ['search', query, '--json', '--max-results', String(options.maxResults || 5)];
       if (options.topic) args.push('--topic', options.topic);
@@ -56,42 +91,91 @@ class TavilyCliSearchProvider {
 
       const { stdout } = await execFileAsync(this.command, args, {
         encoding: 'utf8',
-        timeout: 30_000,
+        timeout: this.timeoutMs,
         maxBuffer: 1024 * 1024,
+        env: this.apiKey ? { ...process.env, TAVILY_API_KEY: this.apiKey } : process.env,
       });
       const payload = JSON.parse(stdout);
-      return normalizeTavilyResults(payload.results || []);
+      if (payload.error) throw new Error(payload.error);
+      const results = normalizeTavilyResults(payload.results || []);
+      return {
+        status: results.length ? 'ok' : 'empty',
+        provider: 'tavily_cli',
+        results,
+        resultCount: results.length,
+        latencyMs: Date.now() - startedAt,
+      };
     } catch (error) {
-      return [];
+      return searchFailure('tavily_cli', error, startedAt);
     }
   }
 }
 
 class TavilyApiSearchProvider {
-  constructor(apiKey, warnings) {
+  constructor(apiKey, warnings, config = {}) {
     this.apiKey = apiKey;
     this.warnings = warnings;
+    this.timeoutMs = config.searchTimeoutMs || 30_000;
+    this.curlCommand = process.env.CURL_COMMAND || 'curl';
+    this.transport = process.env.GTA_TAVILY_API_TRANSPORT || 'curl';
   }
 
   async search(query, options = {}) {
+    const startedAt = Date.now();
+    const payload = {
+      api_key: this.apiKey,
+      query,
+      max_results: options.maxResults || 5,
+      search_depth: 'basic',
+      include_answer: false,
+      include_raw_content: false,
+    };
+    if (this.transport === 'curl') {
+      const curlResponse = await this.searchWithCurl(payload, startedAt);
+      if (curlResponse) return curlResponse;
+      return searchFailure('tavily_api_curl', new Error('curl Tavily search failed or timed out'), startedAt);
+    }
+
     try {
-      const response = await fetch('https://api.tavily.com/search', {
+      const response = await fetchWithTimeout('https://api.tavily.com/search', {
         method: 'POST',
+        timeoutMs: this.timeoutMs,
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          api_key: this.apiKey,
-          query,
-          max_results: options.maxResults || 5,
-          search_depth: 'basic',
-          include_answer: false,
-          include_raw_content: false,
-        }),
+        body: JSON.stringify(payload),
       });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || `Tavily request failed: ${response.status}`);
-      return normalizeTavilyResults(payload.results || []);
+      const responsePayload = await response.json();
+      if (!response.ok || responsePayload.error) throw new Error(responsePayload.error || `Tavily request failed: ${response.status}`);
+      return normalizeTavilyPayload(responsePayload, 'tavily_api', startedAt);
+    } catch (fetchError) {
+      const curlResponse = await this.searchWithCurl(payload, startedAt, fetchError);
+      if (curlResponse) return curlResponse;
+      return searchFailure('tavily_api', fetchError, startedAt);
+    }
+  }
+
+  async searchWithCurl(payload, startedAt, fetchError) {
+    try {
+      const { stdout } = await execFileAsync(this.curlCommand, [
+        '-sS',
+        '--max-time', String(Math.max(5, Math.ceil(this.timeoutMs / 1000))),
+        '--noproxy', process.env.GTA_TAVILY_CURL_NO_PROXY ?? '*',
+        'https://api.tavily.com/search',
+        '-H', 'content-type: application/json',
+        '-d', JSON.stringify(payload),
+      ], {
+        encoding: 'utf8',
+        timeout: this.timeoutMs + 2_000,
+        maxBuffer: 2 * 1024 * 1024,
+      });
+      const responsePayload = JSON.parse(stdout);
+      if (responsePayload.error) throw new Error(responsePayload.error);
+      if (fetchError && !this._warnedFetchFallback) {
+        this.warnings.push(`Tavily fetch failed (${fetchError.message}); used curl fallback for real search.`);
+        this._warnedFetchFallback = true;
+      }
+      return normalizeTavilyPayload(responsePayload, 'tavily_api_curl', startedAt);
     } catch {
-      return [];
+      return null;
     }
   }
 }
@@ -108,7 +192,7 @@ class EmptySearchProvider {
       this.warnings.push(this.reason);
       this.warned = true;
     }
-    return [];
+    return { status: 'failed', provider: 'empty', results: [], resultCount: 0, errorType: 'configuration', errorMessage: this.reason };
   }
 }
 
@@ -116,13 +200,14 @@ class MockSearchProvider {
   async search(query) {
     const now = new Date().toISOString();
     const encoded = encodeURIComponent(query.toLowerCase().replace(/\s+/g, '-').slice(0, 60));
-    return [
+    const results = [
       {
         title: `Official context for ${query}`,
         url: `https://official.example.org/${encoded}`,
         domain: 'official.example.org',
         snippet: `A mock official source containing relevant context about: ${query}`,
         retrievedAt: now,
+        score: 0.9,
       },
       {
         title: `Independent reporting on ${query}`,
@@ -130,6 +215,7 @@ class MockSearchProvider {
         domain: 'news.example.com',
         snippet: `A mock independent media result discussing the claim and related timeline: ${query}`,
         retrievedAt: now,
+        score: 0.8,
       },
       {
         title: `Background analysis for ${query}`,
@@ -137,9 +223,22 @@ class MockSearchProvider {
         domain: 'research.example.net',
         snippet: `A mock background source that helps evaluate evidence gaps and uncertainty: ${query}`,
         retrievedAt: now,
+        score: 0.7,
       },
     ];
+    return { status: 'ok', provider: 'mock', results, resultCount: results.length, latencyMs: 0 };
   }
+}
+
+function normalizeTavilyPayload(payload, provider, startedAt) {
+  const results = normalizeTavilyResults(payload.results || []);
+  return {
+    status: results.length ? 'ok' : 'empty',
+    provider,
+    results,
+    resultCount: results.length,
+    latencyMs: Date.now() - startedAt,
+  };
 }
 
 function normalizeTavilyResults(results) {
@@ -155,3 +254,19 @@ function normalizeTavilyResults(results) {
   })).filter((result) => result.url);
 }
 
+function searchFailure(provider, error, startedAt) {
+  return {
+    status: 'failed',
+    provider,
+    results: [],
+    resultCount: 0,
+    errorType: classifyFetchError(error),
+    errorMessage: String(error?.stderr || error?.message || error).slice(0, 500),
+    latencyMs: Date.now() - startedAt,
+  };
+}
+
+function stripResults(response) {
+  const { results: _results, ...rest } = response;
+  return rest;
+}

@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": "v2",
+  "id": "20260705T142241Z_vo0m2w",
+  "createdAt": "2026-07-05T14:22:41.946Z",
+  "runMode": "mock",
+  "searchMode": "mock",
+  "degradationStatus": {
+    "overallMode": "mock",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_a",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_b",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "challenger",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "rebutter",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      }
+    ],
+    "jsonRepairCount": 0
+  },
+  "gonkaNetwork": {
+    "router": "https://api.gonkascan.com/v1",
+    "modelsUsed": [],
+    "shardsHit": [],
+    "totalRequests": 0,
+    "totalTokens": 0
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。",
+    "normalizedText": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。",
+    "fetchedAt": "2026-07-05T14:22:41.946Z",
+    "warnings": []
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "category": "number",
+        "importance": "high",
+        "hash": "8e49512f687c4ba833c4734314f63daab289052f1924b1c619d0e79fe93b4949",
+        "atomicity": "compound",
+        "checkability": 0.81,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天被黑客攻击",
+          "团队试图隐瞒消息"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "compound",
+        "checkability": 0.81,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天被黑客攻击",
+          "团队试图隐瞒消息"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "type": "number_check",
+            "expectedEvidenceType": "data",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_004",
+            "priority": 4,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 4 claim-aware queries for a number claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 5,
+          "followUp": 2
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道",
+              "type": "number_check",
+              "expectedEvidenceType": "data",
+              "generatedFrom": "challenge"
+            },
+            {
+              "id": "ch_001_fq_02",
+              "priority": 2,
+              "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved quantity risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T14:22:41.951Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "type": "number_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T14:22:41.951Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T14:22:41.951Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_004",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-05T14:22:41.952Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道",
+            "type": "number_check",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-05T14:22:41.964Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "ch_001_fq_02",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-05T14:22:41.964Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "6e7f732cf65d36b097f58abaa1c7cff1e79df97da4645c49eefec7a9d44f2052",
+            "existing": true,
+            "representativeKey": "rep_001"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "60dfddfb61489ee729af90cfbaac8ad1e47a80ff0a944d90bd04bc5b88bfc69d",
+            "existing": true,
+            "representativeKey": "rep_002"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "9b37b3a62978bf4914aaf4d27a3f6068f32d58179848f0bb741b697e2e648e8e",
+            "existing": true,
+            "representativeKey": "rep_003"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "3928ffc4ee75429ea88adbb03d263997329783f53a68f6d6d6e280d9d6cbdc0d",
+            "existing": true,
+            "representativeKey": "rep_004"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "duplicateOf": "ev_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "46a887a05cc7913cefd6f7b83955e772209922cceb05b0db7407b10d55788044",
+            "existing": true,
+            "representativeKey": "rep_004",
+            "duplicateOfKey": "rep_004"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "duplicateOf": "ev_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "9641f09f767424688fcaf810c636bbcfd94ec82488806de5d3351ca581273747",
+            "existing": true,
+            "representativeKey": "rep_004",
+            "duplicateOfKey": "rep_004"
+          },
+          {
+            "id": "ev_007",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "duplicateOf": "ev_001",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "a7d8f6856790879115f6f223c9f8771b38fb577eb85d39b1dc2de6dae8a6d650",
+            "existing": true,
+            "representativeKey": "rep_001",
+            "duplicateOfKey": "rep_001"
+          },
+          {
+            "id": "ev_008",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "duplicateOf": "ev_002",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "e176423d2140dd886cd8a88054327b3fbd81c60f38a8e9fb438398e008d71d98",
+            "existing": true,
+            "representativeKey": "rep_002",
+            "duplicateOfKey": "rep_002"
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.951Z",
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "duplicateOf": "ev_003",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "9b1998782bee19009f01948a7d1dc6dc0641b32cffbe6f9883908a5aefa93378",
+            "existing": true,
+            "representativeKey": "rep_003",
+            "duplicateOfKey": "rep_003"
+          },
+          {
+            "id": "ev_010",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.952Z",
+            "queryId": "q_004",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "898d6f33a8628bc250d83f18a1de084048b47d9ab577689d6082e2a85004967a",
+            "existing": true,
+            "representativeKey": "rep_005"
+          },
+          {
+            "id": "ev_011",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.952Z",
+            "queryId": "q_004",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_006",
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "a8e95187c44229f9d3f07d4890699ed3f2bd2882de7db23f062ad640cea8ca66",
+            "existing": true,
+            "representativeKey": "rep_006"
+          },
+          {
+            "id": "ev_012",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-05T14:22:41.952Z",
+            "queryId": "q_004",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_007",
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "e92156c8eaff4d18f61621f7e0f02b3a54fe87c9b36e5dce04721f1ecc38ada1",
+            "existing": true,
+            "representativeKey": "rep_007"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 12,
+          "supportCount": 9,
+          "refuteCount": 3,
+          "contextCount": 0,
+          "unknownCount": 0,
+          "primarySourceCount": 4,
+          "independentDomainCount": 7,
+          "duplicateCount": 5,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0.763,
+          "averageRelevanceScore": 1,
+          "conflictLevel": 0.5,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "official": 4,
+            "media": 4,
+            "unknown": 4
+          }
+        },
+        "roomHash": "9638a629f7302770c9fda84fd8c6a579606b5008baa7c244adc7edec3e0d8708",
+        "newEvidenceCount": 0
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 12,
+        "supportCount": 9,
+        "refuteCount": 3,
+        "contextCount": 0,
+        "unknownCount": 0,
+        "primarySourceCount": 4,
+        "independentDomainCount": 7,
+        "duplicateCount": 5,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0.763,
+        "averageRelevanceScore": 1,
+        "conflictLevel": 0.5,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "official": 4,
+          "media": 4,
+          "unknown": 4
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 58,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_a_mr7vrt4b",
+            "shardId": "mock-shard",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 54,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_b_mr7vrt4b",
+            "shardId": "mock-shard",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 4,
+        "verdictDistance": 0,
+        "consensusScore": 56,
+        "consensusNote": "Independent verifiers strongly agree (mock-gonka-model: uncertain/58 vs mock-gonka-model: uncertain/54)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "mock-gonka-model",
+            "source": "model",
+            "round": 0,
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "failureMode": "source",
+            "targetField": "quantity",
+            "hypothesisIfFalse": "If this challenge is valid, the quantity aspect of claim \"某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is supports with quality 1",
+            "severity": 0.72,
+            "plausibility": 0.62,
+            "evidenceGap": 0.68,
+            "score": 0.673,
+            "impactOnScore": 0.121,
+            "requiredEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "status": "unresolved",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道",
+                "type": "number_check",
+                "expectedEvidenceType": "data",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "1019868da8d3490bbf3d2c82d08a66cd36458a8712853fa0adb9c15ee26b7151"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "mock-gonka-model",
+            "position": "uncertain",
+            "reasoning": "Evidence Room 提供了相关上下文，但不足以完全驳回来源单一或原始证据缺失的质疑。",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "confidence": 0.62,
+            "requestId": "mock_rebutter_mr7vrt4c",
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "resolvedFields": [
+              "quantity"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "recommendedStatus": "unresolved",
+            "hash": "4581f5d44a681af127af35842bbc3cae13306ecaa852982bbdcbb5a38201eff2"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.673,
+            "impactOnScore": 0.121,
+            "targetField": "quantity",
+            "citedEvidenceIds": [
+              "ev_001"
+            ]
+          }
+        ],
+        "ledgerHash": "0464afd1cf4a8e182e83096a1ac2409a5b0196042488b1ff743f6b788156cf3e"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 12,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 2,
+            "stopReason": "follow_up_found_no_new_evidence"
+          }
+        ]
+      },
+      "truthScore": 40,
+      "verdict": "uncertain",
+      "supportConfidence": 0.435,
+      "falseRisk": 0.981,
+      "scoreBreakdown": {
+        "truthScore": 40,
+        "verdict": "uncertain",
+        "components": {
+          "evidenceSupport": 0.855,
+          "evidenceQuality": 0.763,
+          "sourceDiversity": 0.94,
+          "consistency": 0.71,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.37,
+          "refutationRisk": 0.966,
+          "uncertaintyPenalty": 0.11
+        },
+        "riskContributions": [
+          {
+            "type": "refuting_evidence",
+            "id": "ev_010",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.16
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_011",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.143
+          },
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_001",
+            "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "impact": 0.121
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_012",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.12
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "duplicate_evidence_clustered",
+          "conflicting_evidence",
+          "claim_ambiguous",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "At least one evidence item appears to refute or correct the claim.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1."
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.855,
+        "evidenceQuality": 0.763,
+        "sourceDiversity": 0.94,
+        "consistency": 0.71,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.37,
+        "refutationRisk": 0.966,
+        "uncertaintyPenalty": 0.11
+      },
+      "riskContributions": [
+        {
+          "type": "refuting_evidence",
+          "id": "ev_010",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.16
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_011",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.143
+        },
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_001",
+          "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+          "impact": 0.121
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_012",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.12
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "duplicate_evidence_clustered",
+        "conflicting_evidence",
+        "claim_ambiguous",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "At least one evidence item appears to refute or correct the claim.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1."
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ]
+    }
+  ],
+  "globalEvidenceSummary": {
+    "evidenceCount": 12,
+    "supportCount": 9,
+    "refuteCount": 3,
+    "contextCount": 0,
+    "unknownCount": 0,
+    "primarySourceCount": 4,
+    "independentDomainCount": 7,
+    "duplicateCount": 5,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0.763,
+    "averageRelevanceScore": 1,
+    "conflictLevel": 0.5,
+    "freshnessSummary": "mostly_recent",
+    "sourceTypeDistribution": {
+      "official": 4,
+      "media": 4,
+      "unknown": 4
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 2,
+    "unresolvedHighRiskCount": 1,
+    "stopReasons": [
+      "follow_up_found_no_new_evidence"
+    ]
+  },
+  "overallVerdict": "uncertain",
+  "truthScore": 40,
+  "summary": "Overall Truth Score is 40. 1 claim(s) were reviewed, with 1 suspicious point(s), 2 follow-up search(es), and 0 disputed model consensus result(s).",
+  "whyNotHigher": [
+    "At least one evidence item appears to refute or correct the claim.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Claim ambiguity remains: subject_or_entity_is_underspecified",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1.",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned."
+  ],
+  "warnings": [],
+  "audit": {
+    "claimHashes": [
+      "8e49512f687c4ba833c4734314f63daab289052f1924b1c619d0e79fe93b4949"
+    ],
+    "evidenceHashes": [
+      "6e7f732cf65d36b097f58abaa1c7cff1e79df97da4645c49eefec7a9d44f2052",
+      "60dfddfb61489ee729af90cfbaac8ad1e47a80ff0a944d90bd04bc5b88bfc69d",
+      "9b37b3a62978bf4914aaf4d27a3f6068f32d58179848f0bb741b697e2e648e8e",
+      "3928ffc4ee75429ea88adbb03d263997329783f53a68f6d6d6e280d9d6cbdc0d",
+      "46a887a05cc7913cefd6f7b83955e772209922cceb05b0db7407b10d55788044",
+      "9641f09f767424688fcaf810c636bbcfd94ec82488806de5d3351ca581273747",
+      "a7d8f6856790879115f6f223c9f8771b38fb577eb85d39b1dc2de6dae8a6d650",
+      "e176423d2140dd886cd8a88054327b3fbd81c60f38a8e9fb438398e008d71d98",
+      "9b1998782bee19009f01948a7d1dc6dc0641b32cffbe6f9883908a5aefa93378",
+      "898d6f33a8628bc250d83f18a1de084048b47d9ab577689d6082e2a85004967a",
+      "a8e95187c44229f9d3f07d4890699ed3f2bd2882de7db23f062ad640cea8ca66",
+      "e92156c8eaff4d18f61621f7e0f02b3a54fe87c9b36e5dce04721f1ecc38ada1"
+    ],
+    "evidenceRoomHashes": [
+      "9638a629f7302770c9fda84fd8c6a579606b5008baa7c244adc7edec3e0d8708"
+    ],
+    "challengeLedgerHashes": [
+      "0464afd1cf4a8e182e83096a1ac2409a5b0196042488b1ff743f6b788156cf3e"
+    ],
+    "reportHash": "c0378ed2a58ff0375c668b690949733fd52c564b9f564a10d415345c0cee8b40",
+    "gonkaRequestIds": [
+      "mock_claim_extractor_mr7vrt3u",
+      "mock_verifier_a_mr7vrt4b",
+      "mock_verifier_b_mr7vrt4b",
+      "mock_challenger_mr7vrt4b",
+      "mock_rebutter_mr7vrt4c"
+    ],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_claim_extractor_mr7vrt3u",
+        "responseId": "mock-response-mr7vrt3u",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "63a4cf4eb6bc7558dcd5c65deee2ff5bb474f9fc6249aa3676ec3e3e5a3e6438",
+        "outputHash": "cb5c86cfc99b7140ca9b53b9691b27225fe9570e5b8d93c1022fafa965d517d5",
+        "latencyMs": 5,
+        "createdAt": "2026-07-05T14:22:41.951Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_a_mr7vrt4b",
+        "responseId": "mock-response-mr7vrt4b",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "80c7ba1c4533c552770ed77770411a48e9546dbbd13addacd6f032146c9d1f09",
+        "outputHash": "6790555dbc075a91ba98e9839de21f77de65a26bb61c826a588839df8dd4e47e",
+        "latencyMs": 0,
+        "createdAt": "2026-07-05T14:22:41.963Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_b_mr7vrt4b",
+        "responseId": "mock-response-mr7vrt4b",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "5e026a7c83c25eac20c0908e4452a32b317e85d0f5b48da1ddfcbdd57366689c",
+        "outputHash": "d62e41ee39a22163adcc2ea0bd47671375cfd351c87e5defa452fe304f91e0ba",
+        "latencyMs": 0,
+        "createdAt": "2026-07-05T14:22:41.963Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_challenger_mr7vrt4b",
+        "responseId": "mock-response-mr7vrt4b",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "84aef3d1305d40eefb8a3016c6917a10ef138fc1b155023c8e01d17a7ffa71ea",
+        "outputHash": "d3a07f8215c4975ad6ca0a4ad119376edca9dbf1c972ea453b20e4f541909b40",
+        "latencyMs": 0,
+        "createdAt": "2026-07-05T14:22:41.963Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_rebutter_mr7vrt4c",
+        "responseId": "mock-response-mr7vrt4c",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "05fa0afda259c37cb55cda08f15db8861c47bc10d0e863aa17c83524bdd4762c",
+        "outputHash": "2f8584e8773bb5e6aa3bf9c5eafa824ed85cd71e8cd15a7d17be7f6fc61e11c5",
+        "latencyMs": 0,
+        "createdAt": "2026-07-05T14:22:41.964Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:4975308c0e1204904a8c7aa91c2ce180288e1d6fc62eaaa7feb27f0c699eb531",
+      "anchoredAt": "2026-07-05T14:22:41.972Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { hashObject } from '../audit/hash.js';
 import { createSequenceId } from '../utils/ids.js';
 import { planFollowUpQueries } from '../query/planQueries.js';
-import { challengePrompt, systemPrompt } from '../gonka/prompts.js';
+import { challengePrompt, promptMetadata, systemPrompt } from '../gonka/prompts.js';
 
 const FAILURE_MODES = new Set(['time', 'number', 'source', 'quote', 'causal', 'semantic', 'identity', 'other']);
 const TARGET_FIELDS = new Set(['subject', 'time', 'location', 'quantity', 'quote', 'causal_link', 'source', 'overall']);
@@ -10,7 +10,7 @@ export async function generateChallenges(claim, evidenceRoom, modelProvider, tra
   const { json, trace } = await modelProvider.completeJson({
     role: 'challenger',
     messages: [
-      { role: 'system', content: systemPrompt() },
+      { role: 'system', content: systemPrompt('challenger') },
       { role: 'user', content: challengePrompt(claim, evidenceRoom) },
     ],
   });
@@ -24,6 +24,7 @@ export async function generateChallenges(claim, evidenceRoom, modelProvider, tra
     evidenceRoom,
     raisedBy: trace.model || 'unknown-model',
     source: 'model',
+    prompt: promptMetadata('challenger'),
   }));
 
   if (modelChallenges.length > 0) return modelChallenges;
@@ -127,7 +128,7 @@ export function buildRuleBasedChallenges(claim, evidenceRoom) {
   return challenges.slice(0, 3);
 }
 
-function normalizeChallenge({ challenge, index, claim, evidenceRoom, raisedBy, source }) {
+function normalizeChallenge({ challenge, index, claim, evidenceRoom, raisedBy, source, prompt }) {
   const severity = clamp01(challenge.severity ?? 0.5);
   const plausibility = clamp01(challenge.plausibility ?? 0.5);
   const evidenceGap = clamp01(challenge.evidenceGap ?? 0.5);
@@ -154,6 +155,7 @@ function normalizeChallenge({ challenge, index, claim, evidenceRoom, raisedBy, s
     requiredEvidence: Array.isArray(challenge.requiredEvidence) ? challenge.requiredEvidence.map(String).slice(0, 5) : [],
     citedEvidenceIds,
     status: 'open',
+    prompt,
   };
   const followUpPlan = planFollowUpQueries(claim, base, evidenceRoom, { maxQueries: 2 });
   const withFollowUp = { ...base, followUpQueries: followUpPlan.queries };
@@ -187,8 +189,9 @@ function clamp01(value) {
 }
 
 function normalizeEvidenceIds(ids, evidenceRoom) {
-  const available = new Set(evidenceRoom.evidences.map((evidence) => evidence.id));
+  const citable = evidenceRoom.evidences.filter((evidence) => evidence.relevanceGate !== 'low_relevance');
+  const available = new Set(citable.map((evidence) => evidence.id));
   const normalized = Array.isArray(ids) ? ids.map(String).filter((id) => available.has(id)) : [];
   if (normalized.length > 0) return normalized.slice(0, 5);
-  return evidenceRoom.evidences[0] ? [evidenceRoom.evidences[0].id] : [];
+  return citable[0] ? [citable[0].id] : [];
 }

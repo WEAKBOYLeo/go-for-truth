@@ -1,0 +1,3066 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260707T040950Z_rcnx10",
+  "createdAt": "2026-07-07T04:09:50.277Z",
+  "runMode": "mock",
+  "searchMode": "mock",
+  "degradationStatus": {
+    "overallMode": "mock",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_a",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_b",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "challenger",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "rebutter",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "moonshotai/Kimi-K2.6",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "https://api.gonkascan.com/v1",
+    "modelsUsed": [],
+    "shardsHit": [],
+    "totalRequests": 0,
+    "totalTokens": 0
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。",
+    "normalizedText": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。",
+    "fetchedAt": "2026-07-07T04:09:50.278Z",
+    "warnings": []
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a",
+        "model": "moonshotai/Kimi-K2.6",
+        "realIdentity": true
+      },
+      {
+        "label": "judge_b",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "realIdentity": true
+      },
+      {
+        "label": "judge_c_simulated",
+        "model": "moonshotai/Kimi-K2.6",
+        "realIdentity": false,
+        "simulationNote": "Third V3 identity reuses an available model with an independent clean prompt."
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 2
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "category": "number",
+        "importance": "high",
+        "hash": "8e49512f687c4ba833c4734314f63daab289052f1924b1c619d0e79fe93b4949",
+        "atomicity": "compound",
+        "checkability": 0.81,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天被黑客攻击",
+          "团队试图隐瞒消息"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "compound",
+        "checkability": 0.81,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天被黑客攻击",
+          "团队试图隐瞒消息"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "type": "number_check",
+            "expectedEvidenceType": "data",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_004",
+            "priority": 4,
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 4 claim-aware queries for a number claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 5,
+          "followUp": 2
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道",
+              "type": "number_check",
+              "expectedEvidenceType": "data",
+              "generatedFrom": "challenge"
+            },
+            {
+              "id": "ch_001_fq_02",
+              "priority": 2,
+              "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified",
+              "type": "contradiction",
+              "expectedEvidenceType": "refutation",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved quantity risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T04:09:50.283Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "type": "number_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T04:09:50.283Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T04:09:50.283Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_004",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T04:09:50.283Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道",
+            "type": "number_check",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-07T04:09:50.292Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "ch_001_fq_02",
+            "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified",
+            "type": "contradiction",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-07T04:09:50.292Z",
+            "resultCount": 3,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "199829e56eefa7ec568a8c57e371980218b089923745034d4cf4c2b946d82125",
+            "existing": true,
+            "representativeKey": "rep_001"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "cc882758ede5f69136a11c0095a2bda2c3c7053438ed6b32b06950c45fef7fa6",
+            "existing": true,
+            "representativeKey": "rep_002"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "adafbfa1a4b6d122da43f97f1bb712fdc8865e987294145cd546f29cfc09706b",
+            "existing": true,
+            "representativeKey": "rep_003"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "5a38070e1332d686aea6a46f344c1d293cdfccbc5bce3a27257e9c617eac01f1",
+            "existing": true,
+            "representativeKey": "rep_004"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "duplicateOf": "ev_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "1e29d337c86ffe10f87e69b9c0d2031d2f2a6ca24b9f7f16f390ec6d4b46d732",
+            "existing": true,
+            "representativeKey": "rep_004",
+            "duplicateOfKey": "rep_004"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_002",
+            "queryType": "number_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "duplicateOf": "ev_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "80d9fb4c230fada6b8fdf292c7977bb929dc0adc994515b8204bd1b8815ee6a3",
+            "existing": true,
+            "representativeKey": "rep_004",
+            "duplicateOfKey": "rep_004"
+          },
+          {
+            "id": "ev_007",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "duplicateOf": "ev_001",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "159f84cdbb941366ed3b1bb946174410731c613bf2275f39e31f04d33d073216",
+            "existing": true,
+            "representativeKey": "rep_001",
+            "duplicateOfKey": "rep_001"
+          },
+          {
+            "id": "ev_008",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "duplicateOf": "ev_002",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "8bc0f4b13beb80b701716800e09f98a7d8fd310848e6f9360cb8cc52a311a356",
+            "existing": true,
+            "representativeKey": "rep_002",
+            "duplicateOfKey": "rep_002"
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "duplicateOf": "ev_003",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "6a25ada45e18555cb5667f6166b9f21f1aba49b473df10d9ff0bc8a40c4a6bb1",
+            "existing": true,
+            "representativeKey": "rep_003",
+            "duplicateOfKey": "rep_003"
+          },
+          {
+            "id": "ev_010",
+            "claimId": "claim_001",
+            "title": "Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "url": "https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_004",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "hash": "3fd88365c9302d75ea9836b0aa6e139fd7d30d54b77b41201371abe4e3305127",
+            "existing": true,
+            "representativeKey": "rep_005"
+          },
+          {
+            "id": "ev_011",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "url": "https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_004",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_006",
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.79,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "hash": "4f604a9bd0937b723fe8f4a88c062343e0ed8e46f7235762c8be913877398152",
+            "existing": true,
+            "representativeKey": "rep_006"
+          },
+          {
+            "id": "ev_012",
+            "claimId": "claim_001",
+            "title": "Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "url": "https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T04:09:50.283Z",
+            "queryId": "q_004",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_007",
+            "relation": "refutes",
+            "relationScore": 1,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.5,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "hash": "1e29ec56c6440856badbb8eaeccebe6e6aeddbca9c7de5aaacc3617f25c92501",
+            "existing": true,
+            "representativeKey": "rep_007"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 12,
+          "supportCount": 9,
+          "refuteCount": 3,
+          "contextCount": 0,
+          "unknownCount": 0,
+          "primarySourceCount": 4,
+          "independentDomainCount": 7,
+          "duplicateCount": 5,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0.763,
+          "averageRelevanceScore": 1,
+          "conflictLevel": 0.5,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "official": 4,
+            "media": 4,
+            "unknown": 4
+          }
+        },
+        "roomHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "newEvidenceCount": 0
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 12,
+        "supportCount": 9,
+        "refuteCount": 3,
+        "contextCount": 0,
+        "unknownCount": 0,
+        "primarySourceCount": 4,
+        "independentDomainCount": 7,
+        "duplicateCount": 5,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0.763,
+        "averageRelevanceScore": 1,
+        "conflictLevel": 0.5,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "official": 4,
+          "media": 4,
+          "unknown": 4
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 58,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_a_mra4rd8z",
+            "shardId": "mock-shard",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 54,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_b_mra4rd8z",
+            "shardId": "mock-shard",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 4,
+        "verdictDistance": 0,
+        "consensusScore": 56,
+        "consensusNote": "Independent verifiers strongly agree (mock-gonka-model: uncertain/58 vs mock-gonka-model: uncertain/54)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "mock-gonka-model",
+            "source": "model",
+            "round": 0,
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "failureMode": "source",
+            "targetField": "quantity",
+            "hypothesisIfFalse": "If this challenge is valid, the quantity aspect of claim \"某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is supports with quality 1",
+            "severity": 0.72,
+            "plausibility": 0.62,
+            "evidenceGap": 0.68,
+            "score": 0.673,
+            "impactOnScore": 0.121,
+            "requiredEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "status": "unresolved",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道",
+                "type": "number_check",
+                "expectedEvidenceType": "data",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "1019868da8d3490bbf3d2c82d08a66cd36458a8712853fa0adb9c15ee26b7151"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "mock-gonka-model",
+            "position": "uncertain",
+            "reasoning": "Evidence Room 提供了相关上下文，但不足以完全驳回来源单一或原始证据缺失的质疑。",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "confidence": 0.62,
+            "requestId": "mock_rebutter_mra4rd90",
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "resolvedFields": [
+              "quantity"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "recommendedStatus": "unresolved",
+            "hash": "24e1aa77c863bf3b1c057bb4c9fdfca3872bfb49be2e768bd129be11eae9afd0"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.673,
+            "impactOnScore": 0.121,
+            "targetField": "quantity",
+            "citedEvidenceIds": [
+              "ev_001"
+            ]
+          }
+        ],
+        "ledgerHash": "6127d51477ee1107bca6d40b73f971d7aa7b90b8b60ea2bbdc7658031eb9e688"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 12,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 2,
+            "stopReason": "follow_up_found_no_new_evidence"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [
+          {
+            "id": "ind_001",
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "challengerSelfScore": 72,
+            "jurorScores": [
+              68,
+              68
+            ],
+            "jurorAvgScore": 68,
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "admittedAt": "2026-07-07T04:09:50.300Z",
+            "hash": "8ab0e7781179220caccea66b49432238afb5d782f5439b8f4b5e456fa5fb9fa2",
+            "severity": {
+              "scores": [
+                66,
+                66,
+                66
+              ],
+              "avgScore": 66,
+              "disagreement": "low",
+              "metaVerdictIds": [
+                "mv_mra4rd9b_s5vfa",
+                "mv_mra4rd9b_hm6y1",
+                "mv_mra4rd9b_g2fng"
+              ]
+            }
+          }
+        ],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 1,
+            "challengerModel": "judge_b",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 2,
+            "challengerModel": "judge_c_simulated",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 3,
+            "challengerModel": "judge_a",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 4,
+            "challengerModel": "judge_b",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 5,
+            "challengerModel": "judge_c_simulated",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mra4rd97_s4rvn",
+            "role": "challenger",
+            "modelIdentity": "judge_a",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.299Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mra4rd97"
+          },
+          {
+            "id": "mv_mra4rd97_pgoch",
+            "role": "juror",
+            "modelIdentity": "judge_b",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 68,
+            "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.299Z",
+            "rawOutput": {
+              "confidenceScore": 68,
+              "score": 68,
+              "isDuplicate": false,
+              "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd97"
+          },
+          {
+            "id": "mv_mra4rd98_hg3ba",
+            "role": "juror",
+            "modelIdentity": "judge_c_simulated",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 68,
+            "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.300Z",
+            "rawOutput": {
+              "confidenceScore": 68,
+              "score": 68,
+              "isDuplicate": false,
+              "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd97"
+          },
+          {
+            "id": "mv_mra4rd98_yol6y",
+            "role": "challenger",
+            "modelIdentity": "judge_b",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.300Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mra4rd98"
+          },
+          {
+            "id": "mv_mra4rd98_gtglm",
+            "role": "juror",
+            "modelIdentity": "judge_a",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.300Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd98"
+          },
+          {
+            "id": "mv_mra4rd98_dg61p",
+            "role": "juror",
+            "modelIdentity": "judge_c_simulated",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.300Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd98"
+          },
+          {
+            "id": "mv_mra4rd98_79g7s",
+            "role": "challenger",
+            "modelIdentity": "judge_c_simulated",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.300Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mra4rd98"
+          },
+          {
+            "id": "mv_mra4rd98_gp8hg",
+            "role": "juror",
+            "modelIdentity": "judge_a",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.300Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd98"
+          },
+          {
+            "id": "mv_mra4rd99_tuojt",
+            "role": "juror",
+            "modelIdentity": "judge_b",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.301Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd99"
+          },
+          {
+            "id": "mv_mra4rd99_yejho",
+            "role": "challenger",
+            "modelIdentity": "judge_a",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.301Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mra4rd99"
+          },
+          {
+            "id": "mv_mra4rd99_xqsbg",
+            "role": "juror",
+            "modelIdentity": "judge_b",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.301Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd99"
+          },
+          {
+            "id": "mv_mra4rd99_d0tq5",
+            "role": "juror",
+            "modelIdentity": "judge_c_simulated",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.301Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd99"
+          },
+          {
+            "id": "mv_mra4rd99_elrbh",
+            "role": "challenger",
+            "modelIdentity": "judge_b",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.301Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mra4rd99"
+          },
+          {
+            "id": "mv_mra4rd9a_9rsyx",
+            "role": "juror",
+            "modelIdentity": "judge_a",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.302Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd99"
+          },
+          {
+            "id": "mv_mra4rd9a_8f3f2",
+            "role": "juror",
+            "modelIdentity": "judge_c_simulated",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.302Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd9a"
+          },
+          {
+            "id": "mv_mra4rd9a_kubzr",
+            "role": "challenger",
+            "modelIdentity": "judge_c_simulated",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.302Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mra4rd9a"
+          },
+          {
+            "id": "mv_mra4rd9a_0njqj",
+            "role": "juror",
+            "modelIdentity": "judge_a",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.302Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd9a"
+          },
+          {
+            "id": "mv_mra4rd9a_n8xal",
+            "role": "juror",
+            "modelIdentity": "judge_b",
+            "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+            "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T04:09:50.302Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mra4rd9a"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a",
+              "outcome": "admitted",
+              "entryId": "ind_001"
+            },
+            {
+              "round": 1,
+              "challengerModel": "judge_b",
+              "outcome": "duplicate_rejected"
+            },
+            {
+              "round": 2,
+              "challengerModel": "judge_c_simulated",
+              "outcome": "duplicate_rejected"
+            },
+            {
+              "round": 3,
+              "challengerModel": "judge_a",
+              "outcome": "duplicate_rejected"
+            },
+            {
+              "round": 4,
+              "challengerModel": "judge_b",
+              "outcome": "duplicate_rejected"
+            },
+            {
+              "round": 5,
+              "challengerModel": "judge_c_simulated",
+              "outcome": "duplicate_rejected"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false
+        },
+        "roomHash": "f2e5b80669e66bd10e70e978811bf8b3d33f85a1d51a1d333a8e25261a13f1cd"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_simulated",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 3,
+            "challengerModel": "judge_a",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 4,
+            "challengerModel": "judge_b",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 5,
+            "challengerModel": "judge_c_simulated",
+            "outcome": "duplicate_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false
+      },
+      "truthScoreV2": 40,
+      "truthScore": 40,
+      "verdictV2": "uncertain",
+      "verdict": "uncertain",
+      "supportConfidence": 0.435,
+      "falseRisk": 0.981,
+      "scoreBreakdown": {
+        "truthScore": 40,
+        "verdict": "uncertain",
+        "components": {
+          "evidenceSupport": 0.855,
+          "evidenceQuality": 0.763,
+          "sourceDiversity": 0.94,
+          "consistency": 0.71,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.37,
+          "refutationRisk": 0.966,
+          "uncertaintyPenalty": 0.11
+        },
+        "riskContributions": [
+          {
+            "type": "refuting_evidence",
+            "id": "ev_010",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.16
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_011",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.143
+          },
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_001",
+            "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "impact": 0.121
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_012",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+            "impact": 0.12
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "duplicate_evidence_clustered",
+          "conflicting_evidence",
+          "claim_ambiguous",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "At least one evidence item appears to refute or correct the claim.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1."
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.855,
+        "evidenceQuality": 0.763,
+        "sourceDiversity": 0.94,
+        "consistency": 0.71,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.37,
+        "refutationRisk": 0.966,
+        "uncertaintyPenalty": 0.11
+      },
+      "riskContributions": [
+        {
+          "type": "refuting_evidence",
+          "id": "ev_010",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.16
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_011",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.143
+        },
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_001",
+          "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+          "impact": 0.121
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_012",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 1.",
+          "impact": 0.12
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "duplicate_evidence_clustered",
+        "conflicting_evidence",
+        "claim_ambiguous",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "At least one evidence item appears to refute or correct the claim.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1."
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ]
+    }
+  ],
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [
+      {
+        "id": "ind_001",
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "challengerSelfScore": 72,
+        "jurorScores": [
+          68,
+          68
+        ],
+        "jurorAvgScore": 68,
+        "citedEvidenceIds": [
+          "ev_001"
+        ],
+        "admittedAt": "2026-07-07T04:09:50.300Z",
+        "hash": "8ab0e7781179220caccea66b49432238afb5d782f5439b8f4b5e456fa5fb9fa2",
+        "severity": {
+          "scores": [
+            66,
+            66,
+            66
+          ],
+          "avgScore": 66,
+          "disagreement": "low",
+          "metaVerdictIds": [
+            "mv_mra4rd9b_s5vfa",
+            "mv_mra4rd9b_hm6y1",
+            "mv_mra4rd9b_g2fng"
+          ]
+        }
+      }
+    ],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 1,
+        "challengerModel": "judge_b",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 2,
+        "challengerModel": "judge_c_simulated",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 3,
+        "challengerModel": "judge_a",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 4,
+        "challengerModel": "judge_b",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 5,
+        "challengerModel": "judge_c_simulated",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mra4rd97_s4rvn",
+        "role": "challenger",
+        "modelIdentity": "judge_a",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.299Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mra4rd97"
+      },
+      {
+        "id": "mv_mra4rd97_pgoch",
+        "role": "juror",
+        "modelIdentity": "judge_b",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 68,
+        "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.299Z",
+        "rawOutput": {
+          "confidenceScore": 68,
+          "score": 68,
+          "isDuplicate": false,
+          "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd97"
+      },
+      {
+        "id": "mv_mra4rd98_hg3ba",
+        "role": "juror",
+        "modelIdentity": "judge_c_simulated",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 68,
+        "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.300Z",
+        "rawOutput": {
+          "confidenceScore": 68,
+          "score": 68,
+          "isDuplicate": false,
+          "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd97"
+      },
+      {
+        "id": "mv_mra4rd98_yol6y",
+        "role": "challenger",
+        "modelIdentity": "judge_b",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.300Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mra4rd98"
+      },
+      {
+        "id": "mv_mra4rd98_gtglm",
+        "role": "juror",
+        "modelIdentity": "judge_a",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.300Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd98"
+      },
+      {
+        "id": "mv_mra4rd98_dg61p",
+        "role": "juror",
+        "modelIdentity": "judge_c_simulated",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.300Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd98"
+      },
+      {
+        "id": "mv_mra4rd98_79g7s",
+        "role": "challenger",
+        "modelIdentity": "judge_c_simulated",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.300Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mra4rd98"
+      },
+      {
+        "id": "mv_mra4rd98_gp8hg",
+        "role": "juror",
+        "modelIdentity": "judge_a",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.300Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd98"
+      },
+      {
+        "id": "mv_mra4rd99_tuojt",
+        "role": "juror",
+        "modelIdentity": "judge_b",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.301Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd99"
+      },
+      {
+        "id": "mv_mra4rd99_yejho",
+        "role": "challenger",
+        "modelIdentity": "judge_a",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.301Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mra4rd99"
+      },
+      {
+        "id": "mv_mra4rd99_xqsbg",
+        "role": "juror",
+        "modelIdentity": "judge_b",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.301Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd99"
+      },
+      {
+        "id": "mv_mra4rd99_d0tq5",
+        "role": "juror",
+        "modelIdentity": "judge_c_simulated",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.301Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd99"
+      },
+      {
+        "id": "mv_mra4rd99_elrbh",
+        "role": "challenger",
+        "modelIdentity": "judge_b",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.301Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mra4rd99"
+      },
+      {
+        "id": "mv_mra4rd9a_9rsyx",
+        "role": "juror",
+        "modelIdentity": "judge_a",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.302Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd99"
+      },
+      {
+        "id": "mv_mra4rd9a_8f3f2",
+        "role": "juror",
+        "modelIdentity": "judge_c_simulated",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.302Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd9a"
+      },
+      {
+        "id": "mv_mra4rd9a_kubzr",
+        "role": "challenger",
+        "modelIdentity": "judge_c_simulated",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.302Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mra4rd9a"
+      },
+      {
+        "id": "mv_mra4rd9a_0njqj",
+        "role": "juror",
+        "modelIdentity": "judge_a",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.302Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd9a"
+      },
+      {
+        "id": "mv_mra4rd9a_n8xal",
+        "role": "juror",
+        "modelIdentity": "judge_b",
+        "claimAnchor": "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息",
+        "evidenceRoomSnapshotHash": "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T04:09:50.302Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mra4rd9a"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_simulated",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 3,
+            "challengerModel": "judge_a",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 4,
+            "challengerModel": "judge_b",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 5,
+            "challengerModel": "judge_c_simulated",
+            "outcome": "duplicate_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false
+      }
+    ]
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "consensusScore": 56
+        }
+      ],
+      "indictmentEntryCount": 1
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mra4rd9c_ekom0"
+      },
+      {
+        "model": "judge_b",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mra4rd9c_j0zkk"
+      },
+      {
+        "model": "judge_c_simulated",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mra4rd9c_i7v4d"
+      }
+    ],
+    "agreementLevel": "high",
+    "finalTruthScore": 57,
+    "finalVerdict": "uncertain",
+    "summary": "Truth Score v3 is 57 (high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected."
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 12,
+    "supportCount": 9,
+    "refuteCount": 3,
+    "contextCount": 0,
+    "unknownCount": 0,
+    "primarySourceCount": 4,
+    "independentDomainCount": 7,
+    "duplicateCount": 5,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0.763,
+    "averageRelevanceScore": 1,
+    "conflictLevel": 0.5,
+    "freshnessSummary": "mostly_recent",
+    "sourceTypeDistribution": {
+      "official": 4,
+      "media": 4,
+      "unknown": 4
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 2,
+    "unresolvedHighRiskCount": 1,
+    "stopReasons": [
+      "follow_up_found_no_new_evidence"
+    ]
+  },
+  "overallV2": {
+    "truthScore": 40,
+    "verdict": "uncertain",
+    "summary": "Overall Truth Score is 40. 1 claim(s) were reviewed, with 1 suspicious point(s), 2 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "At least one evidence item appears to refute or correct the claim.",
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "Claim ambiguity remains: subject_or_entity_is_underspecified",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1."
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "uncertain",
+  "truthScore": 57,
+  "summary": "Truth Score v3 is 57 (high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.",
+  "whyNotHigher": [
+    "At least one evidence item appears to refute or correct the claim.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Claim ambiguity remains: subject_or_entity_is_underspecified",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1.",
+    "V3 罪证室存在经双人陪审准入的质疑条目。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。",
+    "终审三模型最终分数未出现方向性强冲突。"
+  ],
+  "warnings": [
+    "V3 model identity degraded: fewer than three distinct Gonka model names configured; judge_c is marked as simulated identity."
+  ],
+  "audit": {
+    "claimHashes": [
+      "8e49512f687c4ba833c4734314f63daab289052f1924b1c619d0e79fe93b4949"
+    ],
+    "evidenceHashes": [
+      "199829e56eefa7ec568a8c57e371980218b089923745034d4cf4c2b946d82125",
+      "cc882758ede5f69136a11c0095a2bda2c3c7053438ed6b32b06950c45fef7fa6",
+      "adafbfa1a4b6d122da43f97f1bb712fdc8865e987294145cd546f29cfc09706b",
+      "5a38070e1332d686aea6a46f344c1d293cdfccbc5bce3a27257e9c617eac01f1",
+      "1e29d337c86ffe10f87e69b9c0d2031d2f2a6ca24b9f7f16f390ec6d4b46d732",
+      "80d9fb4c230fada6b8fdf292c7977bb929dc0adc994515b8204bd1b8815ee6a3",
+      "159f84cdbb941366ed3b1bb946174410731c613bf2275f39e31f04d33d073216",
+      "8bc0f4b13beb80b701716800e09f98a7d8fd310848e6f9360cb8cc52a311a356",
+      "6a25ada45e18555cb5667f6166b9f21f1aba49b473df10d9ff0bc8a40c4a6bb1",
+      "3fd88365c9302d75ea9836b0aa6e139fd7d30d54b77b41201371abe4e3305127",
+      "4f604a9bd0937b723fe8f4a88c062343e0ed8e46f7235762c8be913877398152",
+      "1e29ec56c6440856badbb8eaeccebe6e6aeddbca9c7de5aaacc3617f25c92501"
+    ],
+    "evidenceRoomHashes": [
+      "2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737"
+    ],
+    "challengeLedgerHashes": [
+      "6127d51477ee1107bca6d40b73f971d7aa7b90b8b60ea2bbdc7658031eb9e688"
+    ],
+    "reportHash": "4317a91e2df288a06914b7c8ec5711455f527d9d1ce784ce98309854165da977",
+    "gonkaRequestIds": [
+      "mock_claim_extractor_mra4rd8m",
+      "mock_verifier_a_mra4rd8z",
+      "mock_verifier_b_mra4rd8z",
+      "mock_challenger_mra4rd8z",
+      "mock_rebutter_mra4rd90",
+      "mock_v3_challenger_mra4rd97",
+      "mock_v3_juror_mra4rd97",
+      "mock_v3_juror_mra4rd97",
+      "mock_v3_challenger_mra4rd98",
+      "mock_v3_juror_mra4rd98",
+      "mock_v3_juror_mra4rd98",
+      "mock_v3_challenger_mra4rd98",
+      "mock_v3_juror_mra4rd98",
+      "mock_v3_juror_mra4rd99",
+      "mock_v3_challenger_mra4rd99",
+      "mock_v3_juror_mra4rd99",
+      "mock_v3_juror_mra4rd99",
+      "mock_v3_challenger_mra4rd99",
+      "mock_v3_juror_mra4rd99",
+      "mock_v3_juror_mra4rd9a",
+      "mock_v3_challenger_mra4rd9a",
+      "mock_v3_juror_mra4rd9a",
+      "mock_v3_juror_mra4rd9a",
+      "mock_v3_severity_assessor_mra4rd9b",
+      "mock_v3_severity_assessor_mra4rd9b",
+      "mock_v3_severity_assessor_mra4rd9b",
+      "mock_v3_final_aggregator_mra4rd9b",
+      "mock_v3_final_aggregator_mra4rd9c",
+      "mock_v3_final_aggregator_mra4rd9c"
+    ],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_claim_extractor_mra4rd8m",
+        "responseId": "mock-response-mra4rd8m",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "63a4cf4eb6bc7558dcd5c65deee2ff5bb474f9fc6249aa3676ec3e3e5a3e6438",
+        "outputHash": "cb5c86cfc99b7140ca9b53b9691b27225fe9570e5b8d93c1022fafa965d517d5",
+        "latencyMs": 4,
+        "createdAt": "2026-07-07T04:09:50.282Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_a_mra4rd8z",
+        "responseId": "mock-response-mra4rd8z",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "1c889f33be244bdccb9e987c924d7393f9db42c870757ebc178bf1f2dcf66d23",
+        "outputHash": "6790555dbc075a91ba98e9839de21f77de65a26bb61c826a588839df8dd4e47e",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.291Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_b_mra4rd8z",
+        "responseId": "mock-response-mra4rd8z",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "378c70f8baaed23c895e366ed1c004dfccc85c31acae2c8a310191df92f63f67",
+        "outputHash": "d62e41ee39a22163adcc2ea0bd47671375cfd351c87e5defa452fe304f91e0ba",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.291Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_challenger_mra4rd8z",
+        "responseId": "mock-response-mra4rd8z",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "13f5f084123e68ab7c8f05aeb51859d069e5f347308c5d7e288ea528248e9458",
+        "outputHash": "d3a07f8215c4975ad6ca0a4ad119376edca9dbf1c972ea453b20e4f541909b40",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.291Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_rebutter_mra4rd90",
+        "responseId": "mock-response-mra4rd90",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "2e5ea726dc2eaa2f89a35e051040ccbbe0783a287b004dfc2dff29821a2697a8",
+        "outputHash": "2f8584e8773bb5e6aa3bf9c5eafa824ed85cd71e8cd15a7d17be7f6fc61e11c5",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.292Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_challenger_mra4rd97",
+        "responseId": "mock-response-mra4rd97",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "03cfd87cf9020a05791c77a41f15c4d86951889fc8e99574a29603ade76bdeee",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.299Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_juror_mra4rd97",
+        "responseId": "mock-response-mra4rd97",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "4a105ed6050ad7bea935a9ff7ad7d05ebd1b8ddc10edc22e24292ea7caa3c5cf",
+        "outputHash": "e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.299Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd97",
+        "responseId": "mock-response-mra4rd97",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "6dde8733ca931e74ee1c7bfa83d68161694b904685d88e18ebec7b5152af5661",
+        "outputHash": "e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3",
+        "latencyMs": 1,
+        "createdAt": "2026-07-07T04:09:50.300Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_challenger_mra4rd98",
+        "responseId": "mock-response-mra4rd98",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "d0ab39b76f36000717c8e1d238c700480c00666401f15cf829ac18319c5cda86",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.300Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd98",
+        "responseId": "mock-response-mra4rd98",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.300Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd98",
+        "responseId": "mock-response-mra4rd98",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "e4455ab781c0af3fcfd417dcf26b41e55c362ae0eae64cb1be4b2da59ef7be7b",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.300Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_challenger_mra4rd98",
+        "responseId": "mock-response-mra4rd98",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "d93d0d1ce737e775df69bd011eb0de03c659090f6deb2723fb5bf13f728e399d",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.300Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd98",
+        "responseId": "mock-response-mra4rd98",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.300Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_juror_mra4rd99",
+        "responseId": "mock-response-mra4rd99",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "87010cf712c27ffb7f9bd150de6b5f87fe386f399db15ac81171b8deb39407a1",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 1,
+        "createdAt": "2026-07-07T04:09:50.301Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_challenger_mra4rd99",
+        "responseId": "mock-response-mra4rd99",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "4a6428ccbd14cd85cda579de7d0f9ec54a8ed66d74d2e7bbcae4aa7403cf6d4c",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.301Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_juror_mra4rd99",
+        "responseId": "mock-response-mra4rd99",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "87010cf712c27ffb7f9bd150de6b5f87fe386f399db15ac81171b8deb39407a1",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.301Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd99",
+        "responseId": "mock-response-mra4rd99",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "e4455ab781c0af3fcfd417dcf26b41e55c362ae0eae64cb1be4b2da59ef7be7b",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.301Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_challenger_mra4rd99",
+        "responseId": "mock-response-mra4rd99",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "d0ab39b76f36000717c8e1d238c700480c00666401f15cf829ac18319c5cda86",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.301Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd99",
+        "responseId": "mock-response-mra4rd99",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 1,
+        "createdAt": "2026-07-07T04:09:50.302Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd9a",
+        "responseId": "mock-response-mra4rd9a",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "e4455ab781c0af3fcfd417dcf26b41e55c362ae0eae64cb1be4b2da59ef7be7b",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.302Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_challenger_mra4rd9a",
+        "responseId": "mock-response-mra4rd9a",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "d93d0d1ce737e775df69bd011eb0de03c659090f6deb2723fb5bf13f728e399d",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.302Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_juror_mra4rd9a",
+        "responseId": "mock-response-mra4rd9a",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.302Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_juror_mra4rd9a",
+        "responseId": "mock-response-mra4rd9a",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "87010cf712c27ffb7f9bd150de6b5f87fe386f399db15ac81171b8deb39407a1",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.302Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_severity_assessor_mra4rd9b",
+        "responseId": "mock-response-mra4rd9b",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "36535eb8e45aade2e1aeeaefedab4b4eab4b333bd4c0fe9b337b9a66665b2c04",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.303Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_severity_assessor_mra4rd9b",
+        "responseId": "mock-response-mra4rd9b",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "0ec71f92e6419ac325891f722f7da64dabfb1256fc30a1052ca9a1331d1a21e2",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.303Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_severity_assessor_mra4rd9b",
+        "responseId": "mock-response-mra4rd9b",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "1ccb2fd5b4f945a88b44537089437292b16763cf15cd6e4d0655db984c46fff8",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.303Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_final_aggregator_mra4rd9b",
+        "responseId": "mock-response-mra4rd9b",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "4fb1a4d72165a1724be9a47ca73f088df254c9637ff5bcafe31212b4724500b6",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 1,
+        "createdAt": "2026-07-07T04:09:50.304Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "MiniMaxAI/MiniMax-M2.7",
+        "requestId": "mock_v3_final_aggregator_mra4rd9c",
+        "responseId": "mock-response-mra4rd9c",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "9bd23cca23b4d0e81afce72b09f4792b76dfe7c582f23682584b5437b01782d9",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.304Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "moonshotai/Kimi-K2.6",
+        "requestId": "mock_v3_final_aggregator_mra4rd9c",
+        "responseId": "mock-response-mra4rd9c",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "ae9fe79e40a8a00a13e95a72fbd387e54936542f08717824d50d694c84dbbf2d",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 0,
+        "createdAt": "2026-07-07T04:09:50.304Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:b92aca617695dc6c55301ad3d1e4e83d5dadf7dc556e711a5fd0d24dac904010",
+      "anchoredAt": "2026-07-07T04:09:50.305Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

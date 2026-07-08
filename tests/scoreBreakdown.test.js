@@ -10,7 +10,7 @@ test('scoreClaim returns v1-refine score breakdown', () => {
   const evidenceRoom = { evidences, evidenceQualityProfile: buildEvidenceQualityProfile(evidences) };
   const challengeLedger = { challenges: [], suspiciousPoints: [] };
   const score = scoreClaim({ id: 'claim_001', text: 'test claim' }, evidenceRoom, challengeLedger, { checkability: 0.8, ambiguityWarnings: [] });
-  assert.equal(typeof score.truthScore, 'number');
+  assert.equal(typeof score.priorSupportScore, 'number');
   assert.ok(score.scoreBreakdown.components.evidenceSupport);
   assert.equal(Array.isArray(score.riskContributions), true);
 });

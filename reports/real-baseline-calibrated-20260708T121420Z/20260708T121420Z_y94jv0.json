@@ -1,0 +1,2706 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T121420Z_y94jv0",
+  "createdAt": "2026-07-08T12:14:20.704Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "tavily_api",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "limited",
+    "confidenceCap": 0.85,
+    "scoreCap": 85,
+    "scoreFloor": 15,
+    "verdictReliability": "medium",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "6 次模型调用缺少可审计 request id。"
+    ],
+    "model": {
+      "totalCalls": 6,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 6,
+      "nonGonkaCalls": 6
+    },
+    "retrieval": {
+      "totalQueries": 3,
+      "okQueries": 3,
+      "emptyQueries": 0,
+      "failedQueries": 0,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 6,
+    "totalTokens": 80036
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "normalizedText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "fetchedAt": "2026-07-08T12:14:20.704Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 3,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 54740,
+      "timedOutStages": [],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:20.704Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:14:20.704Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:20.705Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 2903,
+          "finishedAt": "2026-07-08T12:14:23.608Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:23.609Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 21330,
+          "finishedAt": "2026-07-08T12:14:44.939Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:23.610Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T12:14:23.611Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:23.611Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 5544,
+          "finishedAt": "2026-07-08T12:14:29.155Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:29.155Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 8076,
+          "finishedAt": "2026-07-08T12:14:37.231Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:37.231Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:14:37.231Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:37.232Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 1
+          },
+          "timeoutMs": 120000,
+          "durationMs": 7706,
+          "finishedAt": "2026-07-08T12:14:44.938Z"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:44.943Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:14:44.943Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:44.943Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 9180,
+          "finishedAt": "2026-07-08T12:14:54.123Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:54.131Z",
+          "metadata": {
+            "reportHash": "55520fa676b2c7267c4d2eb99399cbeaaefd3c919ac82e4b976e7c287bf934b6"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:14:54.131Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T12:14:54.131Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-calibrated-20260708T121420Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "category": "identity",
+        "importance": "high",
+        "hash": "7c623485a50cc905d87f705c25b6d364a7de8666d68bd48e230f4c8310b00f9e",
+        "atomicity": "atomic",
+        "checkability": 0.84,
+        "ambiguityWarnings": [],
+        "entities": [
+          "苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.84,
+        "ambiguityWarnings": [],
+        "entities": [
+          "苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile",
+            "type": "entity_context",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 3 claim-aware queries for a identity claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 3,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:14:23.611Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2160,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 1
+          },
+          {
+            "queryId": "q_002",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:14:25.771Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 1671,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile",
+            "type": "entity_context",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:14:27.442Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 1680,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "苹果公司 - 吴语维基百科",
+            "url": "https://wuu.wikipedia.org/wiki/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8",
+            "domain": "wuu.wikipedia.org",
+            "snippet": "## 目录. + 1.3 Apple Vision Pro. # 苹果公司. * 閩東語 / Mìng-dĕ̤ng-ngṳ̄. * ភាសាខ្មែរ. * ລາວ \"ແອັບເປີ້ລ (ບໍລິສັດ) – 老挝语\"). * မြန်မာဘာသာ. * नेपाली \"एप्पल (कम्पनी) – 尼泊尔语\"). * नेपाल भाषा. * Diné bizaad \"Ákáʼátʼįįł (béésh ntsékeesígíí álʼíní) – 纳瓦霍语\"). * ไทย \"แอปเปิล (บริษัท) – 泰语\"). * ייִדיש \"עפל (פירמע) – 意第绪语\"). **蘋果公司**（英語：Apple Inc.），原來謳作**蘋果電腦公司**(英語：Apple Computer, Inc.），是總部設來美國加利福尼亞州庫比蒂諾个一隻頂頂有名个跨國科技公司，搭亞馬孫、谷歌、微軟、Meta並列是世界五大科技巨擘。佢个業務包括設計、研發搭消費電子、電腦軟件、在線服務搭個人電腦。佢个創始人是史蒂文·喬布斯、史蒂夫·沃茲尼亞克搭羅納德·韋恩。瑲朞个首席總裁是提姆·庫克。. 箇公司頂出名个產品有iPhone智能手機、iPad平板電腦、Mac麥金塔個人電腦、iPod音樂播放器、Apple Watch智能手錶、Apple Vision Pro混合現實頭帶設備、 Apple TV媒體播放器 、AirPods無線耳機搭HomePod智能音箱；研發出macOS、iOS、iPadOS、watchOS、tvOS搭visionOS六大操作系統，還有iTunes播放器、Safari瀏覽器 、Shazam音樂識別，iLife搭iWork創意搭生產力套裝，搭Final Cut Pro、Logic Pro和Xcode各許專業軟件；在線服務還有iTunes商店、iOS應用商店、Mac應用商店、Apple Music、Apple TV+、iMessage和iCloud。佢還有一系列服務，包括Apple Store、Genius Bar、AppleCare、Apple Pay、Apple Pay Cash搭Apple Card各許。. ## 產品系列. ### 麥金塔（Mac）. ### iPhone. 2023年9月13號，蘋果公司出台爻四款新設備：iPhone 15、iPhone 15 Plus、iPhone 15 Pro搭iPhone 15 Pro Max。全系列都採用靈動島設計。箇裡頭，iPhone 15、iPhone 15 Plus搭載iPhone 14 Pro 搭 iPhone 14 Pro Max上頭用過爻个 A16 仿生芯片，iPhone 15 Pro搭iPhone 15 Pro Max搭載頂新个 A17 Pro 芯片。. ### Apple Vision Pro. 2023年6月6號在蘋果WWDC23上頭發表，瑲朞只在美國有扗賣，是蘋果公司第一隻MR混合現實設備，運行Vision OS，搭配M2搭專門處理攝像頭、傳感器搭麥克風輸入个R1芯片。. ### iPad. 蘋果公司个平板電腦系列，頭一代在2010年4月3號發表。2019年之前搭有IOS系統，之後換成爻iPad OS系統。瑲朞頂新个版本首發爻M4芯片。. ### **Apple Watch**. 到2023年，攏共出來14款Apple Watch，分別是：Apple Watch (第一代)、Series 1、Series 2、Series 3、Series 4、Series 5、SE、Series 6、Series 7、Series 8、Series 9、SE 2、Ultra搭Ultra 2。.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:25.770Z",
+            "searchScore": 0.86928266,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.608,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.236,
+              "search": 0.869,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "context",
+            "relationScore": 0.41,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.236.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.397,
+            "independenceKey": "wuu.wikipedia.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:25.770Z",
+              "normalizedTextLength": 1559,
+              "contentHash": "f78df05ff48c7eb8c6d1246f3944b224ee9716be4fd2900fb6aa28b24ed29cd9",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "## 目录. + 1.3 Apple Vision Pro. # 苹果公司. * 閩東語 / Mìng-dĕ̤ng-ngṳ̄. * ភាសាខ្មែរ. * ລາວ \"ແອັບເປີ້ລ (ບໍລິສັດ) – 老挝语\"). * မြန်မာဘာသာ. * नेपाली \"एप्पल (कम्पनी) – 尼泊尔语\"). * नेपाल भाषा. * Diné bizaad \"Ákáʼátʼįįł (béésh ntsékeesígíí álʼíní) – 纳瓦霍语\"). * ไทย \"แอปเปิล (บริษัท) – 泰语\"). * ייִדיש \"עפל (פירמע) – 意第绪语\"). **蘋果公司**（英語：Apple Inc.），原來謳作**蘋果電腦公司**(英語：Apple Computer, Inc.），是總部設來美國加利福尼亞州庫比蒂諾个一隻頂頂有名个跨國科技公司，搭亞馬孫、谷歌、微軟、Meta並列是世界五大科技巨擘。佢个業務包括設計、研發搭消費電子、電腦軟件、在線服務搭個人電腦。佢个創始人是史蒂文·喬布斯、史蒂夫·沃茲尼亞克搭羅納德·韋恩。瑲朞个首席總裁是提姆·庫克。. 箇公司頂出名个產品有iPhone智能手機、iPad平板電腦、Mac麥金塔個人電腦、iPod音樂播放器、Apple Watch智能手錶、Apple Vision Pro混合現實頭帶設備、 Apple TV媒體播放器 、AirPods無線耳機搭HomePod智能音箱；研發出macOS、iOS、iPadOS、watchOS、tvOS搭visionOS六大操作系統，還有iTunes播放器、Safari瀏覽器 、Shazam音樂識別，iLife搭iWork創意搭生產力套裝，搭Final Cut Pro、Logic Pro和Xcode各許專業軟件；在線服務還有iTunes商店、iOS應用商店、Mac應用商店、Apple Music、Apple TV+、iMessage和iCloud。佢還有一系列服務，包括Apple Store、Genius Bar、AppleCare、Apple Pay、",
+                "excerptHash": "425b2b8639209eac19109ed1c01d0488122e0e5683cd36bc468d0d879d9e6732"
+              }
+            ],
+            "contentHash": "f78df05ff48c7eb8c6d1246f3944b224ee9716be4fd2900fb6aa28b24ed29cd9",
+            "hash": "f571e00cb9897ed8384bcc0f78deb1b5fc11b49d0aa8c3caa3d7b82fb8a03482"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "AppleInsider: Apple News, Rumors, Reviews, Prices & Deals",
+            "url": "https://appleinsider.com",
+            "domain": "appleinsider.com",
+            "snippet": "*   [![Image 3](https://photos5.appleinsider.com/gallery/68179-143719-67551-142284-67319-141682-macstudio1-xl-xl-m.jpg)## Bullish JP Morgan bumps AAPL price target to $345](https://appleinsider.com/articles/26/07/07/bullish-jp-morgan-bumps-aapl-price-target-to-345). *   [![Image 5](https://photos5.appleinsider.com/gallery/68178-143717-66415-139283-65764-137738-iPhone-Air-camera-side-xl-xl-m.jpg)## iPhone Air 2 battery expected to hit 30 hours of use from a single charge](https://appleinsider.com/articles/26/07/07/iphone-air-2-battery-expected-to-hit-30-hours-of-use-from-a-single-charge). [![Image 8](https://photos5.appleinsider.com/gallery/68182-143722-iPhone-17-Pro-balance-m.jpg)](https://appleinsider.com/articles/26/07/07/higher-memory-prices-squeeze-chinas-smartphone-market-despite-apples-discounts). [![Image 10](https://photos5.appleinsider.com/gallery/48623-94936-iphone-storage-max-m.jpg)](https://appleinsider.com/articles/22/05/29/how-to-fix-system-data-filling-your-iphones-storage). [![Image 11](https://photos5.appleinsider.com/gallery/68048-143452-000-lead-SignalTrace-m.jpg)](https://appleinsider.com/articles/26/06/24/cops-will-soon-upgrade-to-license-plate-readers-that-can-track-your-iphone-and-airpods-in-public). [![Image 12](https://photos5.appleinsider.com/gallery/68117-143576-macbook-pro-2tb-450-off-m.jpg)](https://appleinsider.com/articles/26/06/30/save-450-on-apples-m5-pro-14-inch-macbook-pro-with-2tb-ssd). [![Image 13](https://photos5.appleinsider.com/gallery/68070-143498-MacBook-Neo-citrus-iPhone-17e-blush-m.jpg)](https://appleinsider.com/articles/26/06/25/why-the-macbook-neo-got-a-price-hike-and-why-it-really-shouldnt-have). [![Image 14](https://photos5.appleinsider.com/gallery/68054-143468-applering-m.jpg)](https://appleinsider.com/articles/26/06/24/apple-ring-would-dominate-the-fitness-market-which-is-why-it-cant-exist). [![Image 19](https://photos5.appleinsider.com/gallery/68175-143716-Home-Video-AI-labels-and-search-iOS-27-m.jpg)](https://appleinsider.com/articles/26/07/06/apple-home-ai-features-locked-behind-2tb-icloud-plan). [![Image 20](https://photos5.appleinsider.com/gallery/68174-143715-Google-Cloud-request-in-Pages-image-generation-AI-m.jpg)](https://appleinsider.com/articles/26/07/06/apple-is-warning-when-your-ai-prompts-go-to-googles-servers-just-like-with-chatgpt). [![Image 21](https://photos5.appleinsider.com/gallery/68173-143712-Siriwatch-Cropped-m.jpg)](https://appleinsider.com/articles/26/07/06/watchos-27-beta-3-brings-siri-ai-to-the-apple-watch). [![Image 22](https://photos5.appleinsider.com/gallery/68171-143710-27b3-Cropped-m.jpg)](https://appleinsider.com/articles/26/07/06/new-in-ios-27-beta-3-siri-ai-voice-customization-options). [![Image 23](https://photos5.appleinsider.com/gallery/68004-143370-63899-132994-wwdc_2025_____june_9___apple_8-22_screenshot-xl-m.jpg)](https://appleinsider.com/articles/26/07/06/fourth-developer-betas-of-ios-266-macos-266-land-for-testing). [![Image 34](https://photos5.appleinsider.com/gallery/68170-143707-9BF9C4B8-9024-4134-B2D2-E94CE88EFE1B-m.jpg)](https://appleinsider.com/articles/26/07/06/iphone-17-pro-max-will-represent-americas-present-in-250-years). [![Image 35](https://photos5.appleinsider.com/gallery/68168-143696-apple-watch-ultra-3-100-off-sale-m.jpg)](https://appleinsider.com/articles/26/07/06/apple-watch-ultra-3-drops-to-699-with-100-amazon-discount). [![Image 36](https://photos5.appleinsider.com/gallery/68145-143632-000-lead-Siri-AI-Wrong-m.jpg)](https://appleinsider.com/articles/26/07/03/siri-ai-is-finally-good-and-apple-is-going-to-with-the-ai-wars). [![Image 37](https://photos5.appleinsider.com/gallery/54016-108739-000-lead-Apple-BKC-opening-m.jpg)](https://appleinsider.com/articles/26/07/06/four-years-on-apple-bends-to-indias-demands-over-card-payments). [![Image 38](https://photos5.appleinsider.com/gallery/68161-143677-MuskHumanepin-m.jpg)](https://appleinsider.com/articles/26/07/05/sunday-reboot-stats-iphones-and-ai-devices-are-still-a-threat). [![Image 39](https://photos5.appleinsider.com/gallery/68162-143678-Squat-Fold-9-m.jpg)](https://appleinsider.com/articles/26/07/05/folding-iphone-may-launch-in-september-good-luck-getting-it-before-2027). ![Image 41: Three changes Apple could do to make iPhone Air 2 a hit](https://photos5.appleinsider.com/gallery/68131-143659-Holding-iPhone-Air-m.jpg). [![Image 42](https://photos5.appleinsider.com/gallery/68156-143664-000-lead-AirPods-Pro-d2-m.jpg)](https://appleinsider.com/articles/26/07/03/airpods-with-cameras-show-up-in-ios-27-beta-code). [![Image 43](https://photos5.appleinsider.com/gallery/62408-129353-000-lede-Apple-Watch-Sport-Band-m.jpg)](https://appleinsider.com/articles/26/07/03/apple-watch-series-12-may-get-new-health-sensor-in-its-band). [![Image 44](https://photos5.appleinsider.com/gallery/66648-139760-AirPods-Pro-3-earbuds-m.jpg)](https://appleinsider.com/articles/26/07/03/airpods-with-cameras-wont-be-coming-any-time-soon-after-all). [![Image 45](https://photos5.appleinsider.com/gallery/63054-131701-000-lead-Mac-Studiod2png-m.jpg)](https://appleinsider.com/articles/26/06/25/apple-confirms-price-nikes-across-macs-ipads-and-more). [![Image 47](https://photos5.appleinsider.com/gallery/67062-141010-MacBook-Neo-citrus-open-back-table-m.jpg)](https://appleinsider.com/articles/26/03/20/macbook-neo-review-the-new-king-of-budget-laptops). [![Image 49](https://photos5.appleinsider.com/gallery/48623-94936-iphone-storage-max-m.jpg) ## How to fix System Data filling your iPhone's storage](https://appleinsider.com/articles/22/05/29/how-to-fix-system-data-filling-your-iphones-storage)[![Image 50](https://photos5.appleinsider.com/gallery/63014-130817-IMG_0679-m.jpg) ## How to build an offline reading library & access articles anytime](https://appleinsider.com/inside/ipad/tips/how-to-build-an-offline-reading-library-access-articles-anytime)[![Image 51](https://photos5.appleinsider.com/gallery/68101-143552-tailscaleheader-m.jpg) ## How to use Tailscale to remotely connect to your Mac from anywhere](https://appleinsider.com/articles/26/06/30/how-to-use-tailscale-to-remotely-connect-to-your-mac-from-anywhere)[![Image 52](https://photos5.appleinsider.com/gallery/64405-134198-000-lede-Prosser-m.jpg)](https://appleinsider.com/articles/26/07/03/leaker-jon-prosser-denies-apples-charges-and-blames-everything-on-his-co-defendant). [![Image 54](https://photos5.appleinsider.com/gallery/68149-143655-AI-glass-m.jpg)](https://appleinsider.com/articles/26/07/03/apple-says-public-youtube-videos-can-be-used-in-ai-lawsuit-defense). [![Image 57](https://photos5.appleinsider.com/gallery/68148-143650-4th-of-july-apple-deals-2026-m.jpg)](https://appleinsider.com/articles/26/07/02/best-4th-of-july-apple-deals-89-airtags-ipads-up-to-400-off-macs-up-to-650-off). [![Image 58](https://photos5.appleinsider.com/gallery/68114-143572-67740-142763-iPhone-17-Pro-back-xl-m.jpg)](https://appleinsider.com/articles/26/07/02/iphone-18-pro-rumor-recycles-claims-of-slower-ssd-on-high-capacity-models). [![Image 59](https://photos5.appleinsider.com/gallery/68142-143624-IMG_7831-m.jpg)](https://appleinsider.com/articles/26/07/02/new-mac-infostealer-confirms-stolen-passwords-before-stealing-data). [![Image 60](https://photos5.appleinsider.com/gallery/68146-143622-Untitled-9-m.jpg)](https://appleinsider.com/articles/26/07/02/gorgeous-shots-winning-2026-iphone-photography-awards-show-old-models-still-cut-it). [![Image 61](https://photos5.appleinsider.com/gallery/68144-143621-000-lead-iPhone-Fold-m.jpg)](https://appleinsider.com/articles/26/07/02/confident-apple-increases-its-iphone-fold-orders-to-10-million). [![Image 63](https://photos5.appleinsider.com/gallery/68143-143620-wfj476sj-m.jpg)](https://appleinsider.com/articles/26/07/02/steve-jobs-bicentennial-check-captures-the-birth-of-apple-and-the-pc-revolution). [![Image 64](https://photos5.appleinsider.com/gallery/68141-143617-68045-143446-67320-141847-iphonefoldrenderapril20262-xl-xl-m.jpg)](https://appleinsider.com/articles/26/07/01/iphone-fold-expected-to-take-29-of-2026-foldable-phone-screen-orders). [![Image 65](https://photos5.appleinsider.com/gallery/66858-140268-Untitled-4-m.jpg)](https://appleinsider.com/articles/26/07/01/apple-weighs-buying-ram-from-two-blacklisted-chinese-suppliers-to-curb-rising-costs). [![Image 66](https://photos5.appleinsider.com/gallery/68138-143616-59203-120820-55410-112559-47416-92491-Moscow-xl-xl-xl-m.jpg)](https://appleinsider.com/articles/26/07/01/apple-in-russias-crosshairs-again-facing-52m-fine-for-not-installing-state-required-apps). [![Image 67](https://photos5.appleinsider.com/gallery/59661-121972-13-iPP-vs-14-MBP-m.jpg)](https://appleinsider.com/articles/26/07/01/apple-readying-four-ipad-pro-models-entry-m7-macbook-pro-for-early-2027-release). [![Image 68](https://photos5.appleinsider.com/gallery/68137-143615-52027-103368-51588-102179-50688-99873-48232-94214-Musk-Tesla-xl-xl-xl-xl-m.jpg)](https://appleinsider.com/articles/26/07/01/elon-musks-spacex-ai-prototype-is-thinner-than-an-iphone). [![Image 69](https://photos5.appleinsider.com/gallery/68136-143614-sparkmacos-m.jpg)](https://appleinsider.com/articles/26/07/01/googles-gemini-spark-for-macos-will-work-on-your-local-mac-files).",
+            "sourceType": "unknown",
+            "isListingPage": true,
+            "retrievedAt": "2026-07-08T12:14:25.770Z",
+            "searchScore": 0.7961819,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.111,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.796,
+              "entity": 0,
+              "listingPenalty": 0.2
+            },
+            "clusterId": "cluster_002",
+            "relation": "context",
+            "relationScore": 0.159,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.197,
+            "independenceKey": "appleinsider.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:25.770Z",
+              "normalizedTextLength": 9223,
+              "contentHash": "98317fe67e6caf5d2a67d48f30b4a74bc8ebc2fa2419cfe6f155050205807a76",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "* [![Image 3](https://photos5.appleinsider.com/gallery/68179-143719-67551-142284-67319-141682-macstudio1-xl-xl-m.jpg)## Bullish JP Morgan bumps AAPL price target to $345](https://appleinsider.com/articles/26/07/07/bullish-jp-morgan-bumps-aapl-price-target-to-345). * [![Image 5](https://photos5.appleinsider.com/gallery/68178-143717-66415-139283-65764-137738-iPhone-Air-camera-side-xl-xl-m.jpg)## iPhone Air 2 battery expected to hit 30 hours of use from a single charge](https://appleinsider.com/articles/26/07/07/iphone-air-2-battery-expected-to-hit-30-hours-of-use-from-a-single-charge). [![Image 8](https://photos5.appleinsider.com/gallery/68182-143722-iPhone-17-Pro-balance-m.jpg)](https://appleinsider.com/articles/26/07/07/higher-memory-prices-squeeze-chinas-smartphone-market-despite-apples-discounts). [![Image 10](https://photos5.appleinsider.com/gallery/48623-94936-iphone-storage-max-m.jp",
+                "excerptHash": "4ac4b44af318f3e0111b595ee5d14912bfc4d4bc9a87fe8c41c9044817481f40"
+              }
+            ],
+            "contentHash": "98317fe67e6caf5d2a67d48f30b4a74bc8ebc2fa2419cfe6f155050205807a76",
+            "hash": "d5dba3ea3b9f96d5ae6b8c62426b0553f293813b4c90a239604b0b657cb7df86"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Apple Park",
+            "url": "https://baike.baidu.com/item/Apple%20Park/20445075",
+            "domain": "baike.baidu.com",
+            "snippet": "# Apple Park. 硅谷探店vlog | 苹果总部 | Apple Park 沙盘版. Apple Park，苹果飞船总部大楼，是美国苹果公司新总部大楼，乔布斯生前所设计，位于美国加利福尼亚州库比蒂诺市。占地面积280万平方英尺（约合26万平方米）。该建筑耗时8年时间完工，总花费达50亿美元（约合330亿人民币）。乔布斯剧院处在环形总部大楼附近，专门用于举办发布会等重大活动，最多可容纳1.2万人，剧院的外观玻璃幕墙高20英尺（约6米），直径165英尺（约50.2米）。屋顶是有史以来最大的碳纤维独立屋顶，重达80吨，由44块面板组成。. 新总部大楼为环状建筑，中间是大型庭院，用史蒂夫·乔布斯生前自己的话来形容，新大楼像“一艘着陆的宇宙飞船”，而美国媒体则将其比喻成“巨型玻璃甜甜圈”。. ## 目录. ## 建设历程. 2011年6月份，乔布斯向库比蒂诺市议会兜售了苹果新总部的计划。2011年8月份，有关飞船总部的详细消息日渐曝光，包括超大的礼堂和自助餐厅，主建筑采用太阳能板等。. 苹果公司本想于2012年在方圆176英亩（约71万平方米）的场地上建立新的总部，但因该市至2013年6月才能完成有关这块场地的环境影响报告，因此苹果不得不将其计划推至2014年再开始。. 苹果在2012年8月份通知库比蒂诺市政府，该公司在9月份对新总部的项目建设进行调整。苹果直到2012年11月份才提交了最新的计划，这也让该计划在2013年年初获得通过变得不那么现实。依据苹果最初的计划，该公司将会在2015年搬迁至新总部。. 2012年11月14日，苹果向库比蒂诺市政府提交了新的计划和时间表。虽然苹果希望在2012年破土动工这个占地面积达176英亩（约71万平方米）的园区，但由于库比蒂诺市政府直到2013年6月才完成环境影响评估报告，因此苹果可能待2014年才能开工建设新总部。. 2016年6月12日，园区细节曝光，中空地板可助空气循环，综合建筑的楼顶太阳能面板每年能产生1600万瓦特的电力，沼气燃料电池能产生400万瓦特的电力。这能够满足苹果三个季度的主要工作时间用电。蒙特利县和第一太阳能公司（First Solar）将通过一个1.3亿瓦特的太阳能项目满足其余的能源需求。苹果表示，公司2017年所有的发布会均在新园区举行 [1]。. 2016年11月，苹果“飞船”新总部Campus 2最新航拍：基本完工。 [2]. ApplePark耗时8年时间完工，总花费达50亿美元（约合330亿人民币），处在环形总部大楼附近，专门用于举办发布会等重大活动，最多可容纳1000人。剧院的外观玻璃幕墙高20英尺（约6米），直径165英尺（约50.2米）。屋顶是有史以来最大的碳纤维独立屋顶，它重达80吨，由44块面板组成，在迪拜完成组装后运抵加州，入口的玻璃圆柱是很多苹果零售店常用的经典元素。. 2017年9月，访客中心已经搭建完成。访客中心遵循苹果向来的简约设计，四周均是玻璃，顶部是木质材料搭建。. 2018年2月13日消息 ，苹果Apple Park园区内的大部分设施都已接近完工，绿化仍在进行中。 [3]预计所有绿化完成后，苹果园区内的树木量将达到9000棵，其中包括苹果、杏、樱桃和柿等果木品种。 [3]. ## 正式开放. 北京时间2017年9月13日凌晨1点，2017苹果秋季新品发布会在新总部Apple Park的史蒂夫·乔布斯剧院举行。这是史蒂夫·乔布斯剧院第一次面向全球媒体开放，同时也是它的发布会首秀。. ## 工程资料. 苹果飞船总部大楼的建筑设计公司承接过各种各样的著名项目，包括伦敦的“小黄瓜”、瑞士再保险塔、纽约赫斯特大楼和北京首都国际机场3号航站楼。苹果的新总部占地面积将近300万平方英尺，周长接近1英里，将可以容纳1.2万名员工。该建筑的设计渲染图包含环境友好元素以及慢跑道和自行车道。该新总部有点像是机场，只有一座大建筑，不过结构非常紧密。. 苹果新总部将有四层，容纳上万人，该项目的建筑师史蒂芬·贝林（Stefan Behling）称，该建筑是“世界上同等规模最环保的项目之一”。它将带有镶有太阳能面板的窗户，苹果希望从太阳能和天然气获得70%所需的能源，紧急状况下才会使用输电网。得益于那些玻璃面板和窗户，一年大部分时候都无需进行空调。该大楼还会包含循环再用设施。此外，该新总部将以绿色空间为主，拥有充裕的空间种植数千棵树木以及设立果园和中心花园。苹果称该园区最终将有80%的面积属于风景地带。. 苹果的这一项目旨在打造令人惊艳的总部，使其融入大自然，对环境友好，同时响应公司“不同凡想”（ think different）的口号。2014年有关该大楼的消息还包括：它将具有360度弧形玻璃墙，该玻璃墙整合太阳能面板，可用于引入尽可能多的自然光；它主打自然元素是为了纪念乔布斯对斯坦福大学和加州果园的记忆；它的研发中心将占地30万平方英尺。苹果方面，其新总部包含一个可容纳超过2000人的餐厅、咖啡馆、慢跑道和果园。建筑师称，该总部还有足够的空间停放1000辆自行车，不过区域布局才是最重要的。大楼是以咖啡馆、大堂和入口按比例划分区域。 [4]. 苹果飞船总部大楼主建筑为5层楼高的圆形设计，占地面积280万平方英尺（约合26万平方米），可容纳1.42万余名员工。整个园区内还将种植7000棵树以美化环境。其主体圆环结构外径，根据规划图在地图山峰上的比例估算，约473米。这个新建筑将成为全球最大的建筑物之一。. Apple Park基本上依靠太阳能电池板和其它可再生能源供电。 [3]园区内安装了一个微型电网，仅仅依靠太阳能发电网就能提供17兆瓦电力，并能满足75%的电力需求。 [3]. ## 社会反响. ### 政府态度. 库比蒂诺市长大卫·布兰德（David Brandt）表示：如果一切顺利，苹果可以在2013年破土动工，不过该项目当前的进展有点缓慢。意味著库比蒂诺市议会需要尽快批准该项目，而且当地的居民不会提起任何法律诉讼。. ### 居民忧虑. 苹果正计划在加州库普蒂诺市东部，靠近圣克拉拉和太阳谷的地区建设新的公司总部。当地居民担心，苹果的新总部将加剧该地区的交通堵塞。约100名当地居民参与了苹果新总部建设的第一次听证会，另有许多人通过网络观看了听证会的视频直播，并提出了自己的问题。苹果新总部的建设将是库普蒂诺市有史以来规模最大的开发项目。. 与许多其他兴建在郊区的大型项目一样，苹果该项目引发了当地居民的担忧。苹果新总部外观将是一个圆环，占地面积将为280万平方英尺（约合26万平方米）。当地居民认为，苹果新总部将引发周围地区，以及280号州际公路的交通堵塞。一些人甚至建议，在州际公路上建设苹果专用的出口。. ### 山寨风波. 2015年12月，网民热议美国苹果公司在建的新总部大楼，类似中国山东一软件园大楼，有抄袭之嫌。 [5]. 遗憾在于，无论是乔布斯剧院还是办公领域，它们都不对游客开放。因此，即使去到 Apple Park，也见不着这些由苹果精心挑选的椅子。. 苹果耗资 50 亿的新总部大楼即将正式投入使用，这座大楼被描述为“像一座降落在地表的宇宙飞船”，由乔布斯亲自参与设计和推进。Apple Park 动工以来，就一直备受关注，大量的无人机航拍让我们得以窥见这个庞大建筑的外观与构造。. Apple Park 最新夜景航拍；全新小黄车亮相：三级变速，还有大灯. 据外媒报道， 无人机摄影师邓肯 · 辛菲尔德 周五再次上传了一段苹果新园区 Apple Park 的全新航拍视频，这次主要展示的是主建筑 “太空飞船” 的夜景。虽然 Apple Park 园林绿化和室内装饰方面尚未完工，“太空飞船” 的建筑外部基本完成。. 他提前参观了 Apple Park ，发现了乔布斯的几个「秘密」. 自苹果宣布要开始建设新总部 Apple Park 之日起，它就成为了全球关注的焦点。为了能抢先一睹真容，盘旋在 Cupertino 这片土地上拍摄的无人机就没少过，而那些影像，也构成了我们印象中的 Apple Park——地球 Home 键、建筑奇观、古怪的大飞船、奢侈大项目……. 3月21日，大家都被 “红苹果” 刷屏了吧，然而在 iPhone 诞生的第十个周年，乔布斯真正留下的最大一份设计礼物，是苹果新总部 Apple Park 。历时11年，一共耗资50亿，占地70.8万平方米的这个新园区，终于将在4月份投入使用。. *   1 苹果Campus 2园区细节曝光：中空地板可助空气循环．凤凰网 [引用日期2016-06-14]. *   2 基本完工 苹果“飞船”新总部Campus2最新航拍．网易新闻．2016-11-27 [引用日期2016-11-28]. *   3 苹果新总部Apple Park绿化中：9000棵树变身超级公园．- [引用日期2018-02-25]. *   4 苹果“宇宙飞船”总部设计背后．网易科技 [引用日期2014-03-15]. *   5 港媒:苹果总部抄袭齐鲁软件园．搜狐 [引用日期2021-08-16]. *   6 Apple Park 传送门下周开启。．Apple [引用日期2022-03-04]. 1 建设历程2 正式开放3 工程资料设计功能目标4 建设规模5 社会反响政府态度居民忧虑山寨风波. ###### 相关搜索. ©2026 Baidu使用百度前必读|百科协议|隐私政策|百度百科合作平台|京ICP证030173号Image 26.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:27.442Z",
+            "searchScore": 0.741169,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.855,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.855,
+              "search": 0.741,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.855.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.511,
+            "independenceKey": "baike.baidu.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:27.442Z",
+              "normalizedTextLength": 3931,
+              "contentHash": "a9caf2ab1035a26c7cf965b5f8e833e17f35874c1038f15eae95aa09731eeecc",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "# Apple Park. 硅谷探店vlog | 苹果总部 | Apple Park 沙盘版. Apple Park，苹果飞船总部大楼，是美国苹果公司新总部大楼，乔布斯生前所设计，位于美国加利福尼亚州库比蒂诺市。占地面积280万平方英尺（约合26万平方米）。该建筑耗时8年时间完工，总花费达50亿美元（约合330亿人民币）。乔布斯剧院处在环形总部大楼附近，专门用于举办发布会等重大活动，最多可容纳1.2万人，剧院的外观玻璃幕墙高20英尺（约6米），直径165英尺（约50.2米）。屋顶是有史以来最大的碳纤维独立屋顶，重达80吨，由44块面板组成。. 新总部大楼为环状建筑，中间是大型庭院，用史蒂夫·乔布斯生前自己的话来形容，新大楼像“一艘着陆的宇宙飞船”，而美国媒体则将其比喻成“巨型玻璃甜甜圈”。. ## 目录. ## 建设历程. 2011年6月份，乔布斯向库比蒂诺市议会兜售了苹果新总部的计划。2011年8月份，有关飞船总部的详细消息日渐曝光，包括超大的礼堂和自助餐厅，主建筑采用太阳能板等。. 苹果公司本想于2012年在方圆176英亩（约71万平方米）的场地上建立新的总部，但因该市至2013年6月才能完成有关这块场地的环境影响报告，因此苹果不得不将其计划推至2014年再开始。. 苹果在2012年8月份通知库比蒂诺市政府，该公司在9月份对新总部的项目建设进行调整。苹果直到2012年11月份才提交了最新的计划，这也让该计划在2013年年初获得通过变得不那么现实。依据苹果最初的计划，该公司将会在2015年搬迁至新总部。. 2012年11月14日，苹果向库比蒂诺市政府提交了新的计划和时间表。虽然苹果希望在2012年破土动工这个占地面积达176英亩（约71万平方米）的园区，但由于库比蒂诺市政府直到2013年6月才完成环境影响评估报告，因此苹果可能待2014年才能开工建设新总部。. 2016年6月12日，园区细节曝光，中空地板可助空气循环，综合建筑的楼顶太阳能面板每年能产生1600万瓦特的电力，沼气燃料电池能产生400万瓦特的电力。这能够满足苹果三个季度的主要工作时间用电。蒙特利县和第一太",
+                "excerptHash": "ac006df22fc12682746ccc70c98a130e3827a99c01d26f1b3e91a14f72baa5d9"
+              }
+            ],
+            "contentHash": "a9caf2ab1035a26c7cf965b5f8e833e17f35874c1038f15eae95aa09731eeecc",
+            "hash": "8bbeb2aa2cadd8de49a1e933e014f659208b29e5a0d573fa85c1106183a9e4e9"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比 ...",
+            "url": "https://www.facebook.com/jesmonlim41349/videos/apple-park%E8%8B%B9%E6%9E%9C%E5%9B%AD%E5%8C%BA%E6%98%AF-apple-%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BAcupertino%E7%9A%84%E5%85%A8%E7%90%83%E6%80%BB%E9%83%A8%E4%BA%A6%E6%98%AF%E5%85%A8%E7%90%83%E6%9C%80%E5%85%B7%E6%A0%87%E5%BF%97%E6%80%A7%E7%9A%84%E7%A7%91%E6%8A%80%E5%9B%AD%E5%8C%BA%E4%B9%8B%E4%B8%80%E4%BB%A5%E4%B8%8B%E6%98%AF%E7%AE%80%E8%A6%81%E6%A6%82%E5%86%B5-apple-/742080028971532",
+            "domain": "facebook.com",
+            "snippet": "**Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比蒂诺（Cupertino）的全球总 部，亦是全球最具标志性的科技园区之一。 ... 直径约461 米，总建筑面积 ...Read more",
+            "sourceType": "social",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:29.121Z",
+            "searchScore": 0.6643884,
+            "queryId": "q_003",
+            "queryType": "entity_context",
+            "extractedClaims": [],
+            "relevanceScore": 0.673,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.673,
+              "search": 0.664,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_007",
+            "relation": "context",
+            "relationScore": 0.806,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.673.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.372,
+            "independenceKey": "facebook.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:29.121Z",
+              "normalizedTextLength": 108,
+              "contentHash": "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "**Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比蒂诺（Cupertino）的全球总 部，亦是全球最具标志性的科技园区之一。 ... 直径约461 米，总建筑面积 ...Read more",
+                "excerptHash": "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30"
+              }
+            ],
+            "contentHash": "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30",
+            "hash": "7481c8063891dbbac2f234cfbd6a23165cf57e280b32e65ebea8b482727fd178"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "Instagram",
+            "url": "https://www.instagram.com/reel/DNa2bg8sNrd",
+            "domain": "instagram.com",
+            "snippet": "parametric.architecture's profile picture. By continuing, you agree to Instagram's Terms of Use and Privacy Policy. Video by Parametric Architecture on August 16, 2025. Apple Park is the company’s second campus, built in Cupertino, California, and it was one of the final products pitched by the late CEO, Steve Jobs. Designed by architect @officialnormanfoster, the massive ring-shaped building (also known as “The Spaceship”) is now an iconic symbol of Apple’s dedication to design, green energy, and the future of technology. It may be seen as the embodiment of the novel The Circle ⭕️ by Dave Eggers: imagine what it is like to be disoriented by this (truly elegant) structure… and suddenly the wonderful thing becomes really scary (‘privacy is theft’, ‘secrets are lies’, ….). This was the start of the end for apple. May be an image of text. Photo by Parametric Architecture on April 27, 2026. Photo by Parametric Architecture on July 06, 2026. Video by Parametric Architecture on July 05, 2026.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:29.121Z",
+            "searchScore": 0.6557114,
+            "queryId": "q_003",
+            "queryType": "entity_context",
+            "extractedClaims": [],
+            "relevanceScore": 0.459,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.656,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_008",
+            "relation": "unknown",
+            "relationScore": 0.131,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.339,
+            "independenceKey": "instagram.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:29.121Z",
+              "normalizedTextLength": 1001,
+              "contentHash": "70c844637f58a785a61a31d033964e9842fd7c71d487b08c865fddf309e7ff17",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "parametric.architecture's profile picture. By continuing, you agree to Instagram's Terms of Use and Privacy Policy. Video by Parametric Architecture on August 16, 2025. Apple Park is the company’s second campus, built in Cupertino, California, and it was one of the final products pitched by the late CEO, Steve Jobs. Designed by architect @officialnormanfoster, the massive ring-shaped building (also known as “The Spaceship”) is now an iconic symbol of Apple’s dedication to design, green energy, and the future of technology. It may be seen as the embodiment of the novel The Circle ⭕️ by Dave Eggers: imagine what it is like to be disoriented by this (truly elegant) structure… and suddenly the wonderful thing becomes really scary (‘privacy is theft’, ‘secrets are lies’, ….). This was the start of the end for apple. May be an image of text. Photo by Parametric Architecture on April 27, 2026. ",
+                "excerptHash": "3a2bbd8538a5a1ea0e843f7a73e3efb476f1f16494eb819b9ba5172f3ef9299e"
+              }
+            ],
+            "contentHash": "70c844637f58a785a61a31d033964e9842fd7c71d487b08c865fddf309e7ff17",
+            "hash": "64647ca5c037a7b841896c9da3e5e45017e9cf325e718936edc5ca4c445a4c71"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Apple Inc. - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+            "domain": "en.wikipedia.org",
+            "snippet": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). *   [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. *   [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). *   [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). *   [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). *   [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). *   [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). *   [2.1 Mac](https://en.wikipedia.org/wiki/Apple_Inc.#Mac). *   [2.2 iPhone](https://en.wikipedia.org/wiki/Apple_Inc.#iPhone). *   [2.3 iPad](https://en.wikipedia.org/wiki/Apple_Inc.#iPad). *   [2.4 Other products](https://en.wikipedia.org/wiki/Apple_Inc.#Other_products). *   [2.5 Services](https://en.wikipedia.org/wiki/Apple_Inc.#Services). *   [3.1 Branding](https://en.wikipedia.org/wiki/Apple_Inc.#Branding). *   [3.2 Advertising](https://en.wikipedia.org/wiki/Apple_Inc.#Advertising). *   [3.3 Stores](https://en.wikipedia.org/wiki/Apple_Inc.#Stores). *   [3.4 Market power](https://en.wikipedia.org/wiki/Apple_Inc.#Market_power). *   [3.5 Privacy](https://en.wikipedia.org/wiki/Apple_Inc.#Privacy). *   [4.2 Leadership](https://en.wikipedia.org/wiki/Apple_Inc.#Leadership). *   [4.2.3 Previous CEOs](https://en.wikipedia.org/wiki/Apple_Inc.#Previous_CEOs). *   [4.3 Ownership](https://en.wikipedia.org/wiki/Apple_Inc.#Ownership). *   [4.6 Offices](https://en.wikipedia.org/wiki/Apple_Inc.#Offices). *   [4.7 Litigation](https://en.wikipedia.org/wiki/Apple_Inc.#Litigation). *   [4.8 Lobbying](https://en.wikipedia.org/wiki/Apple_Inc.#Lobbying). *   [5.1 Taxes](https://en.wikipedia.org/wiki/Apple_Inc.#Taxes). *   [5.2 Charity](https://en.wikipedia.org/wiki/Apple_Inc.#Charity). *   [6.3 Toxins](https://en.wikipedia.org/wiki/Apple_Inc.#Toxins). *   [8 See also](https://en.wikipedia.org/wiki/Apple_Inc.#See_also). *   [9.1 Citations](https://en.wikipedia.org/wiki/Apple_Inc.#Citations). *   [9.2 Bibliography](https://en.wikipedia.org/wiki/Apple_Inc.#Bibliography). *   [10 Further reading](https://en.wikipedia.org/wiki/Apple_Inc.#Further_reading). *   [11 External links](https://en.wikipedia.org/wiki/Apple_Inc.#External_links). *   [Article](https://en.wikipedia.org/wiki/Apple_Inc. *   [Talk](https://en.wikipedia.org/wiki/Talk:Apple_Inc. *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [What links here](https://en.wikipedia.org/wiki/Special:WhatLinksHere/Apple_Inc. *   [Related changes](https://en.wikipedia.org/wiki/Special:RecentChangesLinked/Apple_Inc. *   [Expand all](https://en.wikipedia.org/wiki/Apple_Inc.# \"Expand all collapsible elements on the current page\"). Main article: [History of Apple Inc.](https://en.wikipedia.org/wiki/History_of_Apple_Inc. \"Be Inc.\")[[48]](https://en.wikipedia.org/wiki/Apple_Inc.#cite_note-FOOTNOTELinzmayer2004160-48). *   [Apple Inc.](https://en.wikipedia.org/wiki/Category:Apple_Inc. *   [Edit preview settings](https://en.wikipedia.org/wiki/Apple_Inc.#). 157 languages[Add topic](https://en.wikipedia.org/wiki/Apple_Inc.#). [](https://en.wikipedia.org/wiki/Apple_Inc.?action=edit).",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:25.770Z",
+            "searchScore": 0.62687886,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.439,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.627,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "unknown",
+            "relationScore": 0.125,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.332,
+            "independenceKey": "en.wikipedia.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:25.770Z",
+              "normalizedTextLength": 3518,
+              "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). * [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). * [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. * [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). * [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). * [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). * [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). * [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). * [2.1 Mac](https://en",
+                "excerptHash": "c3c94b73907e20cd20b4cfe2eaa8d2ebf76d60a70b699624ccbdf51a507c32b0"
+              }
+            ],
+            "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+            "hash": "ac4c7d0c2da2696a8ab3c9397b1fc41582db49bdd720e3bed983c57e9cab935a"
+          },
+          {
+            "id": "ev_007",
+            "claimId": "claim_001",
+            "title": "Apple says new California headquarters to open in April",
+            "url": "https://www.reuters.com/article/world/apple-says-new-california-headquarters-to-open-in-april-idUSKBN1612D7",
+            "domain": "reuters.com",
+            "snippet": "Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. ## Browse Legal. # Apple says new California headquarters to open in April. Image 1: The Apple Campus 2 is seen under construction in Cupertino. The Apple Campus 2 is seen under construction in Cupertino, California in this aerial photo taken January 13, 2017. REUTERS/Noah Berger Purchase Licensing Rights, opens new tab. (Reuters) - Apple's sprawling new campus, dubbed \"Apple Park,\" will open in April, the iPhone maker said on Wednesday. Although the first wave of employees will begin moving into the new Cupertino, California, headquarters this spring, it will take about six months for all of the 12,000-plus workers to make the transition, Apple said. Our Standards: The Thomson Reuters Trust Principles., opens new tab. *   #### World-Check, opens new tab. ### Browse. *   About Reuters, opens new tab. *   Media Center, opens new tab. *   Reuters News Agency, opens new tab. *   Reuters Leadership, opens new tab.",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:27.442Z",
+            "searchScore": 0.6260562,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.438,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.626,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "unknown",
+            "relationScore": 0.325,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 0.703,
+            "independenceKey": "reuters.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:27.442Z",
+              "normalizedTextLength": 1048,
+              "contentHash": "243906d8797886869728e51923f9fd20be427021e638fe806112a32e9bf9f35c",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_007_ex_001",
+                "evidenceId": "ev_007",
+                "text": "Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. ## Browse Legal. # Apple says new California headquarters to open in April. Image 1: The Apple Campus 2 is seen under construction in Cupertino. The Apple Campus 2 is seen under construction in Cupertino, California in this aerial photo taken January 13, 2017. REUTERS/Noah Berger Purchase Licensing Rights, opens new tab. (Reuters) - Apple's sprawling new campus, dubbed \"Apple Park,\" will open in April, the iPhone maker said on Wednesday. Although the first wave of employees will begin moving into the new Cupertino, California, headquarters this spring, it will take about six months for all of the 12,000-plus workers to make the transition, Apple said. Our Standards: The Thomson Reuters Trust Principles., opens new tab. * #### World-Check, opens new tab. #",
+                "excerptHash": "7c444f0c4a7f6e743e85e901d3ef5e7b89c66c5cff7b0fa4a03f6391968b8c3c"
+              }
+            ],
+            "contentHash": "243906d8797886869728e51923f9fd20be427021e638fe806112a32e9bf9f35c",
+            "hash": "7daa0e0efa09b995290c5eccbc9b7d5fa21e25ee0f92838a17845eac3b73bc63"
+          },
+          {
+            "id": "ev_008",
+            "claimId": "claim_001",
+            "title": "The Monday morning announcement establishes ...",
+            "url": "https://www.facebook.com/abc7news/posts/the-monday-morning-announcement-establishes-the-cupertino-based-companys-first-m/10160460786502079",
+            "domain": "facebook.com",
+            "snippet": "The Monday morning announcement establishes the Cupertino-based company's first major east coast footprint. Apple unveils $1B investment to",
+            "sourceType": "social",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:27.442Z",
+            "searchScore": 0.54913354,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.384,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.549,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_006",
+            "relation": "unknown",
+            "relationScore": 0.11,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.286,
+            "independenceKey": "facebook.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:27.442Z",
+              "normalizedTextLength": 139,
+              "contentHash": "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_008_ex_001",
+                "evidenceId": "ev_008",
+                "text": "The Monday morning announcement establishes the Cupertino-based company's first major east coast footprint. Apple unveils $1B investment to",
+                "excerptHash": "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1"
+              }
+            ],
+            "contentHash": "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1",
+            "hash": "b4820a6f5908a012a866c984b38b1cddaffcd15506a812b99d1638986c105a68"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 8,
+          "supportCount": 1,
+          "refuteCount": 0,
+          "contextCount": 3,
+          "unknownCount": 4,
+          "primarySourceCount": 1,
+          "independentDomainCount": 8,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 1,
+          "averageQualityScore": 0.392,
+          "averageRelevanceScore": 0.496,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "unknown": 5,
+            "social": 2,
+            "official": 1
+          }
+        },
+        "roomHash": "642868f947371624707b3d2af372c78fefeef3775bcd2e66d9ea4245cf21ea40"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 8,
+        "supportCount": 1,
+        "refuteCount": 0,
+        "contextCount": 3,
+        "unknownCount": 4,
+        "primarySourceCount": 1,
+        "independentDomainCount": 8,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 1,
+        "averageQualityScore": 0.392,
+        "averageRelevanceScore": 0.496,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "unknown": 5,
+          "social": 2,
+          "official": 1
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "supported",
+            "score": 95,
+            "confidence": 0.95,
+            "reasoning": "百度百科、维基百科、路透社及社交媒体等多项独立来源均一致指出苹果公司总部位于美国加利福尼亚州库比蒂诺，无矛盾证据。",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_003",
+              "ev_004",
+              "ev_007"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "supported",
+            "score": 95,
+            "confidence": 0.95,
+            "reasoning": "Multiple independent sources (Wikipedia, Baidu Baike, Reuters) consistently state Apple's headquarters is in Cupertino, California. No contradictory evidence found.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_003",
+              "ev_007"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 0,
+        "verdictDistance": 0,
+        "consensusScore": 95,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: supported/95 vs deepseek-v4-flash: supported/95)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [],
+        "rebuttals": [],
+        "suspiciousPoints": [],
+        "ledgerHash": "6908c0c4d69fd07fe42c455aa76032b3a6cc3b4e80a36cb0a368f30a28339c23"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 8,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "现有证据主要依赖维基百科和百度百科等非官方来源，缺乏苹果公司官方网站或SEC文件等一手权威来源的直接确认。虽然常识上正确，但作为事实核查，应优先采信官方或政府来源以排除编辑错误或信息滞后风险。",
+            "rejectionType": "jury_rejected",
+            "reason": "jury average score 0 < 62"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrc1ithm_u1ctn",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "evidenceRoomSnapshotHash": "642868f947371624707b3d2af372c78fefeef3775bcd2e66d9ea4245cf21ea40",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 75,
+            "reasonClaim": "支持性证据中，ev_001（吴语维基）和ev_003（百度百科）均为百科类来源，权威性中等；ev_007（路透社）仅提及新园区开放，未直接确认总部地址。未找到苹果官网或公司注册文件等一级来源。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T12:14:44.938Z",
+            "rawOutput": {
+              "confidenceScore": 75,
+              "challengeValidityScore": 60,
+              "challengeText": "现有证据主要依赖维基百科和百度百科等非官方来源，缺乏苹果公司官方网站或SEC文件等一手权威来源的直接确认。虽然常识上正确，但作为事实核查，应优先采信官方或政府来源以排除编辑错误或信息滞后风险。",
+              "reasonClaim": "支持性证据中，ev_001（吴语维基）和ev_003（百度百科）均为百科类来源，权威性中等；ev_007（路透社）仅提及新园区开放，未直接确认总部地址。未找到苹果官网或公司注册文件等一级来源。",
+              "failureMode": "source",
+              "requiredEvidence": [
+                "苹果公司官网关于公司地址的页面",
+                "苹果公司年报或SEC 10-K文件中注册地址"
+              ],
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_003",
+                "ev_007"
+              ],
+              "suggestedSearchQueries": [
+                "Apple Inc. headquarters official website Cupertino",
+                "Apple 10-K headquarters address"
+              ]
+            },
+            "traceId": "92a37e4b-822e-4a6a-8023-dea4083a9148"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "de55e5d4a8172db8a4cb391e74f92922c06c7d067b96e6c217e4150481fa67e0"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 83,
+      "priorSupportVerdict": "likely_supported",
+      "priorSupportBand": {
+        "score": 83,
+        "bandId": "likely_true",
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      "supportConfidence": 0.185,
+      "falseRisk": 0.098,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 83,
+        "priorSupportVerdict": "likely_supported",
+        "priorSupportBand": {
+          "score": 83,
+          "bandId": "likely_true",
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        "components": {
+          "evidenceSupport": 0.557,
+          "evidenceQuality": 0.392,
+          "sourceDiversity": 0.94,
+          "consistency": 0.9,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.06,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0
+        },
+        "riskContributions": [
+          {
+            "type": "low_quality_evidence",
+            "description": "Average evidence quality is low after relevance adjustment.",
+            "impact": 0.08
+          }
+        ],
+        "verdictModifiers": [
+          "low_relevance_evidence_present"
+        ],
+        "whyNotHigher": [
+          "Risk contribution: Average evidence quality is low after relevance adjustment."
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.557,
+        "evidenceQuality": 0.392,
+        "sourceDiversity": 0.94,
+        "consistency": 0.9,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.06,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0
+      },
+      "riskContributions": [
+        {
+          "type": "low_quality_evidence",
+          "description": "Average evidence quality is low after relevance adjustment.",
+          "impact": 0.08
+        }
+      ],
+      "verdictModifiers": [
+        "low_relevance_evidence_present"
+      ],
+      "whyNotHigher": [
+        "Risk contribution: Average evidence quality is low after relevance adjustment."
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "12b5876c1973b87afd7d9c4034ee18f8d28847dae89eea9c17f398e6d204aa3b",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005",
+          "evg_006",
+          "evg_007",
+          "evg_008"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_004",
+          "ev_005",
+          "ev_006",
+          "ev_007",
+          "ev_008"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:q_003"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "viewHash": "9e903772b52d709b3ba7d8ad5e09dc7c98f5d011305b45a64793fdc4eaf81e69"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "hash": "7c623485a50cc905d87f705c25b6d364a7de8666d68bd48e230f4c8310b00f9e",
+        "evidenceViewHash": "642868f947371624707b3d2af372c78fefeef3775bcd2e66d9ea4245cf21ea40"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://wuu.wikipedia.org/wiki/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8",
+        "originalUrls": [
+          "https://wuu.wikipedia.org/wiki/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8"
+        ],
+        "domain": "wuu.wikipedia.org",
+        "title": "苹果公司 - 吴语维基百科",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:14:25.770Z",
+            "searchScore": 0.86928266
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:25.770Z",
+          "normalizedTextLength": 1559,
+          "contentHash": "f78df05ff48c7eb8c6d1246f3944b224ee9716be4fd2900fb6aa28b24ed29cd9",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "## 目录. + 1.3 Apple Vision Pro. # 苹果公司. * 閩東語 / Mìng-dĕ̤ng-ngṳ̄. * ភាសាខ្មែរ. * ລາວ \"ແອັບເປີ້ລ (ບໍລິສັດ) – 老挝语\"). * မြန်မာဘာသာ. * नेपाली \"एप्पल (कम्पनी) – 尼泊尔语\"). * नेपाल भाषा. * Diné bizaad \"Ákáʼátʼįįł (béésh ntsékeesígíí álʼíní) – 纳瓦霍语\"). * ไทย \"แอปเปิล (บริษัท) – 泰语\"). * ייִדיש \"עפל (פירמע) – 意第绪语\"). **蘋果公司**（英語：Apple Inc.），原來謳作**蘋果電腦公司**(英語：Apple Computer, Inc.），是總部設來美國加利福尼亞州庫比蒂諾个一隻頂頂有名个跨國科技公司，搭亞馬孫、谷歌、微軟、Meta並列是世界五大科技巨擘。佢个業務包括設計、研發搭消費電子、電腦軟件、在線服務搭個人電腦。佢个創始人是史蒂文·喬布斯、史蒂夫·沃茲尼亞克搭羅納德·韋恩。瑲朞个首席總裁是提姆·庫克。. 箇公司頂出名个產品有iPhone智能手機、iPad平板電腦、Mac麥金塔個人電腦、iPod音樂播放器、Apple Watch智能手錶、Apple Vision Pro混合現實頭帶設備、 Apple TV媒體播放器 、AirPods無線耳機搭HomePod智能音箱；研發出macOS、iOS、iPadOS、watchOS、tvOS搭visionOS六大操作系統，還有iTunes播放器、Safari瀏覽器 、Shazam音樂識別，iLife搭iWork創意搭生產力套裝，搭Final Cut Pro、Logic Pro和Xcode各許專業軟件；在線服務還有iTunes商店、iOS應用商店、Mac應用商店、Apple Music、Apple TV+、iMessage和iCloud。佢還有一系列服務，包括Apple Store、Genius Bar、AppleCare、Apple Pay、Apple Pay Cash搭Apple Card各許。. ## 產品系列. ### 麥金塔（Mac）. ### iPhone. 2023年9月13號，蘋果公司出台爻四款新設備：iPhone 15、iPhone 15 Plus、iPhone 15 Pro搭iPhone 15 Pro Max。全系列都採用靈動島設計。箇裡頭，iPhone 15、iPhone 15 Plus搭載iPhone 14 Pro 搭 iPhone 14 Pro Max上頭用過爻个 A16 仿生芯片，iPhone 15 Pro搭iPhone 15 Pro Max搭載頂新个 A17 Pro 芯片。. ### Apple Vision Pro. 2023年6月6號在蘋果WWDC23上頭發表，瑲朞只在美國有扗賣，是蘋果公司第一隻MR混合現實設備，運行Vision OS，搭配M2搭專門處理攝像頭、傳感器搭麥克風輸入个R1芯片。. ### iPad. 蘋果公司个平板電腦系列，頭一代在2010年4月3號發表。2019年之前搭有IOS系統，之後換成爻iPad OS系統。瑲朞頂新个版本首發爻M4芯片。. ### **Apple Watch**. 到2023年，攏共出來14款Apple Watch，分別是：Apple Watch (第一代)、Series 1、Series 2、Series 3、Series 4、Series 5、SE、Series 6、Series 7、Series 8、Series 9、SE 2、Ultra搭Ultra 2。."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "## 目录. + 1.3 Apple Vision Pro. # 苹果公司. * 閩東語 / Mìng-dĕ̤ng-ngṳ̄. * ភាសាខ្មែរ. * ລາວ \"ແອັບເປີ້ລ (ບໍລິສັດ) – 老挝语\"). * မြန်မာဘာသာ. * नेपाली \"एप्पल (कम्पनी) – 尼泊尔语\"). * नेपाल भाषा. * Diné bizaad \"Ákáʼátʼįįł (béésh ntsékeesígíí álʼíní) – 纳瓦霍语\"). * ไทย \"แอปเปิล (บริษัท) – 泰语\"). * ייִדיש \"עפל (פירמע) – 意第绪语\"). **蘋果公司**（英語：Apple Inc.），原來謳作**蘋果電腦公司**(英語：Apple Computer, Inc.），是總部設來美國加利福尼亞州庫比蒂諾个一隻頂頂有名个跨國科技公司，搭亞馬孫、谷歌、微軟、Meta並列是世界五大科技巨擘。佢个業務包括設計、研發搭消費電子、電腦軟件、在線服務搭個人電腦。佢个創始人是史蒂文·喬布斯、史蒂夫·沃茲尼亞克搭羅納德·韋恩。瑲朞个首席總裁是提姆·庫克。. 箇公司頂出名个產品有iPhone智能手機、iPad平板電腦、Mac麥金塔個人電腦、iPod音樂播放器、Apple Watch智能手錶、Apple Vision Pro混合現實頭帶設備、 Apple TV媒體播放器 、AirPods無線耳機搭HomePod智能音箱；研發出macOS、iOS、iPadOS、watchOS、tvOS搭visionOS六大操作系統，還有iTunes播放器、Safari瀏覽器 、Shazam音樂識別，iLife搭iWork創意搭生產力套裝，搭Final Cut Pro、Logic Pro和Xcode各許專業軟件；在線服務還有iTunes商店、iOS應用商店、Mac應用商店、Apple Music、Apple TV+、iMessage和iCloud。佢還有一系列服務，包括Apple Store、Genius Bar、AppleCare、Apple Pay、",
+            "excerptHash": "425b2b8639209eac19109ed1c01d0488122e0e5683cd36bc468d0d879d9e6732"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.41,
+        "relevanceScore": 0.608,
+        "relevanceGate": "pass",
+        "qualityScore": 0.397,
+        "clusterId": "cluster_001",
+        "hash": "b5290bbc57edc35cb13bc422d708879e4bb218d9c1e1371999a2f68ce7319b59"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://appleinsider.com",
+        "originalUrls": [
+          "https://appleinsider.com"
+        ],
+        "domain": "appleinsider.com",
+        "title": "AppleInsider: Apple News, Rumors, Reviews, Prices & Deals",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:14:25.770Z",
+            "searchScore": 0.7961819
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:25.770Z",
+          "normalizedTextLength": 9223,
+          "contentHash": "98317fe67e6caf5d2a67d48f30b4a74bc8ebc2fa2419cfe6f155050205807a76",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "*   [![Image 3](https://photos5.appleinsider.com/gallery/68179-143719-67551-142284-67319-141682-macstudio1-xl-xl-m.jpg)## Bullish JP Morgan bumps AAPL price target to $345](https://appleinsider.com/articles/26/07/07/bullish-jp-morgan-bumps-aapl-price-target-to-345). *   [![Image 5](https://photos5.appleinsider.com/gallery/68178-143717-66415-139283-65764-137738-iPhone-Air-camera-side-xl-xl-m.jpg)## iPhone Air 2 battery expected to hit 30 hours of use from a single charge](https://appleinsider.com/articles/26/07/07/iphone-air-2-battery-expected-to-hit-30-hours-of-use-from-a-single-charge). [![Image 8](https://photos5.appleinsider.com/gallery/68182-143722-iPhone-17-Pro-balance-m.jpg)](https://appleinsider.com/articles/26/07/07/higher-memory-prices-squeeze-chinas-smartphone-market-despite-apples-discounts). [![Image 10](https://photos5.appleinsider.com/gallery/48623-94936-iphone-storage-max-m.jpg)](https://appleinsider.com/articles/22/05/29/how-to-fix-system-data-filling-your-iphones-storage). [![Image 11](https://photos5.appleinsider.com/gallery/68048-143452-000-lead-SignalTrace-m.jpg)](https://appleinsider.com/articles/26/06/24/cops-will-soon-upgrade-to-license-plate-readers-that-can-track-your-iphone-and-airpods-in-public). [![Image 12](https://photos5.appleinsider.com/gallery/68117-143576-macbook-pro-2tb-450-off-m.jpg)](https://appleinsider.com/articles/26/06/30/save-450-on-apples-m5-pro-14-inch-macbook-pro-with-2tb-ssd). [![Image 13](https://photos5.appleinsider.com/gallery/68070-143498-MacBook-Neo-citrus-iPhone-17e-blush-m.jpg)](https://appleinsider.com/articles/26/06/25/why-the-macbook-neo-got-a-price-hike-and-why-it-really-shouldnt-have). [![Image 14](https://photos5.appleinsider.com/gallery/68054-143468-applering-m.jpg)](https://appleinsider.com/articles/26/06/24/apple-ring-would-dominate-the-fitness-market-which-is-why-it-cant-exist). [![Image 19](https://photos5.appleinsider.com/gallery/68175-143716-Home-Video-AI-labels-and-search-iOS-27-m.jpg)](https://appleinsider.com/articles/26/07/06/apple-home-ai-features-locked-behind-2tb-icloud-plan). [![Image 20](https://photos5.appleinsider.com/gallery/68174-143715-Google-Cloud-request-in-Pages-image-generation-AI-m.jpg)](https://appleinsider.com/articles/26/07/06/apple-is-warning-when-your-ai-prompts-go-to-googles-servers-just-like-with-chatgpt). [![Image 21](https://photos5.appleinsider.com/gallery/68173-143712-Siriwatch-Cropped-m.jpg)](https://appleinsider.com/articles/26/07/06/watchos-27-beta-3-brings-siri-ai-to-the-apple-watch). [![Image 22](https://photos5.appleinsider.com/gallery/68171-143710-27b3-Cropped-m.jpg)](https://appleinsider.com/articles/26/07/06/new-in-ios-27-beta-3-siri-ai-voice-customization-options). [![Image 23](https://photos5.appleinsider.com/gallery/68004-143370-63899-132994-wwdc_2025_____june_9___apple_8-22_screenshot-xl-m.jpg)](https://appleinsider.com/articles/26/07/06/fourth-developer-betas-of-ios-266-macos-266-land-for-testing). [![Image 34](https://photos5.appleinsider.com/gallery/68170-143707-9BF9C4B8-9024-4134-B2D2-E94CE88EFE1B-m.jpg)](https://appleinsider.com/articles/26/07/06/iphone-17-pro-max-will-represent-americas-present-in-250-years). [![Image 35](https://photos5.appleinsider.com/gallery/68168-143696-apple-watch-ultra-3-100-off-sale-m.jpg)](https://appleinsider.com/articles/26/07/06/apple-watch-ultra-3-drops-to-699-with-100-amazon-discount). [![Image 36](https://photos5.appleinsider.com/gallery/68145-143632-000-lead-Siri-AI-Wrong-m.jpg)](https://appleinsider.com/articles/26/07/03/siri-ai-is-finally-good-and-apple-is-going-to-with-the-ai-wars). [![Image 37](https://photos5.appleinsider.com/gallery/54016-108739-000-lead-Apple-BKC-opening-m.jpg)](https://appleinsider.com/articles/26/07/06/four-years-on-apple-bends-to-indias-demands-over-card-payments). [![Image 38](https://photos5.appleinsider.com/gallery/68161-143677-MuskHumanepin-m.jpg)](https://appleinsider.com/articles/26/07/05/sunday-reboot-stats-iphones-and-ai-devices-are-still-a-threat). [![Image 39](https://photos5.appleinsider.com/gallery/68162-143678-Squat-Fold-9-m.jpg)](https://appleinsider.com/articles/26/07/05/folding-iphone-may-launch-in-september-good-luck-getting-it-before-2027). ![Image 41: Three changes Apple could do to make iPhone Air 2 a hit](https://photos5.appleinsider.com/gallery/68131-143659-Holding-iPhone-Air-m.jpg). [![Image 42](https://photos5.appleinsider.com/gallery/68156-143664-000-lead-AirPods-Pro-d2-m.jpg)](https://appleinsider.com/articles/26/07/03/airpods-with-cameras-show-up-in-ios-27-beta-code). [![Image 43](https://photos5.appleinsider.com/gallery/62408-129353-000-lede-Apple-Watch-Sport-Band-m.jpg)](https://appleinsider.com/articles/26/07/03/apple-watch-series-12-may-get-new-health-sensor-in-its-band). [![Image 44](https://photos5.appleinsider.com/gallery/66648-139760-AirPods-Pro-3-earbuds-m.jpg)](https://appleinsider.com/articles/26/07/03/airpods-with-cameras-wont-be-coming-any-time-soon-after-all). [![Image 45](https://photos5.appleinsider.com/gallery/63054-131701-000-lead-Mac-Studiod2png-m.jpg)](https://appleinsider.com/articles/26/06/25/apple-confirms-price-nikes-across-macs-ipads-and-more). [![Image 47](https://photos5.appleinsider.com/gallery/67062-141010-MacBook-Neo-citrus-open-back-table-m.jpg)](https://appleinsider.com/articles/26/03/20/macbook-neo-review-the-new-king-of-budget-laptops). [![Image 49](https://photos5.appleinsider.com/gallery/48623-94936-iphone-storage-max-m.jpg) ## How to fix System Data filling your iPhone's storage](https://appleinsider.com/articles/22/05/29/how-to-fix-system-data-filling-your-iphones-storage)[![Image 50](https://photos5.appleinsider.com/gallery/63014-130817-IMG_0679-m.jpg) ## How to build an offline reading library & access articles anytime](https://appleinsider.com/inside/ipad/tips/how-to-build-an-offline-reading-library-access-articles-anytime)[![Image 51](https://photos5.appleinsider.com/gallery/68101-143552-tailscaleheader-m.jpg) ## How to use Tailscale to remotely connect to your Mac from anywhere](https://appleinsider.com/articles/26/06/30/how-to-use-tailscale-to-remotely-connect-to-your-mac-from-anywhere)[![Image 52](https://photos5.appleinsider.com/gallery/64405-134198-000-lede-Prosser-m.jpg)](https://appleinsider.com/articles/26/07/03/leaker-jon-prosser-denies-apples-charges-and-blames-everything-on-his-co-defendant). [![Image 54](https://photos5.appleinsider.com/gallery/68149-143655-AI-glass-m.jpg)](https://appleinsider.com/articles/26/07/03/apple-says-public-youtube-videos-can-be-used-in-ai-lawsuit-defense). [![Image 57](https://photos5.appleinsider.com/gallery/68148-143650-4th-of-july-apple-deals-2026-m.jpg)](https://appleinsider.com/articles/26/07/02/best-4th-of-july-apple-deals-89-airtags-ipads-up-to-400-off-macs-up-to-650-off). [![Image 58](https://photos5.appleinsider.com/gallery/68114-143572-67740-142763-iPhone-17-Pro-back-xl-m.jpg)](https://appleinsider.com/articles/26/07/02/iphone-18-pro-rumor-recycles-claims-of-slower-ssd-on-high-capacity-models). [![Image 59](https://photos5.appleinsider.com/gallery/68142-143624-IMG_7831-m.jpg)](https://appleinsider.com/articles/26/07/02/new-mac-infostealer-confirms-stolen-passwords-before-stealing-data). [![Image 60](https://photos5.appleinsider.com/gallery/68146-143622-Untitled-9-m.jpg)](https://appleinsider.com/articles/26/07/02/gorgeous-shots-winning-2026-iphone-photography-awards-show-old-models-still-cut-it). [![Image 61](https://photos5.appleinsider.com/gallery/68144-143621-000-lead-iPhone-Fold-m.jpg)](https://appleinsider.com/articles/26/07/02/confident-apple-increases-its-iphone-fold-orders-to-10-million). [![Image 63](https://photos5.appleinsider.com/gallery/68143-143620-wfj476sj-m.jpg)](https://appleinsider.com/articles/26/07/02/steve-jobs-bicentennial-check-captures-the-birth-of-apple-and-the-pc-revolution). [![Image 64](https://photos5.appleinsider.com/gallery/68141-143617-68045-143446-67320-141847-iphonefoldrenderapril20262-xl-xl-m.jpg)](https://appleinsider.com/articles/26/07/01/iphone-fold-expected-to-take-29-of-2026-foldable-phone-screen-orders). [![Image 65](https://photos5.appleinsider.com/gallery/66858-140268-Untitled-4-m.jpg)](https://appleinsider.com/articles/26/07/01/apple-weighs-buying-ram-from-two-blacklisted-chinese-suppliers-to-curb-rising-costs). [![Image 66](https://photos5.appleinsider.com/gallery/68138-143616-59203-120820-55410-112559-47416-92491-Moscow-xl-xl-xl-m.jpg)](https://appleinsider.com/articles/26/07/01/apple-in-russias-crosshairs-again-facing-52m-fine-for-not-installing-state-required-apps). [![Image 67](https://photos5.appleinsider.com/gallery/59661-121972-13-iPP-vs-14-MBP-m.jpg)](https://appleinsider.com/articles/26/07/01/apple-readying-four-ipad-pro-models-entry-m7-macbook-pro-for-early-2027-release). [![Image 68](https://photos5.appleinsider.com/gallery/68137-143615-52027-103368-51588-102179-50688-99873-48232-94214-Musk-Tesla-xl-xl-xl-xl-m.jpg)](https://appleinsider.com/articles/26/07/01/elon-musks-spacex-ai-prototype-is-thinner-than-an-iphone). [![Image 69](https://photos5.appleinsider.com/gallery/68136-143614-sparkmacos-m.jpg)](https://appleinsider.com/articles/26/07/01/googles-gemini-spark-for-macos-will-work-on-your-local-mac-files)."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "* [![Image 3](https://photos5.appleinsider.com/gallery/68179-143719-67551-142284-67319-141682-macstudio1-xl-xl-m.jpg)## Bullish JP Morgan bumps AAPL price target to $345](https://appleinsider.com/articles/26/07/07/bullish-jp-morgan-bumps-aapl-price-target-to-345). * [![Image 5](https://photos5.appleinsider.com/gallery/68178-143717-66415-139283-65764-137738-iPhone-Air-camera-side-xl-xl-m.jpg)## iPhone Air 2 battery expected to hit 30 hours of use from a single charge](https://appleinsider.com/articles/26/07/07/iphone-air-2-battery-expected-to-hit-30-hours-of-use-from-a-single-charge). [![Image 8](https://photos5.appleinsider.com/gallery/68182-143722-iPhone-17-Pro-balance-m.jpg)](https://appleinsider.com/articles/26/07/07/higher-memory-prices-squeeze-chinas-smartphone-market-despite-apples-discounts). [![Image 10](https://photos5.appleinsider.com/gallery/48623-94936-iphone-storage-max-m.jp",
+            "excerptHash": "4ac4b44af318f3e0111b595ee5d14912bfc4d4bc9a87fe8c41c9044817481f40"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.159,
+        "relevanceScore": 0.111,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.197,
+        "clusterId": "cluster_002",
+        "hash": "b4674afbd8fbdbc9f837be5229cb8b264fffef1341e464d71a88de0519a8d08a"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://baike.baidu.com/item/Apple%20Park/20445075",
+        "originalUrls": [
+          "https://baike.baidu.com/item/Apple%20Park/20445075"
+        ],
+        "domain": "baike.baidu.com",
+        "title": "Apple Park",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:14:27.442Z",
+            "searchScore": 0.741169
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:27.442Z",
+          "normalizedTextLength": 3931,
+          "contentHash": "a9caf2ab1035a26c7cf965b5f8e833e17f35874c1038f15eae95aa09731eeecc",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "# Apple Park. 硅谷探店vlog | 苹果总部 | Apple Park 沙盘版. Apple Park，苹果飞船总部大楼，是美国苹果公司新总部大楼，乔布斯生前所设计，位于美国加利福尼亚州库比蒂诺市。占地面积280万平方英尺（约合26万平方米）。该建筑耗时8年时间完工，总花费达50亿美元（约合330亿人民币）。乔布斯剧院处在环形总部大楼附近，专门用于举办发布会等重大活动，最多可容纳1.2万人，剧院的外观玻璃幕墙高20英尺（约6米），直径165英尺（约50.2米）。屋顶是有史以来最大的碳纤维独立屋顶，重达80吨，由44块面板组成。. 新总部大楼为环状建筑，中间是大型庭院，用史蒂夫·乔布斯生前自己的话来形容，新大楼像“一艘着陆的宇宙飞船”，而美国媒体则将其比喻成“巨型玻璃甜甜圈”。. ## 目录. ## 建设历程. 2011年6月份，乔布斯向库比蒂诺市议会兜售了苹果新总部的计划。2011年8月份，有关飞船总部的详细消息日渐曝光，包括超大的礼堂和自助餐厅，主建筑采用太阳能板等。. 苹果公司本想于2012年在方圆176英亩（约71万平方米）的场地上建立新的总部，但因该市至2013年6月才能完成有关这块场地的环境影响报告，因此苹果不得不将其计划推至2014年再开始。. 苹果在2012年8月份通知库比蒂诺市政府，该公司在9月份对新总部的项目建设进行调整。苹果直到2012年11月份才提交了最新的计划，这也让该计划在2013年年初获得通过变得不那么现实。依据苹果最初的计划，该公司将会在2015年搬迁至新总部。. 2012年11月14日，苹果向库比蒂诺市政府提交了新的计划和时间表。虽然苹果希望在2012年破土动工这个占地面积达176英亩（约71万平方米）的园区，但由于库比蒂诺市政府直到2013年6月才完成环境影响评估报告，因此苹果可能待2014年才能开工建设新总部。. 2016年6月12日，园区细节曝光，中空地板可助空气循环，综合建筑的楼顶太阳能面板每年能产生1600万瓦特的电力，沼气燃料电池能产生400万瓦特的电力。这能够满足苹果三个季度的主要工作时间用电。蒙特利县和第一太阳能公司（First Solar）将通过一个1.3亿瓦特的太阳能项目满足其余的能源需求。苹果表示，公司2017年所有的发布会均在新园区举行 [1]。. 2016年11月，苹果“飞船”新总部Campus 2最新航拍：基本完工。 [2]. ApplePark耗时8年时间完工，总花费达50亿美元（约合330亿人民币），处在环形总部大楼附近，专门用于举办发布会等重大活动，最多可容纳1000人。剧院的外观玻璃幕墙高20英尺（约6米），直径165英尺（约50.2米）。屋顶是有史以来最大的碳纤维独立屋顶，它重达80吨，由44块面板组成，在迪拜完成组装后运抵加州，入口的玻璃圆柱是很多苹果零售店常用的经典元素。. 2017年9月，访客中心已经搭建完成。访客中心遵循苹果向来的简约设计，四周均是玻璃，顶部是木质材料搭建。. 2018年2月13日消息 ，苹果Apple Park园区内的大部分设施都已接近完工，绿化仍在进行中。 [3]预计所有绿化完成后，苹果园区内的树木量将达到9000棵，其中包括苹果、杏、樱桃和柿等果木品种。 [3]. ## 正式开放. 北京时间2017年9月13日凌晨1点，2017苹果秋季新品发布会在新总部Apple Park的史蒂夫·乔布斯剧院举行。这是史蒂夫·乔布斯剧院第一次面向全球媒体开放，同时也是它的发布会首秀。. ## 工程资料. 苹果飞船总部大楼的建筑设计公司承接过各种各样的著名项目，包括伦敦的“小黄瓜”、瑞士再保险塔、纽约赫斯特大楼和北京首都国际机场3号航站楼。苹果的新总部占地面积将近300万平方英尺，周长接近1英里，将可以容纳1.2万名员工。该建筑的设计渲染图包含环境友好元素以及慢跑道和自行车道。该新总部有点像是机场，只有一座大建筑，不过结构非常紧密。. 苹果新总部将有四层，容纳上万人，该项目的建筑师史蒂芬·贝林（Stefan Behling）称，该建筑是“世界上同等规模最环保的项目之一”。它将带有镶有太阳能面板的窗户，苹果希望从太阳能和天然气获得70%所需的能源，紧急状况下才会使用输电网。得益于那些玻璃面板和窗户，一年大部分时候都无需进行空调。该大楼还会包含循环再用设施。此外，该新总部将以绿色空间为主，拥有充裕的空间种植数千棵树木以及设立果园和中心花园。苹果称该园区最终将有80%的面积属于风景地带。. 苹果的这一项目旨在打造令人惊艳的总部，使其融入大自然，对环境友好，同时响应公司“不同凡想”（ think different）的口号。2014年有关该大楼的消息还包括：它将具有360度弧形玻璃墙，该玻璃墙整合太阳能面板，可用于引入尽可能多的自然光；它主打自然元素是为了纪念乔布斯对斯坦福大学和加州果园的记忆；它的研发中心将占地30万平方英尺。苹果方面，其新总部包含一个可容纳超过2000人的餐厅、咖啡馆、慢跑道和果园。建筑师称，该总部还有足够的空间停放1000辆自行车，不过区域布局才是最重要的。大楼是以咖啡馆、大堂和入口按比例划分区域。 [4]. 苹果飞船总部大楼主建筑为5层楼高的圆形设计，占地面积280万平方英尺（约合26万平方米），可容纳1.42万余名员工。整个园区内还将种植7000棵树以美化环境。其主体圆环结构外径，根据规划图在地图山峰上的比例估算，约473米。这个新建筑将成为全球最大的建筑物之一。. Apple Park基本上依靠太阳能电池板和其它可再生能源供电。 [3]园区内安装了一个微型电网，仅仅依靠太阳能发电网就能提供17兆瓦电力，并能满足75%的电力需求。 [3]. ## 社会反响. ### 政府态度. 库比蒂诺市长大卫·布兰德（David Brandt）表示：如果一切顺利，苹果可以在2013年破土动工，不过该项目当前的进展有点缓慢。意味著库比蒂诺市议会需要尽快批准该项目，而且当地的居民不会提起任何法律诉讼。. ### 居民忧虑. 苹果正计划在加州库普蒂诺市东部，靠近圣克拉拉和太阳谷的地区建设新的公司总部。当地居民担心，苹果的新总部将加剧该地区的交通堵塞。约100名当地居民参与了苹果新总部建设的第一次听证会，另有许多人通过网络观看了听证会的视频直播，并提出了自己的问题。苹果新总部的建设将是库普蒂诺市有史以来规模最大的开发项目。. 与许多其他兴建在郊区的大型项目一样，苹果该项目引发了当地居民的担忧。苹果新总部外观将是一个圆环，占地面积将为280万平方英尺（约合26万平方米）。当地居民认为，苹果新总部将引发周围地区，以及280号州际公路的交通堵塞。一些人甚至建议，在州际公路上建设苹果专用的出口。. ### 山寨风波. 2015年12月，网民热议美国苹果公司在建的新总部大楼，类似中国山东一软件园大楼，有抄袭之嫌。 [5]. 遗憾在于，无论是乔布斯剧院还是办公领域，它们都不对游客开放。因此，即使去到 Apple Park，也见不着这些由苹果精心挑选的椅子。. 苹果耗资 50 亿的新总部大楼即将正式投入使用，这座大楼被描述为“像一座降落在地表的宇宙飞船”，由乔布斯亲自参与设计和推进。Apple Park 动工以来，就一直备受关注，大量的无人机航拍让我们得以窥见这个庞大建筑的外观与构造。. Apple Park 最新夜景航拍；全新小黄车亮相：三级变速，还有大灯. 据外媒报道， 无人机摄影师邓肯 · 辛菲尔德 周五再次上传了一段苹果新园区 Apple Park 的全新航拍视频，这次主要展示的是主建筑 “太空飞船” 的夜景。虽然 Apple Park 园林绿化和室内装饰方面尚未完工，“太空飞船” 的建筑外部基本完成。. 他提前参观了 Apple Park ，发现了乔布斯的几个「秘密」. 自苹果宣布要开始建设新总部 Apple Park 之日起，它就成为了全球关注的焦点。为了能抢先一睹真容，盘旋在 Cupertino 这片土地上拍摄的无人机就没少过，而那些影像，也构成了我们印象中的 Apple Park——地球 Home 键、建筑奇观、古怪的大飞船、奢侈大项目……. 3月21日，大家都被 “红苹果” 刷屏了吧，然而在 iPhone 诞生的第十个周年，乔布斯真正留下的最大一份设计礼物，是苹果新总部 Apple Park 。历时11年，一共耗资50亿，占地70.8万平方米的这个新园区，终于将在4月份投入使用。. *   1 苹果Campus 2园区细节曝光：中空地板可助空气循环．凤凰网 [引用日期2016-06-14]. *   2 基本完工 苹果“飞船”新总部Campus2最新航拍．网易新闻．2016-11-27 [引用日期2016-11-28]. *   3 苹果新总部Apple Park绿化中：9000棵树变身超级公园．- [引用日期2018-02-25]. *   4 苹果“宇宙飞船”总部设计背后．网易科技 [引用日期2014-03-15]. *   5 港媒:苹果总部抄袭齐鲁软件园．搜狐 [引用日期2021-08-16]. *   6 Apple Park 传送门下周开启。．Apple [引用日期2022-03-04]. 1 建设历程2 正式开放3 工程资料设计功能目标4 建设规模5 社会反响政府态度居民忧虑山寨风波. ###### 相关搜索. ©2026 Baidu使用百度前必读|百科协议|隐私政策|百度百科合作平台|京ICP证030173号Image 26."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "# Apple Park. 硅谷探店vlog | 苹果总部 | Apple Park 沙盘版. Apple Park，苹果飞船总部大楼，是美国苹果公司新总部大楼，乔布斯生前所设计，位于美国加利福尼亚州库比蒂诺市。占地面积280万平方英尺（约合26万平方米）。该建筑耗时8年时间完工，总花费达50亿美元（约合330亿人民币）。乔布斯剧院处在环形总部大楼附近，专门用于举办发布会等重大活动，最多可容纳1.2万人，剧院的外观玻璃幕墙高20英尺（约6米），直径165英尺（约50.2米）。屋顶是有史以来最大的碳纤维独立屋顶，重达80吨，由44块面板组成。. 新总部大楼为环状建筑，中间是大型庭院，用史蒂夫·乔布斯生前自己的话来形容，新大楼像“一艘着陆的宇宙飞船”，而美国媒体则将其比喻成“巨型玻璃甜甜圈”。. ## 目录. ## 建设历程. 2011年6月份，乔布斯向库比蒂诺市议会兜售了苹果新总部的计划。2011年8月份，有关飞船总部的详细消息日渐曝光，包括超大的礼堂和自助餐厅，主建筑采用太阳能板等。. 苹果公司本想于2012年在方圆176英亩（约71万平方米）的场地上建立新的总部，但因该市至2013年6月才能完成有关这块场地的环境影响报告，因此苹果不得不将其计划推至2014年再开始。. 苹果在2012年8月份通知库比蒂诺市政府，该公司在9月份对新总部的项目建设进行调整。苹果直到2012年11月份才提交了最新的计划，这也让该计划在2013年年初获得通过变得不那么现实。依据苹果最初的计划，该公司将会在2015年搬迁至新总部。. 2012年11月14日，苹果向库比蒂诺市政府提交了新的计划和时间表。虽然苹果希望在2012年破土动工这个占地面积达176英亩（约71万平方米）的园区，但由于库比蒂诺市政府直到2013年6月才完成环境影响评估报告，因此苹果可能待2014年才能开工建设新总部。. 2016年6月12日，园区细节曝光，中空地板可助空气循环，综合建筑的楼顶太阳能面板每年能产生1600万瓦特的电力，沼气燃料电池能产生400万瓦特的电力。这能够满足苹果三个季度的主要工作时间用电。蒙特利县和第一太",
+            "excerptHash": "ac006df22fc12682746ccc70c98a130e3827a99c01d26f1b3e91a14f72baa5d9"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 0.855,
+        "relevanceGate": "pass",
+        "qualityScore": 0.511,
+        "clusterId": "cluster_004",
+        "hash": "cceaf8f643a19eb6bb1e659f283e557aecec2ad4a9d94a329bede0909c2950ce"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://www.facebook.com/jesmonlim41349/videos/apple-park%E8%8B%B9%E6%9E%9C%E5%9B%AD%E5%8C%BA%E6%98%AF-apple-%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BAcupertino%E7%9A%84%E5%85%A8%E7%90%83%E6%80%BB%E9%83%A8%E4%BA%A6%E6%98%AF%E5%85%A8%E7%90%83%E6%9C%80%E5%85%B7%E6%A0%87%E5%BF%97%E6%80%A7%E7%9A%84%E7%A7%91%E6%8A%80%E5%9B%AD%E5%8C%BA%E4%B9%8B%E4%B8%80%E4%BB%A5%E4%B8%8B%E6%98%AF%E7%AE%80%E8%A6%81%E6%A6%82%E5%86%B5-apple-/742080028971532",
+        "originalUrls": [
+          "https://www.facebook.com/jesmonlim41349/videos/apple-park%E8%8B%B9%E6%9E%9C%E5%9B%AD%E5%8C%BA%E6%98%AF-apple-%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BAcupertino%E7%9A%84%E5%85%A8%E7%90%83%E6%80%BB%E9%83%A8%E4%BA%A6%E6%98%AF%E5%85%A8%E7%90%83%E6%9C%80%E5%85%B7%E6%A0%87%E5%BF%97%E6%80%A7%E7%9A%84%E7%A7%91%E6%8A%80%E5%9B%AD%E5%8C%BA%E4%B9%8B%E4%B8%80%E4%BB%A5%E4%B8%8B%E6%98%AF%E7%AE%80%E8%A6%81%E6%A6%82%E5%86%B5-apple-/742080028971532"
+        ],
+        "domain": "facebook.com",
+        "title": "Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比 ...",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "entity_context",
+            "foundAt": "2026-07-08T12:14:29.121Z",
+            "searchScore": 0.6643884
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:29.121Z",
+          "normalizedTextLength": 108,
+          "contentHash": "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "**Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比蒂诺（Cupertino）的全球总 部，亦是全球最具标志性的科技园区之一。 ... 直径约461 米，总建筑面积 ...Read more"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "**Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比蒂诺（Cupertino）的全球总 部，亦是全球最具标志性的科技园区之一。 ... 直径约461 米，总建筑面积 ...Read more",
+            "excerptHash": "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.806,
+        "relevanceScore": 0.673,
+        "relevanceGate": "pass",
+        "qualityScore": 0.372,
+        "clusterId": "cluster_007",
+        "hash": "998a169b03da2afbafa85135220fb3439a9e855cfe1cc4c9e287c433aa4bd38b"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://www.instagram.com/reel/DNa2bg8sNrd",
+        "originalUrls": [
+          "https://www.instagram.com/reel/DNa2bg8sNrd"
+        ],
+        "domain": "instagram.com",
+        "title": "Instagram",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "entity_context",
+            "foundAt": "2026-07-08T12:14:29.121Z",
+            "searchScore": 0.6557114
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:29.121Z",
+          "normalizedTextLength": 1001,
+          "contentHash": "70c844637f58a785a61a31d033964e9842fd7c71d487b08c865fddf309e7ff17",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "parametric.architecture's profile picture. By continuing, you agree to Instagram's Terms of Use and Privacy Policy. Video by Parametric Architecture on August 16, 2025. Apple Park is the company’s second campus, built in Cupertino, California, and it was one of the final products pitched by the late CEO, Steve Jobs. Designed by architect @officialnormanfoster, the massive ring-shaped building (also known as “The Spaceship”) is now an iconic symbol of Apple’s dedication to design, green energy, and the future of technology. It may be seen as the embodiment of the novel The Circle ⭕️ by Dave Eggers: imagine what it is like to be disoriented by this (truly elegant) structure… and suddenly the wonderful thing becomes really scary (‘privacy is theft’, ‘secrets are lies’, ….). This was the start of the end for apple. May be an image of text. Photo by Parametric Architecture on April 27, 2026. Photo by Parametric Architecture on July 06, 2026. Video by Parametric Architecture on July 05, 2026."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "parametric.architecture's profile picture. By continuing, you agree to Instagram's Terms of Use and Privacy Policy. Video by Parametric Architecture on August 16, 2025. Apple Park is the company’s second campus, built in Cupertino, California, and it was one of the final products pitched by the late CEO, Steve Jobs. Designed by architect @officialnormanfoster, the massive ring-shaped building (also known as “The Spaceship”) is now an iconic symbol of Apple’s dedication to design, green energy, and the future of technology. It may be seen as the embodiment of the novel The Circle ⭕️ by Dave Eggers: imagine what it is like to be disoriented by this (truly elegant) structure… and suddenly the wonderful thing becomes really scary (‘privacy is theft’, ‘secrets are lies’, ….). This was the start of the end for apple. May be an image of text. Photo by Parametric Architecture on April 27, 2026. ",
+            "excerptHash": "3a2bbd8538a5a1ea0e843f7a73e3efb476f1f16494eb819b9ba5172f3ef9299e"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.131,
+        "relevanceScore": 0.459,
+        "relevanceGate": "pass",
+        "qualityScore": 0.339,
+        "clusterId": "cluster_008",
+        "hash": "91cb050e37ecd7dd7ab1cb7adebe6b1076574b5e7704e10b0319d3e454e8f3ed"
+      },
+      {
+        "id": "evg_006",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://en.wikipedia.org/wiki/Apple_Inc.",
+        "originalUrls": [
+          "https://en.wikipedia.org/wiki/Apple_Inc."
+        ],
+        "domain": "en.wikipedia.org",
+        "title": "Apple Inc. - Wikipedia",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:14:25.770Z",
+            "searchScore": 0.62687886
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:25.770Z",
+          "normalizedTextLength": 3518,
+          "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). *   [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. *   [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). *   [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). *   [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). *   [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). *   [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). *   [2.1 Mac](https://en.wikipedia.org/wiki/Apple_Inc.#Mac). *   [2.2 iPhone](https://en.wikipedia.org/wiki/Apple_Inc.#iPhone). *   [2.3 iPad](https://en.wikipedia.org/wiki/Apple_Inc.#iPad). *   [2.4 Other products](https://en.wikipedia.org/wiki/Apple_Inc.#Other_products). *   [2.5 Services](https://en.wikipedia.org/wiki/Apple_Inc.#Services). *   [3.1 Branding](https://en.wikipedia.org/wiki/Apple_Inc.#Branding). *   [3.2 Advertising](https://en.wikipedia.org/wiki/Apple_Inc.#Advertising). *   [3.3 Stores](https://en.wikipedia.org/wiki/Apple_Inc.#Stores). *   [3.4 Market power](https://en.wikipedia.org/wiki/Apple_Inc.#Market_power). *   [3.5 Privacy](https://en.wikipedia.org/wiki/Apple_Inc.#Privacy). *   [4.2 Leadership](https://en.wikipedia.org/wiki/Apple_Inc.#Leadership). *   [4.2.3 Previous CEOs](https://en.wikipedia.org/wiki/Apple_Inc.#Previous_CEOs). *   [4.3 Ownership](https://en.wikipedia.org/wiki/Apple_Inc.#Ownership). *   [4.6 Offices](https://en.wikipedia.org/wiki/Apple_Inc.#Offices). *   [4.7 Litigation](https://en.wikipedia.org/wiki/Apple_Inc.#Litigation). *   [4.8 Lobbying](https://en.wikipedia.org/wiki/Apple_Inc.#Lobbying). *   [5.1 Taxes](https://en.wikipedia.org/wiki/Apple_Inc.#Taxes). *   [5.2 Charity](https://en.wikipedia.org/wiki/Apple_Inc.#Charity). *   [6.3 Toxins](https://en.wikipedia.org/wiki/Apple_Inc.#Toxins). *   [8 See also](https://en.wikipedia.org/wiki/Apple_Inc.#See_also). *   [9.1 Citations](https://en.wikipedia.org/wiki/Apple_Inc.#Citations). *   [9.2 Bibliography](https://en.wikipedia.org/wiki/Apple_Inc.#Bibliography). *   [10 Further reading](https://en.wikipedia.org/wiki/Apple_Inc.#Further_reading). *   [11 External links](https://en.wikipedia.org/wiki/Apple_Inc.#External_links). *   [Article](https://en.wikipedia.org/wiki/Apple_Inc. *   [Talk](https://en.wikipedia.org/wiki/Talk:Apple_Inc. *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [What links here](https://en.wikipedia.org/wiki/Special:WhatLinksHere/Apple_Inc. *   [Related changes](https://en.wikipedia.org/wiki/Special:RecentChangesLinked/Apple_Inc. *   [Expand all](https://en.wikipedia.org/wiki/Apple_Inc.# \"Expand all collapsible elements on the current page\"). Main article: [History of Apple Inc.](https://en.wikipedia.org/wiki/History_of_Apple_Inc. \"Be Inc.\")[[48]](https://en.wikipedia.org/wiki/Apple_Inc.#cite_note-FOOTNOTELinzmayer2004160-48). *   [Apple Inc.](https://en.wikipedia.org/wiki/Category:Apple_Inc. *   [Edit preview settings](https://en.wikipedia.org/wiki/Apple_Inc.#). 157 languages[Add topic](https://en.wikipedia.org/wiki/Apple_Inc.#). [](https://en.wikipedia.org/wiki/Apple_Inc.?action=edit)."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_006_ex_001",
+            "evidenceId": "evg_006",
+            "text": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). * [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). * [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. * [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). * [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). * [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). * [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). * [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). * [2.1 Mac](https://en",
+            "excerptHash": "c3c94b73907e20cd20b4cfe2eaa8d2ebf76d60a70b699624ccbdf51a507c32b0"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.125,
+        "relevanceScore": 0.439,
+        "relevanceGate": "pass",
+        "qualityScore": 0.332,
+        "clusterId": "cluster_003",
+        "hash": "f621ba691e9f41cadf58ac07ba1f00360525fc39f61d56d0e0e413d7e134faa0"
+      },
+      {
+        "id": "evg_007",
+        "originalEvidenceIds": [
+          "ev_007"
+        ],
+        "canonicalUrl": "https://www.reuters.com/article/world/apple-says-new-california-headquarters-to-open-in-april-idUSKBN1612D7",
+        "originalUrls": [
+          "https://www.reuters.com/article/world/apple-says-new-california-headquarters-to-open-in-april-idUSKBN1612D7"
+        ],
+        "domain": "reuters.com",
+        "title": "Apple says new California headquarters to open in April",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:14:27.442Z",
+            "searchScore": 0.6260562
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:27.442Z",
+          "normalizedTextLength": 1048,
+          "contentHash": "243906d8797886869728e51923f9fd20be427021e638fe806112a32e9bf9f35c",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. ## Browse Legal. # Apple says new California headquarters to open in April. Image 1: The Apple Campus 2 is seen under construction in Cupertino. The Apple Campus 2 is seen under construction in Cupertino, California in this aerial photo taken January 13, 2017. REUTERS/Noah Berger Purchase Licensing Rights, opens new tab. (Reuters) - Apple's sprawling new campus, dubbed \"Apple Park,\" will open in April, the iPhone maker said on Wednesday. Although the first wave of employees will begin moving into the new Cupertino, California, headquarters this spring, it will take about six months for all of the 12,000-plus workers to make the transition, Apple said. Our Standards: The Thomson Reuters Trust Principles., opens new tab. *   #### World-Check, opens new tab. ### Browse. *   About Reuters, opens new tab. *   Media Center, opens new tab. *   Reuters News Agency, opens new tab. *   Reuters Leadership, opens new tab."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_007_ex_001",
+            "evidenceId": "evg_007",
+            "text": "Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. ## Browse Legal. # Apple says new California headquarters to open in April. Image 1: The Apple Campus 2 is seen under construction in Cupertino. The Apple Campus 2 is seen under construction in Cupertino, California in this aerial photo taken January 13, 2017. REUTERS/Noah Berger Purchase Licensing Rights, opens new tab. (Reuters) - Apple's sprawling new campus, dubbed \"Apple Park,\" will open in April, the iPhone maker said on Wednesday. Although the first wave of employees will begin moving into the new Cupertino, California, headquarters this spring, it will take about six months for all of the 12,000-plus workers to make the transition, Apple said. Our Standards: The Thomson Reuters Trust Principles., opens new tab. * #### World-Check, opens new tab. #",
+            "excerptHash": "7c444f0c4a7f6e743e85e901d3ef5e7b89c66c5cff7b0fa4a03f6391968b8c3c"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.325,
+        "relevanceScore": 0.438,
+        "relevanceGate": "pass",
+        "qualityScore": 0.703,
+        "clusterId": "cluster_005",
+        "hash": "2a024fb2d4efa4af05152b73c415a26615ab0b31699430587842f4934ba8662d"
+      },
+      {
+        "id": "evg_008",
+        "originalEvidenceIds": [
+          "ev_008"
+        ],
+        "canonicalUrl": "https://www.facebook.com/abc7news/posts/the-monday-morning-announcement-establishes-the-cupertino-based-companys-first-m/10160460786502079",
+        "originalUrls": [
+          "https://www.facebook.com/abc7news/posts/the-monday-morning-announcement-establishes-the-cupertino-based-companys-first-m/10160460786502079"
+        ],
+        "domain": "facebook.com",
+        "title": "The Monday morning announcement establishes ...",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:14:27.442Z",
+            "searchScore": 0.54913354
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:27.442Z",
+          "normalizedTextLength": 139,
+          "contentHash": "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "The Monday morning announcement establishes the Cupertino-based company's first major east coast footprint. Apple unveils $1B investment to"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_008_ex_001",
+            "evidenceId": "evg_008",
+            "text": "The Monday morning announcement establishes the Cupertino-based company's first major east coast footprint. Apple unveils $1B investment to",
+            "excerptHash": "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.11,
+        "relevanceScore": 0.384,
+        "relevanceGate": "pass",
+        "qualityScore": 0.286,
+        "clusterId": "cluster_006",
+        "hash": "19c12f85a45512d751e90760f15d6c33c2cc9d99fe2e37b1ec88fa90ceb42df6"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "context",
+        "relevanceScore": 0.608,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.236.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "context",
+        "relevanceScore": 0.111,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "supports",
+        "relevanceScore": 0.855,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.855.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_004",
+        "relation": "context",
+        "relevanceScore": 0.673,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.673.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_005",
+        "relation": "unknown",
+        "relevanceScore": 0.459,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_006",
+        "originalEvidenceId": "ev_006",
+        "relation": "unknown",
+        "relevanceScore": 0.439,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_006_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_007",
+        "originalEvidenceId": "ev_007",
+        "relation": "unknown",
+        "relevanceScore": 0.438,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_007_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_008",
+        "originalEvidenceId": "ev_008",
+        "relation": "unknown",
+        "relevanceScore": 0.384,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_008_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:14:23.611Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2160,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 1,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:14:25.771Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 1671,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "q_003",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile",
+        "type": "entity_context",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:14:27.442Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 1680,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_003"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 1,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 8
+    },
+    "qualityProfile": {
+      "evidenceCount": 8,
+      "supportCount": 1,
+      "refuteCount": 0,
+      "contextCount": 3,
+      "unknownCount": 4,
+      "primarySourceCount": 1,
+      "independentDomainCount": 8,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 1,
+      "averageQualityScore": 0.392,
+      "averageRelevanceScore": 0.496,
+      "conflictLevel": 0,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "unknown": 5,
+        "social": 2,
+        "official": 1
+      }
+    },
+    "indexHash": "12b5876c1973b87afd7d9c4034ee18f8d28847dae89eea9c17f398e6d204aa3b"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "现有证据主要依赖维基百科和百度百科等非官方来源，缺乏苹果公司官方网站或SEC文件等一手权威来源的直接确认。虽然常识上正确，但作为事实核查，应优先采信官方或政府来源以排除编辑错误或信息滞后风险。",
+        "rejectionType": "jury_rejected",
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrc1ithm_u1ctn",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "evidenceRoomSnapshotHash": "642868f947371624707b3d2af372c78fefeef3775bcd2e66d9ea4245cf21ea40",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 75,
+        "reasonClaim": "支持性证据中，ev_001（吴语维基）和ev_003（百度百科）均为百科类来源，权威性中等；ev_007（路透社）仅提及新园区开放，未直接确认总部地址。未找到苹果官网或公司注册文件等一级来源。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T12:14:44.938Z",
+        "rawOutput": {
+          "confidenceScore": 75,
+          "challengeValidityScore": 60,
+          "challengeText": "现有证据主要依赖维基百科和百度百科等非官方来源，缺乏苹果公司官方网站或SEC文件等一手权威来源的直接确认。虽然常识上正确，但作为事实核查，应优先采信官方或政府来源以排除编辑错误或信息滞后风险。",
+          "reasonClaim": "支持性证据中，ev_001（吴语维基）和ev_003（百度百科）均为百科类来源，权威性中等；ev_007（路透社）仅提及新园区开放，未直接确认总部地址。未找到苹果官网或公司注册文件等一级来源。",
+          "failureMode": "source",
+          "requiredEvidence": [
+            "苹果公司官网关于公司地址的页面",
+            "苹果公司年报或SEC 10-K文件中注册地址"
+          ],
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_003",
+            "ev_007"
+          ],
+          "suggestedSearchQueries": [
+            "Apple Inc. headquarters official website Cupertino",
+            "Apple 10-K headquarters address"
+          ]
+        },
+        "traceId": "92a37e4b-822e-4a6a-8023-dea4083a9148"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "edb3c011f5f38416ad200ec29476a5042778836c9e3e16d48ca645bbd6604ce3"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 83,
+          "consensusScore": 95,
+          "claimEvidenceViewHash": "9e903772b52d709b3ba7d8ad5e09dc7c98f5d011305b45a64793fdc4eaf81e69",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_008"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006",
+            "ev_007",
+            "ev_008"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "12b5876c1973b87afd7d9c4034ee18f8d28847dae89eea9c17f398e6d204aa3b",
+      "eventEvidenceCount": 8,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "12b5876c1973b87afd7d9c4034ee18f8d28847dae89eea9c17f398e6d204aa3b",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_008"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006",
+            "ev_007",
+            "ev_008"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:q_003"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 1,
+          "viewHash": "9e903772b52d709b3ba7d8ad5e09dc7c98f5d011305b45a64793fdc4eaf81e69"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 85,
+        "summaryReasonClaim": "evidence supports claim of Apple headquarters in Cupertino; no unresolved challenges",
+        "metaVerdictId": "mv_mrc1j0kr_cr8gk"
+      }
+    ],
+    "agreementLevel": "low",
+    "rawModelMedianScore": 85,
+    "truthScoreCalculation": {
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore",
+      "priorScores": [
+        83
+      ],
+      "priorAverage": 83,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 76,
+      "modelMedianScore": 85,
+      "modelWeight": 0.25,
+      "blendedScore": 78
+    },
+    "finalTruthScore": 78,
+    "finalTruthBand": {
+      "score": 78,
+      "bandId": "likely_true",
+      "verdict": "likely_supported",
+      "label": "Likely True",
+      "zhLabel": "大概率真实",
+      "description": "Broadly supported, but still has limitations or moderate uncertainty."
+    },
+    "finalVerdict": "likely_supported",
+    "summary": "Truth Score v3 is 78 (Likely True, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+    "rawTruthScore": 78,
+    "reliabilityApplied": false,
+    "reliabilityCap": 85,
+    "reliabilityFloor": 15,
+    "verdictReliability": "medium"
+  },
+  "inferenceReport": {
+    "timeId": "20260708T121420Z_y94jv0",
+    "createdAt": "2026-07-08T12:14:20.704Z",
+    "subjectText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 2,
+      "evidenceReviewTotal": 1,
+      "v3ChallengeJuryTotal": 1,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+          "evidenceReviewRounds": 1,
+          "v3ChallengeJuryRounds": 1,
+          "totalRounds": 2,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 8,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 0,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0,
+              "stopReason": "no_high_risk_unresolved_challenge"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceRoom": [
+      {
+        "id": "evg_001",
+        "title": "苹果公司 - 吴语维基百科",
+        "url": "https://wuu.wikipedia.org/wiki/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8",
+        "domain": "wuu.wikipedia.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.397,
+        "relevanceScore": 0.608,
+        "extractionStatus": "snippet_only",
+        "contentHash": "f78df05ff48c7eb8c6d1246f3944b224ee9716be4fd2900fb6aa28b24ed29cd9",
+        "excerpt": "## 目录. + 1.3 Apple Vision Pro. # 苹果公司. * 閩東語 / Mìng-dĕ̤ng-ngṳ̄. * ភាសាខ្មែរ. * ລາວ \"ແອັບເປີ້ລ (ບໍລິສັດ) – 老挝语\"). * မြန်မာဘာသာ. * नेपाली \"एप्पल (कम्पनी) – 尼泊尔语\"). * नेपाल भाषा. * Diné bizaad \"Ákáʼátʼįįł (béésh ntsékeesígíí álʼíní) – 纳瓦霍语\"). * ไทย \"แอปเปิล (บริษัท) – 泰语\"). * ייִדיש \"עפל (פירמע) – 意第绪语\"). **蘋果公司**（英語：Apple Inc.），原來謳作**蘋果電腦公司**(英語：Apple Computer, Inc.），是總部設來美國加利福尼亞州庫比蒂諾个一隻頂頂有名个跨國科技公司，搭亞馬孫、谷歌、微軟、Meta並列是世界五大科技巨擘。佢个業務包括設計、研發搭消費電子、電腦軟件、在線服務搭個人電腦。佢个創始人是史蒂文·喬布斯、史蒂夫·沃茲尼亞克搭羅納德·韋恩。瑲朞个首席總裁是提姆·庫克。. 箇公司頂出名个產品有iPhone智能手機、iPad平板電腦、Mac麥金塔個人電腦、iPod音樂播放器、Apple Watch智能手錶、Apple Vision Pro混合現實頭帶設備、 Apple TV媒體播放器 、AirPods無線耳機搭HomePod智能音箱；研發出macOS、iOS、iPadOS、watchOS、tvOS搭visionOS六大操作系統，還有iTunes播放器、Safari瀏覽器 、Shazam音樂識別，iLife搭iWork創意搭生產力套裝，搭Final Cut Pro、Logic Pro和Xcode各許專業軟件；在線服務還有iTunes商店、iOS應用商店、Mac應用商店、Apple Music、Apple TV+、iMessage和iCloud。佢還有一系列服務，包括Apple Store、Genius Bar、AppleCare、Apple Pay、",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_001"
+          }
+        ]
+      },
+      {
+        "id": "evg_002",
+        "title": "AppleInsider: Apple News, Rumors, Reviews, Prices & Deals",
+        "url": "https://appleinsider.com",
+        "domain": "appleinsider.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.197,
+        "relevanceScore": 0.111,
+        "extractionStatus": "snippet_only",
+        "contentHash": "98317fe67e6caf5d2a67d48f30b4a74bc8ebc2fa2419cfe6f155050205807a76",
+        "excerpt": "* [![Image 3](https://photos5.appleinsider.com/gallery/68179-143719-67551-142284-67319-141682-macstudio1-xl-xl-m.jpg)## Bullish JP Morgan bumps AAPL price target to $345](https://appleinsider.com/articles/26/07/07/bullish-jp-morgan-bumps-aapl-price-target-to-345). * [![Image 5](https://photos5.appleinsider.com/gallery/68178-143717-66415-139283-65764-137738-iPhone-Air-camera-side-xl-xl-m.jpg)## iPhone Air 2 battery expected to hit 30 hours of use from a single charge](https://appleinsider.com/articles/26/07/07/iphone-air-2-battery-expected-to-hit-30-hours-of-use-from-a-single-charge). [![Image 8](https://photos5.appleinsider.com/gallery/68182-143722-iPhone-17-Pro-balance-m.jpg)](https://appleinsider.com/articles/26/07/07/higher-memory-prices-squeeze-chinas-smartphone-market-despite-apples-discounts). [![Image 10](https://photos5.appleinsider.com/gallery/48623-94936-iphone-storage-max-m.jp",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_003",
+        "title": "Apple Park",
+        "url": "https://baike.baidu.com/item/Apple%20Park/20445075",
+        "domain": "baike.baidu.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.511,
+        "relevanceScore": 0.855,
+        "extractionStatus": "snippet_only",
+        "contentHash": "a9caf2ab1035a26c7cf965b5f8e833e17f35874c1038f15eae95aa09731eeecc",
+        "excerpt": "# Apple Park. 硅谷探店vlog | 苹果总部 | Apple Park 沙盘版. Apple Park，苹果飞船总部大楼，是美国苹果公司新总部大楼，乔布斯生前所设计，位于美国加利福尼亚州库比蒂诺市。占地面积280万平方英尺（约合26万平方米）。该建筑耗时8年时间完工，总花费达50亿美元（约合330亿人民币）。乔布斯剧院处在环形总部大楼附近，专门用于举办发布会等重大活动，最多可容纳1.2万人，剧院的外观玻璃幕墙高20英尺（约6米），直径165英尺（约50.2米）。屋顶是有史以来最大的碳纤维独立屋顶，重达80吨，由44块面板组成。. 新总部大楼为环状建筑，中间是大型庭院，用史蒂夫·乔布斯生前自己的话来形容，新大楼像“一艘着陆的宇宙飞船”，而美国媒体则将其比喻成“巨型玻璃甜甜圈”。. ## 目录. ## 建设历程. 2011年6月份，乔布斯向库比蒂诺市议会兜售了苹果新总部的计划。2011年8月份，有关飞船总部的详细消息日渐曝光，包括超大的礼堂和自助餐厅，主建筑采用太阳能板等。. 苹果公司本想于2012年在方圆176英亩（约71万平方米）的场地上建立新的总部，但因该市至2013年6月才能完成有关这块场地的环境影响报告，因此苹果不得不将其计划推至2014年再开始。. 苹果在2012年8月份通知库比蒂诺市政府，该公司在9月份对新总部的项目建设进行调整。苹果直到2012年11月份才提交了最新的计划，这也让该计划在2013年年初获得通过变得不那么现实。依据苹果最初的计划，该公司将会在2015年搬迁至新总部。. 2012年11月14日，苹果向库比蒂诺市政府提交了新的计划和时间表。虽然苹果希望在2012年破土动工这个占地面积达176英亩（约71万平方米）的园区，但由于库比蒂诺市政府直到2013年6月才完成环境影响评估报告，因此苹果可能待2014年才能开工建设新总部。. 2016年6月12日，园区细节曝光，中空地板可助空气循环，综合建筑的楼顶太阳能面板每年能产生1600万瓦特的电力，沼气燃料电池能产生400万瓦特的电力。这能够满足苹果三个季度的主要工作时间用电。蒙特利县和第一太",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_004",
+        "title": "Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比 ...",
+        "url": "https://www.facebook.com/jesmonlim41349/videos/apple-park%E8%8B%B9%E6%9E%9C%E5%9B%AD%E5%8C%BA%E6%98%AF-apple-%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BAcupertino%E7%9A%84%E5%85%A8%E7%90%83%E6%80%BB%E9%83%A8%E4%BA%A6%E6%98%AF%E5%85%A8%E7%90%83%E6%9C%80%E5%85%B7%E6%A0%87%E5%BF%97%E6%80%A7%E7%9A%84%E7%A7%91%E6%8A%80%E5%9B%AD%E5%8C%BA%E4%B9%8B%E4%B8%80%E4%BB%A5%E4%B8%8B%E6%98%AF%E7%AE%80%E8%A6%81%E6%A6%82%E5%86%B5-apple-/742080028971532",
+        "domain": "facebook.com",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "qualityScore": 0.372,
+        "relevanceScore": 0.673,
+        "extractionStatus": "snippet_only",
+        "contentHash": "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30",
+        "excerpt": "**Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比蒂诺（Cupertino）的全球总 部，亦是全球最具标志性的科技园区之一。 ... 直径约461 米，总建筑面积 ...Read more",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_004"
+          }
+        ]
+      },
+      {
+        "id": "evg_005",
+        "title": "Instagram",
+        "url": "https://www.instagram.com/reel/DNa2bg8sNrd",
+        "domain": "instagram.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.339,
+        "relevanceScore": 0.459,
+        "extractionStatus": "snippet_only",
+        "contentHash": "70c844637f58a785a61a31d033964e9842fd7c71d487b08c865fddf309e7ff17",
+        "excerpt": "parametric.architecture's profile picture. By continuing, you agree to Instagram's Terms of Use and Privacy Policy. Video by Parametric Architecture on August 16, 2025. Apple Park is the company’s second campus, built in Cupertino, California, and it was one of the final products pitched by the late CEO, Steve Jobs. Designed by architect @officialnormanfoster, the massive ring-shaped building (also known as “The Spaceship”) is now an iconic symbol of Apple’s dedication to design, green energy, and the future of technology. It may be seen as the embodiment of the novel The Circle ⭕️ by Dave Eggers: imagine what it is like to be disoriented by this (truly elegant) structure… and suddenly the wonderful thing becomes really scary (‘privacy is theft’, ‘secrets are lies’, ….). This was the start of the end for apple. May be an image of text. Photo by Parametric Architecture on April 27, 2026. ",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_005"
+          }
+        ]
+      },
+      {
+        "id": "evg_006",
+        "title": "Apple Inc. - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+        "domain": "en.wikipedia.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.332,
+        "relevanceScore": 0.439,
+        "extractionStatus": "snippet_only",
+        "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+        "excerpt": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). * [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). * [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. * [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). * [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). * [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). * [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). * [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). * [2.1 Mac](https://en",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_006"
+          }
+        ]
+      },
+      {
+        "id": "evg_007",
+        "title": "Apple says new California headquarters to open in April",
+        "url": "https://www.reuters.com/article/world/apple-says-new-california-headquarters-to-open-in-april-idUSKBN1612D7",
+        "domain": "reuters.com",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "qualityScore": 0.703,
+        "relevanceScore": 0.438,
+        "extractionStatus": "snippet_only",
+        "contentHash": "243906d8797886869728e51923f9fd20be427021e638fe806112a32e9bf9f35c",
+        "excerpt": "Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. ## Browse Legal. # Apple says new California headquarters to open in April. Image 1: The Apple Campus 2 is seen under construction in Cupertino. The Apple Campus 2 is seen under construction in Cupertino, California in this aerial photo taken January 13, 2017. REUTERS/Noah Berger Purchase Licensing Rights, opens new tab. (Reuters) - Apple's sprawling new campus, dubbed \"Apple Park,\" will open in April, the iPhone maker said on Wednesday. Although the first wave of employees will begin moving into the new Cupertino, California, headquarters this spring, it will take about six months for all of the 12,000-plus workers to make the transition, Apple said. Our Standards: The Thomson Reuters Trust Principles., opens new tab. * #### World-Check, opens new tab. #",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_007"
+          }
+        ]
+      },
+      {
+        "id": "evg_008",
+        "title": "The Monday morning announcement establishes ...",
+        "url": "https://www.facebook.com/abc7news/posts/the-monday-morning-announcement-establishes-the-cupertino-based-companys-first-m/10160460786502079",
+        "domain": "facebook.com",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "qualityScore": 0.286,
+        "relevanceScore": 0.384,
+        "extractionStatus": "snippet_only",
+        "contentHash": "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1",
+        "excerpt": "The Monday morning announcement establishes the Cupertino-based company's first major east coast footprint. Apple unveils $1B investment to",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_008"
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "现有证据主要依赖维基百科和百度百科等非官方来源，缺乏苹果公司官方网站或SEC文件等一手权威来源的直接确认。虽然常识上正确，但作为事实核查，应优先采信官方或政府来源以排除编辑错误或信息滞后风险。",
+        "status": "jury_rejected",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "truthScoreCalculation": {
+      "priorSupportScore": 83,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 85
+        }
+      ],
+      "modelMedianScore": 85,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 76,
+      "blendedScore": 78,
+      "reliabilityApplied": false,
+      "reliabilityCap": 85,
+      "reliabilityFloor": 15,
+      "rawTruthScore": 78,
+      "finalTruthScore": 78,
+      "finalVerdict": "likely_supported",
+      "indictmentCount": 0,
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore"
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 8,
+    "supportCount": 1,
+    "refuteCount": 0,
+    "contextCount": 3,
+    "unknownCount": 4,
+    "primarySourceCount": 1,
+    "independentDomainCount": 8,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 1,
+    "averageQualityScore": 0.392,
+    "averageRelevanceScore": 0.496,
+    "conflictLevel": 0,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "unknown": 5,
+      "social": 2,
+      "official": 1
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 1,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 0,
+    "stopReasons": [
+      "no_high_risk_unresolved_challenge"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 83,
+    "priorSupportVerdict": "likely_supported",
+    "priorSupportBand": {
+      "score": 83,
+      "bandId": "likely_true",
+      "verdict": "likely_supported",
+      "label": "Likely True",
+      "zhLabel": "大概率真实",
+      "description": "Broadly supported, but still has limitations or moderate uncertainty."
+    },
+    "summary": "Overall prior support score is 83. 1 claim(s) were reviewed, with 0 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "Risk contribution: Average evidence quality is low after relevance adjustment."
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "likely_supported",
+  "truthScore": 78,
+  "summary": "Truth Score v3 is 78 (Likely True, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+  "whyNotHigher": [
+    "Risk contribution: Average evidence quality is low after relevance adjustment.",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：6 次模型调用缺少可审计 request id。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.",
+    "No challenge generated for claim_001."
+  ],
+  "audit": {
+    "claimHashes": [
+      "7c623485a50cc905d87f705c25b6d364a7de8666d68bd48e230f4c8310b00f9e"
+    ],
+    "eventEvidenceIndexHash": "12b5876c1973b87afd7d9c4034ee18f8d28847dae89eea9c17f398e6d204aa3b",
+    "contentHashes": [
+      "f78df05ff48c7eb8c6d1246f3944b224ee9716be4fd2900fb6aa28b24ed29cd9",
+      "98317fe67e6caf5d2a67d48f30b4a74bc8ebc2fa2419cfe6f155050205807a76",
+      "a9caf2ab1035a26c7cf965b5f8e833e17f35874c1038f15eae95aa09731eeecc",
+      "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30",
+      "70c844637f58a785a61a31d033964e9842fd7c71d487b08c865fddf309e7ff17",
+      "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+      "243906d8797886869728e51923f9fd20be427021e638fe806112a32e9bf9f35c",
+      "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1"
+    ],
+    "excerptHashes": [
+      "425b2b8639209eac19109ed1c01d0488122e0e5683cd36bc468d0d879d9e6732",
+      "4ac4b44af318f3e0111b595ee5d14912bfc4d4bc9a87fe8c41c9044817481f40",
+      "ac006df22fc12682746ccc70c98a130e3827a99c01d26f1b3e91a14f72baa5d9",
+      "9b116a5b3cfa82d19413353f3d21b50f988485bbbfd2b55384d2fb91e42b9e30",
+      "3a2bbd8538a5a1ea0e843f7a73e3efb476f1f16494eb819b9ba5172f3ef9299e",
+      "c3c94b73907e20cd20b4cfe2eaa8d2ebf76d60a70b699624ccbdf51a507c32b0",
+      "7c444f0c4a7f6e743e85e901d3ef5e7b89c66c5cff7b0fa4a03f6391968b8c3c",
+      "16e786f5d50b60fd508a78f678a0b242f22ea9be5d0aa1cac18337a56246dcb1"
+    ],
+    "claimEvidenceViewHashes": [
+      "9e903772b52d709b3ba7d8ad5e09dc7c98f5d011305b45a64793fdc4eaf81e69"
+    ],
+    "evidenceHashes": [
+      "f571e00cb9897ed8384bcc0f78deb1b5fc11b49d0aa8c3caa3d7b82fb8a03482",
+      "d5dba3ea3b9f96d5ae6b8c62426b0553f293813b4c90a239604b0b657cb7df86",
+      "8bbeb2aa2cadd8de49a1e933e014f659208b29e5a0d573fa85c1106183a9e4e9",
+      "7481c8063891dbbac2f234cfbd6a23165cf57e280b32e65ebea8b482727fd178",
+      "64647ca5c037a7b841896c9da3e5e45017e9cf325e718936edc5ca4c445a4c71",
+      "ac4c7d0c2da2696a8ab3c9397b1fc41582db49bdd720e3bed983c57e9cab935a",
+      "7daa0e0efa09b995290c5eccbc9b7d5fa21e25ee0f92838a17845eac3b73bc63",
+      "b4820a6f5908a012a866c984b38b1cddaffcd15506a812b99d1638986c105a68"
+    ],
+    "evidenceRoomHashes": [
+      "642868f947371624707b3d2af372c78fefeef3775bcd2e66d9ea4245cf21ea40"
+    ],
+    "challengeLedgerHashes": [
+      "6908c0c4d69fd07fe42c455aa76032b3a6cc3b4e80a36cb0a368f30a28339c23"
+    ],
+    "indictmentRoomHashes": [
+      "de55e5d4a8172db8a4cb391e74f92922c06c7d067b96e6c217e4150481fa67e0",
+      "edb3c011f5f38416ad200ec29476a5042778836c9e3e16d48ca645bbd6604ce3"
+    ],
+    "reportHash": "55520fa676b2c7267c4d2eb99399cbeaaefd3c919ac82e4b976e7c287bf934b6",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "c5360b59-1886-4a28-8d1f-410de4666092",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 541,
+          "completionTokens": 104,
+          "totalTokens": 645
+        },
+        "inputHash": "da613e048cccef1116c8486eebd0d13d30029828a942d4766f3de37a8f63888f",
+        "outputHash": "e7b9c39ae467fd5b31bcea678edda456657e6cf644020f227aba0e28a4d2cc79",
+        "latencyMs": 2898,
+        "createdAt": "2026-07-08T12:14:23.608Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "7a06c6e4-87ee-4b8f-9b01-4732e0bf9f5e",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 16660,
+          "completionTokens": 257,
+          "totalTokens": 16917
+        },
+        "inputHash": "9435d9233b934af122da2cb56a1d8e92dec539591cbb9070e0d2f8f4c1360d48",
+        "outputHash": "5080842ecbfb43343576ffb3873a982df1b972b38b0d68267e4e848676598a58",
+        "latencyMs": 4076,
+        "createdAt": "2026-07-08T12:14:33.232Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "2abab2a0-afce-4af8-a90f-fc6870a2f6c4",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 16724,
+          "completionTokens": 458,
+          "totalTokens": 17182
+        },
+        "inputHash": "2e628e79c0b6337c418f81aec8e99323b4fd10bcb8c2ccf4b3f0caf59faa8458",
+        "outputHash": "de514ae77855472f4464e9982dd5312047b22a116befef4f12c5374cc20dd7b8",
+        "latencyMs": 5774,
+        "createdAt": "2026-07-08T12:14:34.932Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "ad1a03d5-2438-45d8-8fc6-fc4856e65016",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 16660,
+          "completionTokens": 737,
+          "totalTokens": 17397
+        },
+        "inputHash": "e975460c09b02b9a473b6d01b044623ee30d400971606383302d70862ebd10cc",
+        "outputHash": "1afe5465c5c918ea4e9a9f5111412ef2d68737717f385d3e20fe6b4dfe947d8b",
+        "latencyMs": 8074,
+        "createdAt": "2026-07-08T12:14:37.231Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "92a37e4b-822e-4a6a-8023-dea4083a9148",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 17282,
+          "completionTokens": 655,
+          "totalTokens": 17937
+        },
+        "inputHash": "754b543db9a53bed9059a6b25b91a03bee7ea8e41df7ace85ec395ce9cae4d15",
+        "outputHash": "f4b5276a07a73c9dc06e98e7be06b8ba6b438f764bf20b92a3785543b38fb290",
+        "latencyMs": 7705,
+        "createdAt": "2026-07-08T12:14:44.938Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "4d6eb1d8-e1c1-49de-8bb6-cdbb5a3c7afa",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 9185,
+          "completionTokens": 773,
+          "totalTokens": 9958
+        },
+        "inputHash": "0e5822d19e482778bc8ac5af332a5c927f6fff050d17c2e4197e01390862e071",
+        "outputHash": "0254c46d38cb20a9c9e532bd6ab114a24eca337639970dabb911c24a21ee7be1",
+        "latencyMs": 9178,
+        "createdAt": "2026-07-08T12:14:54.123Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:da09c4daaf8778f7cb7461758ec6d2b4aa7733323846733f26c1fe21a8cd0a70",
+      "anchoredAt": "2026-07-08T12:14:54.131Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

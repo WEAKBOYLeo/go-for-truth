@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
-import { buildAuditRecord } from '../audit/hash.js';
+import { buildAuditRecord, hashObject } from '../audit/hash.js';
+import { anchorReport } from '../audit/anchorOnChain.js';
 import { assessClaimQuality } from '../claims/claimQuality.js';
 import { extractClaims } from '../claims/extractClaims.js';
 import { buildChallengeLedger } from '../challenge/challengeLedger.js';
@@ -13,43 +14,78 @@ import {
   summarizeConvergence,
 } from '../convergence/convergenceController.js';
 import { loadConfig, validateRuntimeConfig } from '../config/env.js';
-import { appendEvidenceFromQueries, buildEvidenceRoom } from '../evidence/evidenceRoom.js';
+import { runIndependentVerifiers } from '../consensus/independentVerify.js';
+import { buildEvidenceRoom, appendEvidenceFromQueries } from '../evidence/evidenceRoom.js';
+import { buildClaimEvidenceViewFromRoom, buildEventEvidenceIndexFromClaimReports } from '../evidence/eventEvidenceIndex.js';
 import { createSearchProvider } from '../evidence/searchProvider.js';
 import { createModelProvider } from '../gonka/gonkaClient.js';
 import { normalizeInput } from '../input/normalizeInput.js';
 import { planQueries } from '../query/planQueries.js';
 import { writeJsonReport } from '../reports/generateJsonReport.js';
 import { writeMarkdownReport } from '../reports/generateMarkdownReport.js';
+import { writeHtmlReport } from '../reports/generateHtmlReport.js';
+import { buildInferenceReport } from '../reports/inferenceReport.js';
 import { buildGlobalEvidenceSummary, scoreClaim, scoreOverall } from '../scoring/truthScore.js';
 import { createReportId } from '../utils/ids.js';
+import { buildV3Participants, runV3ChallengeJuryLoop } from '../v3/adversarialProtocol.js';
+import { buildV3ParticipantsFromRouting, describeLoadedRouting, loadModelRouting } from '../models/modelRouting.js';
+import { assessIndictmentSeverity } from '../v3/severity.js';
+import { runFinalAggregationV3 } from '../v3/finalAggregation.js';
+import { buildRuntimeBudget } from '../runtime/budget.js';
+import { createStageMonitor } from '../runtime/stageMonitor.js';
+import { promptRegistrySummary } from '../gonka/prompts.js';
+import { verdictFromScore } from './types.js';
+import { scoreBandSummary } from '../scoring/scoreSemantics.js';
 
 export async function verify(commandInput, options = {}) {
-  const config = loadConfig({ ...options, mock: commandInput.mock ?? options.mock });
+  const config = loadConfig({
+    ...options,
+    mock: commandInput.mock ?? options.mock,
+    modelRouting: commandInput.modelRouting ?? options.modelRouting,
+    modelRoutingPath: commandInput.modelRoutingPath ?? options.modelRoutingPath,
+    budgetMode: commandInput.budgetMode ?? options.budgetMode,
+    stageLogLevel: commandInput.stageLogLevel ?? options.stageLogLevel,
+  });
+  const runtimeBudget = buildRuntimeBudget(config);
+  applyRuntimeBudget(config, runtimeBudget);
   const warnings = validateRuntimeConfig(config);
+  const monitor = createStageMonitor({ budget: runtimeBudget, logLevel: config.stageLogLevel, warnings });
   const traces = [];
   const createdAt = new Date().toISOString();
   const id = createReportId(new Date(createdAt));
   const reportsDir = resolve(options.cwd || process.cwd(), config.reportsDir);
 
-  const input = await normalizeInput(commandInput, config);
+  const input = await monitor.runStage('normalize_input', { inputType: commandInput.url ? 'url' : 'text' }, () => normalizeInput(commandInput, config));
   warnings.push(...input.warnings);
 
   const modelProvider = createModelProvider(config, warnings);
   const searchProvider = createSearchProvider(config, warnings);
-  const claims = await extractClaims(input, modelProvider, traces, warnings);
+  const modelRouting = config.modelProvider === 'routing' ? loadModelRouting(config, warnings) : null;
+  const claims = await monitor.runStage('extract_claims', { maxClaims: runtimeBudget.maxClaims }, () => extractClaims(input, modelProvider, traces, warnings, { maxClaims: runtimeBudget.maxClaims }));
+  const v3ParticipantsRaw = buildV3ParticipantsFromRouting(config, warnings) || buildV3Participants(config, warnings);
+  const v3Participants = compactRepeatedRoutingParticipants(v3ParticipantsRaw, config, warnings);
 
   const claimReports = [];
   for (const claim of claims) {
     try {
-      const claimQuality = assessClaimQuality(claim);
+      const claimReport = await monitor.runStage('claim_total', { claimId: claim.id }, async () => {
+        const claimQuality = assessClaimQuality(claim);
       const claimForPlanning = { ...claim, ...claimQuality };
-      const queryPlan = planQueries(claimForPlanning, input);
+      const queryPlan = await monitor.runStage('query_plan', { claimId: claim.id }, () => planQueries(claimForPlanning, input, {
+        initialBudget: runtimeBudget.initialQueryBudget,
+        followUpBudget: runtimeBudget.followUpBudget,
+      }));
       const convergenceTrace = createConvergenceTrace(claim.id);
       const followUpSearchPlans = [];
 
-      let evidenceRoom = await buildEvidenceRoom(claimForPlanning, input, searchProvider, warnings, queryPlan);
-      let challenges = await generateChallenges(claimForPlanning, evidenceRoom, modelProvider, traces, warnings);
-      let rebuttals = await reviewRebuttals(claimForPlanning, challenges, evidenceRoom, modelProvider, traces, warnings);
+      let evidenceRoom = await monitor.runStage('evidence_room', { claimId: claim.id, queryCount: queryPlan.queries.length }, () => buildEvidenceRoom(claimForPlanning, input, searchProvider, warnings, queryPlan, {
+        searchResultsPerQuery: runtimeBudget.searchResultsPerQuery,
+      }));
+      const [modelConsensus, challenges] = await monitor.runStage('verifier_and_challenge', { claimId: claim.id }, () => Promise.all([
+        runIndependentVerifiers(claimForPlanning, evidenceRoom, modelProvider, traces, warnings),
+        generateChallenges(claimForPlanning, evidenceRoom, modelProvider, traces, warnings),
+      ]));
+      let rebuttals = await monitor.runStage('rebuttals', { claimId: claim.id, challengeCount: challenges.length }, () => reviewRebuttals(claimForPlanning, challenges, evidenceRoom, modelProvider, traces, warnings));
       let challengeLedger = buildChallengeLedger(claimForPlanning, challenges, rebuttals);
 
       recordConvergenceRound(convergenceTrace, buildRoundRecord({ round: 0, challengeLedger, newEvidenceCount: evidenceRoom.evidences.length }));
@@ -57,20 +93,25 @@ export async function verify(commandInput, options = {}) {
       const followUpDecision = shouldRunFollowUp({ round: 0, challengeLedger, evidenceRoom, maxRounds: 1 });
       if (followUpDecision.run) {
         const plans = buildFollowUpPlans(claimForPlanning, challengeLedger, evidenceRoom, {
-          maxChallenges: 2,
-          maxQueriesPerChallenge: 2,
+          maxChallenges: runtimeBudget.followUpMaxChallenges,
+          maxQueriesPerChallenge: runtimeBudget.followUpMaxQueriesPerChallenge,
         });
         followUpSearchPlans.push(...plans);
 
         let newEvidenceCount = 0;
-        for (const followUpPlan of plans) {
-          const nextRoom = await appendEvidenceFromQueries(evidenceRoom, claimForPlanning, followUpPlan, searchProvider);
-          newEvidenceCount += Math.max(0, nextRoom.newEvidenceCount || 0);
-          evidenceRoom = nextRoom;
-        }
+        await monitor.runStage('follow_up_search', { claimId: claim.id, planCount: plans.length }, async () => {
+          for (const followUpPlan of plans) {
+            const nextRoom = await appendEvidenceFromQueries(evidenceRoom, claimForPlanning, followUpPlan, searchProvider, {
+              searchResultsPerQuery: runtimeBudget.followUpSearchResultsPerQuery,
+              warnings,
+            });
+            newEvidenceCount += Math.max(0, nextRoom.newEvidenceCount || 0);
+            evidenceRoom = nextRoom;
+          }
+        });
 
         if (newEvidenceCount > 0) {
-          rebuttals = await reviewRebuttals(claimForPlanning, challenges, evidenceRoom, modelProvider, traces, warnings);
+          rebuttals = await monitor.runStage('rebuttals', { claimId: claim.id, reason: 'after_follow_up' }, () => reviewRebuttals(claimForPlanning, challenges, evidenceRoom, modelProvider, traces, warnings));
           challengeLedger = buildChallengeLedger(claimForPlanning, challenges, rebuttals);
         }
 
@@ -86,18 +127,42 @@ export async function verify(commandInput, options = {}) {
         convergenceTrace.rounds[0].stopReason = followUpDecision.reason;
       }
 
-      const score = scoreClaim(claimForPlanning, evidenceRoom, challengeLedger, claimQuality);
-      claimReports.push({
+      let v3Loop;
+      try {
+        v3Loop = await monitor.runStage('v3_challenge_jury', { claimId: claim.id, participants: v3Participants.length }, () => runV3ChallengeJuryLoop({
+          claim: claimForPlanning,
+          evidenceRoom,
+          modelConsensus,
+          existingIndictments: claimReports.flatMap((claimReport) => claimReport.indictmentRoom?.entries || []),
+          participants: v3Participants,
+          modelProvider,
+          searchProvider,
+          traces,
+          warnings,
+          config,
+        }));
+        evidenceRoom = v3Loop.evidenceRoom;
+      } catch (error) {
+        warnings.push(`V3 challenge/jury loop degraded for ${claim.id}: ${error.message}`);
+        v3Loop = buildFallbackV3Loop(claimForPlanning, evidenceRoom, error);
+      }
+
+      const score = scoreClaim(claimForPlanning, evidenceRoom, challengeLedger, claimQuality, modelConsensus);
+      return {
         claim: { ...claim, ...claimQuality },
         claimQuality,
         queryPlan,
         followUpSearchPlans,
         evidenceRoom,
         evidenceQualityProfile: evidenceRoom.evidenceQualityProfile,
+        modelConsensus,
         challengeLedger,
         convergenceTrace,
-        truthScore: score.truthScore,
-        verdict: score.verdict,
+        indictmentRoom: v3Loop.indictmentRoom,
+        convergenceTraceV3: v3Loop.convergenceTraceV3,
+        priorSupportScore: score.priorSupportScore,
+        priorSupportVerdict: score.priorSupportVerdict,
+        priorSupportBand: score.priorSupportBand,
         supportConfidence: score.supportConfidence,
         falseRisk: score.falseRisk,
         scoreBreakdown: score.scoreBreakdown,
@@ -106,46 +171,193 @@ export async function verify(commandInput, options = {}) {
         verdictModifiers: score.verdictModifiers,
         whyNotHigher: score.whyNotHigher,
         whyNotLower: score.whyNotLower,
+      };
       });
+      claimReports.push(claimReport);
     } catch (error) {
       warnings.push(`Claim ${claim.id} failed: ${error.message}`);
+      claimReports.push(buildFailedClaimReport(claim, error));
     }
   }
 
-  const overall = scoreOverall(claimReports);
-  const reportWithoutAudit = {
-    schemaVersion: 'v1-refine',
+  let eventEvidenceIndex = buildEventEvidenceIndexFromClaimReports(claimReports);
+  for (const claimReport of claimReports) claimReport.claimEvidenceView = buildClaimEvidenceViewFromRoom(claimReport, eventEvidenceIndex);
+
+  const overallV2 = scoreOverall(claimReports);
+  const allIndictmentEntries = claimReports.flatMap((claimReport) => claimReport.indictmentRoom?.entries || []);
+  await monitor.runStage('severity', { indictmentEntryCount: allIndictmentEntries.length }, () => assessIndictmentSeverity({
+    entries: allIndictmentEntries,
+    claimReports,
+    participants: v3Participants,
+    modelProvider,
+    traces,
+    warnings,
+    config,
+  }));
+  const finalAggregationRaw = await monitor.runStage('final_aggregation', { claimCount: claimReports.length, indictmentEntryCount: allIndictmentEntries.length }, () => runFinalAggregationV3({
+    claimReports,
+    indictmentEntries: allIndictmentEntries,
+    participants: v3Participants,
+    modelProvider,
+    traces,
+    warnings,
+    config,
+    eventEvidenceIndex,
+  }));
+  eventEvidenceIndex = buildEventEvidenceIndexFromClaimReports(claimReports);
+  for (const claimReport of claimReports) claimReport.claimEvidenceView = buildClaimEvidenceViewFromRoom(claimReport, eventEvidenceIndex);
+  const eventIndictmentRoom = buildEventIndictmentRoom(claimReports, allIndictmentEntries);
+  const degradationStatus = buildDegradationStatus({ config, traces, warnings, claimReports, v3Participants });
+  const reliabilityStatus = buildReliabilityStatus({ config, traces, warnings, claimReports, v3Participants, monitorSummary: monitor.summary() });
+  const finalAggregation = applyReliabilityGate(finalAggregationRaw, reliabilityStatus);
+  const inferenceReport = buildInferenceReport({
     id,
     createdAt,
-    runMode: inferRunMode(config),
-    searchMode: inferSearchMode(config),
     input,
+    claimReports,
+    eventEvidenceIndex,
+    eventIndictmentRoom,
+    finalAggregation,
+    overallPriorSupport: overallV2,
+  });
+  const gonkaNetwork = buildGonkaNetwork(config, traces);
+  const reportWithoutAudit = {
+    schemaVersion: 'v3',
+    id,
+    createdAt,
+    runMode: inferRunMode(config, degradationStatus),
+    searchMode: inferSearchMode(config),
+    degradationStatus,
+    reliabilityStatus,
+    gonkaNetwork,
+    input,
+    modelRouting: describeLoadedRouting(modelRouting),
+    runtime: {
+      budget: runtimeBudget,
+      stageSummary: monitor.summary(),
+    },
+    v3Protocol: {
+      participants: v3Participants.map(sanitizeParticipantForReport),
+      selfVetoThreshold: config.v3.selfVetoThreshold,
+      juryAdmissionThreshold: config.v3.juryAdmissionThreshold,
+      maxChallengeCycles: config.v3.maxChallengeCycles,
+    },
     claims: claimReports,
-    globalEvidenceSummary: buildGlobalEvidenceSummary(claimReports),
+    eventEvidenceIndex,
+    eventIndictmentRoom,
+    finalAggregation,
+    inferenceReport,
+    scoreSemantics: finalAggregation.scoreSemantics,
+    promptRegistry: promptRegistrySummary(),
+    globalEvidenceSummary: eventEvidenceIndex.qualityProfile || buildGlobalEvidenceSummary(claimReports),
     convergenceSummary: summarizeConvergence(claimReports),
-    overallVerdict: overall.verdict,
-    truthScore: overall.truthScore,
-    summary: overall.summary,
-    whyNotHigher: overall.whyNotHigher,
-    whyNotLower: overall.whyNotLower,
+    overallPriorSupport: overallV2,
+    overallVerdict: finalAggregation.finalVerdict,
+    truthScore: finalAggregation.finalTruthScore,
+    summary: finalAggregation.summary,
+    whyNotHigher: [...overallV2.whyNotHigher, ...buildV3WhyNotHigher(eventIndictmentRoom, finalAggregation), ...(degradationStatus.overallMode === 'gonka_live' ? [] : ['本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。']), ...reliabilityStatus.reasons.map((reason) => `可靠性限制：${reason}`)],
+    whyNotLower: [...overallV2.whyNotLower, ...buildV3WhyNotLower(eventIndictmentRoom, finalAggregation)],
     warnings,
   };
 
-  const report = {
-    ...reportWithoutAudit,
-    audit: buildAuditRecord(reportWithoutAudit, traces),
+  const audit = buildAuditRecord(reportWithoutAudit, traces);
+  audit.onChainAnchor = await monitor.runStage('anchor', { reportHash: audit.reportHash }, () => anchorReport(audit.reportHash, config));
+
+  const report = { ...reportWithoutAudit, audit };
+  report.runtime.stageSummary = monitor.summary();
+
+  const { jsonPath, markdownPath, htmlPath } = await monitor.runStage('report_write', { reportsDir }, async () => ({
+    jsonPath: await writeJsonReport(report, reportsDir),
+    markdownPath: await writeMarkdownReport(report, reportsDir),
+    htmlPath: await writeHtmlReport(report, reportsDir),
+  }));
+
+  return { report, paths: { json: jsonPath, markdown: markdownPath, html: htmlPath } };
+}
+
+
+function applyRuntimeBudget(config, runtimeBudget) {
+  config.runtimeBudget = runtimeBudget;
+  config.v3 = {
+    ...config.v3,
+    maxChallengeCycles: runtimeBudget.v3MaxChallengeCycles,
+    requiredSaturationCycles: runtimeBudget.v3RequiredSaturationCycles,
+    maxSearchCallsPerMetaVerdict: runtimeBudget.v3MaxSearchCallsPerMetaVerdict,
   };
+}
 
-  const jsonPath = await writeJsonReport(report, reportsDir);
-  const markdownPath = await writeMarkdownReport(report, reportsDir);
-
+function buildFailedClaimReport(claim, error) {
+  const claimQuality = assessClaimQuality(claim);
+  const evidenceQualityProfile = emptyEvidenceQualityProfile();
+  const evidenceRoom = {
+    id: `room_${claim.id}`,
+    claimId: claim.id,
+    queryLog: [],
+    rejectedEvidenceCount: 0,
+    lowRelevanceEvidenceCount: 0,
+    evidences: [],
+    evidenceQualityProfile,
+  };
+  evidenceRoom.roomHash = hashObject(evidenceRoom);
+  const priorSupportScore = 45;
+  const priorSupportBand = scoreBandSummary(priorSupportScore);
+  const challengeLedger = { claimId: claim.id, challenges: [], rebuttals: [], suspiciousPoints: [], ledgerHash: hashObject({ claimId: claim.id, failed: true }) };
+  const convergenceTraceV3 = { claimId: claim.id, rounds: [], degraded: true, error: error.message };
+  const indictmentRoom = { id: `indictment_${claim.id}`, claimId: claim.id, entries: [], rejections: [], metaVerdicts: [], convergenceTraceV3 };
+  indictmentRoom.roomHash = hashObject(indictmentRoom);
   return {
-    report,
-    paths: {
-      json: jsonPath,
-      markdown: markdownPath,
-    },
+    claim: { ...claim, ...claimQuality },
+    claimQuality,
+    queryPlan: { claimId: claim.id, queries: [], rationale: `Claim stage failed: ${error.message}`, budget: { initial: 0, followUp: 0 } },
+    followUpSearchPlans: [],
+    evidenceRoom,
+    evidenceQualityProfile,
+    modelConsensus: { claimId: claim.id, verifierResults: [], agreementLevel: 'low', consensusScore: 50, consensusNote: `Claim stage failed: ${error.message}` },
+    challengeLedger,
+    convergenceTrace: { claimId: claim.id, rounds: [{ round: 0, stopReason: 'claim_stage_failed', newEvidenceCount: 0, unresolvedChallengeCount: 0, dismissedChallengeCount: 0, upheldChallengeCount: 0, followUpSearchCount: 0 }] },
+    indictmentRoom,
+    convergenceTraceV3,
+    priorSupportScore,
+    priorSupportVerdict: 'uncertain',
+    priorSupportBand,
+    supportConfidence: 0,
+    falseRisk: 0.5,
+    scoreBreakdown: { scoreType: 'degraded_claim_fallback', priorSupportScore, priorSupportVerdict: 'uncertain', priorSupportBand, whyNotHigher: [`Claim stage failed: ${error.message}`], whyNotLower: ['The system preserved this claim instead of dropping it from the report.'] },
+    components: {},
+    riskContributions: [{ type: 'claim_stage_failed', description: error.message, impact: 0.2 }],
+    verdictModifiers: ['claim_stage_failed', 'evidence_insufficient'],
+    whyNotHigher: [`Claim stage failed: ${error.message}`],
+    whyNotLower: ['The claim is retained for transparent uncertainty rather than silently omitted.'],
   };
+}
+
+function emptyEvidenceQualityProfile() {
+  return {
+    evidenceCount: 0,
+    supportCount: 0,
+    refuteCount: 0,
+    contextCount: 0,
+    unknownCount: 0,
+    primarySourceCount: 0,
+    independentDomainCount: 0,
+    duplicateCount: 0,
+    lowRelevanceCount: 0,
+    averageQualityScore: 0,
+    averageRelevanceScore: 0,
+    conflictLevel: 0,
+    freshnessSummary: 'no_evidence',
+    sourceTypeDistribution: {},
+  };
+}
+
+function compactRepeatedRoutingParticipants(participants, config, warnings) {
+  if (config.useMocks || config.modelProvider !== 'routing' || process.env.GTA_ROUTING_KEEP_SIMULATED_PARTICIPANTS === '1') return participants;
+  const unique = new Set(participants.map((participant) => participant.routeLabel || participant.model || participant.label));
+  if (unique.size < participants.length) {
+    warnings.push('Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.');
+    return participants.slice(0, 1);
+  }
+  return participants;
 }
 
 function buildRoundRecord({ round, challengeLedger, newEvidenceCount = 0, followUpSearchCount = 0, stopReason }) {
@@ -160,10 +372,164 @@ function buildRoundRecord({ round, challengeLedger, newEvidenceCount = 0, follow
   };
 }
 
-function inferRunMode(config) {
+function buildDegradationStatus({ config, traces, warnings, claimReports = [], v3Participants = [] }) {
+  const degradedCalls = traces
+    .filter((trace) => trace.fallback || trace.provider !== 'gonka' || trace.requestIdUnavailable)
+    .map((trace) => ({
+      role: trace.role,
+      model: trace.model,
+      reason: trace.fallbackReason || (trace.provider !== 'gonka' ? `provider=${trace.provider || 'unknown'}` : 'requestIdUnavailable'),
+      fallbackUsed: trace.fallback ? 'mock_role_fallback' : (trace.provider || 'unknown'),
+    }));
+  const jsonRepairCount = traces.filter((trace) => trace.repaired).length;
+  let overallMode = 'gonka_live';
+  if (config.useMocks) overallMode = 'mock';
+  else if (config.modelProvider === 'routing') overallMode = 'model_routing_debug';
+  else if (config.modelProvider === 'pi') overallMode = 'pi_dev_fallback';
+  else if (degradedCalls.length > 0 || warnings.some((warning) => /falling back|incomplete|failed/i.test(warning))) overallMode = 'gonka_partial';
+  const v3ProtocolDegradations = [];
+  if (v3Participants.some((participant) => participant.realIdentity === false)) v3ProtocolDegradations.push('simulated_third_identity');
+  if (claimReports.some((claimReport) => claimReport.convergenceTraceV3?.stoppedByHardCap)) v3ProtocolDegradations.push('challenge_loop_hard_cap');
+  return { overallMode, degradedCalls, jsonRepairCount, v3ProtocolDegradations };
+}
+
+function buildReliabilityStatus({ config, traces, warnings, claimReports = [], v3Participants = [], monitorSummary = {} }) {
+  const queryEntries = claimReports.flatMap((claimReport) => claimReport.evidenceRoom?.queryLog || []);
+  const failedQueries = queryEntries.filter((entry) => entry.status === 'failed').length;
+  const emptyQueries = queryEntries.filter((entry) => entry.status === 'empty').length;
+  const okQueries = queryEntries.filter((entry) => !entry.status || entry.status === 'ok').length;
+  const criticalClaimSearchFailed = claimReports.some((claimReport) => {
+    const entries = claimReport.evidenceRoom?.queryLog || [];
+    return entries.length > 0 && entries.every((entry) => entry.status === 'failed');
+  });
+  const fallbackCalls = traces.filter((trace) => trace.fallback).length;
+  const timeoutCalls = traces.filter((trace) => trace.callStatus === 'timeout' || trace.errorType === 'timeout').length;
+  const failedCalls = traces.filter((trace) => trace.callStatus === 'failed').length;
+  const requestIdMissingCalls = traces.filter((trace) => trace.requestIdUnavailable).length;
+  const nonGonkaCalls = traces.filter((trace) => trace.provider && trace.provider !== 'gonka').length;
+  const reasons = [];
+
+  let level = 'full';
+  let scoreCap = 100;
+  let scoreFloor = 0;
+  let confidenceCap = 1;
+  let verdictReliability = 'high';
+
+  const limit = (nextLevel, nextScoreCap, nextConfidenceCap, reason, nextScoreFloor = 0) => {
+    const order = { full: 0, limited: 1, degraded: 2, unreliable: 3 };
+    if (order[nextLevel] > order[level]) level = nextLevel;
+    scoreCap = Math.min(scoreCap, nextScoreCap);
+    scoreFloor = Math.max(scoreFloor, nextScoreFloor);
+    confidenceCap = Math.min(confidenceCap, nextConfidenceCap);
+    if (reason && !reasons.includes(reason)) reasons.push(reason);
+  };
+
+  if (config.useMocks) limit('unreliable', 55, 0.45, 'mock 模式只能证明流程，不能作为真实核验结论。', 45);
+  if (config.modelProvider === 'pi') limit('degraded', 70, 0.65, '使用 Pi 本地模型代理，非正式 Gonka live 路由。', 30);
+  if (config.modelProvider === 'routing') limit('limited', 95, 0.9, '使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。', 0);
+  if (v3Participants.some((participant) => participant.realIdentity === false)) limit('limited', 90, 0.85, 'V3 存在同模型多身份，不能作为多模型独立性证明。', 0);
+  if (fallbackCalls > 0) limit('degraded', 70, 0.65, `${fallbackCalls} 次模型调用进入 fallback。`, 30);
+  if (timeoutCalls > 0 || failedCalls > 0) limit('degraded', 70, 0.65, `${timeoutCalls + failedCalls} 次模型调用失败或超时。`, 30);
+  if (requestIdMissingCalls > 0) limit('limited', 85, 0.85, `${requestIdMissingCalls} 次模型调用缺少可审计 request id。`, 15);
+  if (nonGonkaCalls > 0 && !config.useMocks && config.modelProvider !== 'routing') limit('limited', 85, 0.85, `${nonGonkaCalls} 次模型调用不是 gonka provider。`, 15);
+  if (failedQueries > 0) limit('degraded', 75, 0.7, `${failedQueries} 次检索失败，不能等同于“无证据”。`, 25);
+  if (criticalClaimSearchFailed) limit('degraded', 70, 0.65, '至少一个关键 claim 的全部检索失败；该 claim 按证据不足降级，但不覆盖其他明确 claim。', 25);
+  if ((monitorSummary.timedOutStages || []).length > 0) limit('degraded', 70, 0.65, '运行阶段出现超时，流程完整性受限。', 30);
+  if (warnings.some((warning) => /falling back|fallback|failed|timeout/i.test(warning))) limit(level === 'full' ? 'limited' : level, scoreCap, confidenceCap, 'warnings 中存在失败、超时或 fallback 信号。');
+
+  if (level === 'limited') verdictReliability = 'medium';
+  if (level === 'degraded') verdictReliability = 'low';
+  if (level === 'unreliable') verdictReliability = 'unreliable';
+
+  return {
+    level,
+    confidenceCap,
+    scoreCap,
+    scoreFloor,
+    verdictReliability,
+    reasons,
+    model: {
+      totalCalls: traces.length,
+      failedCalls,
+      timeoutCalls,
+      fallbackCalls,
+      requestIdMissingCalls,
+      nonGonkaCalls,
+    },
+    retrieval: {
+      totalQueries: queryEntries.length,
+      okQueries,
+      emptyQueries,
+      failedQueries,
+      criticalClaimSearchFailed,
+    },
+    policyFlags: [
+      ...(config.useMocks ? ['mock_mode'] : []),
+      ...(config.modelProvider === 'pi' ? ['pi_dev_fallback'] : []),
+      ...(config.modelProvider === 'routing' ? ['routing_debug'] : []),
+      ...(v3Participants.some((participant) => participant.realIdentity === false) ? ['simulated_model_identity'] : []),
+    ],
+  };
+}
+
+function applyReliabilityGate(finalAggregation, reliabilityStatus) {
+  const rawTruthScore = finalAggregation.finalTruthScore ?? 50;
+  const cappedScore = Math.min(rawTruthScore, reliabilityStatus.scoreCap ?? 100);
+  const finalTruthScore = Math.max(reliabilityStatus.scoreFloor ?? 0, cappedScore);
+  return {
+    ...finalAggregation,
+    rawTruthScore,
+    reliabilityApplied: finalTruthScore !== rawTruthScore,
+    reliabilityCap: reliabilityStatus.scoreCap,
+    reliabilityFloor: reliabilityStatus.scoreFloor,
+    verdictReliability: reliabilityStatus.verdictReliability,
+    finalTruthScore,
+    finalTruthBand: scoreBandSummary(finalTruthScore),
+    finalVerdict: reliabilityStatus.level === 'unreliable' ? 'uncertain' : verdictFromScore(finalTruthScore),
+    summary: finalTruthScore === rawTruthScore
+      ? finalAggregation.summary
+      : `${finalAggregation.summary} Reliability Gate capped raw Truth Score ${rawTruthScore} to ${finalTruthScore} (${reliabilityStatus.level}).`,
+  };
+}
+
+function buildFallbackV3Loop(claim, evidenceRoom, error) {
+  const convergenceTraceV3 = {
+    claimId: claim.id,
+    rounds: [],
+    saturationReached: false,
+    stoppedByHardCap: false,
+    degraded: true,
+    error: error.message,
+    requiredSaturationCycles: 0,
+  };
+  const indictmentRoom = {
+    id: `indictment_${claim.id}`,
+    claimId: claim.id,
+    entries: [],
+    rejections: [],
+    metaVerdicts: [],
+    convergenceTraceV3,
+  };
+  indictmentRoom.roomHash = hashObject(indictmentRoom);
+  return { evidenceRoom, indictmentRoom, convergenceTraceV3 };
+}
+
+function buildGonkaNetwork(config, traces) {
+  const networkTraces = traces.filter((trace) => trace.provider === 'gonka' || String(trace.provider || '').startsWith('routing:'));
+  return {
+    router: config.modelProvider === 'routing' ? 'model-routing.json -> local SQLite secret DB' : config.gonka.baseUrl,
+    modelsUsed: [...new Set(networkTraces.map((trace) => trace.model).filter(Boolean))],
+    shardsHit: [...new Set(networkTraces.map((trace) => trace.shardId).filter(Boolean))],
+    totalRequests: networkTraces.length,
+    totalTokens: networkTraces.reduce((sum, trace) => sum + Number(trace.usage?.totalTokens || 0), 0),
+  };
+}
+
+function inferRunMode(config, degradationStatus) {
   if (config.useMocks) return 'mock';
   if (config.modelProvider === 'pi') return 'pi_models';
-  return 'api';
+  if (config.modelProvider === 'routing') return 'model_routing_debug';
+  return degradationStatus.overallMode === 'gonka_live' ? 'gonka_live' : 'gonka_partial';
 }
 
 function inferSearchMode(config) {
@@ -171,4 +537,49 @@ function inferSearchMode(config) {
   if (config.searchProvider === 'cli') return 'tavily_cli';
   if (config.searchProvider === 'api') return 'tavily_api';
   return 'mixed';
+}
+
+
+
+function sanitizeParticipantForReport(participant) {
+  return {
+    label: participant.label,
+    model: participant.model,
+    providerId: participant.providerId,
+    modelId: participant.modelId,
+    routeLabel: participant.routeLabel,
+    realIdentity: participant.realIdentity,
+    independence: participant.independence,
+    simulationNote: participant.simulationNote,
+  };
+}
+
+function buildEventIndictmentRoom(claimReports, allIndictmentEntries) {
+  const rejections = claimReports.flatMap((claimReport) => claimReport.indictmentRoom?.rejections || []);
+  const metaVerdicts = claimReports.flatMap((claimReport) => claimReport.indictmentRoom?.metaVerdicts || []);
+  const convergence = claimReports.map((claimReport) => claimReport.convergenceTraceV3).filter(Boolean);
+  const room = {
+    id: 'event_indictment_room',
+    entries: allIndictmentEntries,
+    rejections,
+    metaVerdicts,
+    convergence,
+  };
+  return { ...room, roomHash: hashObject(room) };
+}
+
+function buildV3WhyNotHigher(eventIndictmentRoom, finalAggregation) {
+  const reasons = [];
+  const highSeverity = (eventIndictmentRoom.entries || []).filter((entry) => (entry.severity?.avgScore || 0) >= 70).length;
+  if ((eventIndictmentRoom.entries || []).length > 0) reasons.push('V3 罪证室存在经双人陪审准入的质疑条目。');
+  if (highSeverity > 0) reasons.push(`${highSeverity} 条罪证被评为高严重性，对最终 Truth Score 有显著杀伤力。`);
+  if (finalAggregation.agreementLevel === 'disputed') reasons.push('终审三模型对最终分数存在显著分歧，报告保留原始意见而不强行抹平。');
+  return reasons;
+}
+
+function buildV3WhyNotLower(eventIndictmentRoom, finalAggregation) {
+  const reasons = [];
+  if ((eventIndictmentRoom.rejections || []).length > 0) reasons.push('V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。');
+  if (['high', 'medium'].includes(finalAggregation.agreementLevel)) reasons.push('终审三模型最终分数未出现方向性强冲突。');
+  return reasons;
 }

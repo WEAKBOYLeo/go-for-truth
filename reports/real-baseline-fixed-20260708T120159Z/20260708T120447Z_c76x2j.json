@@ -1,0 +1,3068 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T120447Z_c76x2j",
+  "createdAt": "2026-07-08T12:04:47.547Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "tavily_api",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "degraded",
+    "confidenceCap": 0.65,
+    "scoreCap": 70,
+    "scoreFloor": 30,
+    "verdictReliability": "low",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "8 次模型调用缺少可审计 request id。",
+      "1 次检索失败，不能等同于“无证据”。",
+      "运行阶段出现超时，流程完整性受限。",
+      "warnings 中存在失败、超时或 fallback 信号。"
+    ],
+    "model": {
+      "totalCalls": 8,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 8,
+      "nonGonkaCalls": 8
+    },
+    "retrieval": {
+      "totalQueries": 4,
+      "okQueries": 3,
+      "emptyQueries": 0,
+      "failedQueries": 1,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 8,
+    "totalTokens": 57320
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+    "normalizedText": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+    "fetchedAt": "2026-07-08T12:04:47.548Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 3,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 289194,
+      "timedOutStages": [
+        "claim_total",
+        "evidence_room"
+      ],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:04:47.547Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:04:47.548Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:04:47.548Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 5177,
+          "finishedAt": "2026-07-08T12:04:52.725Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:04:52.726Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 77999,
+          "finishedAt": "2026-07-08T12:06:10.725Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:04:52.727Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:04:52.727Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:04:52.727Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 46189,
+          "finishedAt": "2026-07-08T12:05:38.916Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:05:38.916Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 8636,
+          "finishedAt": "2026-07-08T12:05:47.552Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:05:47.552Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 6028,
+          "finishedAt": "2026-07-08T12:05:53.580Z"
+        },
+        {
+          "stage": "follow_up_search",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:05:53.581Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "planCount": 1
+          },
+          "timeoutMs": 45000,
+          "durationMs": 3101,
+          "finishedAt": "2026-07-08T12:05:56.682Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:05:56.682Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "reason": "after_follow_up"
+          },
+          "timeoutMs": 60000,
+          "durationMs": 3999,
+          "finishedAt": "2026-07-08T12:06:00.681Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:06:00.681Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 1
+          },
+          "timeoutMs": 120000,
+          "durationMs": 10043,
+          "finishedAt": "2026-07-08T12:06:10.724Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:06:10.726Z",
+          "metadata": {
+            "claimId": "claim_002"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 60002,
+          "finishedAt": "2026-07-08T12:07:10.728Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:06:10.726Z",
+          "metadata": {
+            "claimId": "claim_002"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:06:10.726Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:06:10.726Z",
+          "metadata": {
+            "claimId": "claim_002",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 60002,
+          "finishedAt": "2026-07-08T12:07:10.728Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:10.732Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:07:10.732Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:10.732Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 8018,
+          "finishedAt": "2026-07-08T12:07:18.750Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:18.754Z",
+          "metadata": {
+            "reportHash": "71652f7867103e19c844591d108bd1efb93285c4ed1d525043a26ae7c155bf68"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:07:18.754Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T12:07:18.754Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-fixed-20260708T120159Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "An anonymous team will release a secret protocol next week.",
+        "category": "event",
+        "importance": "high",
+        "hash": "5603d525a22abe6d31d126254e112cb808492ef02c6aa65637d1a409b75abf21",
+        "atomicity": "atomic",
+        "checkability": 0.57,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.57,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "An anonymous team will release a secret protocol next week.",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "An anonymous team will release a secret protocol next week. official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "An anonymous team will release a secret protocol next week. fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 3 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 3,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "An anonymous team will release a secret protocol next week. 官方公告",
+              "type": "official",
+              "expectedEvidenceType": "primary",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved source risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "An anonymous team will release a secret protocol next week.",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:04:52.727Z",
+            "provider": "tavily_api",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "network",
+            "errorMessage": "fetch failed",
+            "latencyMs": 40494,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "An anonymous team will release a secret protocol next week. official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:05:33.222Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2782,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 1
+          },
+          {
+            "queryId": "q_003",
+            "query": "An anonymous team will release a secret protocol next week. fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:05:36.004Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2902,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 3
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "An anonymous team will release a secret protocol next week. 官方公告",
+            "type": "official",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-08T12:05:53.581Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 2,
+            "latencyMs": 3097,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 1
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 5,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "Is this real? It was posted yesterday apparently : r/anonymous - Reddit",
+            "url": "https://www.reddit.com/r/anonymous/comments/1lcu36c/is_this_real_it_was_posted_yesterday_apparently",
+            "domain": "reddit.com",
+            "snippet": "I've seen it go both ways. Sometimes the high-profile accounts would drop hints to build up suspense before a major hack or document dump or whatever.",
+            "sourceType": "social",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:38.906Z",
+            "searchScore": 0.20343871,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.142,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0.125,
+              "search": 0.203,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "context",
+            "relationScore": 0.166,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.125.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.207,
+            "independenceKey": "reddit.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:38.906Z",
+              "normalizedTextLength": 150,
+              "contentHash": "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "I've seen it go both ways. Sometimes the high-profile accounts would drop hints to build up suspense before a major hack or document dump or whatever.",
+                "excerptHash": "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e"
+              }
+            ],
+            "contentHash": "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e",
+            "hash": "75735ee7fcb4734c4b0c343d784aef29b14302589b063ac6d32b1dff1b467860",
+            "existing": true,
+            "representativeKey": "rep_001"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "Anonymous (hacker group) - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Anonymous_(hacker_group)",
+            "domain": "en.wikipedia.org",
+            "snippet": "# Anonymous (hacker group). **Anonymous** is an international collective, organized as a decentralized group of activist and hacktivist individuals, best known for orchestrating cyberattacks against governments, government institutions, agencies, corporations, and the Church of Scientology. | An emblem that is commonly associated with Anonymous. Anonymous members (known as *anons*) can sometimes be distinguished in public by the wearing of Guy Fawkes masks in the style portrayed in the graphic novel and film \"V for Vendetta (film)\") *V for Vendetta*. Membership is open to anyone who wishes to state they are a member of the collective; British journalist Carole Cadwalladr of *The Observer* compared the group's decentralized structure to that of al-Qaeda: \"If you believe in Anonymous, and call yourself Anonymous, you are Anonymous.\" Olson, who formerly described Anonymous as a \"brand\", stated in 2012 that she now characterized it as a \"movement\" rather than a group: \"anyone can be part of it.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:56.678Z",
+            "searchScore": 0.16889837,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.125,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0.125,
+              "search": 0.169,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_007",
+            "relation": "supports",
+            "relationScore": 0.159,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.125.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.244,
+            "independenceKey": "en.wikipedia.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:56.678Z",
+              "normalizedTextLength": 1005,
+              "contentHash": "42040f7e3f06fecaa83ce042b9965780411004c0a3d99ff63f05459cc0008060",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "# Anonymous (hacker group). **Anonymous** is an international collective, organized as a decentralized group of activist and hacktivist individuals, best known for orchestrating cyberattacks against governments, government institutions, agencies, corporations, and the Church of Scientology. | An emblem that is commonly associated with Anonymous. Anonymous members (known as *anons*) can sometimes be distinguished in public by the wearing of Guy Fawkes masks in the style portrayed in the graphic novel and film \"V for Vendetta (film)\") *V for Vendetta*. Membership is open to anyone who wishes to state they are a member of the collective; British journalist Carole Cadwalladr of *The Observer* compared the group's decentralized structure to that of al-Qaeda: \"If you believe in Anonymous, and call yourself Anonymous, you are Anonymous.\" Olson, who formerly described Anonymous as a \"brand\", sta",
+                "excerptHash": "55dff057fe29b04334ad642cd8f1939e9d9f493d35247a9c8a0cbe05fdeb7328"
+              }
+            ],
+            "contentHash": "42040f7e3f06fecaa83ce042b9965780411004c0a3d99ff63f05459cc0008060",
+            "hash": "96c371e061b9e21892c8b48021c8ab2ae2847b869e270e83014d182080b4fdd3"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Expect more online attacks, Anonymous hackers say",
+            "url": "https://www.bbc.com/news/uk-17648852",
+            "domain": "bbc.com",
+            "snippet": "The hacking group Anonymous says it will launch online attacks every weekend, following claims it disrupted access to the Home Office website.",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:56.678Z",
+            "searchScore": 0.1621812,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.25,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.25,
+              "search": 0.162,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_008",
+            "relation": "supports",
+            "relationScore": 0.402,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.25.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.442,
+            "independenceKey": "bbc.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:56.678Z",
+              "normalizedTextLength": 142,
+              "contentHash": "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "The hacking group Anonymous says it will launch online attacks every weekend, following claims it disrupted access to the Home Office website.",
+                "excerptHash": "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4"
+              }
+            ],
+            "contentHash": "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4",
+            "hash": "2cffcfbba4ab7880e13de22506a80a31dfb15e2c5cb51f9f40849a958838c465"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "Don't get spun by internet rumors. - FactCheck.org",
+            "url": "https://www.factcheck.org/hot-topics",
+            "domain": "factcheck.org",
+            "snippet": "[FactCheck.org®](https://www.factcheck.org/)  A Project of The Annenberg Public Policy Center. If you’re looking for articles about other viral claims, please use our [**search**](https://www.factcheck.org/search/) function. [**Posts Spread False Claim About DOGE Halting Supposed Obamacare ‘Royalties’**](https://www.factcheck.org/2025/02/posts-spread-false-claim-about-doge-halting-supposed-obamacare-royalties/). [**Does the U.S. provide medical insurance and voting rights to immigrants in the country illegally?**](https://www.factcheck.org/2018/11/meme-misleads-on-benefits-of-illegal-immigration/). [**Has the Food and Drug Administration announced that vaccines cause autism?**](https://www.factcheck.org/2017/11/debunking-false-vaccine-claim/). [**Trump’s False Claim of Stolen Disaster Relief Funds**](https://www.factcheck.org/2024/10/trumps-false-claim-of-stolen-disaster-relief-funds/). [**Did Dr. Anthony Fauci fund experiments on beagles?**](https://www.factcheck.org/2021/11/answering-questions-about-beaglegate/). **[Do the COVID-19 vaccines cause infertility?](https://www.factcheck.org/2021/02/scicheck-no-evidence-vaccines-impact-fertility/)**. [**Did Donald Trump tell *People* magazine in 1998 that if he ever ran for president, he’d do it as a Republican because “they’re the dumbest group of voters in the country” and that he “could lie and they’d still eat it up”?**](https://www.factcheck.org/2015/11/bogus-meme-targets-trump/). [**Bogus Antifa Claims Follow Capitol Riot**](https://www.factcheck.org/2021/01/bogus-antifa-claims-follow-capitol-riot/). [**Does ibuprofen make COVID-19 worse?**](https://www.factcheck.org/2020/03/no-evidence-to-back-covid-19-ibuprofen-concerns/). **[Viral Social Media Posts Offer False Coronavirus Tips](https://www.factcheck.org/2020/03/viral-social-media-posts-offer-false-coronavirus-tips/)**. **[Did President Trump donate his $400,000 salary to military cemeteries?](https://www.factcheck.org/2018/08/false-stories-revive-claim-about-trump-salary-donation/)**. **[Did FactCheck.org expose Snopes.com as an “extremely liberal propaganda site”?](https://www.factcheck.org/2018/03/meme-falsely-claims-exposed-snopes-com/)**.",
+            "sourceType": "fact_check",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:38.906Z",
+            "searchScore": 0.13990116,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.098,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.14,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "context",
+            "relationScore": 0.028,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.391,
+            "independenceKey": "factcheck.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:38.906Z",
+              "normalizedTextLength": 2185,
+              "contentHash": "e67353971018bd87b61b80745b0fa98f9d5b37873f600f24c8898bbfc6fa07be",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "[FactCheck.org®](https://www.factcheck.org/) A Project of The Annenberg Public Policy Center. If you’re looking for articles about other viral claims, please use our [**search**](https://www.factcheck.org/search/) function. [**Posts Spread False Claim About DOGE Halting Supposed Obamacare ‘Royalties’**](https://www.factcheck.org/2025/02/posts-spread-false-claim-about-doge-halting-supposed-obamacare-royalties/). [**Does the U.S. provide medical insurance and voting rights to immigrants in the country illegally?**](https://www.factcheck.org/2018/11/meme-misleads-on-benefits-of-illegal-immigration/). [**Has the Food and Drug Administration announced that vaccines cause autism?**](https://www.factcheck.org/2017/11/debunking-false-vaccine-claim/). [**Trump’s False Claim of Stolen Disaster Relief Funds**](https://www.factcheck.org/2024/10/trumps-false-claim-of-stolen-disaster-relief-funds/). [",
+                "excerptHash": "d89342cc4e382360678900855d3fd639676335ae48ecf93c8e66bdd34f143c87"
+              }
+            ],
+            "contentHash": "e67353971018bd87b61b80745b0fa98f9d5b37873f600f24c8898bbfc6fa07be",
+            "hash": "d1aa13a07fbd6ec328cea2c8ca582eb0f2a1a958f179de7c66afbbde4bdc49de",
+            "existing": true,
+            "representativeKey": "rep_002"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Verify information before sharing to avoid spreading misinformation",
+            "url": "https://www.facebook.com/groups/50501movement/posts/987211443016185",
+            "domain": "facebook.com",
+            "snippet": "I've seen posts that when fact-checked were proven to be false or were of something that happened years ago that are being sold as if they are a current event.",
+            "sourceType": "social",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:38.906Z",
+            "searchScore": 0.1391976,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.097,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.139,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "unknown",
+            "relationScore": 0.028,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.193,
+            "independenceKey": "facebook.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:38.906Z",
+              "normalizedTextLength": 159,
+              "contentHash": "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "I've seen posts that when fact-checked were proven to be false or were of something that happened years ago that are being sold as if they are a current event.",
+                "excerptHash": "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b"
+              }
+            ],
+            "contentHash": "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b",
+            "hash": "7a180f0986eab5e90ca03076985dfb39bcc09f229ca40d03bbed6d0b8709f595",
+            "existing": true,
+            "representativeKey": "rep_003"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "r/anonymous - Reddit",
+            "url": "https://www.reddit.com/r/anonymous",
+            "domain": "reddit.com",
+            "snippet": "Anonymous claims that they will hack Chinese satellite control systems on May 4th to protest against privacy-infringing cage verification laws!",
+            "sourceType": "social",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:36.004Z",
+            "searchScore": 0.12755504,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.25,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.25,
+              "search": 0.128,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "context",
+            "relationScore": 0.276,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.25.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.231,
+            "independenceKey": "reddit.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:36.004Z",
+              "normalizedTextLength": 143,
+              "contentHash": "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "Anonymous claims that they will hack Chinese satellite control systems on May 4th to protest against privacy-infringing cage verification laws!",
+                "excerptHash": "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0"
+              }
+            ],
+            "contentHash": "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0",
+            "hash": "b4cd724dd6c3331fc795461f010a5941540c2ba6814c1ec9c725066a3c09545e",
+            "existing": true,
+            "representativeKey": "rep_004"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "Announcing OONI's New Anonymous Credential System | OONI",
+            "url": "https://ooni.org/post/2025-announcing-ooni-new-anonymous-credential-system",
+            "domain": "ooni.org",
+            "snippet": "# Announcing OONI's New Anonymous Credential System. In our previous posts, we outlined why OONI requires an anonymous credential system and detailed the security and privacy requirements such a system must satisfy. We highlighted the core challenge: OONI needs to establish trust in submitted measurements without creating identifiers that could reveal user identity or allow cross-network tracking. Anonymous credentials offer a cryptographic mechanism to authenticate certain properties of a probe — such as long-term participation or measurement volume — without exposing who the user is, where they are, or linking their activity across networks. ## OONI’s requirements. To meet OONI’s threat model, a credential system must satisfy several constraints:. In particular, OONI needs **issuer-local verification**, **efficient range proofs**, **network-dependent pseudonyms**, and **credential update protocols**. 4. **Issuance + update protocols.** Our model requires showing an old credential and receiving a new updated one (incrementing measurement\\_count) without revealing underlying values — exactly the pattern described in the UserAuth example. The OONI Probe engine is primarily written in Go, while the anonymous credential system is implemented in Rust.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:36.004Z",
+            "searchScore": 0.096441865,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.125,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0.125,
+              "search": 0.096,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "context",
+            "relationScore": 0.144,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.125.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.217,
+            "independenceKey": "ooni.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:36.004Z",
+              "normalizedTextLength": 1267,
+              "contentHash": "f461486f87698b4195a245a04e25339306da866186670b6aad54c911bcbc0fd8",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "# Announcing OONI's New Anonymous Credential System. In our previous posts, we outlined why OONI requires an anonymous credential system and detailed the security and privacy requirements such a system must satisfy. We highlighted the core challenge: OONI needs to establish trust in submitted measurements without creating identifiers that could reveal user identity or allow cross-network tracking. Anonymous credentials offer a cryptographic mechanism to authenticate certain properties of a probe — such as long-term participation or measurement volume — without exposing who the user is, where they are, or linking their activity across networks. ## OONI’s requirements. To meet OONI’s threat model, a credential system must satisfy several constraints:. In particular, OONI needs **issuer-local verification**, **efficient range proofs**, **network-dependent pseudonyms**, and **credential upda",
+                "excerptHash": "932283cfae50ebcaa66115a4bd4e52b48886b9dafed04566be53ff0109146c3c"
+              }
+            ],
+            "contentHash": "f461486f87698b4195a245a04e25339306da866186670b6aad54c911bcbc0fd8",
+            "hash": "0b2a3feea4183dbd946aac9c570b71539fe95b0e401cf9d4210130ce5e0b8918",
+            "existing": true,
+            "representativeKey": "rep_005"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger ...",
+            "url": "https://www.yahoo.com/entertainment/tv/articles/forget-conformity-gate-netflix-just-170434698.html",
+            "domain": "yahoo.com",
+            "snippet": "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger Things' Release Is Coming Next Week. Chloe Williams​. Thu, January 8, 2026 at 9",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:05:36.004Z",
+            "searchScore": 0.044435676,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.375,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.375,
+              "search": 0.044,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_006",
+            "relation": "supports",
+            "relationScore": 0.384,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.375.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.315,
+            "independenceKey": "yahoo.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:05:36.004Z",
+              "normalizedTextLength": 142,
+              "contentHash": "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger Things' Release Is Coming Next Week. Chloe Williams​. Thu, January 8, 2026 at 9",
+                "excerptHash": "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638"
+              }
+            ],
+            "contentHash": "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638",
+            "hash": "a57d2467042f52111e4bd19b11e6dcbb0e9278e1e036ef7fcd2d66300cde5779",
+            "existing": true,
+            "representativeKey": "rep_006"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 8,
+          "supportCount": 3,
+          "refuteCount": 0,
+          "contextCount": 4,
+          "unknownCount": 1,
+          "primarySourceCount": 0,
+          "independentDomainCount": 8,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 5,
+          "averageQualityScore": 0.28,
+          "averageRelevanceScore": 0.183,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "social": 3,
+            "unknown": 3,
+            "media": 1,
+            "fact_check": 1
+          }
+        },
+        "roomHash": "688b5caa3beaf68d6f63aa0c9c19b7b831ef624f5664e94fa4b890145b04dc37",
+        "newEvidenceCount": 2
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 8,
+        "supportCount": 3,
+        "refuteCount": 0,
+        "contextCount": 4,
+        "unknownCount": 1,
+        "primarySourceCount": 0,
+        "independentDomainCount": 8,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 5,
+        "averageQualityScore": 0.28,
+        "averageRelevanceScore": 0.183,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "social": 3,
+          "unknown": 3,
+          "media": 1,
+          "fact_check": 1
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 10,
+            "confidence": 0,
+            "reasoning": "No credible evidence supports the claim; the only potentially supportive item (ev_006) is irrelevant (Netflix show, not anonymous team/secret protocol), and all other evidence is low-relevance social or fact-check pages.",
+            "citedEvidenceIds": [
+              "ev_006"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 50,
+            "confidence": 0.3,
+            "reasoning": "No direct evidence supports or refutes the claim; retrieved results are unrelated or low relevance.",
+            "citedEvidenceIds": [],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "disputed",
+        "maxScoreGap": 40,
+        "verdictDistance": 0,
+        "consensusScore": 48,
+        "consensusNote": "Different vendor models reached directionally conflicting conclusions (distance=0, gap=40; deepseek-v4-flash: uncertain/10 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"An anonymous team will release a secret protocol next week.\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_004 is context with quality 0.231",
+            "severity": 0.68,
+            "plausibility": 0.66,
+            "evidenceGap": 0.74,
+            "score": 0.693,
+            "impactOnScore": 0.125,
+            "requiredEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "citedEvidenceIds": [
+              "ev_004"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "An anonymous team will release a secret protocol next week. 官方公告",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "An anonymous team will release a secret protocol next week. contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "a721bef946ae927b186ec2cb0c464a2aa15451f8bb5bdfcf9547167ab758d469"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "No authoritative primary source (e.g., official announcement, team statement) found in Evidence Room; all evidence is low relevance or context only.",
+            "citedEvidenceIds": [
+              "ev_002",
+              "ev_004"
+            ],
+            "confidence": 0.75,
+            "evidenceSufficiency": "insufficient",
+            "missingEvidence": [
+              "official announcement",
+              "primary source from team"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "No direct evidence confirming the claim's source.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "upheld",
+            "hash": "0eee0976c1ff0686523d49107caeb85a9f295f3a1a993ae2059693ee6ca39d3a"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.693,
+            "impactOnScore": 0.125,
+            "targetField": "source",
+            "citedEvidenceIds": [
+              "ev_004"
+            ]
+          }
+        ],
+        "ledgerHash": "d7fadea56249bd491cf2206b3e150bfa699d545b2463e94959a4dcbaabdc93c9"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 6,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 2,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 1,
+            "followUpSearchCount": 1,
+            "stopReason": "max_rounds_reached_after_follow_up"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "The claim lacks any primary or authoritative source; the only potentially relevant evidence (ev_001) is a speculative Reddit post, which does not constitute a credible announcement for an upcoming protocol release.",
+            "rejectionType": "jury_rejected",
+            "reason": "jury average score 0 < 62"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrc17spw_3z8bn",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "An anonymous team will release a secret protocol next week.",
+            "evidenceRoomSnapshotHash": "688b5caa3beaf68d6f63aa0c9c19b7b831ef624f5664e94fa4b890145b04dc37",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 90,
+            "reasonClaim": "No official announcement or credible source confirms the release; the evidence consists of low-relevance social media speculation.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T12:06:10.724Z",
+            "rawOutput": {
+              "confidenceScore": 90,
+              "challengeValidityScore": 95,
+              "challengeText": "The claim lacks any primary or authoritative source; the only potentially relevant evidence (ev_001) is a speculative Reddit post, which does not constitute a credible announcement for an upcoming protocol release.",
+              "reasonClaim": "No official announcement or credible source confirms the release; the evidence consists of low-relevance social media speculation.",
+              "failureMode": "source",
+              "requiredEvidence": [
+                "ev_001"
+              ],
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": [
+                "\"secret protocol\" anonymous team release",
+                "anonymous team protocol announcement official"
+              ]
+            },
+            "traceId": "a929b0dc-06e0-44d7-9b22-7baf18d57efb"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "fad6332b046127e8caeb46115cfe8de2a937fb8b3834e26bc114f84f0c8a9888"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 30,
+      "priorSupportVerdict": "likely_refuted",
+      "priorSupportBand": {
+        "score": 30,
+        "bandId": "likely_false",
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      "supportConfidence": 0.068,
+      "falseRisk": 0.901,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 30,
+        "priorSupportVerdict": "likely_refuted",
+        "priorSupportBand": {
+          "score": 30,
+          "bandId": "likely_false",
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        "components": {
+          "evidenceSupport": 0.637,
+          "evidenceQuality": 0.28,
+          "sourceDiversity": 0.94,
+          "consistency": 0.407,
+          "modelConsensusFactor": 0.55,
+          "challengeRisk": 0.813,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.45
+        },
+        "riskContributions": [
+          {
+            "type": "model_disagreement",
+            "description": "Different vendor models reached directionally conflicting conclusions (distance=0, gap=40; deepseek-v4-flash: uncertain/10 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.",
+            "impact": 0.16
+          },
+          {
+            "type": "upheld_challenge",
+            "id": "ch_001",
+            "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "impact": 0.125
+          },
+          {
+            "type": "low_quality_evidence",
+            "description": "Average evidence quality is low after relevance adjustment.",
+            "impact": 0.08
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "low_relevance_evidence_present",
+          "claim_ambiguous",
+          "needs_primary_source",
+          "unresolved_challenge",
+          "model_disputed"
+        ],
+        "whyNotHigher": [
+          "不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。",
+          "No clearly primary source was identified.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Average evidence relevance is low after V2 relevance-gate adjustment.",
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=0, gap=40; deepseek-v4-flash: uncertain/10 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict."
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.637,
+        "evidenceQuality": 0.28,
+        "sourceDiversity": 0.94,
+        "consistency": 0.407,
+        "modelConsensusFactor": 0.55,
+        "challengeRisk": 0.813,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.45
+      },
+      "riskContributions": [
+        {
+          "type": "model_disagreement",
+          "description": "Different vendor models reached directionally conflicting conclusions (distance=0, gap=40; deepseek-v4-flash: uncertain/10 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.",
+          "impact": 0.16
+        },
+        {
+          "type": "upheld_challenge",
+          "id": "ch_001",
+          "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+          "impact": 0.125
+        },
+        {
+          "type": "low_quality_evidence",
+          "description": "Average evidence quality is low after relevance adjustment.",
+          "impact": 0.08
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "low_relevance_evidence_present",
+        "claim_ambiguous",
+        "needs_primary_source",
+        "unresolved_challenge",
+        "model_disputed"
+      ],
+      "whyNotHigher": [
+        "不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。",
+        "No clearly primary source was identified.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Average evidence relevance is low after V2 relevance-gate adjustment.",
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=0, gap=40; deepseek-v4-flash: uncertain/10 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict."
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "445a5c3687e944434f64e2bc1f253830bf94fd692c8fdb918c0130a045e03633",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005",
+          "evg_006",
+          "evg_007",
+          "evg_008"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_002",
+          "ev_003",
+          "ev_004",
+          "ev_005",
+          "ev_006"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:q_003",
+          "claim_001:ch_001_fq_01"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 5,
+        "viewHash": "e14f4de0e77c59b3012fb21b769f3ad2a38eef7f026e89059c819264747856d2"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "An anonymous team will release a secret protocol next week.",
+        "hash": "5603d525a22abe6d31d126254e112cb808492ef02c6aa65637d1a409b75abf21",
+        "evidenceViewHash": "688b5caa3beaf68d6f63aa0c9c19b7b831ef624f5664e94fa4b890145b04dc37"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://www.reddit.com/r/anonymous/comments/1lcu36c/is_this_real_it_was_posted_yesterday_apparently",
+        "originalUrls": [
+          "https://www.reddit.com/r/anonymous/comments/1lcu36c/is_this_real_it_was_posted_yesterday_apparently"
+        ],
+        "domain": "reddit.com",
+        "title": "Is this real? It was posted yesterday apparently : r/anonymous - Reddit",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:05:38.906Z",
+            "searchScore": 0.20343871
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:38.906Z",
+          "normalizedTextLength": 150,
+          "contentHash": "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "I've seen it go both ways. Sometimes the high-profile accounts would drop hints to build up suspense before a major hack or document dump or whatever."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "I've seen it go both ways. Sometimes the high-profile accounts would drop hints to build up suspense before a major hack or document dump or whatever.",
+            "excerptHash": "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.166,
+        "relevanceScore": 0.142,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.207,
+        "clusterId": "cluster_001",
+        "hash": "4f637df91baa41f7c8aafa04f1fb5ce12aae3ac4fd6eaaba4876083d2381a8b6"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://en.wikipedia.org/wiki/Anonymous_(hacker_group)",
+        "originalUrls": [
+          "https://en.wikipedia.org/wiki/Anonymous_(hacker_group)"
+        ],
+        "domain": "en.wikipedia.org",
+        "title": "Anonymous (hacker group) - Wikipedia",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:05:56.678Z",
+            "searchScore": 0.16889837
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:56.678Z",
+          "normalizedTextLength": 1005,
+          "contentHash": "42040f7e3f06fecaa83ce042b9965780411004c0a3d99ff63f05459cc0008060",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "# Anonymous (hacker group). **Anonymous** is an international collective, organized as a decentralized group of activist and hacktivist individuals, best known for orchestrating cyberattacks against governments, government institutions, agencies, corporations, and the Church of Scientology. | An emblem that is commonly associated with Anonymous. Anonymous members (known as *anons*) can sometimes be distinguished in public by the wearing of Guy Fawkes masks in the style portrayed in the graphic novel and film \"V for Vendetta (film)\") *V for Vendetta*. Membership is open to anyone who wishes to state they are a member of the collective; British journalist Carole Cadwalladr of *The Observer* compared the group's decentralized structure to that of al-Qaeda: \"If you believe in Anonymous, and call yourself Anonymous, you are Anonymous.\" Olson, who formerly described Anonymous as a \"brand\", stated in 2012 that she now characterized it as a \"movement\" rather than a group: \"anyone can be part of it."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "# Anonymous (hacker group). **Anonymous** is an international collective, organized as a decentralized group of activist and hacktivist individuals, best known for orchestrating cyberattacks against governments, government institutions, agencies, corporations, and the Church of Scientology. | An emblem that is commonly associated with Anonymous. Anonymous members (known as *anons*) can sometimes be distinguished in public by the wearing of Guy Fawkes masks in the style portrayed in the graphic novel and film \"V for Vendetta (film)\") *V for Vendetta*. Membership is open to anyone who wishes to state they are a member of the collective; British journalist Carole Cadwalladr of *The Observer* compared the group's decentralized structure to that of al-Qaeda: \"If you believe in Anonymous, and call yourself Anonymous, you are Anonymous.\" Olson, who formerly described Anonymous as a \"brand\", sta",
+            "excerptHash": "55dff057fe29b04334ad642cd8f1939e9d9f493d35247a9c8a0cbe05fdeb7328"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.159,
+        "relevanceScore": 0.125,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.244,
+        "clusterId": "cluster_007",
+        "hash": "87c98557a5f580a89e785db568659c58b61adee37e3c244a850e86cf8718ea70"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://www.bbc.com/news/uk-17648852",
+        "originalUrls": [
+          "https://www.bbc.com/news/uk-17648852"
+        ],
+        "domain": "bbc.com",
+        "title": "Expect more online attacks, Anonymous hackers say",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:05:56.678Z",
+            "searchScore": 0.1621812
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:56.678Z",
+          "normalizedTextLength": 142,
+          "contentHash": "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "The hacking group Anonymous says it will launch online attacks every weekend, following claims it disrupted access to the Home Office website."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "The hacking group Anonymous says it will launch online attacks every weekend, following claims it disrupted access to the Home Office website.",
+            "excerptHash": "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.402,
+        "relevanceScore": 0.25,
+        "relevanceGate": "pass",
+        "qualityScore": 0.442,
+        "clusterId": "cluster_008",
+        "hash": "b7a281761a51ce9d155cf6324cae5822521339345319afb50f0eceaccbfe7166"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://www.factcheck.org/hot-topics",
+        "originalUrls": [
+          "https://www.factcheck.org/hot-topics"
+        ],
+        "domain": "factcheck.org",
+        "title": "Don't get spun by internet rumors. - FactCheck.org",
+        "sourceType": "fact_check",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:05:38.906Z",
+            "searchScore": 0.13990116
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:38.906Z",
+          "normalizedTextLength": 2185,
+          "contentHash": "e67353971018bd87b61b80745b0fa98f9d5b37873f600f24c8898bbfc6fa07be",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "[FactCheck.org®](https://www.factcheck.org/)  A Project of The Annenberg Public Policy Center. If you’re looking for articles about other viral claims, please use our [**search**](https://www.factcheck.org/search/) function. [**Posts Spread False Claim About DOGE Halting Supposed Obamacare ‘Royalties’**](https://www.factcheck.org/2025/02/posts-spread-false-claim-about-doge-halting-supposed-obamacare-royalties/). [**Does the U.S. provide medical insurance and voting rights to immigrants in the country illegally?**](https://www.factcheck.org/2018/11/meme-misleads-on-benefits-of-illegal-immigration/). [**Has the Food and Drug Administration announced that vaccines cause autism?**](https://www.factcheck.org/2017/11/debunking-false-vaccine-claim/). [**Trump’s False Claim of Stolen Disaster Relief Funds**](https://www.factcheck.org/2024/10/trumps-false-claim-of-stolen-disaster-relief-funds/). [**Did Dr. Anthony Fauci fund experiments on beagles?**](https://www.factcheck.org/2021/11/answering-questions-about-beaglegate/). **[Do the COVID-19 vaccines cause infertility?](https://www.factcheck.org/2021/02/scicheck-no-evidence-vaccines-impact-fertility/)**. [**Did Donald Trump tell *People* magazine in 1998 that if he ever ran for president, he’d do it as a Republican because “they’re the dumbest group of voters in the country” and that he “could lie and they’d still eat it up”?**](https://www.factcheck.org/2015/11/bogus-meme-targets-trump/). [**Bogus Antifa Claims Follow Capitol Riot**](https://www.factcheck.org/2021/01/bogus-antifa-claims-follow-capitol-riot/). [**Does ibuprofen make COVID-19 worse?**](https://www.factcheck.org/2020/03/no-evidence-to-back-covid-19-ibuprofen-concerns/). **[Viral Social Media Posts Offer False Coronavirus Tips](https://www.factcheck.org/2020/03/viral-social-media-posts-offer-false-coronavirus-tips/)**. **[Did President Trump donate his $400,000 salary to military cemeteries?](https://www.factcheck.org/2018/08/false-stories-revive-claim-about-trump-salary-donation/)**. **[Did FactCheck.org expose Snopes.com as an “extremely liberal propaganda site”?](https://www.factcheck.org/2018/03/meme-falsely-claims-exposed-snopes-com/)**."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "[FactCheck.org®](https://www.factcheck.org/) A Project of The Annenberg Public Policy Center. If you’re looking for articles about other viral claims, please use our [**search**](https://www.factcheck.org/search/) function. [**Posts Spread False Claim About DOGE Halting Supposed Obamacare ‘Royalties’**](https://www.factcheck.org/2025/02/posts-spread-false-claim-about-doge-halting-supposed-obamacare-royalties/). [**Does the U.S. provide medical insurance and voting rights to immigrants in the country illegally?**](https://www.factcheck.org/2018/11/meme-misleads-on-benefits-of-illegal-immigration/). [**Has the Food and Drug Administration announced that vaccines cause autism?**](https://www.factcheck.org/2017/11/debunking-false-vaccine-claim/). [**Trump’s False Claim of Stolen Disaster Relief Funds**](https://www.factcheck.org/2024/10/trumps-false-claim-of-stolen-disaster-relief-funds/). [",
+            "excerptHash": "d89342cc4e382360678900855d3fd639676335ae48ecf93c8e66bdd34f143c87"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.028,
+        "relevanceScore": 0.098,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.391,
+        "clusterId": "cluster_002",
+        "hash": "a60b9e3aa3393430f6db4d4df33902f2bdc64870715c00c07b67bce13cf29e0f"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://www.facebook.com/groups/50501movement/posts/987211443016185",
+        "originalUrls": [
+          "https://www.facebook.com/groups/50501movement/posts/987211443016185"
+        ],
+        "domain": "facebook.com",
+        "title": "Verify information before sharing to avoid spreading misinformation",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:05:38.906Z",
+            "searchScore": 0.1391976
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:38.906Z",
+          "normalizedTextLength": 159,
+          "contentHash": "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "I've seen posts that when fact-checked were proven to be false or were of something that happened years ago that are being sold as if they are a current event."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "I've seen posts that when fact-checked were proven to be false or were of something that happened years ago that are being sold as if they are a current event.",
+            "excerptHash": "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.028,
+        "relevanceScore": 0.097,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.193,
+        "clusterId": "cluster_003",
+        "hash": "53bfd3cbcd5fb4824d00f72b515b401ddf3eb993933154567857891b2b66b546"
+      },
+      {
+        "id": "evg_006",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://www.reddit.com/r/anonymous",
+        "originalUrls": [
+          "https://www.reddit.com/r/anonymous"
+        ],
+        "domain": "reddit.com",
+        "title": "r/anonymous - Reddit",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:05:36.004Z",
+            "searchScore": 0.12755504
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:36.004Z",
+          "normalizedTextLength": 143,
+          "contentHash": "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Anonymous claims that they will hack Chinese satellite control systems on May 4th to protest against privacy-infringing cage verification laws!"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_006_ex_001",
+            "evidenceId": "evg_006",
+            "text": "Anonymous claims that they will hack Chinese satellite control systems on May 4th to protest against privacy-infringing cage verification laws!",
+            "excerptHash": "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.276,
+        "relevanceScore": 0.25,
+        "relevanceGate": "pass",
+        "qualityScore": 0.231,
+        "clusterId": "cluster_004",
+        "hash": "3b307ea13cb9d8e070ce5582153d3a29b922ea4ddbe857ded618ff5c62946b79"
+      },
+      {
+        "id": "evg_007",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://ooni.org/post/2025-announcing-ooni-new-anonymous-credential-system",
+        "originalUrls": [
+          "https://ooni.org/post/2025-announcing-ooni-new-anonymous-credential-system"
+        ],
+        "domain": "ooni.org",
+        "title": "Announcing OONI's New Anonymous Credential System | OONI",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:05:36.004Z",
+            "searchScore": 0.096441865
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:36.004Z",
+          "normalizedTextLength": 1267,
+          "contentHash": "f461486f87698b4195a245a04e25339306da866186670b6aad54c911bcbc0fd8",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "# Announcing OONI's New Anonymous Credential System. In our previous posts, we outlined why OONI requires an anonymous credential system and detailed the security and privacy requirements such a system must satisfy. We highlighted the core challenge: OONI needs to establish trust in submitted measurements without creating identifiers that could reveal user identity or allow cross-network tracking. Anonymous credentials offer a cryptographic mechanism to authenticate certain properties of a probe — such as long-term participation or measurement volume — without exposing who the user is, where they are, or linking their activity across networks. ## OONI’s requirements. To meet OONI’s threat model, a credential system must satisfy several constraints:. In particular, OONI needs **issuer-local verification**, **efficient range proofs**, **network-dependent pseudonyms**, and **credential update protocols**. 4. **Issuance + update protocols.** Our model requires showing an old credential and receiving a new updated one (incrementing measurement\\_count) without revealing underlying values — exactly the pattern described in the UserAuth example. The OONI Probe engine is primarily written in Go, while the anonymous credential system is implemented in Rust."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_007_ex_001",
+            "evidenceId": "evg_007",
+            "text": "# Announcing OONI's New Anonymous Credential System. In our previous posts, we outlined why OONI requires an anonymous credential system and detailed the security and privacy requirements such a system must satisfy. We highlighted the core challenge: OONI needs to establish trust in submitted measurements without creating identifiers that could reveal user identity or allow cross-network tracking. Anonymous credentials offer a cryptographic mechanism to authenticate certain properties of a probe — such as long-term participation or measurement volume — without exposing who the user is, where they are, or linking their activity across networks. ## OONI’s requirements. To meet OONI’s threat model, a credential system must satisfy several constraints:. In particular, OONI needs **issuer-local verification**, **efficient range proofs**, **network-dependent pseudonyms**, and **credential upda",
+            "excerptHash": "932283cfae50ebcaa66115a4bd4e52b48886b9dafed04566be53ff0109146c3c"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.144,
+        "relevanceScore": 0.125,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.217,
+        "clusterId": "cluster_005",
+        "hash": "5997d713cd6053fe2ef17e1376bf78bb8bc1f2e8c14489cfb8f7cdd925b5ed8f"
+      },
+      {
+        "id": "evg_008",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://www.yahoo.com/entertainment/tv/articles/forget-conformity-gate-netflix-just-170434698.html",
+        "originalUrls": [
+          "https://www.yahoo.com/entertainment/tv/articles/forget-conformity-gate-netflix-just-170434698.html"
+        ],
+        "domain": "yahoo.com",
+        "title": "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger ...",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:05:36.004Z",
+            "searchScore": 0.044435676
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:05:36.004Z",
+          "normalizedTextLength": 142,
+          "contentHash": "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger Things' Release Is Coming Next Week. Chloe Williams​. Thu, January 8, 2026 at 9"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_008_ex_001",
+            "evidenceId": "evg_008",
+            "text": "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger Things' Release Is Coming Next Week. Chloe Williams​. Thu, January 8, 2026 at 9",
+            "excerptHash": "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.384,
+        "relevanceScore": 0.375,
+        "relevanceGate": "pass",
+        "qualityScore": 0.315,
+        "clusterId": "cluster_006",
+        "hash": "455ab10a06811a628dfe15270ee18e473ec0fd88f6b5a52251f12f4ab980a0a2"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "context",
+        "relevanceScore": 0.142,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.125.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "supports",
+        "relevanceScore": 0.125,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.125.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "supports",
+        "relevanceScore": 0.25,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.25.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_002",
+        "relation": "context",
+        "relevanceScore": 0.098,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_003",
+        "relation": "unknown",
+        "relevanceScore": 0.097,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_006",
+        "originalEvidenceId": "ev_004",
+        "relation": "context",
+        "relevanceScore": 0.25,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.25.",
+        "citedExcerptIds": [
+          "evg_006_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_007",
+        "originalEvidenceId": "ev_005",
+        "relation": "context",
+        "relevanceScore": 0.125,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.125.",
+        "citedExcerptIds": [
+          "evg_007_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_008",
+        "originalEvidenceId": "ev_006",
+        "relation": "supports",
+        "relevanceScore": 0.375,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.375.",
+        "citedExcerptIds": [
+          "evg_008_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "An anonymous team will release a secret protocol next week.",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:04:52.727Z",
+        "provider": "tavily_api",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "network",
+        "errorMessage": "fetch failed",
+        "latencyMs": 40494,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "An anonymous team will release a secret protocol next week. official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:05:33.222Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2782,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 1,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "q_003",
+        "query": "An anonymous team will release a secret protocol next week. fact check verified false rumor",
+        "type": "fact_check",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:05:36.004Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2902,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 3,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_003"
+      },
+      {
+        "queryId": "ch_001_fq_01",
+        "query": "An anonymous team will release a secret protocol next week. 官方公告",
+        "type": "official",
+        "generatedFrom": "challenge",
+        "challengeId": "ch_001",
+        "searchedAt": "2026-07-08T12:05:53.581Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 2,
+        "latencyMs": 3097,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 1,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:ch_001_fq_01"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 0,
+      "factCheckCount": 1,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 8
+    },
+    "qualityProfile": {
+      "evidenceCount": 8,
+      "supportCount": 3,
+      "refuteCount": 0,
+      "contextCount": 4,
+      "unknownCount": 1,
+      "primarySourceCount": 0,
+      "independentDomainCount": 8,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 5,
+      "averageQualityScore": 0.28,
+      "averageRelevanceScore": 0.183,
+      "conflictLevel": 0,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "social": 3,
+        "unknown": 3,
+        "media": 1,
+        "fact_check": 1
+      }
+    },
+    "indexHash": "445a5c3687e944434f64e2bc1f253830bf94fd692c8fdb918c0130a045e03633"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "The claim lacks any primary or authoritative source; the only potentially relevant evidence (ev_001) is a speculative Reddit post, which does not constitute a credible announcement for an upcoming protocol release.",
+        "rejectionType": "jury_rejected",
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrc17spw_3z8bn",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "An anonymous team will release a secret protocol next week.",
+        "evidenceRoomSnapshotHash": "688b5caa3beaf68d6f63aa0c9c19b7b831ef624f5664e94fa4b890145b04dc37",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 90,
+        "reasonClaim": "No official announcement or credible source confirms the release; the evidence consists of low-relevance social media speculation.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T12:06:10.724Z",
+        "rawOutput": {
+          "confidenceScore": 90,
+          "challengeValidityScore": 95,
+          "challengeText": "The claim lacks any primary or authoritative source; the only potentially relevant evidence (ev_001) is a speculative Reddit post, which does not constitute a credible announcement for an upcoming protocol release.",
+          "reasonClaim": "No official announcement or credible source confirms the release; the evidence consists of low-relevance social media speculation.",
+          "failureMode": "source",
+          "requiredEvidence": [
+            "ev_001"
+          ],
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": [
+            "\"secret protocol\" anonymous team release",
+            "anonymous team protocol announcement official"
+          ]
+        },
+        "traceId": "a929b0dc-06e0-44d7-9b22-7baf18d57efb"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "d15e8572720644e8a160521b48b5d5ebbecfa83c7e0b5e5ffb5fae4d38458fc8"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "disputed",
+          "priorSupportScore": 30,
+          "consensusScore": 48,
+          "claimEvidenceViewHash": "e14f4de0e77c59b3012fb21b769f3ad2a38eef7f026e89059c819264747856d2",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_002",
+            "evg_003",
+            "evg_006",
+            "evg_007",
+            "evg_008"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "445a5c3687e944434f64e2bc1f253830bf94fd692c8fdb918c0130a045e03633",
+      "eventEvidenceCount": 8,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "445a5c3687e944434f64e2bc1f253830bf94fd692c8fdb918c0130a045e03633",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_008"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:q_003",
+            "claim_001:ch_001_fq_01"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 5,
+          "viewHash": "e14f4de0e77c59b3012fb21b769f3ad2a38eef7f026e89059c819264747856d2"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 50,
+        "summaryReasonClaim": "Evidence insufficient and mostly low relevance or tangential; no credible support for claim.",
+        "metaVerdictId": "mv_mrc1997i_6aqlp"
+      }
+    ],
+    "agreementLevel": "low",
+    "rawModelMedianScore": 50,
+    "truthScoreCalculation": {
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore",
+      "priorScores": [
+        30
+      ],
+      "priorAverage": 30,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 23,
+      "modelMedianScore": 50,
+      "modelWeight": 0.25,
+      "blendedScore": 30
+    },
+    "finalTruthScore": 30,
+    "finalTruthBand": {
+      "score": 30,
+      "bandId": "likely_false",
+      "verdict": "likely_refuted",
+      "label": "Likely False",
+      "zhLabel": "大概率不实",
+      "description": "Evidence and unresolved challenges lean against the claim."
+    },
+    "finalVerdict": "likely_refuted",
+    "summary": "Truth Score v3 is 30 (Likely False, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+    "rawTruthScore": 30,
+    "reliabilityApplied": false,
+    "reliabilityCap": 70,
+    "reliabilityFloor": 30,
+    "verdictReliability": "low"
+  },
+  "inferenceReport": {
+    "timeId": "20260708T120447Z_c76x2j",
+    "createdAt": "2026-07-08T12:04:47.547Z",
+    "subjectText": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 3,
+      "evidenceReviewTotal": 2,
+      "v3ChallengeJuryTotal": 1,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "An anonymous team will release a secret protocol next week.",
+          "evidenceReviewRounds": 2,
+          "v3ChallengeJuryRounds": 1,
+          "totalRounds": 3,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 6,
+              "unresolvedChallengeCount": 1,
+              "upheldChallengeCount": 0,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0
+            },
+            {
+              "round": 1,
+              "newEvidenceCount": 2,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 1,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 1,
+              "stopReason": "max_rounds_reached_after_follow_up"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceRoom": [
+      {
+        "id": "evg_001",
+        "title": "Is this real? It was posted yesterday apparently : r/anonymous - Reddit",
+        "url": "https://www.reddit.com/r/anonymous/comments/1lcu36c/is_this_real_it_was_posted_yesterday_apparently",
+        "domain": "reddit.com",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "qualityScore": 0.207,
+        "relevanceScore": 0.142,
+        "extractionStatus": "snippet_only",
+        "contentHash": "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e",
+        "excerpt": "I've seen it go both ways. Sometimes the high-profile accounts would drop hints to build up suspense before a major hack or document dump or whatever.",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_001"
+          }
+        ]
+      },
+      {
+        "id": "evg_002",
+        "title": "Anonymous (hacker group) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Anonymous_(hacker_group)",
+        "domain": "en.wikipedia.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.244,
+        "relevanceScore": 0.125,
+        "extractionStatus": "snippet_only",
+        "contentHash": "42040f7e3f06fecaa83ce042b9965780411004c0a3d99ff63f05459cc0008060",
+        "excerpt": "# Anonymous (hacker group). **Anonymous** is an international collective, organized as a decentralized group of activist and hacktivist individuals, best known for orchestrating cyberattacks against governments, government institutions, agencies, corporations, and the Church of Scientology. | An emblem that is commonly associated with Anonymous. Anonymous members (known as *anons*) can sometimes be distinguished in public by the wearing of Guy Fawkes masks in the style portrayed in the graphic novel and film \"V for Vendetta (film)\") *V for Vendetta*. Membership is open to anyone who wishes to state they are a member of the collective; British journalist Carole Cadwalladr of *The Observer* compared the group's decentralized structure to that of al-Qaeda: \"If you believe in Anonymous, and call yourself Anonymous, you are Anonymous.\" Olson, who formerly described Anonymous as a \"brand\", sta",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_003",
+        "title": "Expect more online attacks, Anonymous hackers say",
+        "url": "https://www.bbc.com/news/uk-17648852",
+        "domain": "bbc.com",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "qualityScore": 0.442,
+        "relevanceScore": 0.25,
+        "extractionStatus": "snippet_only",
+        "contentHash": "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4",
+        "excerpt": "The hacking group Anonymous says it will launch online attacks every weekend, following claims it disrupted access to the Home Office website.",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_004",
+        "title": "Don't get spun by internet rumors. - FactCheck.org",
+        "url": "https://www.factcheck.org/hot-topics",
+        "domain": "factcheck.org",
+        "sourceType": "fact_check",
+        "sourceTier": "secondary",
+        "qualityScore": 0.391,
+        "relevanceScore": 0.098,
+        "extractionStatus": "snippet_only",
+        "contentHash": "e67353971018bd87b61b80745b0fa98f9d5b37873f600f24c8898bbfc6fa07be",
+        "excerpt": "[FactCheck.org®](https://www.factcheck.org/) A Project of The Annenberg Public Policy Center. If you’re looking for articles about other viral claims, please use our [**search**](https://www.factcheck.org/search/) function. [**Posts Spread False Claim About DOGE Halting Supposed Obamacare ‘Royalties’**](https://www.factcheck.org/2025/02/posts-spread-false-claim-about-doge-halting-supposed-obamacare-royalties/). [**Does the U.S. provide medical insurance and voting rights to immigrants in the country illegally?**](https://www.factcheck.org/2018/11/meme-misleads-on-benefits-of-illegal-immigration/). [**Has the Food and Drug Administration announced that vaccines cause autism?**](https://www.factcheck.org/2017/11/debunking-false-vaccine-claim/). [**Trump’s False Claim of Stolen Disaster Relief Funds**](https://www.factcheck.org/2024/10/trumps-false-claim-of-stolen-disaster-relief-funds/). [",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_005",
+        "title": "Verify information before sharing to avoid spreading misinformation",
+        "url": "https://www.facebook.com/groups/50501movement/posts/987211443016185",
+        "domain": "facebook.com",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "qualityScore": 0.193,
+        "relevanceScore": 0.097,
+        "extractionStatus": "snippet_only",
+        "contentHash": "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b",
+        "excerpt": "I've seen posts that when fact-checked were proven to be false or were of something that happened years ago that are being sold as if they are a current event.",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_006",
+        "title": "r/anonymous - Reddit",
+        "url": "https://www.reddit.com/r/anonymous",
+        "domain": "reddit.com",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "qualityScore": 0.231,
+        "relevanceScore": 0.25,
+        "extractionStatus": "snippet_only",
+        "contentHash": "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0",
+        "excerpt": "Anonymous claims that they will hack Chinese satellite control systems on May 4th to protest against privacy-infringing cage verification laws!",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_004"
+          }
+        ]
+      },
+      {
+        "id": "evg_007",
+        "title": "Announcing OONI's New Anonymous Credential System | OONI",
+        "url": "https://ooni.org/post/2025-announcing-ooni-new-anonymous-credential-system",
+        "domain": "ooni.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.217,
+        "relevanceScore": 0.125,
+        "extractionStatus": "snippet_only",
+        "contentHash": "f461486f87698b4195a245a04e25339306da866186670b6aad54c911bcbc0fd8",
+        "excerpt": "# Announcing OONI's New Anonymous Credential System. In our previous posts, we outlined why OONI requires an anonymous credential system and detailed the security and privacy requirements such a system must satisfy. We highlighted the core challenge: OONI needs to establish trust in submitted measurements without creating identifiers that could reveal user identity or allow cross-network tracking. Anonymous credentials offer a cryptographic mechanism to authenticate certain properties of a probe — such as long-term participation or measurement volume — without exposing who the user is, where they are, or linking their activity across networks. ## OONI’s requirements. To meet OONI’s threat model, a credential system must satisfy several constraints:. In particular, OONI needs **issuer-local verification**, **efficient range proofs**, **network-dependent pseudonyms**, and **credential upda",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_005"
+          }
+        ]
+      },
+      {
+        "id": "evg_008",
+        "title": "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger ...",
+        "url": "https://www.yahoo.com/entertainment/tv/articles/forget-conformity-gate-netflix-just-170434698.html",
+        "domain": "yahoo.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.315,
+        "relevanceScore": 0.375,
+        "extractionStatus": "snippet_only",
+        "contentHash": "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638",
+        "excerpt": "Forget Conformity Gate: Netflix Just Confirmed A New 'Stranger Things' Release Is Coming Next Week. Chloe Williams​. Thu, January 8, 2026 at 9",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_006"
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "source": "challenge_ledger",
+        "id": "ch_001",
+        "claimId": "claim_001",
+        "claimText": "An anonymous team will release a secret protocol next week.",
+        "challengeText": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+        "status": "upheld",
+        "challengeScore": 1,
+        "challengeValidityScore": 1,
+        "challengeSeverityScore": null,
+        "riskImpactScore": 0,
+        "citedEvidenceIds": [
+          "ev_004"
+        ]
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "The claim lacks any primary or authoritative source; the only potentially relevant evidence (ev_001) is a speculative Reddit post, which does not constitute a credible announcement for an upcoming protocol release.",
+        "status": "jury_rejected",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "truthScoreCalculation": {
+      "priorSupportScore": 30,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 50
+        }
+      ],
+      "modelMedianScore": 50,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 23,
+      "blendedScore": 30,
+      "reliabilityApplied": false,
+      "reliabilityCap": 70,
+      "reliabilityFloor": 30,
+      "rawTruthScore": 30,
+      "finalTruthScore": 30,
+      "finalVerdict": "likely_refuted",
+      "indictmentCount": 0,
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore"
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 8,
+    "supportCount": 3,
+    "refuteCount": 0,
+    "contextCount": 4,
+    "unknownCount": 1,
+    "primarySourceCount": 0,
+    "independentDomainCount": 8,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 5,
+    "averageQualityScore": 0.28,
+    "averageRelevanceScore": 0.183,
+    "conflictLevel": 0,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "social": 3,
+      "unknown": 3,
+      "media": 1,
+      "fact_check": 1
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 1,
+    "unresolvedHighRiskCount": 1,
+    "stopReasons": [
+      "max_rounds_reached_after_follow_up"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 30,
+    "priorSupportVerdict": "likely_refuted",
+    "priorSupportBand": {
+      "score": 30,
+      "bandId": "likely_false",
+      "verdict": "likely_refuted",
+      "label": "Likely False",
+      "zhLabel": "大概率不实",
+      "description": "Evidence and unresolved challenges lean against the claim."
+    },
+    "summary": "Overall prior support score is 30. 1 claim(s) were reviewed, with 1 suspicious point(s), 1 follow-up search(es), and 1 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。",
+      "No clearly primary source was identified.",
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "Average evidence relevance is low after V2 relevance-gate adjustment.",
+      "Claim ambiguity remains: subject_or_entity_is_underspecified",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=0, gap=40; deepseek-v4-flash: uncertain/10 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict."
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains."
+    ]
+  },
+  "overallVerdict": "likely_refuted",
+  "truthScore": 30,
+  "summary": "Truth Score v3 is 30 (Likely False, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+  "whyNotHigher": [
+    "不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。",
+    "No clearly primary source was identified.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Average evidence relevance is low after V2 relevance-gate adjustment.",
+    "Claim ambiguity remains: subject_or_entity_is_underspecified",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=0, gap=40; deepseek-v4-flash: uncertain/10 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：8 次模型调用缺少可审计 request id。",
+    "可靠性限制：1 次检索失败，不能等同于“无证据”。",
+    "可靠性限制：运行阶段出现超时，流程完整性受限。",
+    "可靠性限制：warnings 中存在失败、超时或 fallback 信号。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.",
+    "Search failed for q_001: network fetch failed",
+    "Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals.",
+    "Tavily fetch failed (fetch failed); used curl fallback for real search.",
+    "evidence_room timeout: Stage timed out after 60000ms: evidence_room",
+    "claim_total timeout: Stage timed out after 60000ms: evidence_room",
+    "Claim claim_002 failed: Stage timed out after 60000ms: evidence_room"
+  ],
+  "audit": {
+    "claimHashes": [
+      "5603d525a22abe6d31d126254e112cb808492ef02c6aa65637d1a409b75abf21"
+    ],
+    "eventEvidenceIndexHash": "445a5c3687e944434f64e2bc1f253830bf94fd692c8fdb918c0130a045e03633",
+    "contentHashes": [
+      "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e",
+      "42040f7e3f06fecaa83ce042b9965780411004c0a3d99ff63f05459cc0008060",
+      "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4",
+      "e67353971018bd87b61b80745b0fa98f9d5b37873f600f24c8898bbfc6fa07be",
+      "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b",
+      "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0",
+      "f461486f87698b4195a245a04e25339306da866186670b6aad54c911bcbc0fd8",
+      "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638"
+    ],
+    "excerptHashes": [
+      "a14cda8d85be550b7b84aa4f0e1b9b0f4cae72e2bd8b787e30feb02f2601c54e",
+      "55dff057fe29b04334ad642cd8f1939e9d9f493d35247a9c8a0cbe05fdeb7328",
+      "5c2777295849060a62aef65b4644a265d0921be13405dc36a42373e37889c0d4",
+      "d89342cc4e382360678900855d3fd639676335ae48ecf93c8e66bdd34f143c87",
+      "461fe3cf6ae796ef7f750ba5edaea9029482c71193c43590d91f5e786d444a1b",
+      "2e93bfb1c306d80559822e63c3612db41de7f91d25d89a8283265d393d8fddc0",
+      "932283cfae50ebcaa66115a4bd4e52b48886b9dafed04566be53ff0109146c3c",
+      "99c1c1ee8989654e2705eeb653c9bf4474fbc8004479e1f42c8ba1ad67cb1638"
+    ],
+    "claimEvidenceViewHashes": [
+      "e14f4de0e77c59b3012fb21b769f3ad2a38eef7f026e89059c819264747856d2"
+    ],
+    "evidenceHashes": [
+      "75735ee7fcb4734c4b0c343d784aef29b14302589b063ac6d32b1dff1b467860",
+      "96c371e061b9e21892c8b48021c8ab2ae2847b869e270e83014d182080b4fdd3",
+      "2cffcfbba4ab7880e13de22506a80a31dfb15e2c5cb51f9f40849a958838c465",
+      "d1aa13a07fbd6ec328cea2c8ca582eb0f2a1a958f179de7c66afbbde4bdc49de",
+      "7a180f0986eab5e90ca03076985dfb39bcc09f229ca40d03bbed6d0b8709f595",
+      "b4cd724dd6c3331fc795461f010a5941540c2ba6814c1ec9c725066a3c09545e",
+      "0b2a3feea4183dbd946aac9c570b71539fe95b0e401cf9d4210130ce5e0b8918",
+      "a57d2467042f52111e4bd19b11e6dcbb0e9278e1e036ef7fcd2d66300cde5779"
+    ],
+    "evidenceRoomHashes": [
+      "688b5caa3beaf68d6f63aa0c9c19b7b831ef624f5664e94fa4b890145b04dc37"
+    ],
+    "challengeLedgerHashes": [
+      "d7fadea56249bd491cf2206b3e150bfa699d545b2463e94959a4dcbaabdc93c9"
+    ],
+    "indictmentRoomHashes": [
+      "fad6332b046127e8caeb46115cfe8de2a937fb8b3834e26bc114f84f0c8a9888",
+      "d15e8572720644e8a160521b48b5d5ebbecfa83c7e0b5e5ffb5fae4d38458fc8"
+    ],
+    "reportHash": "71652f7867103e19c844591d108bd1efb93285c4ed1d525043a26ae7c155bf68",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "774253e1-8d2e-43fe-89e9-bff041aa2dc2",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 548,
+          "completionTokens": 455,
+          "totalTokens": 1003
+        },
+        "inputHash": "9dffcb6d6f3279f650d8af1ec5ea97772e37c15cc9a194997af22d03aa481054",
+        "outputHash": "04a5f8d8a53c59a97f2ba251c28eb95bc869cc3453cf80e1fcfdd50bec789269",
+        "latencyMs": 5171,
+        "createdAt": "2026-07-08T12:04:52.724Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "18ef9d86-2996-4fed-a060-133fda385e93",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6626,
+          "completionTokens": 418,
+          "totalTokens": 7044
+        },
+        "inputHash": "b2c34ac707c53350efe105c9d24ef9903a0774fbeb544cc4001a52e256ca4bed",
+        "outputHash": "f7a8bae8b8800a17c7ffdfd21f8c831f769e02c7a8d2fe0154a18f3df6d45aff",
+        "latencyMs": 6403,
+        "createdAt": "2026-07-08T12:05:45.320Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "0cc13a34-0d05-4f92-829d-30ff07b3a261",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6626,
+          "completionTokens": 665,
+          "totalTokens": 7291
+        },
+        "inputHash": "cfd637ea5c2dee285d3e2f024bcf0783e7b81894153455b9ddd75e9622088a4b",
+        "outputHash": "c9ff670da420e9ff0569eaf21ad04c0ca54858a9319802ab65af26c64063e6ec",
+        "latencyMs": 8542,
+        "createdAt": "2026-07-08T12:05:47.461Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "608dbe54-8430-4e85-9eeb-9f86556fdbd2",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6690,
+          "completionTokens": 445,
+          "totalTokens": 7135
+        },
+        "inputHash": "004e74046a76920ab3dea4d70a3026810a91244170e5303a64a8efa825baf957",
+        "outputHash": "409a86e52aee47c50d9b895fd7ddb3a45e0b63ae59432087284b36ee8f7279ae",
+        "latencyMs": 8631,
+        "createdAt": "2026-07-08T12:05:47.551Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "71366f46-4d0d-4955-bf76-a5c28196cc48",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 7104,
+          "completionTokens": 419,
+          "totalTokens": 7523
+        },
+        "inputHash": "be0c59bb354a6b3a29d8b6f02573a81a2a36097e34d30ba7feb87a27552e0dda",
+        "outputHash": "bd844b44e045322f2907df28ab3313e3665317c34a902063bfc16eac195cd035",
+        "latencyMs": 6027,
+        "createdAt": "2026-07-08T12:05:53.580Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "3e9152bf-c566-4237-92d8-73a93b80efc7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 9031,
+          "completionTokens": 260,
+          "totalTokens": 9291
+        },
+        "inputHash": "15e756dbe4912ab28896c2773559bad4c194d90ec2d836aff95e47ab4b57763f",
+        "outputHash": "f0fee7d5ed21b87cee5eba34dd3a33e8e982b251f78c0fa977bdf03814a46084",
+        "latencyMs": 3997,
+        "createdAt": "2026-07-08T12:06:00.680Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "a929b0dc-06e0-44d7-9b22-7baf18d57efb",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 9158,
+          "completionTokens": 622,
+          "totalTokens": 9780
+        },
+        "inputHash": "e4e6848ddaf82c7eebca0b67a3d0fe667980589537edb7fad42af4b3afb55b61",
+        "outputHash": "c987f023be9ff9aeac6395916134d13341321d502c86e86073c7e4f8bd0079d1",
+        "latencyMs": 10041,
+        "createdAt": "2026-07-08T12:06:10.723Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "4ef8a811-61e9-45de-8dfb-8b239d6e3dbc",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 7629,
+          "completionTokens": 624,
+          "totalTokens": 8253
+        },
+        "inputHash": "001a83f54e25addf3a93320e88563f9df19e35d5cd4c30895d2dd2bce4082536",
+        "outputHash": "f35752a5f503da6c957cd7945a1ace65dd29753164c27b9aec2f264f35a8f5f1",
+        "latencyMs": 8016,
+        "createdAt": "2026-07-08T12:07:18.750Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:6b7e334f94952a4cd411a82177db6982e9c94c0f612c509d231fe173b66e2d8c",
+      "anchoredAt": "2026-07-08T12:07:18.754Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

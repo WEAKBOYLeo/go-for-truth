@@ -1,0 +1,2621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gonka Truth Agent · 20260708T122956Z_0w091g</title>
+  <style>
+    :root { color-scheme: dark; --bg: #08111f; --panel: #101c2e; --panel2: #14243a; --text: #edf6ff; --muted: #9db3ce; --accent: #64f4c6; --warn: #ffd166; --bad: #ff6b6b; --line: rgba(255,255,255,.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at top left, #17345c, var(--bg) 42rem); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
+    header, section, details { border: 1px solid var(--line); background: rgba(16,28,46,.88); border-radius: 18px; box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+    header { padding: 28px; margin-bottom: 18px; }
+    section, details { padding: 20px; margin: 16px 0; }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: clamp(28px, 5vw, 48px); }
+    h2 { color: var(--accent); }
+    h3 { color: #cfe7ff; }
+    p { margin: 8px 0; }
+    a { color: var(--accent); }
+    code { color: #b9ffdf; background: rgba(100,244,198,.1); padding: 2px 6px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .value { font-size: 22px; font-weight: 750; margin-top: 4px; }
+    .badge { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; margin: 3px 6px 3px 0; background: rgba(255,255,255,.06); color: var(--text); }
+    .badge.warn { color: var(--warn); border-color: rgba(255,209,102,.35); }
+    .badge.bad { color: var(--bad); border-color: rgba(255,107,107,.35); }
+    .muted { color: var(--muted); }
+    .score { font-size: 64px; font-weight: 850; color: var(--accent); }
+    .evidence { padding: 12px 0; border-top: 1px solid var(--line); }
+    .evidence:first-child { border-top: 0; }
+    summary { cursor: pointer; font-size: 20px; font-weight: 760; color: var(--accent); }
+    ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .json { white-space: pre-wrap; overflow-x: auto; max-height: 520px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="badge warn">model_routing_debug</p>
+      <h1>Gonka Truth Agent V3 Verification Report</h1>
+      <p class="muted">Report <code>20260708T122956Z_0w091g</code> · 2026-07-08T12:29:56.452Z</p>
+      <div class="grid">
+        <div class="card"><div class="label">Truth Score</div><div class="score">15</div></div>
+        <div class="card"><div class="label">Verdict</div><div class="value">refuted</div></div>
+        <div class="card"><div class="label">Schema</div><div class="value">v3</div></div>
+        <div class="card"><div class="label">Claims</div><div class="value">1</div></div>
+      </div>
+      <p>Truth Score v3 is 14 (Highly Doubtful, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 14 to 15 (limited).</p>
+    </header>
+
+    <section>
+      <h2>Gonka Network</h2>
+      <div class="grid">
+        <div class="card"><div class="label">Router</div><div>model-routing.json -&gt; local SQLite secret DB</div></div>
+        <div class="card"><div class="label">Requests</div><div class="value">7</div></div>
+        <div class="card"><div class="label">Tokens</div><div class="value">44010</div></div>
+        <div class="card"><div class="label">Shards</div><div>n/a</div></div>
+      </div>
+      <p class="muted">Models: <code>deepseek-v4-flash</code></p>
+    </section>
+
+    <section>
+      <h2>Input</h2>
+      <p><strong>text:</strong> 某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。</p>
+    </section>
+
+    <section><h2>Runtime Budget & Stage Timeline</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Budget</div><div class="value">fast</div></div>
+      <div class="card"><div class="label">Max claims</div><div class="value">4</div></div>
+      <div class="card"><div class="label">Initial queries</div><div class="value">3</div></div>
+      <div class="card"><div class="label">V3 cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Saturation cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Stage duration</div><div class="value">181895ms</div></div>
+    </div>
+    <p><span class="badge ">timeouts 0</span><span class="badge ">errors 0</span></p>
+    <table><thead><tr><th>Stage</th><th>Status</th><th>Duration</th><th>Timeout</th><th>Metadata</th><th>Error</th></tr></thead><tbody><tr><td>normalize_input</td><td>ok</td><td>0ms</td><td>10000</td><td>{&quot;inputType&quot;:&quot;text&quot;}</td><td></td></tr><tr><td>extract_claims</td><td>ok</td><td>4345ms</td><td>45000</td><td>{&quot;maxClaims&quot;:4}</td><td></td></tr><tr><td>claim_total</td><td>ok</td><td>84107ms</td><td>180000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td></td></tr><tr><td>query_plan</td><td>ok</td><td>1ms</td><td>5000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td></td></tr><tr><td>evidence_room</td><td>ok</td><td>56050ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;,&quot;queryCount&quot;:3}</td><td></td></tr><tr><td>verifier_and_challenge</td><td>ok</td><td>12891ms</td><td>90000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td></td></tr><tr><td>rebuttals</td><td>ok</td><td>6020ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;,&quot;challengeCount&quot;:1}</td><td></td></tr><tr><td>v3_challenge_jury</td><td>ok</td><td>9141ms</td><td>120000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;,&quot;participants&quot;:1}</td><td></td></tr><tr><td>severity</td><td>ok</td><td>1ms</td><td>60000</td><td>{&quot;indictmentEntryCount&quot;:0}</td><td></td></tr><tr><td>final_aggregation</td><td>ok</td><td>9339ms</td><td>90000</td><td>{&quot;claimCount&quot;:1,&quot;indictmentEntryCount&quot;:0}</td><td></td></tr><tr><td>anchor</td><td>ok</td><td>0ms</td><td>20000</td><td>{&quot;reportHash&quot;:&quot;c7b61dd218265f5215c6714ed3b3149f9a5065306608eae1cf34925277db9ca5&quot;}</td><td></td></tr><tr><td>report_write</td><td>running</td><td>0ms</td><td>30000</td><td>{&quot;reportsDir&quot;:&quot;/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-final-20260708T122603Z&quot;}</td><td></td></tr></tbody></table>
+  </section>
+    <section><h2>Inference Report</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Time ID</div><div>20260708T122956Z_0w091g</div></div>
+      <div class="card"><div class="label">Total Rounds</div><div class="value">2</div></div>
+      <div class="card"><div class="label">Evidence Items</div><div class="value">5</div></div>
+      <div class="card"><div class="label">Challenges</div><div class="value">2</div></div>
+    </div>
+    <p><strong>Object Text:</strong> 某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。</p>
+    <h3>Evidence Room</h3>
+    <table><thead><tr><th>ID</th><th>Source</th><th>Quality</th><th>Excerpt</th></tr></thead><tbody><tr><td>evg_001</td><td><a href="https://coin.space/how-to-reduce-crypto-transaction-fees-in-2026">How to Reduce Crypto Transaction Fees in 2026</a><br><span class="muted">coin.space · unknown</span></td><td>q=0.269<br>rel=0.286</td><td># How to Reduce Crypto Transaction Fees in 2026. One of the biggest challenges in the crypto world is dealing with transaction fees. For instance, on the Ethereum network, it’s possible to reduce gas fees by transacting at night, when the network is less loade</td></tr><tr><td>evg_002</td><td><a href="https://memeburn.com/ethereum-layer-2-fees-drop-again-after-blob-capacity-expansion">Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion - Memeburn</a><br><span class="muted">memeburn.com · unknown</span></td><td>q=0.256<br>rel=0.158</td><td># Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion. Ethereum layer-2 fees fell below $0.01 on major networks in early 2026 after blob capacity tripled through two scheduled upgrades. Lower fees across platforms like Arbitrum, Base, and Optimism a</td></tr><tr><td>evg_003</td><td><a href="https://www.theblock.co/post/282417/ethereum-layer-2s-show-dramatic-drop-in-transaction-fees-after-dencun">Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun</a><br><span class="muted">theblock.co · media</span></td><td>q=0.426<br>rel=0.214</td><td># Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. Image 6: Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. * The Dencun upgrade on Ethereum reduced transaction costs on Layer 2s. * Major Layer 2 chains implemen</td></tr><tr><td>evg_004</td><td><a href="https://cryptoslate.com/layer2">Layer 2 Crypto News</a><br><span class="muted">cryptoslate.com · unknown</span></td><td>q=0.207<br>rel=0.085</td><td>Follow the latest crypto headlines, top categories, and market-moving stories. Base payment infrastructure visual showing an iceberg beneath the surface as Base overtakes Ethereum in stablecoin volume Ethereum is losing ownership of crypto payments as Base mov</td></tr><tr><td>evg_005</td><td><a href="https://status.app/help/wallet/lower-your-fees-with-layer-2-networks">Lower Transfer Fees With Layer 2 Ethereum Networks</a><br><span class="muted">status.app · unknown</span></td><td>q=0.243<br>rel=0.214</td><td># #Lower your fees with Layer-2 networks. You can send and receive crypto with lower fees using Layer-2 (L2) networks instead of Ethereum (Layer-1). Currently, Status Wallet supports the following Layer-2 networks:. ### #Comparing Layer-2 networks with Ethereu</td></tr></tbody></table>
+    <h3>Challenge / Severity List</h3>
+    <table><thead><tr><th>Status</th><th>Challenge</th><th>Scores</th></tr></thead><tbody><tr><td>upheld</td><td>当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。</td><td>challenge=1<br>validity=1<br>severity=n/a<br>risk=0</td></tr><tr><td>jury_rejected</td><td>No named or verifiable entity has announced the claimed secret protocol; all documented L2 fee reductions stem from known public upgrades (blob capacity expansion, Dencun) rather than any secret 90% reduction protocol, making the claim unsubstantiated and lacking primary source authority.</td><td>challenge=n/a<br>validity=n/a<br>severity=n/a<br>risk=n/a</td></tr></tbody></table>
+    <h3>TruthScore Calculation</h3>
+    <ul>
+      <li>Formula: deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore</li>
+      <li>Prior Support: 14</li>
+      <li>Model Median: 15</li>
+      <li>Risk / Disagreement / Evidence Penalty: 0 / 0 / 0</li>
+      <li>Deterministic / Raw / Final: 14 / 14 / 15</li>
+      <li>Final Verdict: refuted</li>
+    </ul>
+  </section>
+    <section><h2>V3 Adversarial Protocol</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Self-veto</div><div class="value">58</div></div>
+      <div class="card"><div class="label">Jury admission</div><div class="value">62</div></div>
+      <div class="card"><div class="label">Max cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Degradations</div><div><span class="badge">simulated_third_identity</span></div></div>
+    </div>
+    <p><span class="badge warn">judge_a_deepseek_flash · deepseek/deepseek-v4-flash · simulated</span></p>
+  </section>
+    <section><h2>V3 Final Aggregation</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Final Score</div><div class="score">15</div></div>
+      <div class="card"><div class="label">Truth Band</div><div class="value">Highly Doubtful</div></div>
+      <div class="card"><div class="label">Agreement</div><div class="value">high</div></div>
+      <div class="card"><div class="label">Indictments</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Max Risk Impact</div><div class="value">0</div></div>
+    </div>
+    <table><thead><tr><th>Model</th><th>Score</th><th>Reason</th></tr></thead><tbody><tr><td>judge_a_deepseek_flash</td><td>15</td><td>No evidence supports the specific claim; existing evidence only shows general L2 fee reductions from known upgrades.</td></tr></tbody></table>
+  </section>
+    <section><h2>V3 Event Indictment Room</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Entries</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Rejections</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Meta-Verdicts</div><div class="value">1</div></div>
+    </div>
+    <p class="muted">Room Hash: <code>6c63155dbb58fbb786fe9868cdd39138bfe5fa17a7fd81edbc4bd72a7fcc2944</code></p>
+    <p class="muted">No admitted indictment entries.</p>
+  </section>
+
+    <section>
+    <h2>Claim claim_001</h2>
+    <p>An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.</p>
+    <p><span class="badge">prior support 14</span><span class="badge">Highly Doubtful</span><span class="badge warn">low_relevance_evidence_present</span><span class="badge warn">needs_primary_source</span><span class="badge warn">unresolved_challenge</span></p>
+    <div class="grid">
+      <div class="card"><div class="label">Consensus</div><div class="value">high</div><p>Independent verifiers strongly agree (deepseek-v4-flash: likely_refuted/15 vs deepseek-v4-flash: likely_refuted/15).</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">5</div><p class="muted">independent clusters/domains: 5</p></div>
+      <div class="card"><div class="label">Relevance</div><div class="value">0.191</div><p class="muted">low relevance: 1, duplicates: 0</p></div>
+    </div>
+    <h3>Model Consensus</h3>
+    <table><thead><tr><th>Role</th><th>Model</th><th>Verdict</th><th>Request</th><th>Shard</th></tr></thead><tbody><tr><td>verifier_a</td><td>deepseek-v4-flash</td><td>likely_refuted / 15</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr><tr><td>verifier_b</td><td>deepseek-v4-flash</td><td>likely_refuted / 15</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr></tbody></table>
+    <h3>Evidence Room</h3>
+    <div class="evidence"><p><strong>ev_001:</strong> <a href="https://coin.space/how-to-reduce-crypto-transaction-fees-in-2026">How to Reduce Crypto Transaction Fees in 2026</a></p><p class="muted">coin.space · unknown / unknown · relevance 0.286 (pass) · cluster cluster_001</p><p># How to Reduce Crypto Transaction Fees in 2026. One of the biggest challenges in the crypto world is dealing with transaction fees. For instance, on the Ethereum network, it’s possible to reduce gas fees by transacting at night, when the network is less loaded. In this article, we’ll explore additional methods to help you reduce crypto transaction fees in 2026 — including using Coin Wallet and switching to more efficient networks — all without compromising security or speed. It depends on the network, the platform, and the transaction type. * **Network fee (transaction fee)** — a base fee required to process your transaction on the blockchain. * **Gas fee** — specific to Ethereum and other smart contract platforms, this is a variable fee paid to execute operations — like transfers or interactions with dApps. One of the most effective ways to reduce Ethereum gas fees is by using Layer 2 (L2) networks — blockchain solutions built on top of Ethereum that handle transactions off-chain and then settle them on the main network.</p></div><div class="evidence"><p><strong>ev_002:</strong> <a href="https://memeburn.com/ethereum-layer-2-fees-drop-again-after-blob-capacity-expansion">Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion - Memeburn</a></p><p class="muted">memeburn.com · unknown / unknown · relevance 0.158 (pass) · cluster cluster_003</p><p># Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion. Ethereum layer-2 fees fell below $0.01 on major networks in early 2026 after blob capacity tripled through two scheduled upgrades. Lower fees across platforms like Arbitrum, Base, and Optimism are making blockchain apps cheaper to use and easier for mainstream users to access. * Ethereum layer-2 fees declined again after ongoing blob capacity improvements. * Rollup networks like Arbitrum, Base, and Optimism reported lower transaction costs. * Ethereum’s scaling strategy focuses on making blockchain apps cheaper through layer-2 networks. Ethereum layer-2 transaction fees are falling again as recent blob capacity improvements continue reshaping the network’s scaling system. Several Ethereum rollup networks reported **lower transaction costs** throughout May 2026 as developers expanded efficiency upgrades designed to make blockchain apps cheaper for everyday users. Blob capacity is part of Ethereum’s plan to **make transactions cheaper and faster** without putting too much pressure on its main network.</p></div><div class="evidence"><p><strong>ev_003:</strong> <a href="https://www.theblock.co/post/282417/ethereum-layer-2s-show-dramatic-drop-in-transaction-fees-after-dencun">Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun</a></p><p class="muted">theblock.co · media / secondary · relevance 0.214 (pass) · cluster cluster_004</p><p># Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. Image 6: Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. *   The Dencun upgrade on Ethereum reduced transaction costs on Layer 2s. *   Major Layer 2 chains implementing blobs experienced a dramatic drop in average transaction fees. Data from Layer 2s, such as in the Optimism ecosystem, including OP Mainnet, Base, and Zora, as well as others like zkSync and Starknet, all indicate a drop in transaction fees of several folds. For example, the median gas fees on Base have fallen from around $0.5 on March 13 (right before Dencun went live) to about $0.0012, according to the latest on-chain data aggregated by Marcov on Dune. Argent, one of the largest wallet providers on the network, noted on X that average fees for a swap on Starknet stood at $0.04 (at the time of the post) as opposed to over $6.8 a few days prior to Dencun.</p></div><div class="evidence"><p><strong>ev_004:</strong> <a href="https://cryptoslate.com/layer2">Layer 2 Crypto News</a></p><p class="muted">cryptoslate.com · unknown / unknown · relevance 0.085 (low_relevance) · cluster cluster_005</p><p>Follow the latest crypto headlines, top categories, and market-moving stories. Base payment infrastructure visual showing an iceberg beneath the surface as Base overtakes Ethereum in stablecoin volume   Ethereum is losing ownership of crypto payments as Base moves $565B in stablecoins  Payments Jul 7, 2026. Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move   Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move  RWA Jul 7, 2026   Bitcoin rally hangs in the balance as Fed minutes approach with Bitcoin resting on cracked ground beneath market symbols   Bitcoin rally now depends on one Fed document coming Wednesday  Macro Jul 7, 2026. * Biggest Gainers Top crypto assets with the highest gains. * Biggest Losers Top crypto assets with the biggest drops. Crypto Infrastructure   Beginner   What Is a Testnet and How Do Crypto Testnets Work? Crypto Infrastructure   Beginner   What Is Mainnet in Crypto And How Does It Work? What Is Mainnet in Crypto And How Does It Work?</p></div><div class="evidence"><p><strong>ev_005:</strong> <a href="https://status.app/help/wallet/lower-your-fees-with-layer-2-networks">Lower Transfer Fees With Layer 2 Ethereum Networks</a></p><p class="muted">status.app · unknown / unknown · relevance 0.214 (pass) · cluster cluster_002</p><p># #Lower your fees with Layer-2 networks. You can send and receive crypto with lower fees using Layer-2 (L2) networks instead of Ethereum (Layer-1). Currently, Status Wallet supports the following Layer-2 networks:. ### #Comparing Layer-2 networks with Ethereum. (1) Layer-2 solutions are safe enough for daily transactions, but if you need the strongest possible guarantees, you may prefer to use Ethereum mainnet. For example, while Optimism and Arbitrum are decentralized and community-driven, Base is a centralized network owned by Coinbase. ### #Why use Layer-2 networks? ### #How to use Layer-2 networks in Status Wallet. You can use Layer-2 networks in Status Wallet just like you would use Ethereum. When sending crypto, choose the appropriate Layer-2 network for the transaction. You can use Layer-2 networks in Status Wallet only if you hold the corresponding tokens. For example, you need Arbitrum tokens in your wallet to use Arbitrum. If you need to move assets between networks, you must bridge the asset.</p></div>
+    <h3>V3 Indictment Room / Jury Trace</h3>
+    <p><span class="badge">entries 0</span><span class="badge">rejections 1</span><span class="badge ">saturation true</span><span class="badge ">hard cap false</span></p>
+    <p class="muted">No admitted indictment entries.</p>
+    <ul><li>Round 0: judge_a_deepseek_flash → jury_rejected</li></ul>
+    <h3>Why Not Higher</h3>
+    <ul><li>No clearly primary source was identified.</li><li>At least one high-impact challenge remains unresolved or upheld.</li><li>Average evidence relevance is low after V2 relevance-gate adjustment.</li><li>FalseRisk remains elevated after evidence and challenge review.</li><li>Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。</li><li>Risk contribution: Average evidence quality is low after relevance adjustment.</li></ul>
+    <h3>Why Not Lower</h3>
+    <ul><li>Evidence Room contains external evidence related to the claim.</li><li>At least one evidence item appears to support the claim.</li><li>Evidence comes from multiple independent semantic clusters or domains.</li><li>Independent vendor models were broadly aligned.</li></ul>
+  </section>
+
+    <section>
+      <h2>Audit</h2>
+      <p>Report Hash: <code>c7b61dd218265f5215c6714ed3b3149f9a5065306608eae1cf34925277db9ca5</code></p>
+      <div class="card"><p><span class="badge">opentimestamps</span><span class="badge warn">pending_local_proof</span></p><p>Anchored At: 2026-07-08T12:31:34.252Z</p><p>Timestamp Proof: <code>ots-pending:e440f60a5404c176dd4f8e49d36107d482e1592e5c8a3a3f401cc0ea99689977</code></p></div>
+      <h3>Model Request IDs</h3>
+      <table><thead><tr><th>Role</th><th>Provider/Model</th><th>Request</th><th>Shard</th><th>Latency</th><th>Fallback</th></tr></thead><tbody><tr><td>claim_extractor</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>4339ms</td><td>false</td></tr><tr><td>verifier_b</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>6781ms</td><td>false</td></tr><tr><td>verifier_a</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9748ms</td><td>false</td></tr><tr><td>challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>12884ms</td><td>false</td></tr><tr><td>rebutter</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>6019ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9138ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9338ms</td><td>false</td></tr></tbody></table>
+    </section>
+
+    <details>
+      <summary>Raw JSON</summary>
+      <pre class="json">{
+  &quot;schemaVersion&quot;: &quot;v3&quot;,
+  &quot;id&quot;: &quot;20260708T122956Z_0w091g&quot;,
+  &quot;createdAt&quot;: &quot;2026-07-08T12:29:56.452Z&quot;,
+  &quot;runMode&quot;: &quot;model_routing_debug&quot;,
+  &quot;searchMode&quot;: &quot;tavily_api&quot;,
+  &quot;degradationStatus&quot;: {
+    &quot;overallMode&quot;: &quot;model_routing_debug&quot;,
+    &quot;degradedCalls&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      }
+    ],
+    &quot;jsonRepairCount&quot;: 0,
+    &quot;v3ProtocolDegradations&quot;: [
+      &quot;simulated_third_identity&quot;
+    ]
+  },
+  &quot;reliabilityStatus&quot;: {
+    &quot;level&quot;: &quot;limited&quot;,
+    &quot;confidenceCap&quot;: 0.85,
+    &quot;scoreCap&quot;: 85,
+    &quot;scoreFloor&quot;: 15,
+    &quot;verdictReliability&quot;: &quot;medium&quot;,
+    &quot;reasons&quot;: [
+      &quot;使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。&quot;,
+      &quot;V3 存在同模型多身份，不能作为多模型独立性证明。&quot;,
+      &quot;7 次模型调用缺少可审计 request id。&quot;
+    ],
+    &quot;model&quot;: {
+      &quot;totalCalls&quot;: 7,
+      &quot;failedCalls&quot;: 0,
+      &quot;timeoutCalls&quot;: 0,
+      &quot;fallbackCalls&quot;: 0,
+      &quot;requestIdMissingCalls&quot;: 7,
+      &quot;nonGonkaCalls&quot;: 7
+    },
+    &quot;retrieval&quot;: {
+      &quot;totalQueries&quot;: 3,
+      &quot;okQueries&quot;: 3,
+      &quot;emptyQueries&quot;: 0,
+      &quot;failedQueries&quot;: 0,
+      &quot;criticalClaimSearchFailed&quot;: false
+    },
+    &quot;policyFlags&quot;: [
+      &quot;routing_debug&quot;,
+      &quot;simulated_model_identity&quot;
+    ]
+  },
+  &quot;gonkaNetwork&quot;: {
+    &quot;router&quot;: &quot;model-routing.json -&gt; local SQLite secret DB&quot;,
+    &quot;modelsUsed&quot;: [
+      &quot;deepseek-v4-flash&quot;
+    ],
+    &quot;shardsHit&quot;: [],
+    &quot;totalRequests&quot;: 7,
+    &quot;totalTokens&quot;: 44010
+  },
+  &quot;input&quot;: {
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;rawInput&quot;: &quot;某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。&quot;,
+    &quot;normalizedText&quot;: &quot;某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。&quot;,
+    &quot;fetchedAt&quot;: &quot;2026-07-08T12:29:56.452Z&quot;,
+    &quot;warnings&quot;: []
+  },
+  &quot;modelRouting&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;routingPath&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json&quot;,
+    &quot;secretDbPath&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite&quot;,
+    &quot;requestDefaults&quot;: {
+      &quot;maxTokens&quot;: 2000,
+      &quot;timeoutMs&quot;: 45000,
+      &quot;temperature&quot;: 0.1
+    },
+    &quot;providers&quot;: {
+      &quot;deepseek&quot;: {
+        &quot;baseUrl&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;models&quot;: [
+          {
+            &quot;id&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;name&quot;: &quot;DeepSeek V4 Flash&quot;,
+            &quot;api&quot;: &quot;openai-completions&quot;,
+            &quot;contextWindow&quot;: 1000000
+          }
+        ]
+      }
+    },
+    &quot;defaultRoute&quot;: {
+      &quot;source&quot;: &quot;local-db&quot;,
+      &quot;providerId&quot;: &quot;deepseek&quot;,
+      &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+      &quot;label&quot;: &quot;deepseek/deepseek-v4-flash&quot;
+    },
+    &quot;roles&quot;: {
+      &quot;claim_extractor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_a&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_b&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;rebutter&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_juror&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_severity_assessor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_final_aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      }
+    },
+    &quot;v3Participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ]
+  },
+  &quot;runtime&quot;: {
+    &quot;budget&quot;: {
+      &quot;mode&quot;: &quot;fast&quot;,
+      &quot;maxClaims&quot;: 4,
+      &quot;initialQueryBudget&quot;: 3,
+      &quot;followUpBudget&quot;: 1,
+      &quot;searchResultsPerQuery&quot;: 3,
+      &quot;followUpSearchResultsPerQuery&quot;: 2,
+      &quot;followUpMaxChallenges&quot;: 1,
+      &quot;followUpMaxQueriesPerChallenge&quot;: 1,
+      &quot;v3MaxChallengeCycles&quot;: 1,
+      &quot;v3RequiredSaturationCycles&quot;: 1,
+      &quot;v3MaxSearchCallsPerMetaVerdict&quot;: 0,
+      &quot;stageTimeoutMs&quot;: {
+        &quot;normalize_input&quot;: 10000,
+        &quot;extract_claims&quot;: 45000,
+        &quot;claim_total&quot;: 180000,
+        &quot;query_plan&quot;: 5000,
+        &quot;evidence_room&quot;: 60000,
+        &quot;verifier_and_challenge&quot;: 90000,
+        &quot;rebuttals&quot;: 60000,
+        &quot;follow_up_search&quot;: 45000,
+        &quot;v3_challenge_jury&quot;: 120000,
+        &quot;severity&quot;: 60000,
+        &quot;final_aggregation&quot;: 90000,
+        &quot;report_write&quot;: 30000,
+        &quot;anchor&quot;: 20000,
+        &quot;total&quot;: 360000
+      }
+    },
+    &quot;stageSummary&quot;: {
+      &quot;budgetMode&quot;: &quot;fast&quot;,
+      &quot;totalDurationMs&quot;: 181895,
+      &quot;timedOutStages&quot;: [],
+      &quot;erroredStages&quot;: [],
+      &quot;events&quot;: [
+        {
+          &quot;stage&quot;: &quot;normalize_input&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:29:56.452Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;inputType&quot;: &quot;text&quot;
+          },
+          &quot;timeoutMs&quot;: 10000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:29:56.452Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;extract_claims&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:29:56.453Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;maxClaims&quot;: 4
+          },
+          &quot;timeoutMs&quot;: 45000,
+          &quot;durationMs&quot;: 4345,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:30:00.798Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;claim_total&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:30:00.799Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 180000,
+          &quot;durationMs&quot;: 84107,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:31:24.906Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;query_plan&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:30:00.799Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 5000,
+          &quot;durationMs&quot;: 1,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:30:00.800Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;evidence_room&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:30:00.800Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryCount&quot;: 3
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 56050,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:30:56.850Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;verifier_and_challenge&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:30:56.851Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 90000,
+          &quot;durationMs&quot;: 12891,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:31:09.742Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;rebuttals&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:31:09.743Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;challengeCount&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 6020,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:31:15.763Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;v3_challenge_jury&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:31:15.764Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;participants&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 120000,
+          &quot;durationMs&quot;: 9141,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:31:24.905Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;severity&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:31:24.908Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;indictmentEntryCount&quot;: 0
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 1,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:31:24.909Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;final_aggregation&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:31:24.909Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimCount&quot;: 1,
+            &quot;indictmentEntryCount&quot;: 0
+          },
+          &quot;timeoutMs&quot;: 90000,
+          &quot;durationMs&quot;: 9339,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:31:34.248Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;anchor&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:31:34.252Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;reportHash&quot;: &quot;c7b61dd218265f5215c6714ed3b3149f9a5065306608eae1cf34925277db9ca5&quot;
+          },
+          &quot;timeoutMs&quot;: 20000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:31:34.252Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;report_write&quot;,
+          &quot;status&quot;: &quot;running&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:31:34.252Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;reportsDir&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-final-20260708T122603Z&quot;
+          },
+          &quot;timeoutMs&quot;: 30000
+        }
+      ]
+    }
+  },
+  &quot;v3Protocol&quot;: {
+    &quot;participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;model&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ],
+    &quot;selfVetoThreshold&quot;: 58,
+    &quot;juryAdmissionThreshold&quot;: 62,
+    &quot;maxChallengeCycles&quot;: 1
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;claim&quot;: {
+        &quot;id&quot;: &quot;claim_001&quot;,
+        &quot;text&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+        &quot;category&quot;: &quot;event&quot;,
+        &quot;importance&quot;: &quot;high&quot;,
+        &quot;hash&quot;: &quot;edbbc3189a3a12318505ffeac98a2892798a82aaf066ad0b7b59b48ea0eddb14&quot;,
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.97,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;Layer2&quot;
+        ],
+        &quot;timeScope&quot;: &quot;detected_in_text&quot;,
+        &quot;quantity&quot;: &quot;detected_in_text&quot;
+      },
+      &quot;claimQuality&quot;: {
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.97,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;Layer2&quot;
+        ],
+        &quot;timeScope&quot;: &quot;detected_in_text&quot;,
+        &quot;quantity&quot;: &quot;detected_in_text&quot;
+      },
+      &quot;queryPlan&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queries&quot;: [
+          {
+            &quot;id&quot;: &quot;q_001&quot;,
+            &quot;priority&quot;: 1,
+            &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_002&quot;,
+            &quot;priority&quot;: 2,
+            &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_003&quot;,
+            &quot;priority&quot;: 3,
+            &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. fact check verified false rumor&quot;,
+            &quot;type&quot;: &quot;fact_check&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          }
+        ],
+        &quot;rationale&quot;: &quot;Generated 3 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.&quot;,
+        &quot;budget&quot;: {
+          &quot;initial&quot;: 3,
+          &quot;followUp&quot;: 1
+        }
+      },
+      &quot;followUpSearchPlans&quot;: [],
+      &quot;evidenceRoom&quot;: {
+        &quot;id&quot;: &quot;room_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queryLog&quot;: [
+          {
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T12:30:00.800Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api&quot;,
+            &quot;status&quot;: &quot;ok&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;latencyMs&quot;: 18681,
+            &quot;rejectedCount&quot;: 1,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api&quot;,
+            &quot;status&quot;: &quot;ok&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;latencyMs&quot;: 18590,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. fact check verified false rumor&quot;,
+            &quot;type&quot;: &quot;fact_check&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api&quot;,
+            &quot;status&quot;: &quot;ok&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;latencyMs&quot;: 18770,
+            &quot;rejectedCount&quot;: 1,
+            &quot;lowRelevanceCount&quot;: 1
+          }
+        ],
+        &quot;rejectedEvidenceCount&quot;: 2,
+        &quot;lowRelevanceEvidenceCount&quot;: 1,
+        &quot;evidences&quot;: [
+          {
+            &quot;id&quot;: &quot;ev_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;How to Reduce Crypto Transaction Fees in 2026&quot;,
+            &quot;url&quot;: &quot;https://coin.space/how-to-reduce-crypto-transaction-fees-in-2026&quot;,
+            &quot;domain&quot;: &quot;coin.space&quot;,
+            &quot;snippet&quot;: &quot;# How to Reduce Crypto Transaction Fees in 2026. One of the biggest challenges in the crypto world is dealing with transaction fees. For instance, on the Ethereum network, it’s possible to reduce gas fees by transacting at night, when the network is less loaded. In this article, we’ll explore additional methods to help you reduce crypto transaction fees in 2026 — including using Coin Wallet and switching to more efficient networks — all without compromising security or speed. It depends on the network, the platform, and the transaction type. * **Network fee (transaction fee)** — a base fee required to process your transaction on the blockchain. * **Gas fee** — specific to Ethereum and other smart contract platforms, this is a variable fee paid to execute operations — like transfers or interactions with dApps. One of the most effective ways to reduce Ethereum gas fees is by using Layer 2 (L2) networks — blockchain solutions built on top of Ethereum that handle transactions off-chain and then settle them on the main network.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+            &quot;searchScore&quot;: 0.2597322,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.286,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.286,
+              &quot;search&quot;: 0.26,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_001&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 0.338,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.286.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.269,
+            &quot;independenceKey&quot;: &quot;coin.space&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+              &quot;normalizedTextLength&quot;: 1038,
+              &quot;contentHash&quot;: &quot;bd487c57e3e42ffaba4d4dc3439200e245e9c1bd3637f3c4bc721b05ec832839&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_001_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_001&quot;,
+                &quot;text&quot;: &quot;# How to Reduce Crypto Transaction Fees in 2026. One of the biggest challenges in the crypto world is dealing with transaction fees. For instance, on the Ethereum network, it’s possible to reduce gas fees by transacting at night, when the network is less loaded. In this article, we’ll explore additional methods to help you reduce crypto transaction fees in 2026 — including using Coin Wallet and switching to more efficient networks — all without compromising security or speed. It depends on the network, the platform, and the transaction type. * **Network fee (transaction fee)** — a base fee required to process your transaction on the blockchain. * **Gas fee** — specific to Ethereum and other smart contract platforms, this is a variable fee paid to execute operations — like transfers or interactions with dApps. One of the most effective ways to reduce Ethereum gas fees is by using Layer 2 &quot;,
+                &quot;excerptHash&quot;: &quot;4b82eedb605ee401c10bfab322270a6c541734fd1811be572b937416c107d75d&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;bd487c57e3e42ffaba4d4dc3439200e245e9c1bd3637f3c4bc721b05ec832839&quot;,
+            &quot;hash&quot;: &quot;def109a8362f70220ba397697436af9a257b0ecf84273e45ac9ab42ff939c1e8&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_002&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion - Memeburn&quot;,
+            &quot;url&quot;: &quot;https://memeburn.com/ethereum-layer-2-fees-drop-again-after-blob-capacity-expansion&quot;,
+            &quot;domain&quot;: &quot;memeburn.com&quot;,
+            &quot;snippet&quot;: &quot;# Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion. Ethereum layer-2 fees fell below $0.01 on major networks in early 2026 after blob capacity tripled through two scheduled upgrades. Lower fees across platforms like Arbitrum, Base, and Optimism are making blockchain apps cheaper to use and easier for mainstream users to access. * Ethereum layer-2 fees declined again after ongoing blob capacity improvements. * Rollup networks like Arbitrum, Base, and Optimism reported lower transaction costs. * Ethereum’s scaling strategy focuses on making blockchain apps cheaper through layer-2 networks. Ethereum layer-2 transaction fees are falling again as recent blob capacity improvements continue reshaping the network’s scaling system. Several Ethereum rollup networks reported **lower transaction costs** throughout May 2026 as developers expanded efficiency upgrades designed to make blockchain apps cheaper for everyday users. Blob capacity is part of Ethereum’s plan to **make transactions cheaper and faster** without putting too much pressure on its main network.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+            &quot;searchScore&quot;: 0.22548524,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.158,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.143,
+              &quot;search&quot;: 0.225,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_003&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 0.188,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.143.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.256,
+            &quot;independenceKey&quot;: &quot;memeburn.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+              &quot;normalizedTextLength&quot;: 1080,
+              &quot;contentHash&quot;: &quot;874ae18f87aa4ea4b42d68c93ca32bc226b5f389c053b378103eff319d5435ce&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_002_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_002&quot;,
+                &quot;text&quot;: &quot;# Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion. Ethereum layer-2 fees fell below $0.01 on major networks in early 2026 after blob capacity tripled through two scheduled upgrades. Lower fees across platforms like Arbitrum, Base, and Optimism are making blockchain apps cheaper to use and easier for mainstream users to access. * Ethereum layer-2 fees declined again after ongoing blob capacity improvements. * Rollup networks like Arbitrum, Base, and Optimism reported lower transaction costs. * Ethereum’s scaling strategy focuses on making blockchain apps cheaper through layer-2 networks. Ethereum layer-2 transaction fees are falling again as recent blob capacity improvements continue reshaping the network’s scaling system. Several Ethereum rollup networks reported **lower transaction costs** throughout May 2026 as developers expanded efficiency upgrades designed to make blo&quot;,
+                &quot;excerptHash&quot;: &quot;4209f59fcbf4085e90f359271e6e00ea1783b951b9acd6bcb670f9683e35ea4c&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;874ae18f87aa4ea4b42d68c93ca32bc226b5f389c053b378103eff319d5435ce&quot;,
+            &quot;hash&quot;: &quot;12957f3735f0851ced9fe9bff4e84dd18352fff997af17723917a6583dd59a9a&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_003&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun&quot;,
+            &quot;url&quot;: &quot;https://www.theblock.co/post/282417/ethereum-layer-2s-show-dramatic-drop-in-transaction-fees-after-dencun&quot;,
+            &quot;domain&quot;: &quot;theblock.co&quot;,
+            &quot;snippet&quot;: &quot;# Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. Image 6: Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. *   The Dencun upgrade on Ethereum reduced transaction costs on Layer 2s. *   Major Layer 2 chains implementing blobs experienced a dramatic drop in average transaction fees. Data from Layer 2s, such as in the Optimism ecosystem, including OP Mainnet, Base, and Zora, as well as others like zkSync and Starknet, all indicate a drop in transaction fees of several folds. For example, the median gas fees on Base have fallen from around $0.5 on March 13 (right before Dencun went live) to about $0.0012, according to the latest on-chain data aggregated by Marcov on Dune. Argent, one of the largest wallet providers on the network, noted on X that average fees for a swap on Starknet stood at $0.04 (at the time of the post) as opposed to over $6.8 a few days prior to Dencun.&quot;,
+            &quot;sourceType&quot;: &quot;media&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+            &quot;searchScore&quot;: 0.20953475,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.214,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.214,
+              &quot;search&quot;: 0.21,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_004&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 0.376,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.214.&quot;,
+            &quot;sourceTier&quot;: &quot;secondary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.426,
+            &quot;independenceKey&quot;: &quot;theblock.co&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+              &quot;normalizedTextLength&quot;: 927,
+              &quot;contentHash&quot;: &quot;647d01972dbcd4d035b643f1d1041be6da387e8da189d2117d8278ac22a583a5&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_003_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_003&quot;,
+                &quot;text&quot;: &quot;# Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. Image 6: Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. * The Dencun upgrade on Ethereum reduced transaction costs on Layer 2s. * Major Layer 2 chains implementing blobs experienced a dramatic drop in average transaction fees. Data from Layer 2s, such as in the Optimism ecosystem, including OP Mainnet, Base, and Zora, as well as others like zkSync and Starknet, all indicate a drop in transaction fees of several folds. For example, the median gas fees on Base have fallen from around $0.5 on March 13 (right before Dencun went live) to about $0.0012, according to the latest on-chain data aggregated by Marcov on Dune. Argent, one of the largest wallet providers on the network, noted on X that average fees for a swap on Starknet stood at $0.04 (at the time of the post) as opposed to over $6.8 &quot;,
+                &quot;excerptHash&quot;: &quot;d8d97d26a93c4194067506e811783708a96445efd8a641bc0ede802c499b8377&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;647d01972dbcd4d035b643f1d1041be6da387e8da189d2117d8278ac22a583a5&quot;,
+            &quot;hash&quot;: &quot;a008a0195a7f3c425f37b8f8c0d499ec158a7b647882750d75d50f9b8d1e5bd8&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_004&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Layer 2 Crypto News&quot;,
+            &quot;url&quot;: &quot;https://cryptoslate.com/layer2&quot;,
+            &quot;domain&quot;: &quot;cryptoslate.com&quot;,
+            &quot;snippet&quot;: &quot;Follow the latest crypto headlines, top categories, and market-moving stories. Base payment infrastructure visual showing an iceberg beneath the surface as Base overtakes Ethereum in stablecoin volume   Ethereum is losing ownership of crypto payments as Base moves $565B in stablecoins  Payments Jul 7, 2026. Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move   Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move  RWA Jul 7, 2026   Bitcoin rally hangs in the balance as Fed minutes approach with Bitcoin resting on cracked ground beneath market symbols   Bitcoin rally now depends on one Fed document coming Wednesday  Macro Jul 7, 2026. * Biggest Gainers Top crypto assets with the highest gains. * Biggest Losers Top crypto assets with the biggest drops. Crypto Infrastructure   Beginner   What Is a Testnet and How Do Crypto Testnets Work? Crypto Infrastructure   Beginner   What Is Mainnet in Crypto And How Does It Work? What Is Mainnet in Crypto And How Does It Work?&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:56.841Z&quot;,
+            &quot;searchScore&quot;: 0.12130033,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.085,
+            &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.121,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_005&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.024,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.207,
+            &quot;independenceKey&quot;: &quot;cryptoslate.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:56.841Z&quot;,
+              &quot;normalizedTextLength&quot;: 1006,
+              &quot;contentHash&quot;: &quot;91f81d04a44bc6e536d234b13ca378641774872f1ce0e851e0203ba675e03b6f&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_004_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_004&quot;,
+                &quot;text&quot;: &quot;Follow the latest crypto headlines, top categories, and market-moving stories. Base payment infrastructure visual showing an iceberg beneath the surface as Base overtakes Ethereum in stablecoin volume Ethereum is losing ownership of crypto payments as Base moves $565B in stablecoins Payments Jul 7, 2026. Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move RWA Jul 7, 2026 Bitcoin rally hangs in the balance as Fed minutes approach with Bitcoin resting on cracked ground beneath market symbols Bitcoin rally now depends on one Fed document coming Wednesday Macro Jul 7, 2026. * Biggest Gainers Top crypto assets with the highest gains. * Biggest Losers Top crypto assets with the biggest drops. Crypto Infrastructure Beginner What Is a Testnet and How Do Crypto Testnets Work? Crypto Infrastructur&quot;,
+                &quot;excerptHash&quot;: &quot;b759e56cfbd1f1e8edbf3099ec9ed0a05a52b5ace34c6048bb7cf78aa8bdfdec&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;91f81d04a44bc6e536d234b13ca378641774872f1ce0e851e0203ba675e03b6f&quot;,
+            &quot;hash&quot;: &quot;058a3697a7aeed1f78180669152b398c7cd9d742ad97abc685a8d461c76b39c8&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_005&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Lower Transfer Fees With Layer 2 Ethereum Networks&quot;,
+            &quot;url&quot;: &quot;https://status.app/help/wallet/lower-your-fees-with-layer-2-networks&quot;,
+            &quot;domain&quot;: &quot;status.app&quot;,
+            &quot;snippet&quot;: &quot;# #Lower your fees with Layer-2 networks. You can send and receive crypto with lower fees using Layer-2 (L2) networks instead of Ethereum (Layer-1). Currently, Status Wallet supports the following Layer-2 networks:. ### #Comparing Layer-2 networks with Ethereum. (1) Layer-2 solutions are safe enough for daily transactions, but if you need the strongest possible guarantees, you may prefer to use Ethereum mainnet. For example, while Optimism and Arbitrum are decentralized and community-driven, Base is a centralized network owned by Coinbase. ### #Why use Layer-2 networks? ### #How to use Layer-2 networks in Status Wallet. You can use Layer-2 networks in Status Wallet just like you would use Ethereum. When sending crypto, choose the appropriate Layer-2 network for the transaction. You can use Layer-2 networks in Status Wallet only if you hold the corresponding tokens. For example, you need Arbitrum tokens in your wallet to use Arbitrum. If you need to move assets between networks, you must bridge the asset.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+            &quot;searchScore&quot;: 0.112532035,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.214,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.214,
+              &quot;search&quot;: 0.113,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_002&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 0.237,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.214.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.243,
+            &quot;independenceKey&quot;: &quot;status.app&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+              &quot;normalizedTextLength&quot;: 1019,
+              &quot;contentHash&quot;: &quot;054915e9ecd910730657e4dbb03db533e29c6d997694adaaff9ec07cc5d4117c&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_005_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_005&quot;,
+                &quot;text&quot;: &quot;# #Lower your fees with Layer-2 networks. You can send and receive crypto with lower fees using Layer-2 (L2) networks instead of Ethereum (Layer-1). Currently, Status Wallet supports the following Layer-2 networks:. ### #Comparing Layer-2 networks with Ethereum. (1) Layer-2 solutions are safe enough for daily transactions, but if you need the strongest possible guarantees, you may prefer to use Ethereum mainnet. For example, while Optimism and Arbitrum are decentralized and community-driven, Base is a centralized network owned by Coinbase. ### #Why use Layer-2 networks? ### #How to use Layer-2 networks in Status Wallet. You can use Layer-2 networks in Status Wallet just like you would use Ethereum. When sending crypto, choose the appropriate Layer-2 network for the transaction. You can use Layer-2 networks in Status Wallet only if you hold the corresponding tokens. For example, you need &quot;,
+                &quot;excerptHash&quot;: &quot;c38d8055cd005da010e4a5ea70d58d82e97fe11e31dba1423adef3e9a79111cb&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;054915e9ecd910730657e4dbb03db533e29c6d997694adaaff9ec07cc5d4117c&quot;,
+            &quot;hash&quot;: &quot;5f837123c82b2579432d51099901446eab78c5617dcfca6f386a993a6d32fb1b&quot;
+          }
+        ],
+        &quot;evidenceQualityProfile&quot;: {
+          &quot;evidenceCount&quot;: 5,
+          &quot;supportCount&quot;: 2,
+          &quot;refuteCount&quot;: 0,
+          &quot;contextCount&quot;: 2,
+          &quot;unknownCount&quot;: 1,
+          &quot;primarySourceCount&quot;: 0,
+          &quot;independentDomainCount&quot;: 5,
+          &quot;duplicateCount&quot;: 0,
+          &quot;lowRelevanceCount&quot;: 1,
+          &quot;averageQualityScore&quot;: 0.28,
+          &quot;averageRelevanceScore&quot;: 0.191,
+          &quot;conflictLevel&quot;: 0,
+          &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+          &quot;sourceTypeDistribution&quot;: {
+            &quot;unknown&quot;: 4,
+            &quot;media&quot;: 1
+          }
+        },
+        &quot;roomHash&quot;: &quot;d622c3f822e5f1f977b007f0b1de0ad322f3cc9890bd5257aba1c33467e19446&quot;
+      },
+      &quot;evidenceQualityProfile&quot;: {
+        &quot;evidenceCount&quot;: 5,
+        &quot;supportCount&quot;: 2,
+        &quot;refuteCount&quot;: 0,
+        &quot;contextCount&quot;: 2,
+        &quot;unknownCount&quot;: 1,
+        &quot;primarySourceCount&quot;: 0,
+        &quot;independentDomainCount&quot;: 5,
+        &quot;duplicateCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 1,
+        &quot;averageQualityScore&quot;: 0.28,
+        &quot;averageRelevanceScore&quot;: 0.191,
+        &quot;conflictLevel&quot;: 0,
+        &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+        &quot;sourceTypeDistribution&quot;: {
+          &quot;unknown&quot;: 4,
+          &quot;media&quot;: 1
+        }
+      },
+      &quot;modelConsensus&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;verifierResults&quot;: [
+          {
+            &quot;role&quot;: &quot;verifier_a&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;likely_refuted&quot;,
+            &quot;score&quot;: 15,
+            &quot;confidence&quot;: 0.85,
+            &quot;reasoning&quot;: &quot;No evidence of an anonymous team or secret protocol; general L2 fee reductions from known upgrades do not corroborate the specific claim.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          },
+          {
+            &quot;role&quot;: &quot;verifier_b&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;likely_refuted&quot;,
+            &quot;score&quot;: 15,
+            &quot;confidence&quot;: 0.95,
+            &quot;reasoning&quot;: &quot;No evidence supports an anonymous team or secret protocol; known L2 fee reductions stem from public upgrades like blob capacity expansion (ev_002) and Dencun (ev_003), not a secret 90% reduction.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          }
+        ],
+        &quot;agreementLevel&quot;: &quot;high&quot;,
+        &quot;maxScoreGap&quot;: 0,
+        &quot;verdictDistance&quot;: 0,
+        &quot;consensusScore&quot;: 15,
+        &quot;consensusNote&quot;: &quot;Independent verifiers strongly agree (deepseek-v4-flash: likely_refuted/15 vs deepseek-v4-flash: likely_refuted/15).&quot;
+      },
+      &quot;challengeLedger&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;challenges&quot;: [
+          {
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;raisedBy&quot;: &quot;rule-based-challenger&quot;,
+            &quot;source&quot;: &quot;query_gap&quot;,
+            &quot;round&quot;: 0,
+            &quot;text&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+            &quot;failureMode&quot;: &quot;source&quot;,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;hypothesisIfFalse&quot;: &quot;If this challenge is valid, the source aspect of claim \&quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.\&quot; may be unsupported, exaggerated, or contradicted by available evidence.&quot;,
+            &quot;evidenceAssessment&quot;: &quot;ev_001 is context with quality 0.269; ev_002 is supports with quality 0.256; ev_003 is supports with quality 0.426&quot;,
+            &quot;severity&quot;: 0.68,
+            &quot;plausibility&quot;: 0.66,
+            &quot;evidenceGap&quot;: 0.74,
+            &quot;score&quot;: 0.693,
+            &quot;impactOnScore&quot;: 0.125,
+            &quot;requiredEvidence&quot;: [
+              &quot;官方公告&quot;,
+              &quot;原始数据&quot;,
+              &quot;当事方声明或权威一手记录&quot;
+            ],
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;,
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ],
+            &quot;status&quot;: &quot;upheld&quot;,
+            &quot;followUpQueries&quot;: [
+              {
+                &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+                &quot;priority&quot;: 1,
+                &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. 官方公告&quot;,
+                &quot;type&quot;: &quot;official&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              },
+              {
+                &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+                &quot;priority&quot;: 2,
+                &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. contradiction OR denied OR clarified&quot;,
+                &quot;type&quot;: &quot;contradiction&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              }
+            ],
+            &quot;hash&quot;: &quot;c8a7ffaa30a3fd35f35225a9e1ba136d4c8f30d40ee4b7b7dd21a813d5242d0a&quot;
+          }
+        ],
+        &quot;rebuttals&quot;: [
+          {
+            &quot;id&quot;: &quot;reb_001&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;byModel&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;position&quot;: &quot;support&quot;,
+            &quot;reasoning&quot;: &quot;No primary or authoritative source in Evidence Room supports the specific claim of an anonymous team releasing a secret protocol next week; available evidence only discusses general L2 fee reductions from past upgrades, leaving the challenge&#39;s source gap unresolved.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;,
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;,
+              &quot;ev_005&quot;
+            ],
+            &quot;confidence&quot;: 0.95,
+            &quot;evidenceSufficiency&quot;: &quot;insufficient&quot;,
+            &quot;missingEvidence&quot;: [
+              &quot;official announcement from the anonymous team&quot;
+            ],
+            &quot;resolvedFields&quot;: [
+              &quot;source&quot;
+            ],
+            &quot;remainingUncertainty&quot;: &quot;No evidence confirms the existence, timeline, or details of the claimed secret protocol.&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;rebuttal_reviewer&quot;,
+              &quot;promptId&quot;: &quot;rebuttal_reviewer_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;recommendedStatus&quot;: &quot;upheld&quot;,
+            &quot;hash&quot;: &quot;a5e6495288170a9b9e13f40b76d7e28b2455320266728b24e930213d1798d31a&quot;
+          }
+        ],
+        &quot;suspiciousPoints&quot;: [
+          {
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;text&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+            &quot;reason&quot;: &quot;The rebuttal supported this challenge or evidence conflict remains strong.&quot;,
+            &quot;riskScore&quot;: 0.693,
+            &quot;impactOnScore&quot;: 0.125,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;,
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ]
+          }
+        ],
+        &quot;ledgerHash&quot;: &quot;c42b28df1ffca59f28bb6cfd5c2e2cacd23226770fd9eda9ff20ddb8b60178a4&quot;
+      },
+      &quot;convergenceTrace&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;newEvidenceCount&quot;: 5,
+            &quot;unresolvedChallengeCount&quot;: 0,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 1,
+            &quot;followUpSearchCount&quot;: 0,
+            &quot;stopReason&quot;: &quot;no_high_risk_unresolved_challenge&quot;
+          }
+        ]
+      },
+      &quot;indictmentRoom&quot;: {
+        &quot;id&quot;: &quot;indictment_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;entries&quot;: [],
+        &quot;rejections&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;challengeText&quot;: &quot;No named or verifiable entity has announced the claimed secret protocol; all documented L2 fee reductions stem from known public upgrades (blob capacity expansion, Dencun) rather than any secret 90% reduction protocol, making the claim unsubstantiated and lacking primary source authority.&quot;,
+            &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+            &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+          }
+        ],
+        &quot;metaVerdicts&quot;: [
+          {
+            &quot;id&quot;: &quot;mv_mrc2492h_ziuzg&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;claimAnchor&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;d622c3f822e5f1f977b007f0b1de0ad322f3cc9890bd5257aba1c33467e19446&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;challenger&quot;,
+              &quot;promptId&quot;: &quot;challenger_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;confidenceScore&quot;: 95,
+            &quot;reasonClaim&quot;: &quot;The claim relies on an anonymous, unverifiable team and a secret protocol, yet the available evidence only describes known upgrades (ev_002, ev_003) that have already reduced fees—no evidence supports a new secret protocol or a 90% reduction.&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-08T12:31:24.905Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 95,
+              &quot;challengeValidityScore&quot;: 90,
+              &quot;challengeText&quot;: &quot;No named or verifiable entity has announced the claimed secret protocol; all documented L2 fee reductions stem from known public upgrades (blob capacity expansion, Dencun) rather than any secret 90% reduction protocol, making the claim unsubstantiated and lacking primary source authority.&quot;,
+              &quot;reasonClaim&quot;: &quot;The claim relies on an anonymous, unverifiable team and a secret protocol, yet the available evidence only describes known upgrades (ev_002, ev_003) that have already reduced fees—no evidence supports a new secret protocol or a 90% reduction.&quot;,
+              &quot;failureMode&quot;: &quot;source&quot;,
+              &quot;requiredEvidence&quot;: [
+                &quot;ev_002&quot;,
+                &quot;ev_003&quot;
+              ],
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_002&quot;,
+                &quot;ev_003&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: [
+                &quot;anonymous team secret protocol reduce layer2 fees 90% announcement&quot;,
+                &quot;secret layer2 fee reduction protocol 2026&quot;
+              ]
+            },
+            &quot;traceId&quot;: &quot;29752541-6e01-497b-af7f-baebce2d83f3&quot;
+          }
+        ],
+        &quot;convergenceTraceV3&quot;: {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;rounds&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ],
+          &quot;saturationReached&quot;: true,
+          &quot;stoppedByHardCap&quot;: false,
+          &quot;requiredSaturationCycles&quot;: 1
+        },
+        &quot;roomHash&quot;: &quot;1900f79000145c381fc21ad0b62aa6f3c038389450e71a8f4466476cdb5b1c6c&quot;
+      },
+      &quot;convergenceTraceV3&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      },
+      &quot;priorSupportScore&quot;: 14,
+      &quot;priorSupportVerdict&quot;: &quot;refuted&quot;,
+      &quot;priorSupportBand&quot;: {
+        &quot;score&quot;: 14,
+        &quot;bandId&quot;: &quot;highly_doubtful&quot;,
+        &quot;verdict&quot;: &quot;refuted&quot;,
+        &quot;label&quot;: &quot;Highly Doubtful&quot;,
+        &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+        &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+      },
+      &quot;supportConfidence&quot;: 0.115,
+      &quot;falseRisk&quot;: 0.864,
+      &quot;scoreBreakdown&quot;: {
+        &quot;scoreType&quot;: &quot;prior_support&quot;,
+        &quot;priorSupportScore&quot;: 14,
+        &quot;priorSupportVerdict&quot;: &quot;refuted&quot;,
+        &quot;priorSupportBand&quot;: {
+          &quot;score&quot;: 14,
+          &quot;bandId&quot;: &quot;highly_doubtful&quot;,
+          &quot;verdict&quot;: &quot;refuted&quot;,
+          &quot;label&quot;: &quot;Highly Doubtful&quot;,
+          &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+          &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+        },
+        &quot;components&quot;: {
+          &quot;evidenceSupport&quot;: 0.636,
+          &quot;evidenceQuality&quot;: 0.28,
+          &quot;sourceDiversity&quot;: 0.87,
+          &quot;consistency&quot;: 0.74,
+          &quot;modelConsensusFactor&quot;: 1,
+          &quot;challengeRisk&quot;: 0.813,
+          &quot;refutationRisk&quot;: 0.04,
+          &quot;uncertaintyPenalty&quot;: 0.24
+        },
+        &quot;riskContributions&quot;: [
+          {
+            &quot;type&quot;: &quot;upheld_challenge&quot;,
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;description&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+            &quot;impact&quot;: 0.125
+          },
+          {
+            &quot;type&quot;: &quot;low_quality_evidence&quot;,
+            &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+            &quot;impact&quot;: 0.08
+          }
+        ],
+        &quot;verdictModifiers&quot;: [
+          &quot;low_relevance_evidence_present&quot;,
+          &quot;needs_primary_source&quot;,
+          &quot;unresolved_challenge&quot;
+        ],
+        &quot;whyNotHigher&quot;: [
+          &quot;No clearly primary source was identified.&quot;,
+          &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+          &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+          &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+          &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+          &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;
+        ],
+        &quot;whyNotLower&quot;: [
+          &quot;Evidence Room contains external evidence related to the claim.&quot;,
+          &quot;At least one evidence item appears to support the claim.&quot;,
+          &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+          &quot;Independent vendor models were broadly aligned.&quot;
+        ]
+      },
+      &quot;components&quot;: {
+        &quot;evidenceSupport&quot;: 0.636,
+        &quot;evidenceQuality&quot;: 0.28,
+        &quot;sourceDiversity&quot;: 0.87,
+        &quot;consistency&quot;: 0.74,
+        &quot;modelConsensusFactor&quot;: 1,
+        &quot;challengeRisk&quot;: 0.813,
+        &quot;refutationRisk&quot;: 0.04,
+        &quot;uncertaintyPenalty&quot;: 0.24
+      },
+      &quot;riskContributions&quot;: [
+        {
+          &quot;type&quot;: &quot;upheld_challenge&quot;,
+          &quot;id&quot;: &quot;ch_001&quot;,
+          &quot;description&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+          &quot;impact&quot;: 0.125
+        },
+        {
+          &quot;type&quot;: &quot;low_quality_evidence&quot;,
+          &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+          &quot;impact&quot;: 0.08
+        }
+      ],
+      &quot;verdictModifiers&quot;: [
+        &quot;low_relevance_evidence_present&quot;,
+        &quot;needs_primary_source&quot;,
+        &quot;unresolved_challenge&quot;
+      ],
+      &quot;whyNotHigher&quot;: [
+        &quot;No clearly primary source was identified.&quot;,
+        &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+        &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+        &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+        &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+        &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;
+      ],
+      &quot;whyNotLower&quot;: [
+        &quot;Evidence Room contains external evidence related to the claim.&quot;,
+        &quot;At least one evidence item appears to support the claim.&quot;,
+        &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+        &quot;Independent vendor models were broadly aligned.&quot;
+      ],
+      &quot;claimEvidenceView&quot;: {
+        &quot;id&quot;: &quot;view_claim_001&quot;,
+        &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_001&quot;,
+        &quot;eventEvidenceIndexHash&quot;: &quot;862b2ddc1a55a4836c34f1abd3f092ea448b1ba26a99e50bf4f8776dac96544c&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceIds&quot;: [
+          &quot;evg_001&quot;,
+          &quot;evg_002&quot;,
+          &quot;evg_003&quot;,
+          &quot;evg_004&quot;,
+          &quot;evg_005&quot;
+        ],
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_001&quot;,
+          &quot;ev_002&quot;,
+          &quot;ev_003&quot;,
+          &quot;ev_004&quot;,
+          &quot;ev_005&quot;
+        ],
+        &quot;queryLogRefs&quot;: [
+          &quot;claim_001:q_001&quot;,
+          &quot;claim_001:q_002&quot;,
+          &quot;claim_001:q_003&quot;
+        ],
+        &quot;rejectedEvidenceCount&quot;: 2,
+        &quot;lowRelevanceEvidenceCount&quot;: 1,
+        &quot;viewHash&quot;: &quot;8547e6f6ee0aa87689aaca7528bd1c61581d6433ebb002eacecc14ae740c7d8b&quot;
+      }
+    }
+  ],
+  &quot;eventEvidenceIndex&quot;: {
+    &quot;id&quot;: &quot;event_evidence_claim_001&quot;,
+    &quot;schemaVersion&quot;: &quot;event_evidence_v1&quot;,
+    &quot;claims&quot;: [
+      {
+        &quot;id&quot;: &quot;claim_001&quot;,
+        &quot;text&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+        &quot;hash&quot;: &quot;edbbc3189a3a12318505ffeac98a2892798a82aaf066ad0b7b59b48ea0eddb14&quot;,
+        &quot;evidenceViewHash&quot;: &quot;d622c3f822e5f1f977b007f0b1de0ad322f3cc9890bd5257aba1c33467e19446&quot;
+      }
+    ],
+    &quot;evidences&quot;: [
+      {
+        &quot;id&quot;: &quot;evg_001&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_001&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://coin.space/how-to-reduce-crypto-transaction-fees-in-2026&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://coin.space/how-to-reduce-crypto-transaction-fees-in-2026&quot;
+        ],
+        &quot;domain&quot;: &quot;coin.space&quot;,
+        &quot;title&quot;: &quot;How to Reduce Crypto Transaction Fees in 2026&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+            &quot;searchScore&quot;: 0.2597322
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+          &quot;normalizedTextLength&quot;: 1038,
+          &quot;contentHash&quot;: &quot;bd487c57e3e42ffaba4d4dc3439200e245e9c1bd3637f3c4bc721b05ec832839&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;# How to Reduce Crypto Transaction Fees in 2026. One of the biggest challenges in the crypto world is dealing with transaction fees. For instance, on the Ethereum network, it’s possible to reduce gas fees by transacting at night, when the network is less loaded. In this article, we’ll explore additional methods to help you reduce crypto transaction fees in 2026 — including using Coin Wallet and switching to more efficient networks — all without compromising security or speed. It depends on the network, the platform, and the transaction type. * **Network fee (transaction fee)** — a base fee required to process your transaction on the blockchain. * **Gas fee** — specific to Ethereum and other smart contract platforms, this is a variable fee paid to execute operations — like transfers or interactions with dApps. One of the most effective ways to reduce Ethereum gas fees is by using Layer 2 (L2) networks — blockchain solutions built on top of Ethereum that handle transactions off-chain and then settle them on the main network.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_001_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_001&quot;,
+            &quot;text&quot;: &quot;# How to Reduce Crypto Transaction Fees in 2026. One of the biggest challenges in the crypto world is dealing with transaction fees. For instance, on the Ethereum network, it’s possible to reduce gas fees by transacting at night, when the network is less loaded. In this article, we’ll explore additional methods to help you reduce crypto transaction fees in 2026 — including using Coin Wallet and switching to more efficient networks — all without compromising security or speed. It depends on the network, the platform, and the transaction type. * **Network fee (transaction fee)** — a base fee required to process your transaction on the blockchain. * **Gas fee** — specific to Ethereum and other smart contract platforms, this is a variable fee paid to execute operations — like transfers or interactions with dApps. One of the most effective ways to reduce Ethereum gas fees is by using Layer 2 &quot;,
+            &quot;excerptHash&quot;: &quot;4b82eedb605ee401c10bfab322270a6c541734fd1811be572b937416c107d75d&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;context&quot;,
+        &quot;relationScore&quot;: 0.338,
+        &quot;relevanceScore&quot;: 0.286,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.269,
+        &quot;clusterId&quot;: &quot;cluster_001&quot;,
+        &quot;hash&quot;: &quot;dec9600f186120c0e4ed50a001cd8903a8c3a6924cf877fa55500579e23a7d76&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_002&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_002&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://memeburn.com/ethereum-layer-2-fees-drop-again-after-blob-capacity-expansion&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://memeburn.com/ethereum-layer-2-fees-drop-again-after-blob-capacity-expansion&quot;
+        ],
+        &quot;domain&quot;: &quot;memeburn.com&quot;,
+        &quot;title&quot;: &quot;Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion - Memeburn&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+            &quot;searchScore&quot;: 0.22548524
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+          &quot;normalizedTextLength&quot;: 1080,
+          &quot;contentHash&quot;: &quot;874ae18f87aa4ea4b42d68c93ca32bc226b5f389c053b378103eff319d5435ce&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;# Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion. Ethereum layer-2 fees fell below $0.01 on major networks in early 2026 after blob capacity tripled through two scheduled upgrades. Lower fees across platforms like Arbitrum, Base, and Optimism are making blockchain apps cheaper to use and easier for mainstream users to access. * Ethereum layer-2 fees declined again after ongoing blob capacity improvements. * Rollup networks like Arbitrum, Base, and Optimism reported lower transaction costs. * Ethereum’s scaling strategy focuses on making blockchain apps cheaper through layer-2 networks. Ethereum layer-2 transaction fees are falling again as recent blob capacity improvements continue reshaping the network’s scaling system. Several Ethereum rollup networks reported **lower transaction costs** throughout May 2026 as developers expanded efficiency upgrades designed to make blockchain apps cheaper for everyday users. Blob capacity is part of Ethereum’s plan to **make transactions cheaper and faster** without putting too much pressure on its main network.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_002_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_002&quot;,
+            &quot;text&quot;: &quot;# Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion. Ethereum layer-2 fees fell below $0.01 on major networks in early 2026 after blob capacity tripled through two scheduled upgrades. Lower fees across platforms like Arbitrum, Base, and Optimism are making blockchain apps cheaper to use and easier for mainstream users to access. * Ethereum layer-2 fees declined again after ongoing blob capacity improvements. * Rollup networks like Arbitrum, Base, and Optimism reported lower transaction costs. * Ethereum’s scaling strategy focuses on making blockchain apps cheaper through layer-2 networks. Ethereum layer-2 transaction fees are falling again as recent blob capacity improvements continue reshaping the network’s scaling system. Several Ethereum rollup networks reported **lower transaction costs** throughout May 2026 as developers expanded efficiency upgrades designed to make blo&quot;,
+            &quot;excerptHash&quot;: &quot;4209f59fcbf4085e90f359271e6e00ea1783b951b9acd6bcb670f9683e35ea4c&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relationScore&quot;: 0.188,
+        &quot;relevanceScore&quot;: 0.158,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.256,
+        &quot;clusterId&quot;: &quot;cluster_003&quot;,
+        &quot;hash&quot;: &quot;da94b73b07ae84d82689927e28816dbc0ab2fe2177e7ce8de03fbd7822893e82&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_003&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_003&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://www.theblock.co/post/282417/ethereum-layer-2s-show-dramatic-drop-in-transaction-fees-after-dencun&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://www.theblock.co/post/282417/ethereum-layer-2s-show-dramatic-drop-in-transaction-fees-after-dencun&quot;
+        ],
+        &quot;domain&quot;: &quot;theblock.co&quot;,
+        &quot;title&quot;: &quot;Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun&quot;,
+        &quot;sourceType&quot;: &quot;media&quot;,
+        &quot;sourceTier&quot;: &quot;secondary&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+            &quot;searchScore&quot;: 0.20953475
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+          &quot;normalizedTextLength&quot;: 927,
+          &quot;contentHash&quot;: &quot;647d01972dbcd4d035b643f1d1041be6da387e8da189d2117d8278ac22a583a5&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;# Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. Image 6: Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. *   The Dencun upgrade on Ethereum reduced transaction costs on Layer 2s. *   Major Layer 2 chains implementing blobs experienced a dramatic drop in average transaction fees. Data from Layer 2s, such as in the Optimism ecosystem, including OP Mainnet, Base, and Zora, as well as others like zkSync and Starknet, all indicate a drop in transaction fees of several folds. For example, the median gas fees on Base have fallen from around $0.5 on March 13 (right before Dencun went live) to about $0.0012, according to the latest on-chain data aggregated by Marcov on Dune. Argent, one of the largest wallet providers on the network, noted on X that average fees for a swap on Starknet stood at $0.04 (at the time of the post) as opposed to over $6.8 a few days prior to Dencun.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_003_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_003&quot;,
+            &quot;text&quot;: &quot;# Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. Image 6: Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. * The Dencun upgrade on Ethereum reduced transaction costs on Layer 2s. * Major Layer 2 chains implementing blobs experienced a dramatic drop in average transaction fees. Data from Layer 2s, such as in the Optimism ecosystem, including OP Mainnet, Base, and Zora, as well as others like zkSync and Starknet, all indicate a drop in transaction fees of several folds. For example, the median gas fees on Base have fallen from around $0.5 on March 13 (right before Dencun went live) to about $0.0012, according to the latest on-chain data aggregated by Marcov on Dune. Argent, one of the largest wallet providers on the network, noted on X that average fees for a swap on Starknet stood at $0.04 (at the time of the post) as opposed to over $6.8 &quot;,
+            &quot;excerptHash&quot;: &quot;d8d97d26a93c4194067506e811783708a96445efd8a641bc0ede802c499b8377&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relationScore&quot;: 0.376,
+        &quot;relevanceScore&quot;: 0.214,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.426,
+        &quot;clusterId&quot;: &quot;cluster_004&quot;,
+        &quot;hash&quot;: &quot;060d43086eb95053e90c1a0316c953befa4b0f17f179fe17ae66bd468ab2ebf0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_004&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_004&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://cryptoslate.com/layer2&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://cryptoslate.com/layer2&quot;
+        ],
+        &quot;domain&quot;: &quot;cryptoslate.com&quot;,
+        &quot;title&quot;: &quot;Layer 2 Crypto News&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:30:56.841Z&quot;,
+            &quot;searchScore&quot;: 0.12130033
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:56.841Z&quot;,
+          &quot;normalizedTextLength&quot;: 1006,
+          &quot;contentHash&quot;: &quot;91f81d04a44bc6e536d234b13ca378641774872f1ce0e851e0203ba675e03b6f&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;Follow the latest crypto headlines, top categories, and market-moving stories. Base payment infrastructure visual showing an iceberg beneath the surface as Base overtakes Ethereum in stablecoin volume   Ethereum is losing ownership of crypto payments as Base moves $565B in stablecoins  Payments Jul 7, 2026. Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move   Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move  RWA Jul 7, 2026   Bitcoin rally hangs in the balance as Fed minutes approach with Bitcoin resting on cracked ground beneath market symbols   Bitcoin rally now depends on one Fed document coming Wednesday  Macro Jul 7, 2026. * Biggest Gainers Top crypto assets with the highest gains. * Biggest Losers Top crypto assets with the biggest drops. Crypto Infrastructure   Beginner   What Is a Testnet and How Do Crypto Testnets Work? Crypto Infrastructure   Beginner   What Is Mainnet in Crypto And How Does It Work? What Is Mainnet in Crypto And How Does It Work?&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_004_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_004&quot;,
+            &quot;text&quot;: &quot;Follow the latest crypto headlines, top categories, and market-moving stories. Base payment infrastructure visual showing an iceberg beneath the surface as Base overtakes Ethereum in stablecoin volume Ethereum is losing ownership of crypto payments as Base moves $565B in stablecoins Payments Jul 7, 2026. Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move RWA Jul 7, 2026 Bitcoin rally hangs in the balance as Fed minutes approach with Bitcoin resting on cracked ground beneath market symbols Bitcoin rally now depends on one Fed document coming Wednesday Macro Jul 7, 2026. * Biggest Gainers Top crypto assets with the highest gains. * Biggest Losers Top crypto assets with the biggest drops. Crypto Infrastructure Beginner What Is a Testnet and How Do Crypto Testnets Work? Crypto Infrastructur&quot;,
+            &quot;excerptHash&quot;: &quot;b759e56cfbd1f1e8edbf3099ec9ed0a05a52b5ace34c6048bb7cf78aa8bdfdec&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relationScore&quot;: 0.024,
+        &quot;relevanceScore&quot;: 0.085,
+        &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+        &quot;qualityScore&quot;: 0.207,
+        &quot;clusterId&quot;: &quot;cluster_005&quot;,
+        &quot;hash&quot;: &quot;c5aff7e473e678ba7c48f4fbea8acb9899b8f1a908199be6d9952b809244f79c&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_005&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_005&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://status.app/help/wallet/lower-your-fees-with-layer-2-networks&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://status.app/help/wallet/lower-your-fees-with-layer-2-networks&quot;
+        ],
+        &quot;domain&quot;: &quot;status.app&quot;,
+        &quot;title&quot;: &quot;Lower Transfer Fees With Layer 2 Ethereum Networks&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+            &quot;searchScore&quot;: 0.112532035
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+          &quot;normalizedTextLength&quot;: 1019,
+          &quot;contentHash&quot;: &quot;054915e9ecd910730657e4dbb03db533e29c6d997694adaaff9ec07cc5d4117c&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;# #Lower your fees with Layer-2 networks. You can send and receive crypto with lower fees using Layer-2 (L2) networks instead of Ethereum (Layer-1). Currently, Status Wallet supports the following Layer-2 networks:. ### #Comparing Layer-2 networks with Ethereum. (1) Layer-2 solutions are safe enough for daily transactions, but if you need the strongest possible guarantees, you may prefer to use Ethereum mainnet. For example, while Optimism and Arbitrum are decentralized and community-driven, Base is a centralized network owned by Coinbase. ### #Why use Layer-2 networks? ### #How to use Layer-2 networks in Status Wallet. You can use Layer-2 networks in Status Wallet just like you would use Ethereum. When sending crypto, choose the appropriate Layer-2 network for the transaction. You can use Layer-2 networks in Status Wallet only if you hold the corresponding tokens. For example, you need Arbitrum tokens in your wallet to use Arbitrum. If you need to move assets between networks, you must bridge the asset.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_005_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_005&quot;,
+            &quot;text&quot;: &quot;# #Lower your fees with Layer-2 networks. You can send and receive crypto with lower fees using Layer-2 (L2) networks instead of Ethereum (Layer-1). Currently, Status Wallet supports the following Layer-2 networks:. ### #Comparing Layer-2 networks with Ethereum. (1) Layer-2 solutions are safe enough for daily transactions, but if you need the strongest possible guarantees, you may prefer to use Ethereum mainnet. For example, while Optimism and Arbitrum are decentralized and community-driven, Base is a centralized network owned by Coinbase. ### #Why use Layer-2 networks? ### #How to use Layer-2 networks in Status Wallet. You can use Layer-2 networks in Status Wallet just like you would use Ethereum. When sending crypto, choose the appropriate Layer-2 network for the transaction. You can use Layer-2 networks in Status Wallet only if you hold the corresponding tokens. For example, you need &quot;,
+            &quot;excerptHash&quot;: &quot;c38d8055cd005da010e4a5ea70d58d82e97fe11e31dba1423adef3e9a79111cb&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;context&quot;,
+        &quot;relationScore&quot;: 0.237,
+        &quot;relevanceScore&quot;: 0.214,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.243,
+        &quot;clusterId&quot;: &quot;cluster_002&quot;,
+        &quot;hash&quot;: &quot;2cf4738ed56a251d4423f8f04e3798a105195b69aa2d87ed9240377f3ab402db&quot;
+      }
+    ],
+    &quot;claimLinks&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_001&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_001&quot;,
+        &quot;relation&quot;: &quot;context&quot;,
+        &quot;relevanceScore&quot;: 0.286,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.286.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_001_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_002&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_002&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relevanceScore&quot;: 0.158,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.143.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_002_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_003&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_003&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relevanceScore&quot;: 0.214,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.214.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_003_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_004&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_004&quot;,
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relevanceScore&quot;: 0.085,
+        &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+        &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_004_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_005&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_005&quot;,
+        &quot;relation&quot;: &quot;context&quot;,
+        &quot;relevanceScore&quot;: 0.214,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.214.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_005_ex_001&quot;
+        ]
+      }
+    ],
+    &quot;queryLog&quot;: [
+      {
+        &quot;queryId&quot;: &quot;q_001&quot;,
+        &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+        &quot;type&quot;: &quot;direct&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T12:30:00.800Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;resultCount&quot;: 3,
+        &quot;latencyMs&quot;: 18681,
+        &quot;rejectedCount&quot;: 1,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_001:q_001&quot;
+      },
+      {
+        &quot;queryId&quot;: &quot;q_002&quot;,
+        &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. official announcement statement&quot;,
+        &quot;type&quot;: &quot;official&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T12:30:19.481Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;resultCount&quot;: 3,
+        &quot;latencyMs&quot;: 18590,
+        &quot;rejectedCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_001:q_002&quot;
+      },
+      {
+        &quot;queryId&quot;: &quot;q_003&quot;,
+        &quot;query&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%. fact check verified false rumor&quot;,
+        &quot;type&quot;: &quot;fact_check&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T12:30:38.071Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;resultCount&quot;: 3,
+        &quot;latencyMs&quot;: 18770,
+        &quot;rejectedCount&quot;: 1,
+        &quot;lowRelevanceCount&quot;: 1,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_001:q_003&quot;
+      }
+    ],
+    &quot;sourcePolicySummary&quot;: {
+      &quot;officialCount&quot;: 0,
+      &quot;factCheckCount&quot;: 0,
+      &quot;onchainCount&quot;: 0,
+      &quot;securityCount&quot;: 0,
+      &quot;extractionFailureCount&quot;: 0,
+      &quot;snippetOnlyCount&quot;: 5
+    },
+    &quot;qualityProfile&quot;: {
+      &quot;evidenceCount&quot;: 5,
+      &quot;supportCount&quot;: 2,
+      &quot;refuteCount&quot;: 0,
+      &quot;contextCount&quot;: 2,
+      &quot;unknownCount&quot;: 1,
+      &quot;primarySourceCount&quot;: 0,
+      &quot;independentDomainCount&quot;: 5,
+      &quot;duplicateCount&quot;: 0,
+      &quot;lowRelevanceCount&quot;: 1,
+      &quot;averageQualityScore&quot;: 0.28,
+      &quot;averageRelevanceScore&quot;: 0.191,
+      &quot;conflictLevel&quot;: 0,
+      &quot;freshnessSummary&quot;: &quot;mostly_old_or_unknown&quot;,
+      &quot;sourceTypeDistribution&quot;: {
+        &quot;unknown&quot;: 4,
+        &quot;media&quot;: 1
+      }
+    },
+    &quot;indexHash&quot;: &quot;862b2ddc1a55a4836c34f1abd3f092ea448b1ba26a99e50bf4f8776dac96544c&quot;
+  },
+  &quot;eventIndictmentRoom&quot;: {
+    &quot;id&quot;: &quot;event_indictment_room&quot;,
+    &quot;entries&quot;: [],
+    &quot;rejections&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 0,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeText&quot;: &quot;No named or verifiable entity has announced the claimed secret protocol; all documented L2 fee reductions stem from known public upgrades (blob capacity expansion, Dencun) rather than any secret 90% reduction protocol, making the claim unsubstantiated and lacking primary source authority.&quot;,
+        &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      }
+    ],
+    &quot;metaVerdicts&quot;: [
+      {
+        &quot;id&quot;: &quot;mv_mrc2492h_ziuzg&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;claimAnchor&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;d622c3f822e5f1f977b007f0b1de0ad322f3cc9890bd5257aba1c33467e19446&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;prompt&quot;: {
+          &quot;role&quot;: &quot;challenger&quot;,
+          &quot;promptId&quot;: &quot;challenger_v1&quot;,
+          &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+          &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+        },
+        &quot;confidenceScore&quot;: 95,
+        &quot;reasonClaim&quot;: &quot;The claim relies on an anonymous, unverifiable team and a secret protocol, yet the available evidence only describes known upgrades (ev_002, ev_003) that have already reduced fees—no evidence supports a new secret protocol or a 90% reduction.&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-08T12:31:24.905Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 95,
+          &quot;challengeValidityScore&quot;: 90,
+          &quot;challengeText&quot;: &quot;No named or verifiable entity has announced the claimed secret protocol; all documented L2 fee reductions stem from known public upgrades (blob capacity expansion, Dencun) rather than any secret 90% reduction protocol, making the claim unsubstantiated and lacking primary source authority.&quot;,
+          &quot;reasonClaim&quot;: &quot;The claim relies on an anonymous, unverifiable team and a secret protocol, yet the available evidence only describes known upgrades (ev_002, ev_003) that have already reduced fees—no evidence supports a new secret protocol or a 90% reduction.&quot;,
+          &quot;failureMode&quot;: &quot;source&quot;,
+          &quot;requiredEvidence&quot;: [
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;
+          ],
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: [
+            &quot;anonymous team secret protocol reduce layer2 fees 90% announcement&quot;,
+            &quot;secret layer2 fee reduction protocol 2026&quot;
+          ]
+        },
+        &quot;traceId&quot;: &quot;29752541-6e01-497b-af7f-baebce2d83f3&quot;
+      }
+    ],
+    &quot;convergence&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      }
+    ],
+    &quot;roomHash&quot;: &quot;6c63155dbb58fbb786fe9868cdd39138bfe5fa17a7fd81edbc4bd72a7fcc2944&quot;
+  },
+  &quot;finalAggregation&quot;: {
+    &quot;eventId&quot;: &quot;event_claim_001&quot;,
+    &quot;inputSummary&quot;: {
+      &quot;verifierPriors&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;agreementLevel&quot;: &quot;high&quot;,
+          &quot;priorSupportScore&quot;: 14,
+          &quot;consensusScore&quot;: 15,
+          &quot;claimEvidenceViewHash&quot;: &quot;8547e6f6ee0aa87689aaca7528bd1c61581d6433ebb002eacecc14ae740c7d8b&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;evg_001&quot;,
+            &quot;evg_002&quot;,
+            &quot;evg_003&quot;,
+            &quot;evg_004&quot;,
+            &quot;evg_005&quot;
+          ],
+          &quot;localCitedEvidenceIds&quot;: [
+            &quot;ev_001&quot;,
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;,
+            &quot;ev_004&quot;,
+            &quot;ev_005&quot;
+          ]
+        }
+      ],
+      &quot;indictmentEntryCount&quot;: 0,
+      &quot;eventEvidenceIndexHash&quot;: &quot;862b2ddc1a55a4836c34f1abd3f092ea448b1ba26a99e50bf4f8776dac96544c&quot;,
+      &quot;eventEvidenceCount&quot;: 5,
+      &quot;claimEvidenceViews&quot;: [
+        {
+          &quot;id&quot;: &quot;view_claim_001&quot;,
+          &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_001&quot;,
+          &quot;eventEvidenceIndexHash&quot;: &quot;862b2ddc1a55a4836c34f1abd3f092ea448b1ba26a99e50bf4f8776dac96544c&quot;,
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;evg_001&quot;,
+            &quot;evg_002&quot;,
+            &quot;evg_003&quot;,
+            &quot;evg_004&quot;,
+            &quot;evg_005&quot;
+          ],
+          &quot;originalEvidenceIds&quot;: [
+            &quot;ev_001&quot;,
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;,
+            &quot;ev_004&quot;,
+            &quot;ev_005&quot;
+          ],
+          &quot;queryLogRefs&quot;: [
+            &quot;claim_001:q_001&quot;,
+            &quot;claim_001:q_002&quot;,
+            &quot;claim_001:q_003&quot;
+          ],
+          &quot;rejectedEvidenceCount&quot;: 2,
+          &quot;lowRelevanceEvidenceCount&quot;: 1,
+          &quot;viewHash&quot;: &quot;8547e6f6ee0aa87689aaca7528bd1c61581d6433ebb002eacecc14ae740c7d8b&quot;
+        }
+      ]
+    },
+    &quot;scoreSemantics&quot;: {
+      &quot;truthScoreBands&quot;: [
+        {
+          &quot;id&quot;: &quot;highly_credible&quot;,
+          &quot;min&quot;: 85,
+          &quot;max&quot;: 100,
+          &quot;verdict&quot;: &quot;supported&quot;,
+          &quot;label&quot;: &quot;Highly Credible&quot;,
+          &quot;zhLabel&quot;: &quot;基本可信&quot;,
+          &quot;description&quot;: &quot;Strong support from evidence and no material unresolved challenge.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;likely_true&quot;,
+          &quot;min&quot;: 70,
+          &quot;max&quot;: 84,
+          &quot;verdict&quot;: &quot;likely_supported&quot;,
+          &quot;label&quot;: &quot;Likely True&quot;,
+          &quot;zhLabel&quot;: &quot;大概率真实&quot;,
+          &quot;description&quot;: &quot;Broadly supported, but still has limitations or moderate uncertainty.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;uncertain_mixed&quot;,
+          &quot;min&quot;: 45,
+          &quot;max&quot;: 69,
+          &quot;verdict&quot;: &quot;uncertain&quot;,
+          &quot;label&quot;: &quot;Uncertain / Mixed&quot;,
+          &quot;zhLabel&quot;: &quot;证据混合或不足&quot;,
+          &quot;description&quot;: &quot;Evidence is insufficient, mixed, or materially disputed.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;likely_false&quot;,
+          &quot;min&quot;: 25,
+          &quot;max&quot;: 44,
+          &quot;verdict&quot;: &quot;likely_refuted&quot;,
+          &quot;label&quot;: &quot;Likely False&quot;,
+          &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+          &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;highly_doubtful&quot;,
+          &quot;min&quot;: 0,
+          &quot;max&quot;: 24,
+          &quot;verdict&quot;: &quot;refuted&quot;,
+          &quot;label&quot;: &quot;Highly Doubtful&quot;,
+          &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+          &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+        }
+      ],
+      &quot;dimensions&quot;: {
+        &quot;priorSupportScore&quot;: {
+          &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+          &quot;publicName&quot;: &quot;Prior Support Score&quot;,
+          &quot;zhName&quot;: &quot;先验支持分&quot;,
+          &quot;description&quot;: &quot;V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score.&quot;
+        },
+        &quot;challengeValidityScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_challenge_more_valid&quot;,
+          &quot;publicName&quot;: &quot;Challenge Validity&quot;,
+          &quot;zhName&quot;: &quot;质疑成立度&quot;,
+          &quot;description&quot;: &quot;How credible an admitted challenge is, based on challenger self-score and juror confidence.&quot;
+        },
+        &quot;challengeSeverityScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_more_damage_if_valid&quot;,
+          &quot;publicName&quot;: &quot;Challenge Severity&quot;,
+          &quot;zhName&quot;: &quot;质疑严重度&quot;,
+          &quot;description&quot;: &quot;How damaging the challenge would be to truthfulness if valid.&quot;
+        },
+        &quot;riskImpactScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_more_downside_risk&quot;,
+          &quot;publicName&quot;: &quot;Risk Impact&quot;,
+          &quot;zhName&quot;: &quot;风险杀伤力&quot;,
+          &quot;description&quot;: &quot;Combined downside risk from challenge validity and severity.&quot;
+        },
+        &quot;truthScore&quot;: {
+          &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+          &quot;publicName&quot;: &quot;Truth Score&quot;,
+          &quot;zhName&quot;: &quot;真相分&quot;,
+          &quot;description&quot;: &quot;Final event-level V3 truthfulness score. This is the only score exposed as Truth Score.&quot;
+        }
+      },
+      &quot;rule&quot;: &quot;Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact.&quot;
+    },
+    &quot;indictmentRiskSummary&quot;: {
+      &quot;entryCount&quot;: 0,
+      &quot;maxRiskImpactScore&quot;: 0,
+      &quot;averageRiskImpactScore&quot;: 0,
+      &quot;highRiskCount&quot;: 0,
+      &quot;mediumRiskCount&quot;: 0
+    },
+    &quot;modelVerdicts&quot;: [
+      {
+        &quot;model&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;finalScore&quot;: 15,
+        &quot;summaryReasonClaim&quot;: &quot;No evidence supports the specific claim; existing evidence only shows general L2 fee reductions from known upgrades.&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mrc24ga0_cgvw2&quot;
+      }
+    ],
+    &quot;agreementLevel&quot;: &quot;high&quot;,
+    &quot;rawModelMedianScore&quot;: 15,
+    &quot;truthScoreCalculation&quot;: {
+      &quot;formula&quot;: &quot;deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore&quot;,
+      &quot;priorScores&quot;: [
+        14
+      ],
+      &quot;priorAverage&quot;: 14,
+      &quot;riskPenalty&quot;: 0,
+      &quot;disagreementPenalty&quot;: 0,
+      &quot;evidencePenalty&quot;: 0,
+      &quot;deterministicScore&quot;: 14,
+      &quot;modelMedianScore&quot;: 15,
+      &quot;modelWeight&quot;: 0.25,
+      &quot;blendedScore&quot;: 14
+    },
+    &quot;finalTruthScore&quot;: 15,
+    &quot;finalTruthBand&quot;: {
+      &quot;score&quot;: 15,
+      &quot;bandId&quot;: &quot;highly_doubtful&quot;,
+      &quot;verdict&quot;: &quot;refuted&quot;,
+      &quot;label&quot;: &quot;Highly Doubtful&quot;,
+      &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+      &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+    },
+    &quot;finalVerdict&quot;: &quot;refuted&quot;,
+    &quot;summary&quot;: &quot;Truth Score v3 is 14 (Highly Doubtful, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 14 to 15 (limited).&quot;,
+    &quot;rawTruthScore&quot;: 14,
+    &quot;reliabilityApplied&quot;: true,
+    &quot;reliabilityCap&quot;: 85,
+    &quot;reliabilityFloor&quot;: 15,
+    &quot;verdictReliability&quot;: &quot;medium&quot;
+  },
+  &quot;inferenceReport&quot;: {
+    &quot;timeId&quot;: &quot;20260708T122956Z_0w091g&quot;,
+    &quot;createdAt&quot;: &quot;2026-07-08T12:29:56.452Z&quot;,
+    &quot;subjectText&quot;: &quot;某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。&quot;,
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;reasoningRounds&quot;: {
+      &quot;total&quot;: 2,
+      &quot;evidenceReviewTotal&quot;: 1,
+      &quot;v3ChallengeJuryTotal&quot;: 1,
+      &quot;byClaim&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;claimText&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+          &quot;evidenceReviewRounds&quot;: 1,
+          &quot;v3ChallengeJuryRounds&quot;: 1,
+          &quot;totalRounds&quot;: 2,
+          &quot;evidenceRoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;newEvidenceCount&quot;: 5,
+              &quot;unresolvedChallengeCount&quot;: 0,
+              &quot;upheldChallengeCount&quot;: 1,
+              &quot;dismissedChallengeCount&quot;: 0,
+              &quot;followUpSearchCount&quot;: 0,
+              &quot;stopReason&quot;: &quot;no_high_risk_unresolved_challenge&quot;
+            }
+          ],
+          &quot;v3RoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ]
+        }
+      ]
+    },
+    &quot;evidenceRoom&quot;: [
+      {
+        &quot;id&quot;: &quot;evg_001&quot;,
+        &quot;title&quot;: &quot;How to Reduce Crypto Transaction Fees in 2026&quot;,
+        &quot;url&quot;: &quot;https://coin.space/how-to-reduce-crypto-transaction-fees-in-2026&quot;,
+        &quot;domain&quot;: &quot;coin.space&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.269,
+        &quot;relevanceScore&quot;: 0.286,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;bd487c57e3e42ffaba4d4dc3439200e245e9c1bd3637f3c4bc721b05ec832839&quot;,
+        &quot;excerpt&quot;: &quot;# How to Reduce Crypto Transaction Fees in 2026. One of the biggest challenges in the crypto world is dealing with transaction fees. For instance, on the Ethereum network, it’s possible to reduce gas fees by transacting at night, when the network is less loaded. In this article, we’ll explore additional methods to help you reduce crypto transaction fees in 2026 — including using Coin Wallet and switching to more efficient networks — all without compromising security or speed. It depends on the network, the platform, and the transaction type. * **Network fee (transaction fee)** — a base fee required to process your transaction on the blockchain. * **Gas fee** — specific to Ethereum and other smart contract platforms, this is a variable fee paid to execute operations — like transfers or interactions with dApps. One of the most effective ways to reduce Ethereum gas fees is by using Layer 2 &quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_001&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_002&quot;,
+        &quot;title&quot;: &quot;Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion - Memeburn&quot;,
+        &quot;url&quot;: &quot;https://memeburn.com/ethereum-layer-2-fees-drop-again-after-blob-capacity-expansion&quot;,
+        &quot;domain&quot;: &quot;memeburn.com&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.256,
+        &quot;relevanceScore&quot;: 0.158,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;874ae18f87aa4ea4b42d68c93ca32bc226b5f389c053b378103eff319d5435ce&quot;,
+        &quot;excerpt&quot;: &quot;# Ethereum Layer-2 Fees Drop Again After Blob Capacity Expansion. Ethereum layer-2 fees fell below $0.01 on major networks in early 2026 after blob capacity tripled through two scheduled upgrades. Lower fees across platforms like Arbitrum, Base, and Optimism are making blockchain apps cheaper to use and easier for mainstream users to access. * Ethereum layer-2 fees declined again after ongoing blob capacity improvements. * Rollup networks like Arbitrum, Base, and Optimism reported lower transaction costs. * Ethereum’s scaling strategy focuses on making blockchain apps cheaper through layer-2 networks. Ethereum layer-2 transaction fees are falling again as recent blob capacity improvements continue reshaping the network’s scaling system. Several Ethereum rollup networks reported **lower transaction costs** throughout May 2026 as developers expanded efficiency upgrades designed to make blo&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_002&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_003&quot;,
+        &quot;title&quot;: &quot;Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun&quot;,
+        &quot;url&quot;: &quot;https://www.theblock.co/post/282417/ethereum-layer-2s-show-dramatic-drop-in-transaction-fees-after-dencun&quot;,
+        &quot;domain&quot;: &quot;theblock.co&quot;,
+        &quot;sourceType&quot;: &quot;media&quot;,
+        &quot;sourceTier&quot;: &quot;secondary&quot;,
+        &quot;qualityScore&quot;: 0.426,
+        &quot;relevanceScore&quot;: 0.214,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;647d01972dbcd4d035b643f1d1041be6da387e8da189d2117d8278ac22a583a5&quot;,
+        &quot;excerpt&quot;: &quot;# Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. Image 6: Ethereum Layer 2s show a dramatic drop in transaction fees after Dencun. * The Dencun upgrade on Ethereum reduced transaction costs on Layer 2s. * Major Layer 2 chains implementing blobs experienced a dramatic drop in average transaction fees. Data from Layer 2s, such as in the Optimism ecosystem, including OP Mainnet, Base, and Zora, as well as others like zkSync and Starknet, all indicate a drop in transaction fees of several folds. For example, the median gas fees on Base have fallen from around $0.5 on March 13 (right before Dencun went live) to about $0.0012, according to the latest on-chain data aggregated by Marcov on Dune. Argent, one of the largest wallet providers on the network, noted on X that average fees for a swap on Starknet stood at $0.04 (at the time of the post) as opposed to over $6.8 &quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_003&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_004&quot;,
+        &quot;title&quot;: &quot;Layer 2 Crypto News&quot;,
+        &quot;url&quot;: &quot;https://cryptoslate.com/layer2&quot;,
+        &quot;domain&quot;: &quot;cryptoslate.com&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.207,
+        &quot;relevanceScore&quot;: 0.085,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;91f81d04a44bc6e536d234b13ca378641774872f1ce0e851e0203ba675e03b6f&quot;,
+        &quot;excerpt&quot;: &quot;Follow the latest crypto headlines, top categories, and market-moving stories. Base payment infrastructure visual showing an iceberg beneath the surface as Base overtakes Ethereum in stablecoin volume Ethereum is losing ownership of crypto payments as Base moves $565B in stablecoins Payments Jul 7, 2026. Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move Solana’s $8.7B RWA surge shows tokenized assets are finally starting to move RWA Jul 7, 2026 Bitcoin rally hangs in the balance as Fed minutes approach with Bitcoin resting on cracked ground beneath market symbols Bitcoin rally now depends on one Fed document coming Wednesday Macro Jul 7, 2026. * Biggest Gainers Top crypto assets with the highest gains. * Biggest Losers Top crypto assets with the biggest drops. Crypto Infrastructure Beginner What Is a Testnet and How Do Crypto Testnets Work? Crypto Infrastructur&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_004&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_005&quot;,
+        &quot;title&quot;: &quot;Lower Transfer Fees With Layer 2 Ethereum Networks&quot;,
+        &quot;url&quot;: &quot;https://status.app/help/wallet/lower-your-fees-with-layer-2-networks&quot;,
+        &quot;domain&quot;: &quot;status.app&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.243,
+        &quot;relevanceScore&quot;: 0.214,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;054915e9ecd910730657e4dbb03db533e29c6d997694adaaff9ec07cc5d4117c&quot;,
+        &quot;excerpt&quot;: &quot;# #Lower your fees with Layer-2 networks. You can send and receive crypto with lower fees using Layer-2 (L2) networks instead of Ethereum (Layer-1). Currently, Status Wallet supports the following Layer-2 networks:. ### #Comparing Layer-2 networks with Ethereum. (1) Layer-2 solutions are safe enough for daily transactions, but if you need the strongest possible guarantees, you may prefer to use Ethereum mainnet. For example, while Optimism and Arbitrum are decentralized and community-driven, Base is a centralized network owned by Coinbase. ### #Why use Layer-2 networks? ### #How to use Layer-2 networks in Status Wallet. You can use Layer-2 networks in Status Wallet just like you would use Ethereum. When sending crypto, choose the appropriate Layer-2 network for the transaction. You can use Layer-2 networks in Status Wallet only if you hold the corresponding tokens. For example, you need &quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_005&quot;
+          }
+        ]
+      }
+    ],
+    &quot;challenges&quot;: [
+      {
+        &quot;source&quot;: &quot;challenge_ledger&quot;,
+        &quot;id&quot;: &quot;ch_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;claimText&quot;: &quot;An anonymous team will release a secret protocol next week that can reduce all Layer2 transaction fees by 90%.&quot;,
+        &quot;challengeText&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+        &quot;status&quot;: &quot;upheld&quot;,
+        &quot;challengeScore&quot;: 1,
+        &quot;challengeValidityScore&quot;: 1,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: 0,
+        &quot;citedEvidenceIds&quot;: [
+          &quot;ev_001&quot;,
+          &quot;ev_002&quot;,
+          &quot;ev_003&quot;
+        ]
+      },
+      {
+        &quot;source&quot;: &quot;v3_rejection&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;challengeText&quot;: &quot;No named or verifiable entity has announced the claimed secret protocol; all documented L2 fee reductions stem from known public upgrades (blob capacity expansion, Dencun) rather than any secret 90% reduction protocol, making the claim unsubstantiated and lacking primary source authority.&quot;,
+        &quot;status&quot;: &quot;jury_rejected&quot;,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeScore&quot;: null,
+        &quot;challengeValidityScore&quot;: null,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: null,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      }
+    ],
+    &quot;truthScoreCalculation&quot;: {
+      &quot;priorSupportScore&quot;: 14,
+      &quot;modelFinalScores&quot;: [
+        {
+          &quot;model&quot;: &quot;judge_a_deepseek_flash&quot;,
+          &quot;finalScore&quot;: 15
+        }
+      ],
+      &quot;modelMedianScore&quot;: 15,
+      &quot;riskPenalty&quot;: 0,
+      &quot;disagreementPenalty&quot;: 0,
+      &quot;evidencePenalty&quot;: 0,
+      &quot;deterministicScore&quot;: 14,
+      &quot;blendedScore&quot;: 14,
+      &quot;reliabilityApplied&quot;: true,
+      &quot;reliabilityCap&quot;: 85,
+      &quot;reliabilityFloor&quot;: 15,
+      &quot;rawTruthScore&quot;: 14,
+      &quot;finalTruthScore&quot;: 15,
+      &quot;finalVerdict&quot;: &quot;refuted&quot;,
+      &quot;indictmentCount&quot;: 0,
+      &quot;formula&quot;: &quot;deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore&quot;
+    }
+  },
+  &quot;scoreSemantics&quot;: {
+    &quot;truthScoreBands&quot;: [
+      {
+        &quot;id&quot;: &quot;highly_credible&quot;,
+        &quot;min&quot;: 85,
+        &quot;max&quot;: 100,
+        &quot;verdict&quot;: &quot;supported&quot;,
+        &quot;label&quot;: &quot;Highly Credible&quot;,
+        &quot;zhLabel&quot;: &quot;基本可信&quot;,
+        &quot;description&quot;: &quot;Strong support from evidence and no material unresolved challenge.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;likely_true&quot;,
+        &quot;min&quot;: 70,
+        &quot;max&quot;: 84,
+        &quot;verdict&quot;: &quot;likely_supported&quot;,
+        &quot;label&quot;: &quot;Likely True&quot;,
+        &quot;zhLabel&quot;: &quot;大概率真实&quot;,
+        &quot;description&quot;: &quot;Broadly supported, but still has limitations or moderate uncertainty.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;uncertain_mixed&quot;,
+        &quot;min&quot;: 45,
+        &quot;max&quot;: 69,
+        &quot;verdict&quot;: &quot;uncertain&quot;,
+        &quot;label&quot;: &quot;Uncertain / Mixed&quot;,
+        &quot;zhLabel&quot;: &quot;证据混合或不足&quot;,
+        &quot;description&quot;: &quot;Evidence is insufficient, mixed, or materially disputed.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;likely_false&quot;,
+        &quot;min&quot;: 25,
+        &quot;max&quot;: 44,
+        &quot;verdict&quot;: &quot;likely_refuted&quot;,
+        &quot;label&quot;: &quot;Likely False&quot;,
+        &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+        &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;highly_doubtful&quot;,
+        &quot;min&quot;: 0,
+        &quot;max&quot;: 24,
+        &quot;verdict&quot;: &quot;refuted&quot;,
+        &quot;label&quot;: &quot;Highly Doubtful&quot;,
+        &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+        &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+      }
+    ],
+    &quot;dimensions&quot;: {
+      &quot;priorSupportScore&quot;: {
+        &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+        &quot;publicName&quot;: &quot;Prior Support Score&quot;,
+        &quot;zhName&quot;: &quot;先验支持分&quot;,
+        &quot;description&quot;: &quot;V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score.&quot;
+      },
+      &quot;challengeValidityScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_challenge_more_valid&quot;,
+        &quot;publicName&quot;: &quot;Challenge Validity&quot;,
+        &quot;zhName&quot;: &quot;质疑成立度&quot;,
+        &quot;description&quot;: &quot;How credible an admitted challenge is, based on challenger self-score and juror confidence.&quot;
+      },
+      &quot;challengeSeverityScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_more_damage_if_valid&quot;,
+        &quot;publicName&quot;: &quot;Challenge Severity&quot;,
+        &quot;zhName&quot;: &quot;质疑严重度&quot;,
+        &quot;description&quot;: &quot;How damaging the challenge would be to truthfulness if valid.&quot;
+      },
+      &quot;riskImpactScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_more_downside_risk&quot;,
+        &quot;publicName&quot;: &quot;Risk Impact&quot;,
+        &quot;zhName&quot;: &quot;风险杀伤力&quot;,
+        &quot;description&quot;: &quot;Combined downside risk from challenge validity and severity.&quot;
+      },
+      &quot;truthScore&quot;: {
+        &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+        &quot;publicName&quot;: &quot;Truth Score&quot;,
+        &quot;zhName&quot;: &quot;真相分&quot;,
+        &quot;description&quot;: &quot;Final event-level V3 truthfulness score. This is the only score exposed as Truth Score.&quot;
+      }
+    },
+    &quot;rule&quot;: &quot;Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact.&quot;
+  },
+  &quot;promptRegistry&quot;: {
+    &quot;version&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+    &quot;metaVerdictSchemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;,
+    &quot;modelAgnostic&quot;: true,
+    &quot;roles&quot;: {
+      &quot;claim_extractor&quot;: {
+        &quot;promptId&quot;: &quot;claim_extractor_v1&quot;,
+        &quot;objective&quot;: &quot;Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;claims\&quot;:[{\&quot;text\&quot;:\&quot;...\&quot;,\&quot;category\&quot;:\&quot;event|number|quote|causal|identity|other\&quot;,\&quot;importance\&quot;:\&quot;high|medium|low\&quot;}]}&quot;
+      },
+      &quot;verifier&quot;: {
+        &quot;promptId&quot;: &quot;verifier_v1&quot;,
+        &quot;objective&quot;: &quot;Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;verdict\&quot;:\&quot;supported|likely_supported|uncertain|likely_refuted|refuted\&quot;,\&quot;score\&quot;:0-100,\&quot;reasoning\&quot;:\&quot;one concise evidence-grounded reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;confidence\&quot;:0.0}&quot;
+      },
+      &quot;challenger&quot;: {
+        &quot;promptId&quot;: &quot;challenger_v1&quot;,
+        &quot;objective&quot;: &quot;Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeValidityScore\&quot;:0-100,\&quot;challengeText\&quot;:\&quot;one atomic challenge\&quot;,\&quot;reasonClaim\&quot;:\&quot;one atomic reason\&quot;,\&quot;failureMode\&quot;:\&quot;time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\&quot;,\&quot;requiredEvidence\&quot;:[\&quot;...\&quot;],\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;suggestedSearchQueries\&quot;:[\&quot;...\&quot;]}&quot;
+      },
+      &quot;rebuttal_reviewer&quot;: {
+        &quot;promptId&quot;: &quot;rebuttal_reviewer_v1&quot;,
+        &quot;objective&quot;: &quot;Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;position\&quot;:\&quot;dismiss|support|uncertain\&quot;,\&quot;reasoning\&quot;:\&quot;one concise evidence-grounded reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;confidence\&quot;:0.0,\&quot;evidenceSufficiency\&quot;:\&quot;sufficient|partial|insufficient\&quot;,\&quot;recommendedStatus\&quot;:\&quot;dismissed|upheld|unresolved\&quot;,\&quot;missingEvidence\&quot;:[\&quot;...\&quot;],\&quot;remainingUncertainty\&quot;:\&quot;...\&quot;}&quot;
+      },
+      &quot;juror&quot;: {
+        &quot;promptId&quot;: &quot;juror_v1&quot;,
+        &quot;objective&quot;: &quot;Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeValidityScore\&quot;:0-100,\&quot;isDuplicate\&quot;:false,\&quot;duplicateOfEntryId\&quot;:\&quot;optional\&quot;,\&quot;reasonClaim\&quot;:\&quot;one atomic reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;suggestedSearchQueries\&quot;:[\&quot;...\&quot;]}&quot;
+      },
+      &quot;severity_assessor&quot;: {
+        &quot;promptId&quot;: &quot;severity_assessor_v1&quot;,
+        &quot;objective&quot;: &quot;Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeSeverityScore\&quot;:0-100,\&quot;severityScore\&quot;:0-100,\&quot;reasonClaim\&quot;:\&quot;one atomic severity reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;]}&quot;
+      },
+      &quot;final_aggregator&quot;: {
+        &quot;promptId&quot;: &quot;final_aggregator_v1&quot;,
+        &quot;objective&quot;: &quot;Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;finalScore\&quot;:0-100,\&quot;summaryReasonClaim\&quot;:\&quot;one atomic event-level reason\&quot;,\&quot;reasonClaim\&quot;:\&quot;same or shorter reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;]}&quot;
+      }
+    },
+    &quot;qualityChecklist&quot;: [
+      &quot;Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.&quot;,
+      &quot;Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.&quot;,
+      &quot;Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.&quot;,
+      &quot;Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.&quot;,
+      &quot;Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.&quot;,
+      &quot;Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.&quot;,
+      &quot;Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.&quot;,
+      &quot;Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts.&quot;
+    ],
+    &quot;scoreSemantics&quot;: {
+      &quot;truthScore&quot;: &quot;0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.&quot;,
+      &quot;priorSupportScore&quot;: &quot;Initial evidence/verifier support before V3 adversarial review; not final Truth Score.&quot;,
+      &quot;challengeValidityScore&quot;: &quot;0-100: how likely the challenge is valid.&quot;,
+      &quot;challengeSeverityScore&quot;: &quot;0-100: how damaging the challenge would be if valid.&quot;,
+      &quot;riskImpactScore&quot;: &quot;0-100: combined downside risk from validity × severity.&quot;
+    }
+  },
+  &quot;globalEvidenceSummary&quot;: {
+    &quot;evidenceCount&quot;: 5,
+    &quot;supportCount&quot;: 2,
+    &quot;refuteCount&quot;: 0,
+    &quot;contextCount&quot;: 2,
+    &quot;unknownCount&quot;: 1,
+    &quot;primarySourceCount&quot;: 0,
+    &quot;independentDomainCount&quot;: 5,
+    &quot;duplicateCount&quot;: 0,
+    &quot;lowRelevanceCount&quot;: 1,
+    &quot;averageQualityScore&quot;: 0.28,
+    &quot;averageRelevanceScore&quot;: 0.191,
+    &quot;conflictLevel&quot;: 0,
+    &quot;freshnessSummary&quot;: &quot;mostly_old_or_unknown&quot;,
+    &quot;sourceTypeDistribution&quot;: {
+      &quot;unknown&quot;: 4,
+      &quot;media&quot;: 1
+    }
+  },
+  &quot;convergenceSummary&quot;: {
+    &quot;totalRounds&quot;: 1,
+    &quot;totalFollowUpSearches&quot;: 0,
+    &quot;unresolvedHighRiskCount&quot;: 1,
+    &quot;stopReasons&quot;: [
+      &quot;no_high_risk_unresolved_challenge&quot;
+    ]
+  },
+  &quot;overallPriorSupport&quot;: {
+    &quot;priorSupportScore&quot;: 14,
+    &quot;priorSupportVerdict&quot;: &quot;refuted&quot;,
+    &quot;priorSupportBand&quot;: {
+      &quot;score&quot;: 14,
+      &quot;bandId&quot;: &quot;highly_doubtful&quot;,
+      &quot;verdict&quot;: &quot;refuted&quot;,
+      &quot;label&quot;: &quot;Highly Doubtful&quot;,
+      &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+      &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+    },
+    &quot;summary&quot;: &quot;Overall prior support score is 14. 1 claim(s) were reviewed, with 1 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).&quot;,
+    &quot;whyNotHigher&quot;: [
+      &quot;No clearly primary source was identified.&quot;,
+      &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+      &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+      &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+      &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+      &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;
+    ],
+    &quot;whyNotLower&quot;: [
+      &quot;Evidence Room contains external evidence related to the claim.&quot;,
+      &quot;At least one evidence item appears to support the claim.&quot;,
+      &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+      &quot;Independent vendor models were broadly aligned.&quot;
+    ]
+  },
+  &quot;overallVerdict&quot;: &quot;refuted&quot;,
+  &quot;truthScore&quot;: 15,
+  &quot;summary&quot;: &quot;Truth Score v3 is 14 (Highly Doubtful, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 14 to 15 (limited).&quot;,
+  &quot;whyNotHigher&quot;: [
+    &quot;No clearly primary source was identified.&quot;,
+    &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+    &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+    &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+    &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+    &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;,
+    &quot;本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。&quot;,
+    &quot;可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。&quot;,
+    &quot;可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。&quot;,
+    &quot;可靠性限制：7 次模型调用缺少可审计 request id。&quot;
+  ],
+  &quot;whyNotLower&quot;: [
+    &quot;Evidence Room contains external evidence related to the claim.&quot;,
+    &quot;At least one evidence item appears to support the claim.&quot;,
+    &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+    &quot;Independent vendor models were broadly aligned.&quot;,
+    &quot;V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。&quot;,
+    &quot;终审三模型最终分数未出现方向性强冲突。&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.&quot;,
+    &quot;V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.&quot;,
+    &quot;Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.&quot;,
+    &quot;Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals.&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;claimHashes&quot;: [
+      &quot;edbbc3189a3a12318505ffeac98a2892798a82aaf066ad0b7b59b48ea0eddb14&quot;
+    ],
+    &quot;eventEvidenceIndexHash&quot;: &quot;862b2ddc1a55a4836c34f1abd3f092ea448b1ba26a99e50bf4f8776dac96544c&quot;,
+    &quot;contentHashes&quot;: [
+      &quot;bd487c57e3e42ffaba4d4dc3439200e245e9c1bd3637f3c4bc721b05ec832839&quot;,
+      &quot;874ae18f87aa4ea4b42d68c93ca32bc226b5f389c053b378103eff319d5435ce&quot;,
+      &quot;647d01972dbcd4d035b643f1d1041be6da387e8da189d2117d8278ac22a583a5&quot;,
+      &quot;91f81d04a44bc6e536d234b13ca378641774872f1ce0e851e0203ba675e03b6f&quot;,
+      &quot;054915e9ecd910730657e4dbb03db533e29c6d997694adaaff9ec07cc5d4117c&quot;
+    ],
+    &quot;excerptHashes&quot;: [
+      &quot;4b82eedb605ee401c10bfab322270a6c541734fd1811be572b937416c107d75d&quot;,
+      &quot;4209f59fcbf4085e90f359271e6e00ea1783b951b9acd6bcb670f9683e35ea4c&quot;,
+      &quot;d8d97d26a93c4194067506e811783708a96445efd8a641bc0ede802c499b8377&quot;,
+      &quot;b759e56cfbd1f1e8edbf3099ec9ed0a05a52b5ace34c6048bb7cf78aa8bdfdec&quot;,
+      &quot;c38d8055cd005da010e4a5ea70d58d82e97fe11e31dba1423adef3e9a79111cb&quot;
+    ],
+    &quot;claimEvidenceViewHashes&quot;: [
+      &quot;8547e6f6ee0aa87689aaca7528bd1c61581d6433ebb002eacecc14ae740c7d8b&quot;
+    ],
+    &quot;evidenceHashes&quot;: [
+      &quot;def109a8362f70220ba397697436af9a257b0ecf84273e45ac9ab42ff939c1e8&quot;,
+      &quot;12957f3735f0851ced9fe9bff4e84dd18352fff997af17723917a6583dd59a9a&quot;,
+      &quot;a008a0195a7f3c425f37b8f8c0d499ec158a7b647882750d75d50f9b8d1e5bd8&quot;,
+      &quot;058a3697a7aeed1f78180669152b398c7cd9d742ad97abc685a8d461c76b39c8&quot;,
+      &quot;5f837123c82b2579432d51099901446eab78c5617dcfca6f386a993a6d32fb1b&quot;
+    ],
+    &quot;evidenceRoomHashes&quot;: [
+      &quot;d622c3f822e5f1f977b007f0b1de0ad322f3cc9890bd5257aba1c33467e19446&quot;
+    ],
+    &quot;challengeLedgerHashes&quot;: [
+      &quot;c42b28df1ffca59f28bb6cfd5c2e2cacd23226770fd9eda9ff20ddb8b60178a4&quot;
+    ],
+    &quot;indictmentRoomHashes&quot;: [
+      &quot;1900f79000145c381fc21ad0b62aa6f3c038389450e71a8f4466476cdb5b1c6c&quot;,
+      &quot;6c63155dbb58fbb786fe9868cdd39138bfe5fa17a7fd81edbc4bd72a7fcc2944&quot;
+    ],
+    &quot;reportHash&quot;: &quot;c7b61dd218265f5215c6714ed3b3149f9a5065306608eae1cf34925277db9ca5&quot;,
+    &quot;gonkaRequestIds&quot;: [],
+    &quot;modelTraces&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;1a484f43-5b01-4933-bb51-f62f312a536a&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 548,
+          &quot;completionTokens&quot;: 257,
+          &quot;totalTokens&quot;: 805
+        },
+        &quot;inputHash&quot;: &quot;9dffcb6d6f3279f650d8af1ec5ea97772e37c15cc9a194997af22d03aa481054&quot;,
+        &quot;outputHash&quot;: &quot;13e2f6e90479372e902d4dad247968ac4148f62867a7ed6e0752f5bdb3efaf00&quot;,
+        &quot;latencyMs&quot;: 4339,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:30:00.797Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;75541171-5898-42c7-b5a3-5d459d0b1df9&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6457,
+          &quot;completionTokens&quot;: 404,
+          &quot;totalTokens&quot;: 6861
+        },
+        &quot;inputHash&quot;: &quot;7a5b175d64fc2f87c890bc67ba47b390762c9a39d0db066ac23dafcba6484a57&quot;,
+        &quot;outputHash&quot;: &quot;40b36d1864d4946132daafb68f321f8d98c2ba00c4274c777f37097d43555b89&quot;,
+        &quot;latencyMs&quot;: 6781,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:31:03.638Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;cf9a7a66-959c-4f21-be23-ab8576716af5&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6457,
+          &quot;completionTokens&quot;: 635,
+          &quot;totalTokens&quot;: 7092
+        },
+        &quot;inputHash&quot;: &quot;0854ba50ed2849eaad7b5d7cd78c58a8588f4cb02121c9976d1e4710ac8916aa&quot;,
+        &quot;outputHash&quot;: &quot;f102e29f54da7cd7c794d92014a515a774c6fdf5abb5d1daf4e41d87c98b7ff8&quot;,
+        &quot;latencyMs&quot;: 9748,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:31:06.600Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;c1aeb61b-1e72-4a8b-bba3-0636eb4a3b57&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6521,
+          &quot;completionTokens&quot;: 821,
+          &quot;totalTokens&quot;: 7342
+        },
+        &quot;inputHash&quot;: &quot;eb17c4ce5c6822ee9267421a467e68c44b60daac8eb4e9208daa28025bd70197&quot;,
+        &quot;outputHash&quot;: &quot;5b3cfa6308da062cbb49f0034af66244fd15d7f57c353456d427619f377e2224&quot;,
+        &quot;latencyMs&quot;: 12884,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:31:09.741Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;613f0a1c-fb5b-40d8-b0ae-7e2e8284306f&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 7016,
+          &quot;completionTokens&quot;: 421,
+          &quot;totalTokens&quot;: 7437
+        },
+        &quot;inputHash&quot;: &quot;9974a2251b0096828f3a2df82a13e3b468f06ea37a61b3877e5cc3bd827c4bdc&quot;,
+        &quot;outputHash&quot;: &quot;bf047cce8008f91356b28e6ff930f2f1611cb1b76609458489c9376db02c23da&quot;,
+        &quot;latencyMs&quot;: 6019,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:31:15.763Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;29752541-6e01-497b-af7f-baebce2d83f3&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 7071,
+          &quot;completionTokens&quot;: 613,
+          &quot;totalTokens&quot;: 7684
+        },
+        &quot;inputHash&quot;: &quot;f58fd7888b60e894c24e93d70c6c671c36d7901d776f2e7e67caf16f3d3f2ae7&quot;,
+        &quot;outputHash&quot;: &quot;4afdf23d1817e63c3df1d40821c7a4dbf9d5086fa98fd6a23c1c91699582619d&quot;,
+        &quot;latencyMs&quot;: 9138,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:31:24.904Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;9b1ced38-3279-4f28-9d9e-aa6eb596664b&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6185,
+          &quot;completionTokens&quot;: 604,
+          &quot;totalTokens&quot;: 6789
+        },
+        &quot;inputHash&quot;: &quot;f189c5d963e86f196748599baf5f65c7d8d7fbe3051ea06267b063436cff7478&quot;,
+        &quot;outputHash&quot;: &quot;9595abe4a736c771c9369268a4c052539c6de25387a58f88483aecef3ee74732&quot;,
+        &quot;latencyMs&quot;: 9338,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:31:34.248Z&quot;
+      }
+    ],
+    &quot;onChainAnchor&quot;: {
+      &quot;method&quot;: &quot;opentimestamps&quot;,
+      &quot;timestampProof&quot;: &quot;ots-pending:e440f60a5404c176dd4f8e49d36107d482e1592e5c8a3a3f401cc0ea99689977&quot;,
+      &quot;anchoredAt&quot;: &quot;2026-07-08T12:31:34.252Z&quot;,
+      &quot;status&quot;: &quot;pending_local_proof&quot;,
+      &quot;note&quot;: &quot;No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast.&quot;
+    }
+  }
+}</pre>
+    </details>
+  </main>
+</body>
+</html>

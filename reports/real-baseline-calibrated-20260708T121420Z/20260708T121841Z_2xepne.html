@@ -1,0 +1,2765 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gonka Truth Agent · 20260708T121841Z_2xepne</title>
+  <style>
+    :root { color-scheme: dark; --bg: #08111f; --panel: #101c2e; --panel2: #14243a; --text: #edf6ff; --muted: #9db3ce; --accent: #64f4c6; --warn: #ffd166; --bad: #ff6b6b; --line: rgba(255,255,255,.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at top left, #17345c, var(--bg) 42rem); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
+    header, section, details { border: 1px solid var(--line); background: rgba(16,28,46,.88); border-radius: 18px; box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+    header { padding: 28px; margin-bottom: 18px; }
+    section, details { padding: 20px; margin: 16px 0; }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: clamp(28px, 5vw, 48px); }
+    h2 { color: var(--accent); }
+    h3 { color: #cfe7ff; }
+    p { margin: 8px 0; }
+    a { color: var(--accent); }
+    code { color: #b9ffdf; background: rgba(100,244,198,.1); padding: 2px 6px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .value { font-size: 22px; font-weight: 750; margin-top: 4px; }
+    .badge { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; margin: 3px 6px 3px 0; background: rgba(255,255,255,.06); color: var(--text); }
+    .badge.warn { color: var(--warn); border-color: rgba(255,209,102,.35); }
+    .badge.bad { color: var(--bad); border-color: rgba(255,107,107,.35); }
+    .muted { color: var(--muted); }
+    .score { font-size: 64px; font-weight: 850; color: var(--accent); }
+    .evidence { padding: 12px 0; border-top: 1px solid var(--line); }
+    .evidence:first-child { border-top: 0; }
+    summary { cursor: pointer; font-size: 20px; font-weight: 760; color: var(--accent); }
+    ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .json { white-space: pre-wrap; overflow-x: auto; max-height: 520px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="badge warn">model_routing_debug</p>
+      <h1>Gonka Truth Agent V3 Verification Report</h1>
+      <p class="muted">Report <code>20260708T121841Z_2xepne</code> · 2026-07-08T12:18:41.576Z</p>
+      <div class="grid">
+        <div class="card"><div class="label">Truth Score</div><div class="score">30</div></div>
+        <div class="card"><div class="label">Verdict</div><div class="value">likely_refuted</div></div>
+        <div class="card"><div class="label">Schema</div><div class="value">v3</div></div>
+        <div class="card"><div class="label">Claims</div><div class="value">1</div></div>
+      </div>
+      <p>Truth Score v3 is 26 (Likely False, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 26 to 30 (degraded).</p>
+    </header>
+
+    <section>
+      <h2>Gonka Network</h2>
+      <div class="grid">
+        <div class="card"><div class="label">Router</div><div>model-routing.json -&gt; local SQLite secret DB</div></div>
+        <div class="card"><div class="label">Requests</div><div class="value">7</div></div>
+        <div class="card"><div class="label">Tokens</div><div class="value">52817</div></div>
+        <div class="card"><div class="label">Shards</div><div>n/a</div></div>
+      </div>
+      <p class="muted">Models: <code>deepseek-v4-flash</code></p>
+    </section>
+
+    <section>
+      <h2>Input</h2>
+      <p><strong>text:</strong> 某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。</p>
+    </section>
+
+    <section><h2>Runtime Budget & Stage Timeline</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Budget</div><div class="value">fast</div></div>
+      <div class="card"><div class="label">Max claims</div><div class="value">4</div></div>
+      <div class="card"><div class="label">Initial queries</div><div class="value">3</div></div>
+      <div class="card"><div class="label">V3 cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Saturation cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Stage duration</div><div class="value">499121ms</div></div>
+    </div>
+    <p><span class="badge bad">timeouts 6</span><span class="badge ">errors 0</span></p>
+    <table><thead><tr><th>Stage</th><th>Status</th><th>Duration</th><th>Timeout</th><th>Metadata</th><th>Error</th></tr></thead><tbody><tr><td>normalize_input</td><td>ok</td><td>0ms</td><td>10000</td><td>{&quot;inputType&quot;:&quot;text&quot;}</td><td></td></tr><tr><td>extract_claims</td><td>ok</td><td>3383ms</td><td>45000</td><td>{&quot;maxClaims&quot;:4}</td><td></td></tr><tr><td>claim_total</td><td>timeout</td><td>60015ms</td><td>180000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td>Stage timed out after 60000ms: evidence_room</td></tr><tr><td>query_plan</td><td>ok</td><td>0ms</td><td>5000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td></td></tr><tr><td>evidence_room</td><td>timeout</td><td>60013ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;,&quot;queryCount&quot;:3}</td><td>Stage timed out after 60000ms: evidence_room</td></tr><tr><td>claim_total</td><td>timeout</td><td>60013ms</td><td>180000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;}</td><td>Stage timed out after 60000ms: evidence_room</td></tr><tr><td>query_plan</td><td>ok</td><td>1ms</td><td>5000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;}</td><td></td></tr><tr><td>evidence_room</td><td>timeout</td><td>60012ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;,&quot;queryCount&quot;:3}</td><td>Stage timed out after 60000ms: evidence_room</td></tr><tr><td>claim_total</td><td>timeout</td><td>60009ms</td><td>180000</td><td>{&quot;claimId&quot;:&quot;claim_003&quot;}</td><td>Stage timed out after 60000ms: evidence_room</td></tr><tr><td>query_plan</td><td>ok</td><td>0ms</td><td>5000</td><td>{&quot;claimId&quot;:&quot;claim_003&quot;}</td><td></td></tr><tr><td>evidence_room</td><td>timeout</td><td>60009ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_003&quot;,&quot;queryCount&quot;:3}</td><td>Stage timed out after 60000ms: evidence_room</td></tr><tr><td>claim_total</td><td>ok</td><td>64317ms</td><td>176578</td><td>{&quot;claimId&quot;:&quot;claim_004&quot;}</td><td></td></tr><tr><td>query_plan</td><td>ok</td><td>0ms</td><td>5000</td><td>{&quot;claimId&quot;:&quot;claim_004&quot;}</td><td></td></tr><tr><td>evidence_room</td><td>ok</td><td>38464ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_004&quot;,&quot;queryCount&quot;:3}</td><td></td></tr><tr><td>verifier_and_challenge</td><td>ok</td><td>9464ms</td><td>90000</td><td>{&quot;claimId&quot;:&quot;claim_004&quot;}</td><td></td></tr><tr><td>rebuttals</td><td>ok</td><td>6561ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_004&quot;,&quot;challengeCount&quot;:1}</td><td></td></tr><tr><td>v3_challenge_jury</td><td>ok</td><td>9826ms</td><td>120000</td><td>{&quot;claimId&quot;:&quot;claim_004&quot;,&quot;participants&quot;:1}</td><td></td></tr><tr><td>severity</td><td>ok</td><td>0ms</td><td>60000</td><td>{&quot;indictmentEntryCount&quot;:0}</td><td></td></tr><tr><td>final_aggregation</td><td>ok</td><td>7034ms</td><td>90000</td><td>{&quot;claimCount&quot;:1,&quot;indictmentEntryCount&quot;:0}</td><td></td></tr><tr><td>anchor</td><td>ok</td><td>0ms</td><td>20000</td><td>{&quot;reportHash&quot;:&quot;fdb9bad58c08ee21fba69e9198734689489b9f8b60241dc6802e987354b715aa&quot;}</td><td></td></tr><tr><td>report_write</td><td>running</td><td>0ms</td><td>30000</td><td>{&quot;reportsDir&quot;:&quot;/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-calibrated-20260708T121420Z&quot;}</td><td></td></tr></tbody></table>
+  </section>
+    <section><h2>Inference Report</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Time ID</div><div>20260708T121841Z_2xepne</div></div>
+      <div class="card"><div class="label">Total Rounds</div><div class="value">2</div></div>
+      <div class="card"><div class="label">Evidence Items</div><div class="value">5</div></div>
+      <div class="card"><div class="label">Challenges</div><div class="value">2</div></div>
+    </div>
+    <p><strong>Object Text:</strong> 某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。</p>
+    <h3>Evidence Room</h3>
+    <table><thead><tr><th>ID</th><th>Source</th><th>Quality</th><th>Excerpt</th></tr></thead><tbody><tr><td>evg_001</td><td><a href="https://www.reddit.com/r/DnD/comments/bha7ji/player_wants_to_hide_information_from_other?tl=zh-hans">玩家想对其他玩家隐瞒信息: r/DnD - Reddit</a><br><span class="muted">reddit.com · social</span></td><td>q=0.28<br>rel=0.367</td><td>玩家想用“梦境术”来制造恐惧、妄想、痛苦等等,影响大众。但他想对其他玩家隐瞒这件事。 他希望在游戏之外进行这些场景。 邪恶计划的玩家明白</td></tr><tr><td>evg_002</td><td><a href="https://www.stcn.com/article/detail/228054.html">优步前安全主管被控隐瞒数据泄露，安排给黑客十万美元封口费</a><br><span class="muted">stcn.com · unknown</span></td><td>q=0.279<br>rel=0.218</td><td>要闻 金融 评论 产经 创投 滚动. A股 公司 新股 基金 港美股. 数据资讯 盯盘面 看资金 追风向 解财报 淘新股 再融资 港股 基金. 全部 沪市主板 深市主板 科创板 创业板 北交所 新三板 深股通 沪股通. 京 津 冀 晋 蒙 辽 吉 黑 沪 苏 浙 皖 闽 赣 鲁 豫 鄂 湘 粤 桂 琼 渝 川 黔 滇 藏 陕 甘 青 宁 新 鹏. 来源：人民日报海外网2020-08-21 12:06. 当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步</td></tr><tr><td>evg_003</td><td><a href="https://support.hireright.com/zh-APAC/articles/%E8%83%8C%E6%99%AF%E8%B0%83%E6%9F%A5%E5%AF%B9%E5%91%98%E5%B7%A5%E6%9C%89%E4%BD%95%E7%9B%8A%E5%A4%84">文章 | HireRight 候选人支持</a><br><span class="muted">support.hireright.com · unknown</span></td><td>q=0.326<br>rel=0.389</td><td>### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好?</td></tr><tr><td>evg_004</td><td><a href="https://www.factcheck.org/fake-news">Debunking Viral Claims Archives</a><br><span class="muted">factcheck.org · fact_check</span></td><td>q=0.393<br>rel=0.103</td><td>[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). * [Articles](https://www.factcheck.org/fake-news# &quot;Articles&quot;). * [Debunking Viral Claims](https://www.factcheck.org/fake-news/</td></tr><tr><td>evg_005</td><td><a href="https://www.psu.edu/news/information-sciences-and-technology/story/true-fact-checkers-tend-agree-validity-news-claims">True: Fact checkers tend to agree on validity of news claims ...</a><br><span class="muted">psu.edu · official</span></td><td>q=0.469<br>rel=0.099</td><td># True: Fact checkers tend to agree on validity of news claims, researchers say. Researchers from the Penn State College of IST studied the practices used by fact-checking organizations to assess the validity of news claims. Fortunately, the fact checkers have</td></tr></tbody></table>
+    <h3>Challenge / Severity List</h3>
+    <table><thead><tr><th>Status</th><th>Challenge</th><th>Scores</th></tr></thead><tbody><tr><td>upheld</td><td>Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。</td><td>challenge=1<br>validity=1<br>severity=n/a<br>risk=0</td></tr><tr><td>jury_rejected</td><td>The claim is too vague to verify: it does not identify which team or what message. The only potentially relevant evidence (ev_002) describes a specific Uber security team hiding a data breach, but the claim does not specify any team, context, or message, making direct verification impossible.</td><td>challenge=n/a<br>validity=n/a<br>severity=n/a<br>risk=n/a</td></tr></tbody></table>
+    <h3>TruthScore Calculation</h3>
+    <ul>
+      <li>Formula: deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore</li>
+      <li>Prior Support: 32</li>
+      <li>Model Median: 30</li>
+      <li>Risk / Disagreement / Evidence Penalty: 0 / 7 / 0</li>
+      <li>Deterministic / Raw / Final: 25 / 26 / 30</li>
+      <li>Final Verdict: likely_refuted</li>
+    </ul>
+  </section>
+    <section><h2>V3 Adversarial Protocol</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Self-veto</div><div class="value">58</div></div>
+      <div class="card"><div class="label">Jury admission</div><div class="value">62</div></div>
+      <div class="card"><div class="label">Max cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Degradations</div><div><span class="badge">simulated_third_identity</span></div></div>
+    </div>
+    <p><span class="badge warn">judge_a_deepseek_flash · deepseek/deepseek-v4-flash · simulated</span></p>
+  </section>
+    <section><h2>V3 Final Aggregation</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Final Score</div><div class="score">30</div></div>
+      <div class="card"><div class="label">Truth Band</div><div class="value">Likely False</div></div>
+      <div class="card"><div class="label">Agreement</div><div class="value">low</div></div>
+      <div class="card"><div class="label">Indictments</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Max Risk Impact</div><div class="value">0</div></div>
+    </div>
+    <table><thead><tr><th>Model</th><th>Score</th><th>Reason</th></tr></thead><tbody><tr><td>judge_a_deepseek_flash</td><td>30</td><td>先验支持低（32），证据质量差且矛盾，无有效反驳挑战。</td></tr></tbody></table>
+  </section>
+    <section><h2>V3 Event Indictment Room</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Entries</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Rejections</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Meta-Verdicts</div><div class="value">1</div></div>
+    </div>
+    <p class="muted">Room Hash: <code>7902b0b0adf6cea44d487c22a7f199456e264a4af5d87748dd4fd381f561e230</code></p>
+    <p class="muted">No admitted indictment entries.</p>
+  </section>
+
+    <section>
+    <h2>Claim claim_004</h2>
+    <p>团队试图隐瞒消息</p>
+    <p><span class="badge">prior support 32</span><span class="badge">Likely False</span><span class="badge warn">low_relevance_evidence_present</span><span class="badge warn">conflicting_evidence</span><span class="badge warn">unresolved_challenge</span><span class="badge warn">model_disputed</span></p>
+    <div class="grid">
+      <div class="card"><div class="label">Consensus</div><div class="value">disputed</div><p>Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">5</div><p class="muted">independent clusters/domains: 5</p></div>
+      <div class="card"><div class="label">Relevance</div><div class="value">0.235</div><p class="muted">low relevance: 2, duplicates: 0</p></div>
+    </div>
+    <h3>Model Consensus</h3>
+    <table><thead><tr><th>Role</th><th>Model</th><th>Verdict</th><th>Request</th><th>Shard</th></tr></thead><tbody><tr><td>verifier_a</td><td>deepseek-v4-flash</td><td>uncertain / 30</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr><tr><td>verifier_b</td><td>deepseek-v4-flash</td><td>likely_supported / 65</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr></tbody></table>
+    <h3>Evidence Room</h3>
+    <div class="evidence"><p><strong>ev_001:</strong> <a href="https://www.reddit.com/r/DnD/comments/bha7ji/player_wants_to_hide_information_from_other?tl=zh-hans">玩家想对其他玩家隐瞒信息: r/DnD - Reddit</a></p><p class="muted">reddit.com · social / tertiary · relevance 0.367 (pass) · cluster cluster_001</p><p>玩家想用“梦境术”来制造恐惧、妄想、痛苦等等,影响大众。但他想对其他玩家隐瞒这件事。 他希望在游戏之外进行这些场景。 邪恶计划的玩家明白</p></div><div class="evidence"><p><strong>ev_002:</strong> <a href="https://www.stcn.com/article/detail/228054.html">优步前安全主管被控隐瞒数据泄露，安排给黑客十万美元封口费</a></p><p class="muted">stcn.com · unknown / unknown · relevance 0.218 (pass) · cluster cluster_002</p><p>要闻   金融   评论   产经   创投   滚动. A股   公司   新股   基金   港美股. 数据资讯   盯盘面   看资金   追风向   解财报   淘新股   再融资   港股   基金. 全部   沪市主板   深市主板   科创板   创业板   北交所   新三板   深股通   沪股通. 京   津   冀   晋   蒙   辽   吉   黑   沪   苏   浙   皖   闽   赣   鲁   豫   鄂   湘   粤   桂   琼   渝   川   黔   滇   藏   陕   甘   青   宁   新   鹏. 来源：人民日报海外网2020-08-21 12:06. 当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步5700万用户的信息被暴露给了黑客。. 据美国有线电视新闻网8月20日报道，美国旧金山地方法院接到了一份投诉书称，优步用户数据在2016年10月被泄露，乔·沙利文带领安全团队推进了隐瞒该事件的计划，直到2017年底才被披露。诉状称，沙利文和优步安排向黑客支付了10万美元（约69万人民币），作为交换，他们签署了一份关于此次黑客攻击的保密协议，该协议谎称他们没有访问或存储任何公司数据。美国律师大卫·安德森在一份宣布指控的声明中称，“我们不会容忍非法的封口费。”. 沙利文的发言人布拉德福德·威廉姆斯称，这些指控没有道理，“这起案件的核心是一个大型跨职能团队对优步进行的数据安全调查，该团队由包括沙利文在内的一些世界顶级安全专家组成。”“从一开始，沙利文和他的团队就按照公司的书面政策，与优步的法律、通讯和其他相关团队密切合作。这些政策明确表示，决定是否向谁披露是优步的法律部门，而不是沙利文或他的团队。”. 据悉，沙利文曾是一名美国助理律师，于2015年从脸书（Facebook）加入优步，目前是互联网基础设施公司CloudFlare的首席安全官。. 优步发言人表示，该公司将继续“全力配合”司法部的调查。据报道，2018年9月，优步同意支付1.48亿美元，以了结对2016年数据泄露的调查。据当时的纽约总检察长称，优步与全美50个州和华盛顿特区的总检察长达成和解协议，该协议是有史以来最大的跨州数据泄露和解协议。作为和解的一部分，优步同意制定并实施企业诚信计划，让员工举报不道德行为。. 报道称，此次是为了调查这家网约车公司故意隐瞒这起违规事件的指控，优步违反了州级通知法。优步此前还与美国联邦贸易委员会达成了和解，后者正在调查有关优步在这一违约行为上欺骗客户的指控。. 声明：证券时报力求信息真实、准确，文章提及内容仅供参考，不构成实质性投资建议，据此操作风险自担. 下载&quot;证券时报&quot;官方APP，或关注官方微信公众号，即可随时了解股市动态，洞察政策信息，把握财富机会。. 关于我们|服务条例|联系我们|版权声明|网站地图|线索提交. 备案号：粤ICP备09109218号-7|增值电信业务经营许可证：粤B2-20080118|互联网新闻信息服务许可证10120170066|粤公网安备44030002008846号. 违法和不良信息举报电话：0755-83514034 邮箱：bwb@stcn.com 中央网信办违法和不良信息举报中心|证券时报网举报中心. Copyright © 2008-2026 Shenzhen Securities Times Co., Ltd. All Rights Reserved.</p></div><div class="evidence"><p><strong>ev_003:</strong> <a href="https://support.hireright.com/zh-APAC/articles/%E8%83%8C%E6%99%AF%E8%B0%83%E6%9F%A5%E5%AF%B9%E5%91%98%E5%B7%A5%E6%9C%89%E4%BD%95%E7%9B%8A%E5%A4%84">文章 | HireRight 候选人支持</a></p><p class="muted">support.hireright.com · unknown / unknown · relevance 0.389 (pass) · cluster cluster_003</p><p>### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好? 不诚实的候选人可能会提供虚假就职经历和学历，如果这些人成功受雇，您可能会在所在的团队中发现无法胜任自己 工作的人。其他候选人可能会试图隐瞒自己的刑事罪行，而不会将其披露给雇主进行评估，这最终可能会对雇主造成 麻烦，并对像您这样的同事构成风险。. 背景调查旨在核实候选人已提供的信息，这是雇主帮助确保自己为相关职位雇佣适当人选的谨慎做法。对您而言， 这意味着您的新雇主已采取措施，致力打造高度诚信、胜任且安全的工作环境。.</p></div><div class="evidence"><p><strong>ev_004:</strong> <a href="https://www.factcheck.org/fake-news">Debunking Viral Claims Archives</a></p><p class="muted">factcheck.org · fact_check / secondary · relevance 0.103 (low_relevance) · cluster cluster_004</p><p>[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). *   [Articles](https://www.factcheck.org/fake-news# &quot;Articles&quot;). *   [Debunking Viral Claims](https://www.factcheck.org/fake-news/ &quot;Debunking Viral Claims&quot;). *   [President Trump](https://www.factcheck.org/person/donald-trump/ &quot;President Trump&quot;). *   [About Us](https://www.factcheck.org/fake-news# &quot;About Us&quot;). *   [More](https://www.factcheck.org/fake-news# &quot;More&quot;). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/viral-claims-about-charlie-kirks-words/). [![Image 10: After Kirk’s Death, a False Social Media Post on Partisan Reaction to Violence](https://cdn.factcheck.org/UploadedFiles/getty-slider-kirk-shooting-200x200.jpg)](https://www.factcheck.org/2025/09/after-kirks-death-a-false-social-media-post-on-partisan-reaction-to-violence/). [![Image 11: Lee, Others Spread Baseless Claims About Political Affiliation of Minnesota Gunman](https://cdn.factcheck.org/UploadedFiles/Boelter-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/lee-others-spread-baseless-claims-about-political-affiliation-of-minnesota-gunman/). ### [Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 12: Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://cdn.factcheck.org/UploadedFiles/Fake-Craigslist-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 14: Legal Scholars Dispute Constitutional ‘Loophole’ for a Third Trump Term](https://cdn.factcheck.org/UploadedFiles/Constitution-720-x-307-200x200.png)](https://www.factcheck.org/2025/04/legal-scholars-dispute-constitutional-loophole-for-a-third-trump-term/). [![Image 15: Viral Posts Share Phony ‘Leaked’ Audio of Vance Criticizing Musk](https://cdn.factcheck.org/UploadedFiles/Fake-Audio-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/viral-posts-share-phony-leaked-audio-of-vance-criticizing-musk/). ### [Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). [![Image 16: Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://cdn.factcheck.org/UploadedFiles/Trump-Duterte-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). *   [1](https://www.factcheck.org/fake-news/). *   [2](https://www.factcheck.org/fake-news/page/2/). *   [3](https://www.factcheck.org/fake-news/page/3/). *   [118](https://www.factcheck.org/fake-news/page/118/). [Read the full question and answer](https://www.factcheck.org/2026/05/whos-paying-for-the-white-house-ballroom/). *   [Archives](https://www.factcheck.org/archives/).</p></div><div class="evidence"><p><strong>ev_005:</strong> <a href="https://www.psu.edu/news/information-sciences-and-technology/story/true-fact-checkers-tend-agree-validity-news-claims">True: Fact checkers tend to agree on validity of news claims ...</a></p><p class="muted">psu.edu · official / primary · relevance 0.099 (low_relevance) · cluster cluster_005</p><p># True: Fact checkers tend to agree on validity of news claims, researchers say. Researchers from the Penn State College of IST studied the practices used by fact-checking organizations to assess the validity of news claims. Fortunately, the fact checkers have generally agreed in their assessments of whether news claims are true or false, according to researchers from the Penn State College of Information Sciences and Technology (IST). In their work, which appeared in the Harvard Kennedy School Misinformation Review in October, the researchers studied the practices used by fact-checking organizations to assess the validity of news claims. “Half of U.S. adults regularly get their news from social media like X, Facebook, Instagram and TikTok,” said Sian Lee, doctoral student in the College of IST and first author of the research article. When multiple fact-checking organizations consistently agree on the accuracy of a statement, the public is more likely to trust their assessments, said Dongwon Lee, professor in the College of IST and principal investigator on the research project.</p></div>
+    <h3>V3 Indictment Room / Jury Trace</h3>
+    <p><span class="badge">entries 0</span><span class="badge">rejections 1</span><span class="badge ">saturation true</span><span class="badge ">hard cap false</span></p>
+    <p class="muted">No admitted indictment entries.</p>
+    <ul><li>Round 0: judge_a_deepseek_flash → jury_rejected</li></ul>
+    <h3>Why Not Higher</h3>
+    <ul><li>不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。</li><li>At least one evidence item appears to refute or correct the claim.</li><li>At least one high-impact challenge remains unresolved or upheld.</li><li>Average evidence relevance is low after V2 relevance-gate adjustment.</li><li>FalseRisk remains elevated after evidence and challenge review.</li><li>Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.</li><li>Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。</li></ul>
+    <h3>Why Not Lower</h3>
+    <ul><li>Evidence Room contains external evidence related to the claim.</li><li>At least one evidence item appears to support the claim.</li><li>Evidence comes from multiple independent semantic clusters or domains.</li></ul>
+  </section>
+
+    <section>
+      <h2>Audit</h2>
+      <p>Report Hash: <code>fdb9bad58c08ee21fba69e9198734689489b9f8b60241dc6802e987354b715aa</code></p>
+      <div class="card"><p><span class="badge">opentimestamps</span><span class="badge warn">pending_local_proof</span></p><p>Anchored At: 2026-07-08T12:22:56.356Z</p><p>Timestamp Proof: <code>ots-pending:65b527ced0f5c6c1d950640d1e2078fad100f06c116557e5ae8128c2557c6a1a</code></p></div>
+      <h3>Model Request IDs</h3>
+      <table><thead><tr><th>Role</th><th>Provider/Model</th><th>Request</th><th>Shard</th><th>Latency</th><th>Fallback</th></tr></thead><tbody><tr><td>claim_extractor</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>3378ms</td><td>false</td></tr><tr><td>verifier_a</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>5004ms</td><td>false</td></tr><tr><td>challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9112ms</td><td>false</td></tr><tr><td>verifier_b</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9461ms</td><td>false</td></tr><tr><td>rebutter</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>6560ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9824ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>7032ms</td><td>false</td></tr></tbody></table>
+    </section>
+
+    <details>
+      <summary>Raw JSON</summary>
+      <pre class="json">{
+  &quot;schemaVersion&quot;: &quot;v3&quot;,
+  &quot;id&quot;: &quot;20260708T121841Z_2xepne&quot;,
+  &quot;createdAt&quot;: &quot;2026-07-08T12:18:41.576Z&quot;,
+  &quot;runMode&quot;: &quot;model_routing_debug&quot;,
+  &quot;searchMode&quot;: &quot;tavily_api&quot;,
+  &quot;degradationStatus&quot;: {
+    &quot;overallMode&quot;: &quot;model_routing_debug&quot;,
+    &quot;degradedCalls&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      }
+    ],
+    &quot;jsonRepairCount&quot;: 0,
+    &quot;v3ProtocolDegradations&quot;: [
+      &quot;simulated_third_identity&quot;
+    ]
+  },
+  &quot;reliabilityStatus&quot;: {
+    &quot;level&quot;: &quot;degraded&quot;,
+    &quot;confidenceCap&quot;: 0.65,
+    &quot;scoreCap&quot;: 70,
+    &quot;scoreFloor&quot;: 30,
+    &quot;verdictReliability&quot;: &quot;low&quot;,
+    &quot;reasons&quot;: [
+      &quot;使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。&quot;,
+      &quot;V3 存在同模型多身份，不能作为多模型独立性证明。&quot;,
+      &quot;7 次模型调用缺少可审计 request id。&quot;,
+      &quot;运行阶段出现超时，流程完整性受限。&quot;,
+      &quot;warnings 中存在失败、超时或 fallback 信号。&quot;
+    ],
+    &quot;model&quot;: {
+      &quot;totalCalls&quot;: 7,
+      &quot;failedCalls&quot;: 0,
+      &quot;timeoutCalls&quot;: 0,
+      &quot;fallbackCalls&quot;: 0,
+      &quot;requestIdMissingCalls&quot;: 7,
+      &quot;nonGonkaCalls&quot;: 7
+    },
+    &quot;retrieval&quot;: {
+      &quot;totalQueries&quot;: 3,
+      &quot;okQueries&quot;: 3,
+      &quot;emptyQueries&quot;: 0,
+      &quot;failedQueries&quot;: 0,
+      &quot;criticalClaimSearchFailed&quot;: false
+    },
+    &quot;policyFlags&quot;: [
+      &quot;routing_debug&quot;,
+      &quot;simulated_model_identity&quot;
+    ]
+  },
+  &quot;gonkaNetwork&quot;: {
+    &quot;router&quot;: &quot;model-routing.json -&gt; local SQLite secret DB&quot;,
+    &quot;modelsUsed&quot;: [
+      &quot;deepseek-v4-flash&quot;
+    ],
+    &quot;shardsHit&quot;: [],
+    &quot;totalRequests&quot;: 7,
+    &quot;totalTokens&quot;: 52817
+  },
+  &quot;input&quot;: {
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;rawInput&quot;: &quot;某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。&quot;,
+    &quot;normalizedText&quot;: &quot;某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。&quot;,
+    &quot;fetchedAt&quot;: &quot;2026-07-08T12:18:41.576Z&quot;,
+    &quot;warnings&quot;: []
+  },
+  &quot;modelRouting&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;routingPath&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json&quot;,
+    &quot;secretDbPath&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite&quot;,
+    &quot;requestDefaults&quot;: {
+      &quot;maxTokens&quot;: 2000,
+      &quot;timeoutMs&quot;: 45000,
+      &quot;temperature&quot;: 0.1
+    },
+    &quot;providers&quot;: {
+      &quot;deepseek&quot;: {
+        &quot;baseUrl&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;models&quot;: [
+          {
+            &quot;id&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;name&quot;: &quot;DeepSeek V4 Flash&quot;,
+            &quot;api&quot;: &quot;openai-completions&quot;,
+            &quot;contextWindow&quot;: 1000000
+          }
+        ]
+      }
+    },
+    &quot;defaultRoute&quot;: {
+      &quot;source&quot;: &quot;local-db&quot;,
+      &quot;providerId&quot;: &quot;deepseek&quot;,
+      &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+      &quot;label&quot;: &quot;deepseek/deepseek-v4-flash&quot;
+    },
+    &quot;roles&quot;: {
+      &quot;claim_extractor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_a&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_b&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;rebutter&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_juror&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_severity_assessor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_final_aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      }
+    },
+    &quot;v3Participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ]
+  },
+  &quot;runtime&quot;: {
+    &quot;budget&quot;: {
+      &quot;mode&quot;: &quot;fast&quot;,
+      &quot;maxClaims&quot;: 4,
+      &quot;initialQueryBudget&quot;: 3,
+      &quot;followUpBudget&quot;: 1,
+      &quot;searchResultsPerQuery&quot;: 3,
+      &quot;followUpSearchResultsPerQuery&quot;: 2,
+      &quot;followUpMaxChallenges&quot;: 1,
+      &quot;followUpMaxQueriesPerChallenge&quot;: 1,
+      &quot;v3MaxChallengeCycles&quot;: 1,
+      &quot;v3RequiredSaturationCycles&quot;: 1,
+      &quot;v3MaxSearchCallsPerMetaVerdict&quot;: 0,
+      &quot;stageTimeoutMs&quot;: {
+        &quot;normalize_input&quot;: 10000,
+        &quot;extract_claims&quot;: 45000,
+        &quot;claim_total&quot;: 180000,
+        &quot;query_plan&quot;: 5000,
+        &quot;evidence_room&quot;: 60000,
+        &quot;verifier_and_challenge&quot;: 90000,
+        &quot;rebuttals&quot;: 60000,
+        &quot;follow_up_search&quot;: 45000,
+        &quot;v3_challenge_jury&quot;: 120000,
+        &quot;severity&quot;: 60000,
+        &quot;final_aggregation&quot;: 90000,
+        &quot;report_write&quot;: 30000,
+        &quot;anchor&quot;: 20000,
+        &quot;total&quot;: 360000
+      }
+    },
+    &quot;stageSummary&quot;: {
+      &quot;budgetMode&quot;: &quot;fast&quot;,
+      &quot;totalDurationMs&quot;: 499121,
+      &quot;timedOutStages&quot;: [
+        &quot;claim_total&quot;,
+        &quot;evidence_room&quot;,
+        &quot;claim_total&quot;,
+        &quot;evidence_room&quot;,
+        &quot;claim_total&quot;,
+        &quot;evidence_room&quot;
+      ],
+      &quot;erroredStages&quot;: [],
+      &quot;events&quot;: [
+        {
+          &quot;stage&quot;: &quot;normalize_input&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:18:41.576Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;inputType&quot;: &quot;text&quot;
+          },
+          &quot;timeoutMs&quot;: 10000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:18:41.576Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;extract_claims&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:18:41.577Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;maxClaims&quot;: 4
+          },
+          &quot;timeoutMs&quot;: 45000,
+          &quot;durationMs&quot;: 3383,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:18:44.960Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;claim_total&quot;,
+          &quot;status&quot;: &quot;timeout&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:18:44.961Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 180000,
+          &quot;durationMs&quot;: 60015,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:19:44.976Z&quot;,
+          &quot;error&quot;: &quot;Stage timed out after 60000ms: evidence_room&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;query_plan&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:18:44.962Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 5000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:18:44.962Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;evidence_room&quot;,
+          &quot;status&quot;: &quot;timeout&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:18:44.962Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryCount&quot;: 3
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 60013,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:19:44.975Z&quot;,
+          &quot;error&quot;: &quot;Stage timed out after 60000ms: evidence_room&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;claim_total&quot;,
+          &quot;status&quot;: &quot;timeout&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:19:44.976Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;
+          },
+          &quot;timeoutMs&quot;: 180000,
+          &quot;durationMs&quot;: 60013,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:20:44.989Z&quot;,
+          &quot;error&quot;: &quot;Stage timed out after 60000ms: evidence_room&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;query_plan&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:19:44.976Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;
+          },
+          &quot;timeoutMs&quot;: 5000,
+          &quot;durationMs&quot;: 1,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:19:44.977Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;evidence_room&quot;,
+          &quot;status&quot;: &quot;timeout&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:19:44.977Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;,
+            &quot;queryCount&quot;: 3
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 60012,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:20:44.989Z&quot;,
+          &quot;error&quot;: &quot;Stage timed out after 60000ms: evidence_room&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;claim_total&quot;,
+          &quot;status&quot;: &quot;timeout&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:20:44.989Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_003&quot;
+          },
+          &quot;timeoutMs&quot;: 180000,
+          &quot;durationMs&quot;: 60009,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;,
+          &quot;error&quot;: &quot;Stage timed out after 60000ms: evidence_room&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;query_plan&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:20:44.989Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_003&quot;
+          },
+          &quot;timeoutMs&quot;: 5000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:20:44.989Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;evidence_room&quot;,
+          &quot;status&quot;: &quot;timeout&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:20:44.989Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_003&quot;,
+            &quot;queryCount&quot;: 3
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 60009,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;,
+          &quot;error&quot;: &quot;Stage timed out after 60000ms: evidence_room&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;claim_total&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_004&quot;
+          },
+          &quot;timeoutMs&quot;: 176578,
+          &quot;durationMs&quot;: 64317,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:49.315Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;query_plan&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_004&quot;
+          },
+          &quot;timeoutMs&quot;: 5000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;evidence_room&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;queryCount&quot;: 3
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 38464,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:23.462Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;verifier_and_challenge&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:22:23.462Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_004&quot;
+          },
+          &quot;timeoutMs&quot;: 90000,
+          &quot;durationMs&quot;: 9464,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:32.926Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;rebuttals&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:22:32.926Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;challengeCount&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 6561,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:39.487Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;v3_challenge_jury&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:22:39.488Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;participants&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 120000,
+          &quot;durationMs&quot;: 9826,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:49.314Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;severity&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:22:49.318Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;indictmentEntryCount&quot;: 0
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:49.318Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;final_aggregation&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:22:49.318Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimCount&quot;: 1,
+            &quot;indictmentEntryCount&quot;: 0
+          },
+          &quot;timeoutMs&quot;: 90000,
+          &quot;durationMs&quot;: 7034,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:56.352Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;anchor&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:22:56.356Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;reportHash&quot;: &quot;fdb9bad58c08ee21fba69e9198734689489b9f8b60241dc6802e987354b715aa&quot;
+          },
+          &quot;timeoutMs&quot;: 20000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T12:22:56.356Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;report_write&quot;,
+          &quot;status&quot;: &quot;running&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T12:22:56.356Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;reportsDir&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-calibrated-20260708T121420Z&quot;
+          },
+          &quot;timeoutMs&quot;: 30000
+        }
+      ]
+    }
+  },
+  &quot;v3Protocol&quot;: {
+    &quot;participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;model&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ],
+    &quot;selfVetoThreshold&quot;: 58,
+    &quot;juryAdmissionThreshold&quot;: 62,
+    &quot;maxChallengeCycles&quot;: 1
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;claim&quot;: {
+        &quot;id&quot;: &quot;claim_004&quot;,
+        &quot;text&quot;: &quot;团队试图隐瞒消息&quot;,
+        &quot;category&quot;: &quot;other&quot;,
+        &quot;importance&quot;: &quot;medium&quot;,
+        &quot;hash&quot;: &quot;aa465956688b5f5244af5fd8eae83fd57d40b6bd1e40c4ac8e5e21069c37d2ed&quot;,
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;团队试图隐瞒消息&quot;
+        ]
+      },
+      &quot;claimQuality&quot;: {
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;团队试图隐瞒消息&quot;
+        ]
+      },
+      &quot;queryPlan&quot;: {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;queries&quot;: [
+          {
+            &quot;id&quot;: &quot;q_001&quot;,
+            &quot;priority&quot;: 1,
+            &quot;query&quot;: &quot;团队试图隐瞒消息&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_002&quot;,
+            &quot;priority&quot;: 2,
+            &quot;query&quot;: &quot;团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_003&quot;,
+            &quot;priority&quot;: 3,
+            &quot;query&quot;: &quot;团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;type&quot;: &quot;fact_check&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          }
+        ],
+        &quot;rationale&quot;: &quot;Generated 3 claim-aware queries for a other claim using direct, source, contradiction, and context search strategies.&quot;,
+        &quot;budget&quot;: {
+          &quot;initial&quot;: 3,
+          &quot;followUp&quot;: 1
+        }
+      },
+      &quot;followUpSearchPlans&quot;: [],
+      &quot;evidenceRoom&quot;: {
+        &quot;id&quot;: &quot;room_claim_004&quot;,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;queryLog&quot;: [
+          {
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;query&quot;: &quot;团队试图隐瞒消息&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+            &quot;status&quot;: &quot;ok&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;latencyMs&quot;: 3252,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;query&quot;: &quot;团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api&quot;,
+            &quot;status&quot;: &quot;ok&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;latencyMs&quot;: 32799,
+            &quot;rejectedCount&quot;: 3,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;query&quot;: &quot;团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;type&quot;: &quot;fact_check&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T12:22:21.049Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+            &quot;status&quot;: &quot;ok&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;latencyMs&quot;: 2400,
+            &quot;rejectedCount&quot;: 1,
+            &quot;lowRelevanceCount&quot;: 2
+          }
+        ],
+        &quot;rejectedEvidenceCount&quot;: 4,
+        &quot;lowRelevanceEvidenceCount&quot;: 2,
+        &quot;evidences&quot;: [
+          {
+            &quot;id&quot;: &quot;ev_001&quot;,
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;title&quot;: &quot;玩家想对其他玩家隐瞒信息: r/DnD - Reddit&quot;,
+            &quot;url&quot;: &quot;https://www.reddit.com/r/DnD/comments/bha7ji/player_wants_to_hide_information_from_other?tl=zh-hans&quot;,
+            &quot;domain&quot;: &quot;reddit.com&quot;,
+            &quot;snippet&quot;: &quot;玩家想用“梦境术”来制造恐惧、妄想、痛苦等等,影响大众。但他想对其他玩家隐瞒这件事。 他希望在游戏之外进行这些场景。 邪恶计划的玩家明白&quot;,
+            &quot;sourceType&quot;: &quot;social&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+            &quot;searchScore&quot;: 0.52393246,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.367,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.056,
+              &quot;search&quot;: 0.524,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_001&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 0.16,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.056.&quot;,
+            &quot;sourceTier&quot;: &quot;tertiary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.28,
+            &quot;independenceKey&quot;: &quot;reddit.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+              &quot;normalizedTextLength&quot;: 68,
+              &quot;contentHash&quot;: &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_001_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_001&quot;,
+                &quot;text&quot;: &quot;玩家想用“梦境术”来制造恐惧、妄想、痛苦等等,影响大众。但他想对其他玩家隐瞒这件事。 他希望在游戏之外进行这些场景。 邪恶计划的玩家明白&quot;,
+                &quot;excerptHash&quot;: &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;,
+            &quot;hash&quot;: &quot;b7a7a7681db63091c3901bd127e15f2fdb79cb6aaf29c688a72d2e2fa2e30958&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_002&quot;,
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;title&quot;: &quot;优步前安全主管被控隐瞒数据泄露，安排给黑客十万美元封口费&quot;,
+            &quot;url&quot;: &quot;https://www.stcn.com/article/detail/228054.html&quot;,
+            &quot;domain&quot;: &quot;stcn.com&quot;,
+            &quot;snippet&quot;: &quot;要闻   金融   评论   产经   创投   滚动. A股   公司   新股   基金   港美股. 数据资讯   盯盘面   看资金   追风向   解财报   淘新股   再融资   港股   基金. 全部   沪市主板   深市主板   科创板   创业板   北交所   新三板   深股通   沪股通. 京   津   冀   晋   蒙   辽   吉   黑   沪   苏   浙   皖   闽   赣   鲁   豫   鄂   湘   粤   桂   琼   渝   川   黔   滇   藏   陕   甘   青   宁   新   鹏. 来源：人民日报海外网2020-08-21 12:06. 当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步5700万用户的信息被暴露给了黑客。. 据美国有线电视新闻网8月20日报道，美国旧金山地方法院接到了一份投诉书称，优步用户数据在2016年10月被泄露，乔·沙利文带领安全团队推进了隐瞒该事件的计划，直到2017年底才被披露。诉状称，沙利文和优步安排向黑客支付了10万美元（约69万人民币），作为交换，他们签署了一份关于此次黑客攻击的保密协议，该协议谎称他们没有访问或存储任何公司数据。美国律师大卫·安德森在一份宣布指控的声明中称，“我们不会容忍非法的封口费。”. 沙利文的发言人布拉德福德·威廉姆斯称，这些指控没有道理，“这起案件的核心是一个大型跨职能团队对优步进行的数据安全调查，该团队由包括沙利文在内的一些世界顶级安全专家组成。”“从一开始，沙利文和他的团队就按照公司的书面政策，与优步的法律、通讯和其他相关团队密切合作。这些政策明确表示，决定是否向谁披露是优步的法律部门，而不是沙利文或他的团队。”. 据悉，沙利文曾是一名美国助理律师，于2015年从脸书（Facebook）加入优步，目前是互联网基础设施公司CloudFlare的首席安全官。. 优步发言人表示，该公司将继续“全力配合”司法部的调查。据报道，2018年9月，优步同意支付1.48亿美元，以了结对2016年数据泄露的调查。据当时的纽约总检察长称，优步与全美50个州和华盛顿特区的总检察长达成和解协议，该协议是有史以来最大的跨州数据泄露和解协议。作为和解的一部分，优步同意制定并实施企业诚信计划，让员工举报不道德行为。. 报道称，此次是为了调查这家网约车公司故意隐瞒这起违规事件的指控，优步违反了州级通知法。优步此前还与美国联邦贸易委员会达成了和解，后者正在调查有关优步在这一违约行为上欺骗客户的指控。. 声明：证券时报力求信息真实、准确，文章提及内容仅供参考，不构成实质性投资建议，据此操作风险自担. 下载\&quot;证券时报\&quot;官方APP，或关注官方微信公众号，即可随时了解股市动态，洞察政策信息，把握财富机会。. 关于我们|服务条例|联系我们|版权声明|网站地图|线索提交. 备案号：粤ICP备09109218号-7|增值电信业务经营许可证：粤B2-20080118|互联网新闻信息服务许可证10120170066|粤公网安备44030002008846号. 违法和不良信息举报电话：0755-83514034 邮箱：bwb@stcn.com 中央网信办违法和不良信息举报中心|证券时报网举报中心. Copyright © 2008-2026 Shenzhen Securities Times Co., Ltd. All Rights Reserved.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+            &quot;searchScore&quot;: 0.31078902,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.218,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.167,
+              &quot;search&quot;: 0.311,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_002&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 0.229,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.167.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.279,
+            &quot;independenceKey&quot;: &quot;stcn.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+              &quot;normalizedTextLength&quot;: 1369,
+              &quot;contentHash&quot;: &quot;12d4f0888a65ae1f69981a2027a2667e800920f7591ce1e88666c10c25b41182&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_002_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_002&quot;,
+                &quot;text&quot;: &quot;要闻 金融 评论 产经 创投 滚动. A股 公司 新股 基金 港美股. 数据资讯 盯盘面 看资金 追风向 解财报 淘新股 再融资 港股 基金. 全部 沪市主板 深市主板 科创板 创业板 北交所 新三板 深股通 沪股通. 京 津 冀 晋 蒙 辽 吉 黑 沪 苏 浙 皖 闽 赣 鲁 豫 鄂 湘 粤 桂 琼 渝 川 黔 滇 藏 陕 甘 青 宁 新 鹏. 来源：人民日报海外网2020-08-21 12:06. 当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步5700万用户的信息被暴露给了黑客。. 据美国有线电视新闻网8月20日报道，美国旧金山地方法院接到了一份投诉书称，优步用户数据在2016年10月被泄露，乔·沙利文带领安全团队推进了隐瞒该事件的计划，直到2017年底才被披露。诉状称，沙利文和优步安排向黑客支付了10万美元（约69万人民币），作为交换，他们签署了一份关于此次黑客攻击的保密协议，该协议谎称他们没有访问或存储任何公司数据。美国律师大卫·安德森在一份宣布指控的声明中称，“我们不会容忍非法的封口费。”. 沙利文的发言人布拉德福德·威廉姆斯称，这些指控没有道理，“这起案件的核心是一个大型跨职能团队对优步进行的数据安全调查，该团队由包括沙利文在内的一些世界顶级安全专家组成。”“从一开始，沙利文和他的团队就按照公司的书面政策，与优步的法律、通讯和其他相关团队密切合作。这些政策明确表示，决定是否向谁披露是优步的法律部门，而不是沙利文或他的团队。”. 据悉，沙利文曾是一名美国助理律师，于2015年从脸书（Facebook）加入优步，目前是互联网基础设施公司CloudFlare的首席安全官。. 优步发言人表示，该公司将继续“全力配合”司法部的调查。据报道，2018年9月，优步同意支付1.48亿美元，以了结对2016年数据泄露的调查。据当时的纽约总检察长称，优步与全美50个州和华盛顿特区的总检察长达成和解协议，该协议是有史以来最大的跨州数据泄露和解协议。作为和解的一部分，优步同意制定并实施企业诚信计划，让员工举报不道德&quot;,
+                &quot;excerptHash&quot;: &quot;b0cb5eb36532fb38b18866a284e6850174845b03849ccfde86021bdeb5183598&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;12d4f0888a65ae1f69981a2027a2667e800920f7591ce1e88666c10c25b41182&quot;,
+            &quot;hash&quot;: &quot;285feb00c160e44c9cd0bb325262e69ab467509706be639473ce5691df95f72d&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_003&quot;,
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;title&quot;: &quot;文章 | HireRight 候选人支持&quot;,
+            &quot;url&quot;: &quot;https://support.hireright.com/zh-APAC/articles/%E8%83%8C%E6%99%AF%E8%B0%83%E6%9F%A5%E5%AF%B9%E5%91%98%E5%B7%A5%E6%9C%89%E4%BD%95%E7%9B%8A%E5%A4%84&quot;,
+            &quot;domain&quot;: &quot;support.hireright.com&quot;,
+            &quot;snippet&quot;: &quot;### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好? 不诚实的候选人可能会提供虚假就职经历和学历，如果这些人成功受雇，您可能会在所在的团队中发现无法胜任自己 工作的人。其他候选人可能会试图隐瞒自己的刑事罪行，而不会将其披露给雇主进行评估，这最终可能会对雇主造成 麻烦，并对像您这样的同事构成风险。. 背景调查旨在核实候选人已提供的信息，这是雇主帮助确保自己为相关职位雇佣适当人选的谨慎做法。对您而言， 这意味着您的新雇主已采取措施，致力打造高度诚信、胜任且安全的工作环境。.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+            &quot;searchScore&quot;: 0.18965648,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.389,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.389,
+              &quot;search&quot;: 0.19,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_003&quot;,
+            &quot;relation&quot;: &quot;refutes&quot;,
+            &quot;relationScore&quot;: 0.427,
+            &quot;relationRationale&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 0.389.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.326,
+            &quot;independenceKey&quot;: &quot;support.hireright.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+              &quot;normalizedTextLength&quot;: 471,
+              &quot;contentHash&quot;: &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_003_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_003&quot;,
+                &quot;text&quot;: &quot;### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好? 不诚实的候选人可能会提供虚假就职经历和学历，如果这些人成功受雇，您可能会在所在的团队中发现无法胜任自己 工作的人。其他候选人可能会试图隐瞒自己的刑事罪行，而不会将其披露给雇主进行评估，这最终可能会对雇主造成 麻烦，并对像您这样的同事构成风险。. 背景调查旨在核实候选人已提供的信息，这是雇主帮助确保自己为相关职位雇佣适当人选的谨慎做法。对您而言， 这意味着您的新雇主已采取措施，致力打造高度诚信、胜任且安全的工作环境。.&quot;,
+                &quot;excerptHash&quot;: &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;,
+            &quot;hash&quot;: &quot;c0a0a175f3d4de89d4fb10c0cf774f8d08c30df43e4acca3b66109af7c34c868&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_004&quot;,
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;title&quot;: &quot;Debunking Viral Claims Archives&quot;,
+            &quot;url&quot;: &quot;https://www.factcheck.org/fake-news&quot;,
+            &quot;domain&quot;: &quot;factcheck.org&quot;,
+            &quot;snippet&quot;: &quot;[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). *   [Articles](https://www.factcheck.org/fake-news# \&quot;Articles\&quot;). *   [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \&quot;Debunking Viral Claims\&quot;). *   [President Trump](https://www.factcheck.org/person/donald-trump/ \&quot;President Trump\&quot;). *   [About Us](https://www.factcheck.org/fake-news# \&quot;About Us\&quot;). *   [More](https://www.factcheck.org/fake-news# \&quot;More\&quot;). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/viral-claims-about-charlie-kirks-words/). [![Image 10: After Kirk’s Death, a False Social Media Post on Partisan Reaction to Violence](https://cdn.factcheck.org/UploadedFiles/getty-slider-kirk-shooting-200x200.jpg)](https://www.factcheck.org/2025/09/after-kirks-death-a-false-social-media-post-on-partisan-reaction-to-violence/). [![Image 11: Lee, Others Spread Baseless Claims About Political Affiliation of Minnesota Gunman](https://cdn.factcheck.org/UploadedFiles/Boelter-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/lee-others-spread-baseless-claims-about-political-affiliation-of-minnesota-gunman/). ### [Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 12: Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://cdn.factcheck.org/UploadedFiles/Fake-Craigslist-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 14: Legal Scholars Dispute Constitutional ‘Loophole’ for a Third Trump Term](https://cdn.factcheck.org/UploadedFiles/Constitution-720-x-307-200x200.png)](https://www.factcheck.org/2025/04/legal-scholars-dispute-constitutional-loophole-for-a-third-trump-term/). [![Image 15: Viral Posts Share Phony ‘Leaked’ Audio of Vance Criticizing Musk](https://cdn.factcheck.org/UploadedFiles/Fake-Audio-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/viral-posts-share-phony-leaked-audio-of-vance-criticizing-musk/). ### [Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). [![Image 16: Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://cdn.factcheck.org/UploadedFiles/Trump-Duterte-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). *   [1](https://www.factcheck.org/fake-news/). *   [2](https://www.factcheck.org/fake-news/page/2/). *   [3](https://www.factcheck.org/fake-news/page/3/). *   [118](https://www.factcheck.org/fake-news/page/118/). [Read the full question and answer](https://www.factcheck.org/2026/05/whos-paying-for-the-white-house-ballroom/). *   [Archives](https://www.factcheck.org/archives/).&quot;,
+            &quot;sourceType&quot;: &quot;fact_check&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+            &quot;searchScore&quot;: 0.14644116,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.103,
+            &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.146,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_004&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.029,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;secondary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.393,
+            &quot;independenceKey&quot;: &quot;factcheck.org&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+              &quot;normalizedTextLength&quot;: 3289,
+              &quot;contentHash&quot;: &quot;22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_004_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_004&quot;,
+                &quot;text&quot;: &quot;[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). * [Articles](https://www.factcheck.org/fake-news# \&quot;Articles\&quot;). * [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \&quot;Debunking Viral Claims\&quot;). * [President Trump](https://www.factcheck.org/person/donald-trump/ \&quot;President Trump\&quot;). * [About Us](https://www.factcheck.org/fake-news# \&quot;About Us\&quot;). * [More](https://www.factcheck.org/fake-news# \&quot;More\&quot;). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/vira&quot;,
+                &quot;excerptHash&quot;: &quot;60fbc58b6fa6c790d9a4dcf3af3783bd35c7904b4917e22f197b934323653e92&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150&quot;,
+            &quot;hash&quot;: &quot;30c1c46747f9f3feee8be42e7dc8a05e04fa578c0af795e6d9108a245bb9eac6&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_005&quot;,
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;title&quot;: &quot;True: Fact checkers tend to agree on validity of news claims ...&quot;,
+            &quot;url&quot;: &quot;https://www.psu.edu/news/information-sciences-and-technology/story/true-fact-checkers-tend-agree-validity-news-claims&quot;,
+            &quot;domain&quot;: &quot;psu.edu&quot;,
+            &quot;snippet&quot;: &quot;# True: Fact checkers tend to agree on validity of news claims, researchers say. Researchers from the Penn State College of IST studied the practices used by fact-checking organizations to assess the validity of news claims. Fortunately, the fact checkers have generally agreed in their assessments of whether news claims are true or false, according to researchers from the Penn State College of Information Sciences and Technology (IST). In their work, which appeared in the Harvard Kennedy School Misinformation Review in October, the researchers studied the practices used by fact-checking organizations to assess the validity of news claims. “Half of U.S. adults regularly get their news from social media like X, Facebook, Instagram and TikTok,” said Sian Lee, doctoral student in the College of IST and first author of the research article. When multiple fact-checking organizations consistently agree on the accuracy of a statement, the public is more likely to trust their assessments, said Dongwon Lee, professor in the College of IST and principal investigator on the research project.&quot;,
+            &quot;sourceType&quot;: &quot;official&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+            &quot;searchScore&quot;: 0.14174438,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.099,
+            &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.142,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_005&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.228,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;primary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.469,
+            &quot;independenceKey&quot;: &quot;psu.edu&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+              &quot;normalizedTextLength&quot;: 1096,
+              &quot;contentHash&quot;: &quot;1187eccb28a9ebe915e2863b4108185f2df2a772268ba135a77081c3939fe139&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_005_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_005&quot;,
+                &quot;text&quot;: &quot;# True: Fact checkers tend to agree on validity of news claims, researchers say. Researchers from the Penn State College of IST studied the practices used by fact-checking organizations to assess the validity of news claims. Fortunately, the fact checkers have generally agreed in their assessments of whether news claims are true or false, according to researchers from the Penn State College of Information Sciences and Technology (IST). In their work, which appeared in the Harvard Kennedy School Misinformation Review in October, the researchers studied the practices used by fact-checking organizations to assess the validity of news claims. “Half of U.S. adults regularly get their news from social media like X, Facebook, Instagram and TikTok,” said Sian Lee, doctoral student in the College of IST and first author of the research article. When multiple fact-checking organizations consistent&quot;,
+                &quot;excerptHash&quot;: &quot;a90365d127a8297f2370c9f5807bff12af674a4e7888fc5c73a363841950617b&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;1187eccb28a9ebe915e2863b4108185f2df2a772268ba135a77081c3939fe139&quot;,
+            &quot;hash&quot;: &quot;99857d194f76876cfda7c56a681135e0549edbc18a63b8a6ccaad791083960c2&quot;
+          }
+        ],
+        &quot;evidenceQualityProfile&quot;: {
+          &quot;evidenceCount&quot;: 5,
+          &quot;supportCount&quot;: 1,
+          &quot;refuteCount&quot;: 1,
+          &quot;contextCount&quot;: 1,
+          &quot;unknownCount&quot;: 2,
+          &quot;primarySourceCount&quot;: 1,
+          &quot;independentDomainCount&quot;: 5,
+          &quot;duplicateCount&quot;: 0,
+          &quot;lowRelevanceCount&quot;: 2,
+          &quot;averageQualityScore&quot;: 0.349,
+          &quot;averageRelevanceScore&quot;: 0.235,
+          &quot;conflictLevel&quot;: 0.45,
+          &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+          &quot;sourceTypeDistribution&quot;: {
+            &quot;social&quot;: 1,
+            &quot;unknown&quot;: 2,
+            &quot;fact_check&quot;: 1,
+            &quot;official&quot;: 1
+          }
+        },
+        &quot;roomHash&quot;: &quot;a37c2dd13b28f0641d0caac8efcbd2f4925e36fae39f3935514fdfb55b5fd8f6&quot;
+      },
+      &quot;evidenceQualityProfile&quot;: {
+        &quot;evidenceCount&quot;: 5,
+        &quot;supportCount&quot;: 1,
+        &quot;refuteCount&quot;: 1,
+        &quot;contextCount&quot;: 1,
+        &quot;unknownCount&quot;: 2,
+        &quot;primarySourceCount&quot;: 1,
+        &quot;independentDomainCount&quot;: 5,
+        &quot;duplicateCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 2,
+        &quot;averageQualityScore&quot;: 0.349,
+        &quot;averageRelevanceScore&quot;: 0.235,
+        &quot;conflictLevel&quot;: 0.45,
+        &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+        &quot;sourceTypeDistribution&quot;: {
+          &quot;social&quot;: 1,
+          &quot;unknown&quot;: 2,
+          &quot;fact_check&quot;: 1,
+          &quot;official&quot;: 1
+        }
+      },
+      &quot;modelConsensus&quot;: {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;verifierResults&quot;: [
+          {
+            &quot;role&quot;: &quot;verifier_a&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;uncertain&quot;,
+            &quot;score&quot;: 30,
+            &quot;confidence&quot;: 0.2,
+            &quot;reasoning&quot;: &quot;Only tangential evidence of Uber hiding a data breach (ev_002), but no direct evidence about the specific team or context. Other evidence is irrelevant or low-relevance.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          },
+          {
+            &quot;role&quot;: &quot;verifier_b&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;likely_supported&quot;,
+            &quot;score&quot;: 65,
+            &quot;confidence&quot;: 0.55,
+            &quot;reasoning&quot;: &quot;One news report (ev_002) documents a real case of a team (Uber security) attempting to hide a data breach; no direct refutation found, but evidence is limited to one instance.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          }
+        ],
+        &quot;agreementLevel&quot;: &quot;disputed&quot;,
+        &quot;maxScoreGap&quot;: 35,
+        &quot;verdictDistance&quot;: 1,
+        &quot;consensusScore&quot;: 52,
+        &quot;consensusNote&quot;: &quot;Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;
+      },
+      &quot;challengeLedger&quot;: {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;challenges&quot;: [
+          {
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;raisedBy&quot;: &quot;rule-based-challenger&quot;,
+            &quot;source&quot;: &quot;evidence_conflict&quot;,
+            &quot;round&quot;: 0,
+            &quot;text&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+            &quot;failureMode&quot;: &quot;source&quot;,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;hypothesisIfFalse&quot;: &quot;If this challenge is valid, the source aspect of claim \&quot;团队试图隐瞒消息\&quot; may be unsupported, exaggerated, or contradicted by available evidence.&quot;,
+            &quot;evidenceAssessment&quot;: &quot;ev_003 is refutes with quality 0.326&quot;,
+            &quot;severity&quot;: 0.82,
+            &quot;plausibility&quot;: 0.78,
+            &quot;evidenceGap&quot;: 0.42,
+            &quot;score&quot;: 0.673,
+            &quot;impactOnScore&quot;: 0.121,
+            &quot;requiredEvidence&quot;: [
+              &quot;核对 refutes 证据的原文上下文&quot;,
+              &quot;寻找原始来源确认冲突点&quot;
+            ],
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_003&quot;
+            ],
+            &quot;status&quot;: &quot;upheld&quot;,
+            &quot;followUpQueries&quot;: [
+              {
+                &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+                &quot;priority&quot;: 1,
+                &quot;query&quot;: &quot;团队试图隐瞒消息 核对 refutes 证据的原文上下文&quot;,
+                &quot;type&quot;: &quot;official&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              },
+              {
+                &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+                &quot;priority&quot;: 2,
+                &quot;query&quot;: &quot;团队试图隐瞒消息 contradiction OR denied OR clarified&quot;,
+                &quot;type&quot;: &quot;contradiction&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              }
+            ],
+            &quot;hash&quot;: &quot;4fb9edca9feb1617ebd602895eb066121a9b93397d9bcd12e9430c64a05adc09&quot;
+          }
+        ],
+        &quot;rebuttals&quot;: [
+          {
+            &quot;id&quot;: &quot;reb_001&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;byModel&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;position&quot;: &quot;support&quot;,
+            &quot;reasoning&quot;: &quot;挑战所指的ev_003实际内容为候选人隐瞒刑事罪行，与claim&#39;团队试图隐瞒消息&#39;无关，未构成有效反驳，挑战仍有效。&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_003&quot;
+            ],
+            &quot;confidence&quot;: 0.85,
+            &quot;evidenceSufficiency&quot;: &quot;insufficient&quot;,
+            &quot;missingEvidence&quot;: [
+              &quot;直接证实或反驳团队隐瞒消息的证据&quot;
+            ],
+            &quot;resolvedFields&quot;: [
+              &quot;source&quot;
+            ],
+            &quot;remainingUncertainty&quot;: &quot;缺乏与claim直接相关的权威证据，无法判断团队是否隐瞒消息。&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;rebuttal_reviewer&quot;,
+              &quot;promptId&quot;: &quot;rebuttal_reviewer_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;recommendedStatus&quot;: &quot;upheld&quot;,
+            &quot;hash&quot;: &quot;24abe61b119ab7bb45bbdb1c83013f63e0d0b9cb03b74db6a9f41d2d287c607b&quot;
+          }
+        ],
+        &quot;suspiciousPoints&quot;: [
+          {
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;text&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+            &quot;reason&quot;: &quot;The rebuttal supported this challenge or evidence conflict remains strong.&quot;,
+            &quot;riskScore&quot;: 0.673,
+            &quot;impactOnScore&quot;: 0.121,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_003&quot;
+            ]
+          }
+        ],
+        &quot;ledgerHash&quot;: &quot;7640adc655d093178ceed4e68c296ea3425af98edbb89323f6d3bd8c24124ec8&quot;
+      },
+      &quot;convergenceTrace&quot;: {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;newEvidenceCount&quot;: 5,
+            &quot;unresolvedChallengeCount&quot;: 0,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 1,
+            &quot;followUpSearchCount&quot;: 0,
+            &quot;stopReason&quot;: &quot;no_high_risk_unresolved_challenge&quot;
+          }
+        ]
+      },
+      &quot;indictmentRoom&quot;: {
+        &quot;id&quot;: &quot;indictment_claim_004&quot;,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;entries&quot;: [],
+        &quot;rejections&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;challengeText&quot;: &quot;The claim is too vague to verify: it does not identify which team or what message. The only potentially relevant evidence (ev_002) describes a specific Uber security team hiding a data breach, but the claim does not specify any team, context, or message, making direct verification impossible.&quot;,
+            &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+            &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+          }
+        ],
+        &quot;metaVerdicts&quot;: [
+          {
+            &quot;id&quot;: &quot;mv_mrc1t78h_q8r1b&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;claimAnchor&quot;: &quot;团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;a37c2dd13b28f0641d0caac8efcbd2f4925e36fae39f3935514fdfb55b5fd8f6&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;challenger&quot;,
+              &quot;promptId&quot;: &quot;challenger_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;confidenceScore&quot;: 75,
+            &quot;reasonClaim&quot;: &quot;Claim lacks specificity: &#39;团队试图隐瞒消息&#39; fails to specify team identity, message content, or timeframe, while existing evidence refers to a different (Uber) context.&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-08T12:22:49.313Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 75,
+              &quot;challengeValidityScore&quot;: 70,
+              &quot;challengeText&quot;: &quot;The claim is too vague to verify: it does not identify which team or what message. The only potentially relevant evidence (ev_002) describes a specific Uber security team hiding a data breach, but the claim does not specify any team, context, or message, making direct verification impossible.&quot;,
+              &quot;reasonClaim&quot;: &quot;Claim lacks specificity: &#39;团队试图隐瞒消息&#39; fails to specify team identity, message content, or timeframe, while existing evidence refers to a different (Uber) context.&quot;,
+              &quot;failureMode&quot;: &quot;semantic&quot;,
+              &quot;requiredEvidence&quot;: [
+                &quot;ev_002&quot;
+              ],
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_002&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: [
+                &quot;specific team hiding message incident&quot;,
+                &quot;Uber security team conceal data breach 2016&quot;,
+                &quot;company team conceal information scandal&quot;
+              ]
+            },
+            &quot;traceId&quot;: &quot;26418cae-9741-4283-aedc-2126f0776bb0&quot;
+          }
+        ],
+        &quot;convergenceTraceV3&quot;: {
+          &quot;claimId&quot;: &quot;claim_004&quot;,
+          &quot;rounds&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ],
+          &quot;saturationReached&quot;: true,
+          &quot;stoppedByHardCap&quot;: false,
+          &quot;requiredSaturationCycles&quot;: 1
+        },
+        &quot;roomHash&quot;: &quot;16429f83f0ea441cc4d65f186edffae2cec7be6af0e0120766f160d8d7da0467&quot;
+      },
+      &quot;convergenceTraceV3&quot;: {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      },
+      &quot;priorSupportScore&quot;: 32,
+      &quot;priorSupportVerdict&quot;: &quot;likely_refuted&quot;,
+      &quot;priorSupportBand&quot;: {
+        &quot;score&quot;: 32,
+        &quot;bandId&quot;: &quot;likely_false&quot;,
+        &quot;verdict&quot;: &quot;likely_refuted&quot;,
+        &quot;label&quot;: &quot;Likely False&quot;,
+        &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+        &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+      },
+      &quot;supportConfidence&quot;: 0.058,
+      &quot;falseRisk&quot;: 0.908,
+      &quot;scoreBreakdown&quot;: {
+        &quot;scoreType&quot;: &quot;prior_support&quot;,
+        &quot;priorSupportScore&quot;: 32,
+        &quot;priorSupportVerdict&quot;: &quot;likely_refuted&quot;,
+        &quot;priorSupportBand&quot;: {
+          &quot;score&quot;: 32,
+          &quot;bandId&quot;: &quot;likely_false&quot;,
+          &quot;verdict&quot;: &quot;likely_refuted&quot;,
+          &quot;label&quot;: &quot;Likely False&quot;,
+          &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+          &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+        },
+        &quot;components&quot;: {
+          &quot;evidenceSupport&quot;: 0.568,
+          &quot;evidenceQuality&quot;: 0.349,
+          &quot;sourceDiversity&quot;: 0.87,
+          &quot;consistency&quot;: 0.338,
+          &quot;modelConsensusFactor&quot;: 0.55,
+          &quot;challengeRisk&quot;: 0.793,
+          &quot;refutationRisk&quot;: 0.432,
+          &quot;uncertaintyPenalty&quot;: 0.22
+        },
+        &quot;riskContributions&quot;: [
+          {
+            &quot;type&quot;: &quot;model_disagreement&quot;,
+            &quot;description&quot;: &quot;Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+            &quot;impact&quot;: 0.16
+          },
+          {
+            &quot;type&quot;: &quot;upheld_challenge&quot;,
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;description&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+            &quot;impact&quot;: 0.121
+          },
+          {
+            &quot;type&quot;: &quot;refuting_evidence&quot;,
+            &quot;id&quot;: &quot;ev_003&quot;,
+            &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 0.389.&quot;,
+            &quot;impact&quot;: 0.106
+          },
+          {
+            &quot;type&quot;: &quot;low_quality_evidence&quot;,
+            &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+            &quot;impact&quot;: 0.08
+          }
+        ],
+        &quot;verdictModifiers&quot;: [
+          &quot;low_relevance_evidence_present&quot;,
+          &quot;conflicting_evidence&quot;,
+          &quot;unresolved_challenge&quot;,
+          &quot;model_disputed&quot;
+        ],
+        &quot;whyNotHigher&quot;: [
+          &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;,
+          &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+          &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+          &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+          &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+          &quot;Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+          &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;
+        ],
+        &quot;whyNotLower&quot;: [
+          &quot;Evidence Room contains external evidence related to the claim.&quot;,
+          &quot;At least one evidence item appears to support the claim.&quot;,
+          &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;
+        ]
+      },
+      &quot;components&quot;: {
+        &quot;evidenceSupport&quot;: 0.568,
+        &quot;evidenceQuality&quot;: 0.349,
+        &quot;sourceDiversity&quot;: 0.87,
+        &quot;consistency&quot;: 0.338,
+        &quot;modelConsensusFactor&quot;: 0.55,
+        &quot;challengeRisk&quot;: 0.793,
+        &quot;refutationRisk&quot;: 0.432,
+        &quot;uncertaintyPenalty&quot;: 0.22
+      },
+      &quot;riskContributions&quot;: [
+        {
+          &quot;type&quot;: &quot;model_disagreement&quot;,
+          &quot;description&quot;: &quot;Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+          &quot;impact&quot;: 0.16
+        },
+        {
+          &quot;type&quot;: &quot;upheld_challenge&quot;,
+          &quot;id&quot;: &quot;ch_001&quot;,
+          &quot;description&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+          &quot;impact&quot;: 0.121
+        },
+        {
+          &quot;type&quot;: &quot;refuting_evidence&quot;,
+          &quot;id&quot;: &quot;ev_003&quot;,
+          &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 0.389.&quot;,
+          &quot;impact&quot;: 0.106
+        },
+        {
+          &quot;type&quot;: &quot;low_quality_evidence&quot;,
+          &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+          &quot;impact&quot;: 0.08
+        }
+      ],
+      &quot;verdictModifiers&quot;: [
+        &quot;low_relevance_evidence_present&quot;,
+        &quot;conflicting_evidence&quot;,
+        &quot;unresolved_challenge&quot;,
+        &quot;model_disputed&quot;
+      ],
+      &quot;whyNotHigher&quot;: [
+        &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;,
+        &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+        &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+        &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+        &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+        &quot;Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+        &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;
+      ],
+      &quot;whyNotLower&quot;: [
+        &quot;Evidence Room contains external evidence related to the claim.&quot;,
+        &quot;At least one evidence item appears to support the claim.&quot;,
+        &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;
+      ],
+      &quot;claimEvidenceView&quot;: {
+        &quot;id&quot;: &quot;view_claim_004&quot;,
+        &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_004&quot;,
+        &quot;eventEvidenceIndexHash&quot;: &quot;79236ff231b8b67618a5d620f720ffab1a44055e7ba47f28a311e4f38a7d2197&quot;,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;evidenceIds&quot;: [
+          &quot;evg_001&quot;,
+          &quot;evg_002&quot;,
+          &quot;evg_003&quot;,
+          &quot;evg_004&quot;,
+          &quot;evg_005&quot;
+        ],
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_001&quot;,
+          &quot;ev_002&quot;,
+          &quot;ev_003&quot;,
+          &quot;ev_004&quot;,
+          &quot;ev_005&quot;
+        ],
+        &quot;queryLogRefs&quot;: [
+          &quot;claim_004:q_001&quot;,
+          &quot;claim_004:q_002&quot;,
+          &quot;claim_004:q_003&quot;
+        ],
+        &quot;rejectedEvidenceCount&quot;: 4,
+        &quot;lowRelevanceEvidenceCount&quot;: 2,
+        &quot;viewHash&quot;: &quot;2534ad76ad57c1ae1fb1769c9533075a07b26144d76ae4ce33cf14c233678ca7&quot;
+      }
+    }
+  ],
+  &quot;eventEvidenceIndex&quot;: {
+    &quot;id&quot;: &quot;event_evidence_claim_004&quot;,
+    &quot;schemaVersion&quot;: &quot;event_evidence_v1&quot;,
+    &quot;claims&quot;: [
+      {
+        &quot;id&quot;: &quot;claim_004&quot;,
+        &quot;text&quot;: &quot;团队试图隐瞒消息&quot;,
+        &quot;hash&quot;: &quot;aa465956688b5f5244af5fd8eae83fd57d40b6bd1e40c4ac8e5e21069c37d2ed&quot;,
+        &quot;evidenceViewHash&quot;: &quot;a37c2dd13b28f0641d0caac8efcbd2f4925e36fae39f3935514fdfb55b5fd8f6&quot;
+      }
+    ],
+    &quot;evidences&quot;: [
+      {
+        &quot;id&quot;: &quot;evg_001&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_001&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://www.reddit.com/r/DnD/comments/bha7ji/player_wants_to_hide_information_from_other?tl=zh-hans&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://www.reddit.com/r/DnD/comments/bha7ji/player_wants_to_hide_information_from_other?tl=zh-hans&quot;
+        ],
+        &quot;domain&quot;: &quot;reddit.com&quot;,
+        &quot;title&quot;: &quot;玩家想对其他玩家隐瞒信息: r/DnD - Reddit&quot;,
+        &quot;sourceType&quot;: &quot;social&quot;,
+        &quot;sourceTier&quot;: &quot;tertiary&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+            &quot;searchScore&quot;: 0.52393246
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+          &quot;normalizedTextLength&quot;: 68,
+          &quot;contentHash&quot;: &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;玩家想用“梦境术”来制造恐惧、妄想、痛苦等等,影响大众。但他想对其他玩家隐瞒这件事。 他希望在游戏之外进行这些场景。 邪恶计划的玩家明白&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_001_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_001&quot;,
+            &quot;text&quot;: &quot;玩家想用“梦境术”来制造恐惧、妄想、痛苦等等,影响大众。但他想对其他玩家隐瞒这件事。 他希望在游戏之外进行这些场景。 邪恶计划的玩家明白&quot;,
+            &quot;excerptHash&quot;: &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;context&quot;,
+        &quot;relationScore&quot;: 0.16,
+        &quot;relevanceScore&quot;: 0.367,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.28,
+        &quot;clusterId&quot;: &quot;cluster_001&quot;,
+        &quot;hash&quot;: &quot;ea9392756053124023b2dbe2b78aaf90bdf475f8f9abaa72467a6261dcc26ac9&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_002&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_002&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://www.stcn.com/article/detail/228054.html&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://www.stcn.com/article/detail/228054.html&quot;
+        ],
+        &quot;domain&quot;: &quot;stcn.com&quot;,
+        &quot;title&quot;: &quot;优步前安全主管被控隐瞒数据泄露，安排给黑客十万美元封口费&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+            &quot;searchScore&quot;: 0.31078902
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+          &quot;normalizedTextLength&quot;: 1369,
+          &quot;contentHash&quot;: &quot;12d4f0888a65ae1f69981a2027a2667e800920f7591ce1e88666c10c25b41182&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;要闻   金融   评论   产经   创投   滚动. A股   公司   新股   基金   港美股. 数据资讯   盯盘面   看资金   追风向   解财报   淘新股   再融资   港股   基金. 全部   沪市主板   深市主板   科创板   创业板   北交所   新三板   深股通   沪股通. 京   津   冀   晋   蒙   辽   吉   黑   沪   苏   浙   皖   闽   赣   鲁   豫   鄂   湘   粤   桂   琼   渝   川   黔   滇   藏   陕   甘   青   宁   新   鹏. 来源：人民日报海外网2020-08-21 12:06. 当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步5700万用户的信息被暴露给了黑客。. 据美国有线电视新闻网8月20日报道，美国旧金山地方法院接到了一份投诉书称，优步用户数据在2016年10月被泄露，乔·沙利文带领安全团队推进了隐瞒该事件的计划，直到2017年底才被披露。诉状称，沙利文和优步安排向黑客支付了10万美元（约69万人民币），作为交换，他们签署了一份关于此次黑客攻击的保密协议，该协议谎称他们没有访问或存储任何公司数据。美国律师大卫·安德森在一份宣布指控的声明中称，“我们不会容忍非法的封口费。”. 沙利文的发言人布拉德福德·威廉姆斯称，这些指控没有道理，“这起案件的核心是一个大型跨职能团队对优步进行的数据安全调查，该团队由包括沙利文在内的一些世界顶级安全专家组成。”“从一开始，沙利文和他的团队就按照公司的书面政策，与优步的法律、通讯和其他相关团队密切合作。这些政策明确表示，决定是否向谁披露是优步的法律部门，而不是沙利文或他的团队。”. 据悉，沙利文曾是一名美国助理律师，于2015年从脸书（Facebook）加入优步，目前是互联网基础设施公司CloudFlare的首席安全官。. 优步发言人表示，该公司将继续“全力配合”司法部的调查。据报道，2018年9月，优步同意支付1.48亿美元，以了结对2016年数据泄露的调查。据当时的纽约总检察长称，优步与全美50个州和华盛顿特区的总检察长达成和解协议，该协议是有史以来最大的跨州数据泄露和解协议。作为和解的一部分，优步同意制定并实施企业诚信计划，让员工举报不道德行为。. 报道称，此次是为了调查这家网约车公司故意隐瞒这起违规事件的指控，优步违反了州级通知法。优步此前还与美国联邦贸易委员会达成了和解，后者正在调查有关优步在这一违约行为上欺骗客户的指控。. 声明：证券时报力求信息真实、准确，文章提及内容仅供参考，不构成实质性投资建议，据此操作风险自担. 下载\&quot;证券时报\&quot;官方APP，或关注官方微信公众号，即可随时了解股市动态，洞察政策信息，把握财富机会。. 关于我们|服务条例|联系我们|版权声明|网站地图|线索提交. 备案号：粤ICP备09109218号-7|增值电信业务经营许可证：粤B2-20080118|互联网新闻信息服务许可证10120170066|粤公网安备44030002008846号. 违法和不良信息举报电话：0755-83514034 邮箱：bwb@stcn.com 中央网信办违法和不良信息举报中心|证券时报网举报中心. Copyright © 2008-2026 Shenzhen Securities Times Co., Ltd. All Rights Reserved.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_002_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_002&quot;,
+            &quot;text&quot;: &quot;要闻 金融 评论 产经 创投 滚动. A股 公司 新股 基金 港美股. 数据资讯 盯盘面 看资金 追风向 解财报 淘新股 再融资 港股 基金. 全部 沪市主板 深市主板 科创板 创业板 北交所 新三板 深股通 沪股通. 京 津 冀 晋 蒙 辽 吉 黑 沪 苏 浙 皖 闽 赣 鲁 豫 鄂 湘 粤 桂 琼 渝 川 黔 滇 藏 陕 甘 青 宁 新 鹏. 来源：人民日报海外网2020-08-21 12:06. 当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步5700万用户的信息被暴露给了黑客。. 据美国有线电视新闻网8月20日报道，美国旧金山地方法院接到了一份投诉书称，优步用户数据在2016年10月被泄露，乔·沙利文带领安全团队推进了隐瞒该事件的计划，直到2017年底才被披露。诉状称，沙利文和优步安排向黑客支付了10万美元（约69万人民币），作为交换，他们签署了一份关于此次黑客攻击的保密协议，该协议谎称他们没有访问或存储任何公司数据。美国律师大卫·安德森在一份宣布指控的声明中称，“我们不会容忍非法的封口费。”. 沙利文的发言人布拉德福德·威廉姆斯称，这些指控没有道理，“这起案件的核心是一个大型跨职能团队对优步进行的数据安全调查，该团队由包括沙利文在内的一些世界顶级安全专家组成。”“从一开始，沙利文和他的团队就按照公司的书面政策，与优步的法律、通讯和其他相关团队密切合作。这些政策明确表示，决定是否向谁披露是优步的法律部门，而不是沙利文或他的团队。”. 据悉，沙利文曾是一名美国助理律师，于2015年从脸书（Facebook）加入优步，目前是互联网基础设施公司CloudFlare的首席安全官。. 优步发言人表示，该公司将继续“全力配合”司法部的调查。据报道，2018年9月，优步同意支付1.48亿美元，以了结对2016年数据泄露的调查。据当时的纽约总检察长称，优步与全美50个州和华盛顿特区的总检察长达成和解协议，该协议是有史以来最大的跨州数据泄露和解协议。作为和解的一部分，优步同意制定并实施企业诚信计划，让员工举报不道德&quot;,
+            &quot;excerptHash&quot;: &quot;b0cb5eb36532fb38b18866a284e6850174845b03849ccfde86021bdeb5183598&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relationScore&quot;: 0.229,
+        &quot;relevanceScore&quot;: 0.218,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.279,
+        &quot;clusterId&quot;: &quot;cluster_002&quot;,
+        &quot;hash&quot;: &quot;4453264151bbeb4a69a96964e16477483326d561d8e1003eb45e49e0e78892fd&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_003&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_003&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://support.hireright.com/zh-APAC/articles/%E8%83%8C%E6%99%AF%E8%B0%83%E6%9F%A5%E5%AF%B9%E5%91%98%E5%B7%A5%E6%9C%89%E4%BD%95%E7%9B%8A%E5%A4%84&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://support.hireright.com/zh-APAC/articles/%E8%83%8C%E6%99%AF%E8%B0%83%E6%9F%A5%E5%AF%B9%E5%91%98%E5%B7%A5%E6%9C%89%E4%BD%95%E7%9B%8A%E5%A4%84&quot;
+        ],
+        &quot;domain&quot;: &quot;support.hireright.com&quot;,
+        &quot;title&quot;: &quot;文章 | HireRight 候选人支持&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+            &quot;searchScore&quot;: 0.18965648
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+          &quot;normalizedTextLength&quot;: 471,
+          &quot;contentHash&quot;: &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好? 不诚实的候选人可能会提供虚假就职经历和学历，如果这些人成功受雇，您可能会在所在的团队中发现无法胜任自己 工作的人。其他候选人可能会试图隐瞒自己的刑事罪行，而不会将其披露给雇主进行评估，这最终可能会对雇主造成 麻烦，并对像您这样的同事构成风险。. 背景调查旨在核实候选人已提供的信息，这是雇主帮助确保自己为相关职位雇佣适当人选的谨慎做法。对您而言， 这意味着您的新雇主已采取措施，致力打造高度诚信、胜任且安全的工作环境。.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_003_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_003&quot;,
+            &quot;text&quot;: &quot;### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好? 不诚实的候选人可能会提供虚假就职经历和学历，如果这些人成功受雇，您可能会在所在的团队中发现无法胜任自己 工作的人。其他候选人可能会试图隐瞒自己的刑事罪行，而不会将其披露给雇主进行评估，这最终可能会对雇主造成 麻烦，并对像您这样的同事构成风险。. 背景调查旨在核实候选人已提供的信息，这是雇主帮助确保自己为相关职位雇佣适当人选的谨慎做法。对您而言， 这意味着您的新雇主已采取措施，致力打造高度诚信、胜任且安全的工作环境。.&quot;,
+            &quot;excerptHash&quot;: &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;refutes&quot;,
+        &quot;relationScore&quot;: 0.427,
+        &quot;relevanceScore&quot;: 0.389,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.326,
+        &quot;clusterId&quot;: &quot;cluster_003&quot;,
+        &quot;hash&quot;: &quot;963da6610d3b96965880bdead21069ec3640f1602e567461d78bc8cc81810ce9&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_004&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_004&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://www.factcheck.org/fake-news&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://www.factcheck.org/fake-news&quot;
+        ],
+        &quot;domain&quot;: &quot;factcheck.org&quot;,
+        &quot;title&quot;: &quot;Debunking Viral Claims Archives&quot;,
+        &quot;sourceType&quot;: &quot;fact_check&quot;,
+        &quot;sourceTier&quot;: &quot;secondary&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+            &quot;searchScore&quot;: 0.14644116
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+          &quot;normalizedTextLength&quot;: 3289,
+          &quot;contentHash&quot;: &quot;22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). *   [Articles](https://www.factcheck.org/fake-news# \&quot;Articles\&quot;). *   [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \&quot;Debunking Viral Claims\&quot;). *   [President Trump](https://www.factcheck.org/person/donald-trump/ \&quot;President Trump\&quot;). *   [About Us](https://www.factcheck.org/fake-news# \&quot;About Us\&quot;). *   [More](https://www.factcheck.org/fake-news# \&quot;More\&quot;). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/viral-claims-about-charlie-kirks-words/). [![Image 10: After Kirk’s Death, a False Social Media Post on Partisan Reaction to Violence](https://cdn.factcheck.org/UploadedFiles/getty-slider-kirk-shooting-200x200.jpg)](https://www.factcheck.org/2025/09/after-kirks-death-a-false-social-media-post-on-partisan-reaction-to-violence/). [![Image 11: Lee, Others Spread Baseless Claims About Political Affiliation of Minnesota Gunman](https://cdn.factcheck.org/UploadedFiles/Boelter-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/lee-others-spread-baseless-claims-about-political-affiliation-of-minnesota-gunman/). ### [Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 12: Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://cdn.factcheck.org/UploadedFiles/Fake-Craigslist-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 14: Legal Scholars Dispute Constitutional ‘Loophole’ for a Third Trump Term](https://cdn.factcheck.org/UploadedFiles/Constitution-720-x-307-200x200.png)](https://www.factcheck.org/2025/04/legal-scholars-dispute-constitutional-loophole-for-a-third-trump-term/). [![Image 15: Viral Posts Share Phony ‘Leaked’ Audio of Vance Criticizing Musk](https://cdn.factcheck.org/UploadedFiles/Fake-Audio-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/viral-posts-share-phony-leaked-audio-of-vance-criticizing-musk/). ### [Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). [![Image 16: Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://cdn.factcheck.org/UploadedFiles/Trump-Duterte-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). *   [1](https://www.factcheck.org/fake-news/). *   [2](https://www.factcheck.org/fake-news/page/2/). *   [3](https://www.factcheck.org/fake-news/page/3/). *   [118](https://www.factcheck.org/fake-news/page/118/). [Read the full question and answer](https://www.factcheck.org/2026/05/whos-paying-for-the-white-house-ballroom/). *   [Archives](https://www.factcheck.org/archives/).&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_004_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_004&quot;,
+            &quot;text&quot;: &quot;[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). * [Articles](https://www.factcheck.org/fake-news# \&quot;Articles\&quot;). * [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \&quot;Debunking Viral Claims\&quot;). * [President Trump](https://www.factcheck.org/person/donald-trump/ \&quot;President Trump\&quot;). * [About Us](https://www.factcheck.org/fake-news# \&quot;About Us\&quot;). * [More](https://www.factcheck.org/fake-news# \&quot;More\&quot;). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/vira&quot;,
+            &quot;excerptHash&quot;: &quot;60fbc58b6fa6c790d9a4dcf3af3783bd35c7904b4917e22f197b934323653e92&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relationScore&quot;: 0.029,
+        &quot;relevanceScore&quot;: 0.103,
+        &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+        &quot;qualityScore&quot;: 0.393,
+        &quot;clusterId&quot;: &quot;cluster_004&quot;,
+        &quot;hash&quot;: &quot;73b63f1c6ec281c75cf153ae4fd8b0ddbff4bd9fc156f511ca1e54cbe218954d&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_005&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_005&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://www.psu.edu/news/information-sciences-and-technology/story/true-fact-checkers-tend-agree-validity-news-claims&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://www.psu.edu/news/information-sciences-and-technology/story/true-fact-checkers-tend-agree-validity-news-claims&quot;
+        ],
+        &quot;domain&quot;: &quot;psu.edu&quot;,
+        &quot;title&quot;: &quot;True: Fact checkers tend to agree on validity of news claims ...&quot;,
+        &quot;sourceType&quot;: &quot;official&quot;,
+        &quot;sourceTier&quot;: &quot;primary&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+            &quot;searchScore&quot;: 0.14174438
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T12:22:23.449Z&quot;,
+          &quot;normalizedTextLength&quot;: 1096,
+          &quot;contentHash&quot;: &quot;1187eccb28a9ebe915e2863b4108185f2df2a772268ba135a77081c3939fe139&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;# True: Fact checkers tend to agree on validity of news claims, researchers say. Researchers from the Penn State College of IST studied the practices used by fact-checking organizations to assess the validity of news claims. Fortunately, the fact checkers have generally agreed in their assessments of whether news claims are true or false, according to researchers from the Penn State College of Information Sciences and Technology (IST). In their work, which appeared in the Harvard Kennedy School Misinformation Review in October, the researchers studied the practices used by fact-checking organizations to assess the validity of news claims. “Half of U.S. adults regularly get their news from social media like X, Facebook, Instagram and TikTok,” said Sian Lee, doctoral student in the College of IST and first author of the research article. When multiple fact-checking organizations consistently agree on the accuracy of a statement, the public is more likely to trust their assessments, said Dongwon Lee, professor in the College of IST and principal investigator on the research project.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_005_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_005&quot;,
+            &quot;text&quot;: &quot;# True: Fact checkers tend to agree on validity of news claims, researchers say. Researchers from the Penn State College of IST studied the practices used by fact-checking organizations to assess the validity of news claims. Fortunately, the fact checkers have generally agreed in their assessments of whether news claims are true or false, according to researchers from the Penn State College of Information Sciences and Technology (IST). In their work, which appeared in the Harvard Kennedy School Misinformation Review in October, the researchers studied the practices used by fact-checking organizations to assess the validity of news claims. “Half of U.S. adults regularly get their news from social media like X, Facebook, Instagram and TikTok,” said Sian Lee, doctoral student in the College of IST and first author of the research article. When multiple fact-checking organizations consistent&quot;,
+            &quot;excerptHash&quot;: &quot;a90365d127a8297f2370c9f5807bff12af674a4e7888fc5c73a363841950617b&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relationScore&quot;: 0.228,
+        &quot;relevanceScore&quot;: 0.099,
+        &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+        &quot;qualityScore&quot;: 0.469,
+        &quot;clusterId&quot;: &quot;cluster_005&quot;,
+        &quot;hash&quot;: &quot;3e195a023a460bef141bf629d33a14b348f4afacfeeb07b80687a954f7f13853&quot;
+      }
+    ],
+    &quot;claimLinks&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;evidenceId&quot;: &quot;evg_001&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_001&quot;,
+        &quot;relation&quot;: &quot;context&quot;,
+        &quot;relevanceScore&quot;: 0.367,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.056.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_001_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;evidenceId&quot;: &quot;evg_002&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_002&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relevanceScore&quot;: 0.218,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.167.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_002_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;evidenceId&quot;: &quot;evg_003&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_003&quot;,
+        &quot;relation&quot;: &quot;refutes&quot;,
+        &quot;relevanceScore&quot;: 0.389,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 0.389.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_003_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;evidenceId&quot;: &quot;evg_004&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_004&quot;,
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relevanceScore&quot;: 0.103,
+        &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+        &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_004_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;evidenceId&quot;: &quot;evg_005&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_005&quot;,
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relevanceScore&quot;: 0.099,
+        &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+        &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_005_ex_001&quot;
+        ]
+      }
+    ],
+    &quot;queryLog&quot;: [
+      {
+        &quot;queryId&quot;: &quot;q_001&quot;,
+        &quot;query&quot;: &quot;团队试图隐瞒消息&quot;,
+        &quot;type&quot;: &quot;direct&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T12:21:44.998Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;resultCount&quot;: 3,
+        &quot;latencyMs&quot;: 3252,
+        &quot;rejectedCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_004:q_001&quot;
+      },
+      {
+        &quot;queryId&quot;: &quot;q_002&quot;,
+        &quot;query&quot;: &quot;团队试图隐瞒消息 official announcement statement&quot;,
+        &quot;type&quot;: &quot;official&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T12:21:48.250Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;resultCount&quot;: 3,
+        &quot;latencyMs&quot;: 32799,
+        &quot;rejectedCount&quot;: 3,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_004:q_002&quot;
+      },
+      {
+        &quot;queryId&quot;: &quot;q_003&quot;,
+        &quot;query&quot;: &quot;团队试图隐瞒消息 fact check verified false rumor&quot;,
+        &quot;type&quot;: &quot;fact_check&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T12:22:21.049Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;resultCount&quot;: 3,
+        &quot;latencyMs&quot;: 2400,
+        &quot;rejectedCount&quot;: 1,
+        &quot;lowRelevanceCount&quot;: 2,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_004:q_003&quot;
+      }
+    ],
+    &quot;sourcePolicySummary&quot;: {
+      &quot;officialCount&quot;: 1,
+      &quot;factCheckCount&quot;: 1,
+      &quot;onchainCount&quot;: 0,
+      &quot;securityCount&quot;: 0,
+      &quot;extractionFailureCount&quot;: 0,
+      &quot;snippetOnlyCount&quot;: 5
+    },
+    &quot;qualityProfile&quot;: {
+      &quot;evidenceCount&quot;: 5,
+      &quot;supportCount&quot;: 1,
+      &quot;refuteCount&quot;: 1,
+      &quot;contextCount&quot;: 1,
+      &quot;unknownCount&quot;: 2,
+      &quot;primarySourceCount&quot;: 1,
+      &quot;independentDomainCount&quot;: 5,
+      &quot;duplicateCount&quot;: 0,
+      &quot;lowRelevanceCount&quot;: 2,
+      &quot;averageQualityScore&quot;: 0.349,
+      &quot;averageRelevanceScore&quot;: 0.235,
+      &quot;conflictLevel&quot;: 0.45,
+      &quot;freshnessSummary&quot;: &quot;mostly_old_or_unknown&quot;,
+      &quot;sourceTypeDistribution&quot;: {
+        &quot;social&quot;: 1,
+        &quot;unknown&quot;: 2,
+        &quot;fact_check&quot;: 1,
+        &quot;official&quot;: 1
+      }
+    },
+    &quot;indexHash&quot;: &quot;79236ff231b8b67618a5d620f720ffab1a44055e7ba47f28a311e4f38a7d2197&quot;
+  },
+  &quot;eventIndictmentRoom&quot;: {
+    &quot;id&quot;: &quot;event_indictment_room&quot;,
+    &quot;entries&quot;: [],
+    &quot;rejections&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;round&quot;: 0,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeText&quot;: &quot;The claim is too vague to verify: it does not identify which team or what message. The only potentially relevant evidence (ev_002) describes a specific Uber security team hiding a data breach, but the claim does not specify any team, context, or message, making direct verification impossible.&quot;,
+        &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      }
+    ],
+    &quot;metaVerdicts&quot;: [
+      {
+        &quot;id&quot;: &quot;mv_mrc1t78h_q8r1b&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;claimAnchor&quot;: &quot;团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;a37c2dd13b28f0641d0caac8efcbd2f4925e36fae39f3935514fdfb55b5fd8f6&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;prompt&quot;: {
+          &quot;role&quot;: &quot;challenger&quot;,
+          &quot;promptId&quot;: &quot;challenger_v1&quot;,
+          &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+          &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+        },
+        &quot;confidenceScore&quot;: 75,
+        &quot;reasonClaim&quot;: &quot;Claim lacks specificity: &#39;团队试图隐瞒消息&#39; fails to specify team identity, message content, or timeframe, while existing evidence refers to a different (Uber) context.&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-08T12:22:49.313Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 75,
+          &quot;challengeValidityScore&quot;: 70,
+          &quot;challengeText&quot;: &quot;The claim is too vague to verify: it does not identify which team or what message. The only potentially relevant evidence (ev_002) describes a specific Uber security team hiding a data breach, but the claim does not specify any team, context, or message, making direct verification impossible.&quot;,
+          &quot;reasonClaim&quot;: &quot;Claim lacks specificity: &#39;团队试图隐瞒消息&#39; fails to specify team identity, message content, or timeframe, while existing evidence refers to a different (Uber) context.&quot;,
+          &quot;failureMode&quot;: &quot;semantic&quot;,
+          &quot;requiredEvidence&quot;: [
+            &quot;ev_002&quot;
+          ],
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_002&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: [
+            &quot;specific team hiding message incident&quot;,
+            &quot;Uber security team conceal data breach 2016&quot;,
+            &quot;company team conceal information scandal&quot;
+          ]
+        },
+        &quot;traceId&quot;: &quot;26418cae-9741-4283-aedc-2126f0776bb0&quot;
+      }
+    ],
+    &quot;convergence&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      }
+    ],
+    &quot;roomHash&quot;: &quot;7902b0b0adf6cea44d487c22a7f199456e264a4af5d87748dd4fd381f561e230&quot;
+  },
+  &quot;finalAggregation&quot;: {
+    &quot;eventId&quot;: &quot;event_claim_004&quot;,
+    &quot;inputSummary&quot;: {
+      &quot;verifierPriors&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_004&quot;,
+          &quot;agreementLevel&quot;: &quot;disputed&quot;,
+          &quot;priorSupportScore&quot;: 32,
+          &quot;consensusScore&quot;: 52,
+          &quot;claimEvidenceViewHash&quot;: &quot;2534ad76ad57c1ae1fb1769c9533075a07b26144d76ae4ce33cf14c233678ca7&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;evg_001&quot;,
+            &quot;evg_002&quot;,
+            &quot;evg_003&quot;,
+            &quot;evg_004&quot;,
+            &quot;evg_005&quot;
+          ],
+          &quot;localCitedEvidenceIds&quot;: [
+            &quot;ev_001&quot;,
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;,
+            &quot;ev_004&quot;,
+            &quot;ev_005&quot;
+          ]
+        }
+      ],
+      &quot;indictmentEntryCount&quot;: 0,
+      &quot;eventEvidenceIndexHash&quot;: &quot;79236ff231b8b67618a5d620f720ffab1a44055e7ba47f28a311e4f38a7d2197&quot;,
+      &quot;eventEvidenceCount&quot;: 5,
+      &quot;claimEvidenceViews&quot;: [
+        {
+          &quot;id&quot;: &quot;view_claim_004&quot;,
+          &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_004&quot;,
+          &quot;eventEvidenceIndexHash&quot;: &quot;79236ff231b8b67618a5d620f720ffab1a44055e7ba47f28a311e4f38a7d2197&quot;,
+          &quot;claimId&quot;: &quot;claim_004&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;evg_001&quot;,
+            &quot;evg_002&quot;,
+            &quot;evg_003&quot;,
+            &quot;evg_004&quot;,
+            &quot;evg_005&quot;
+          ],
+          &quot;originalEvidenceIds&quot;: [
+            &quot;ev_001&quot;,
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;,
+            &quot;ev_004&quot;,
+            &quot;ev_005&quot;
+          ],
+          &quot;queryLogRefs&quot;: [
+            &quot;claim_004:q_001&quot;,
+            &quot;claim_004:q_002&quot;,
+            &quot;claim_004:q_003&quot;
+          ],
+          &quot;rejectedEvidenceCount&quot;: 4,
+          &quot;lowRelevanceEvidenceCount&quot;: 2,
+          &quot;viewHash&quot;: &quot;2534ad76ad57c1ae1fb1769c9533075a07b26144d76ae4ce33cf14c233678ca7&quot;
+        }
+      ]
+    },
+    &quot;scoreSemantics&quot;: {
+      &quot;truthScoreBands&quot;: [
+        {
+          &quot;id&quot;: &quot;highly_credible&quot;,
+          &quot;min&quot;: 85,
+          &quot;max&quot;: 100,
+          &quot;verdict&quot;: &quot;supported&quot;,
+          &quot;label&quot;: &quot;Highly Credible&quot;,
+          &quot;zhLabel&quot;: &quot;基本可信&quot;,
+          &quot;description&quot;: &quot;Strong support from evidence and no material unresolved challenge.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;likely_true&quot;,
+          &quot;min&quot;: 70,
+          &quot;max&quot;: 84,
+          &quot;verdict&quot;: &quot;likely_supported&quot;,
+          &quot;label&quot;: &quot;Likely True&quot;,
+          &quot;zhLabel&quot;: &quot;大概率真实&quot;,
+          &quot;description&quot;: &quot;Broadly supported, but still has limitations or moderate uncertainty.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;uncertain_mixed&quot;,
+          &quot;min&quot;: 45,
+          &quot;max&quot;: 69,
+          &quot;verdict&quot;: &quot;uncertain&quot;,
+          &quot;label&quot;: &quot;Uncertain / Mixed&quot;,
+          &quot;zhLabel&quot;: &quot;证据混合或不足&quot;,
+          &quot;description&quot;: &quot;Evidence is insufficient, mixed, or materially disputed.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;likely_false&quot;,
+          &quot;min&quot;: 25,
+          &quot;max&quot;: 44,
+          &quot;verdict&quot;: &quot;likely_refuted&quot;,
+          &quot;label&quot;: &quot;Likely False&quot;,
+          &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+          &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;highly_doubtful&quot;,
+          &quot;min&quot;: 0,
+          &quot;max&quot;: 24,
+          &quot;verdict&quot;: &quot;refuted&quot;,
+          &quot;label&quot;: &quot;Highly Doubtful&quot;,
+          &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+          &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+        }
+      ],
+      &quot;dimensions&quot;: {
+        &quot;priorSupportScore&quot;: {
+          &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+          &quot;publicName&quot;: &quot;Prior Support Score&quot;,
+          &quot;zhName&quot;: &quot;先验支持分&quot;,
+          &quot;description&quot;: &quot;V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score.&quot;
+        },
+        &quot;challengeValidityScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_challenge_more_valid&quot;,
+          &quot;publicName&quot;: &quot;Challenge Validity&quot;,
+          &quot;zhName&quot;: &quot;质疑成立度&quot;,
+          &quot;description&quot;: &quot;How credible an admitted challenge is, based on challenger self-score and juror confidence.&quot;
+        },
+        &quot;challengeSeverityScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_more_damage_if_valid&quot;,
+          &quot;publicName&quot;: &quot;Challenge Severity&quot;,
+          &quot;zhName&quot;: &quot;质疑严重度&quot;,
+          &quot;description&quot;: &quot;How damaging the challenge would be to truthfulness if valid.&quot;
+        },
+        &quot;riskImpactScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_more_downside_risk&quot;,
+          &quot;publicName&quot;: &quot;Risk Impact&quot;,
+          &quot;zhName&quot;: &quot;风险杀伤力&quot;,
+          &quot;description&quot;: &quot;Combined downside risk from challenge validity and severity.&quot;
+        },
+        &quot;truthScore&quot;: {
+          &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+          &quot;publicName&quot;: &quot;Truth Score&quot;,
+          &quot;zhName&quot;: &quot;真相分&quot;,
+          &quot;description&quot;: &quot;Final event-level V3 truthfulness score. This is the only score exposed as Truth Score.&quot;
+        }
+      },
+      &quot;rule&quot;: &quot;Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact.&quot;
+    },
+    &quot;indictmentRiskSummary&quot;: {
+      &quot;entryCount&quot;: 0,
+      &quot;maxRiskImpactScore&quot;: 0,
+      &quot;averageRiskImpactScore&quot;: 0,
+      &quot;highRiskCount&quot;: 0,
+      &quot;mediumRiskCount&quot;: 0
+    },
+    &quot;modelVerdicts&quot;: [
+      {
+        &quot;model&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;finalScore&quot;: 30,
+        &quot;summaryReasonClaim&quot;: &quot;先验支持低（32），证据质量差且矛盾，无有效反驳挑战。&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mrc1tco0_4i3u9&quot;
+      }
+    ],
+    &quot;agreementLevel&quot;: &quot;low&quot;,
+    &quot;rawModelMedianScore&quot;: 30,
+    &quot;truthScoreCalculation&quot;: {
+      &quot;formula&quot;: &quot;deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore&quot;,
+      &quot;priorScores&quot;: [
+        32
+      ],
+      &quot;priorAverage&quot;: 32,
+      &quot;riskPenalty&quot;: 0,
+      &quot;disagreementPenalty&quot;: 7,
+      &quot;evidencePenalty&quot;: 0,
+      &quot;deterministicScore&quot;: 25,
+      &quot;modelMedianScore&quot;: 30,
+      &quot;modelWeight&quot;: 0.25,
+      &quot;blendedScore&quot;: 26
+    },
+    &quot;finalTruthScore&quot;: 30,
+    &quot;finalTruthBand&quot;: {
+      &quot;score&quot;: 30,
+      &quot;bandId&quot;: &quot;likely_false&quot;,
+      &quot;verdict&quot;: &quot;likely_refuted&quot;,
+      &quot;label&quot;: &quot;Likely False&quot;,
+      &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+      &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+    },
+    &quot;finalVerdict&quot;: &quot;likely_refuted&quot;,
+    &quot;summary&quot;: &quot;Truth Score v3 is 26 (Likely False, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 26 to 30 (degraded).&quot;,
+    &quot;rawTruthScore&quot;: 26,
+    &quot;reliabilityApplied&quot;: true,
+    &quot;reliabilityCap&quot;: 70,
+    &quot;reliabilityFloor&quot;: 30,
+    &quot;verdictReliability&quot;: &quot;low&quot;
+  },
+  &quot;inferenceReport&quot;: {
+    &quot;timeId&quot;: &quot;20260708T121841Z_2xepne&quot;,
+    &quot;createdAt&quot;: &quot;2026-07-08T12:18:41.576Z&quot;,
+    &quot;subjectText&quot;: &quot;某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。&quot;,
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;reasoningRounds&quot;: {
+      &quot;total&quot;: 2,
+      &quot;evidenceReviewTotal&quot;: 1,
+      &quot;v3ChallengeJuryTotal&quot;: 1,
+      &quot;byClaim&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_004&quot;,
+          &quot;claimText&quot;: &quot;团队试图隐瞒消息&quot;,
+          &quot;evidenceReviewRounds&quot;: 1,
+          &quot;v3ChallengeJuryRounds&quot;: 1,
+          &quot;totalRounds&quot;: 2,
+          &quot;evidenceRoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;newEvidenceCount&quot;: 5,
+              &quot;unresolvedChallengeCount&quot;: 0,
+              &quot;upheldChallengeCount&quot;: 1,
+              &quot;dismissedChallengeCount&quot;: 0,
+              &quot;followUpSearchCount&quot;: 0,
+              &quot;stopReason&quot;: &quot;no_high_risk_unresolved_challenge&quot;
+            }
+          ],
+          &quot;v3RoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ]
+        }
+      ]
+    },
+    &quot;evidenceRoom&quot;: [
+      {
+        &quot;id&quot;: &quot;evg_001&quot;,
+        &quot;title&quot;: &quot;玩家想对其他玩家隐瞒信息: r/DnD - Reddit&quot;,
+        &quot;url&quot;: &quot;https://www.reddit.com/r/DnD/comments/bha7ji/player_wants_to_hide_information_from_other?tl=zh-hans&quot;,
+        &quot;domain&quot;: &quot;reddit.com&quot;,
+        &quot;sourceType&quot;: &quot;social&quot;,
+        &quot;sourceTier&quot;: &quot;tertiary&quot;,
+        &quot;qualityScore&quot;: 0.28,
+        &quot;relevanceScore&quot;: 0.367,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;,
+        &quot;excerpt&quot;: &quot;玩家想用“梦境术”来制造恐惧、妄想、痛苦等等,影响大众。但他想对其他玩家隐瞒这件事。 他希望在游戏之外进行这些场景。 邪恶计划的玩家明白&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_001&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_002&quot;,
+        &quot;title&quot;: &quot;优步前安全主管被控隐瞒数据泄露，安排给黑客十万美元封口费&quot;,
+        &quot;url&quot;: &quot;https://www.stcn.com/article/detail/228054.html&quot;,
+        &quot;domain&quot;: &quot;stcn.com&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.279,
+        &quot;relevanceScore&quot;: 0.218,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;12d4f0888a65ae1f69981a2027a2667e800920f7591ce1e88666c10c25b41182&quot;,
+        &quot;excerpt&quot;: &quot;要闻 金融 评论 产经 创投 滚动. A股 公司 新股 基金 港美股. 数据资讯 盯盘面 看资金 追风向 解财报 淘新股 再融资 港股 基金. 全部 沪市主板 深市主板 科创板 创业板 北交所 新三板 深股通 沪股通. 京 津 冀 晋 蒙 辽 吉 黑 沪 苏 浙 皖 闽 赣 鲁 豫 鄂 湘 粤 桂 琼 渝 川 黔 滇 藏 陕 甘 青 宁 新 鹏. 来源：人民日报海外网2020-08-21 12:06. 当地时间8月20日，优步(Uber)前首席安全官被控曾试图向联邦调查人员隐瞒2016年的数据泄露事件，该事件中优步5700万用户的信息被暴露给了黑客。. 据美国有线电视新闻网8月20日报道，美国旧金山地方法院接到了一份投诉书称，优步用户数据在2016年10月被泄露，乔·沙利文带领安全团队推进了隐瞒该事件的计划，直到2017年底才被披露。诉状称，沙利文和优步安排向黑客支付了10万美元（约69万人民币），作为交换，他们签署了一份关于此次黑客攻击的保密协议，该协议谎称他们没有访问或存储任何公司数据。美国律师大卫·安德森在一份宣布指控的声明中称，“我们不会容忍非法的封口费。”. 沙利文的发言人布拉德福德·威廉姆斯称，这些指控没有道理，“这起案件的核心是一个大型跨职能团队对优步进行的数据安全调查，该团队由包括沙利文在内的一些世界顶级安全专家组成。”“从一开始，沙利文和他的团队就按照公司的书面政策，与优步的法律、通讯和其他相关团队密切合作。这些政策明确表示，决定是否向谁披露是优步的法律部门，而不是沙利文或他的团队。”. 据悉，沙利文曾是一名美国助理律师，于2015年从脸书（Facebook）加入优步，目前是互联网基础设施公司CloudFlare的首席安全官。. 优步发言人表示，该公司将继续“全力配合”司法部的调查。据报道，2018年9月，优步同意支付1.48亿美元，以了结对2016年数据泄露的调查。据当时的纽约总检察长称，优步与全美50个州和华盛顿特区的总检察长达成和解协议，该协议是有史以来最大的跨州数据泄露和解协议。作为和解的一部分，优步同意制定并实施企业诚信计划，让员工举报不道德&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_002&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_003&quot;,
+        &quot;title&quot;: &quot;文章 | HireRight 候选人支持&quot;,
+        &quot;url&quot;: &quot;https://support.hireright.com/zh-APAC/articles/%E8%83%8C%E6%99%AF%E8%B0%83%E6%9F%A5%E5%AF%B9%E5%91%98%E5%B7%A5%E6%9C%89%E4%BD%95%E7%9B%8A%E5%A4%84&quot;,
+        &quot;domain&quot;: &quot;support.hireright.com&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.326,
+        &quot;relevanceScore&quot;: 0.389,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;,
+        &quot;excerpt&quot;: &quot;### 请选择您所在的地区。. # 背景调查对员工有何益处? ##### 本文属于以下主题:. ## 相关文章. ### 犯罪记录背景调查有哪些内容? 突然，这家公司表示希望对您进行 背景调查，以确认您具备简历和求职申请中列出的所有技能，并确保您不会对其试图保护的工作场所构成风险。. 对此，您自然会先问“为什么?”，但的确存在让您接受该调查的理由。这是因为通过对新员工进行背景调查，新雇 主表现对优质劳动力和安全工作场所的坚定追求。如果您了解周围的人同样很诚实，能够胜任自己的工作，并已成功 通过筛查，会不会感觉更好? 不诚实的候选人可能会提供虚假就职经历和学历，如果这些人成功受雇，您可能会在所在的团队中发现无法胜任自己 工作的人。其他候选人可能会试图隐瞒自己的刑事罪行，而不会将其披露给雇主进行评估，这最终可能会对雇主造成 麻烦，并对像您这样的同事构成风险。. 背景调查旨在核实候选人已提供的信息，这是雇主帮助确保自己为相关职位雇佣适当人选的谨慎做法。对您而言， 这意味着您的新雇主已采取措施，致力打造高度诚信、胜任且安全的工作环境。.&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;relation&quot;: &quot;refutes&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_003&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_004&quot;,
+        &quot;title&quot;: &quot;Debunking Viral Claims Archives&quot;,
+        &quot;url&quot;: &quot;https://www.factcheck.org/fake-news&quot;,
+        &quot;domain&quot;: &quot;factcheck.org&quot;,
+        &quot;sourceType&quot;: &quot;fact_check&quot;,
+        &quot;sourceTier&quot;: &quot;secondary&quot;,
+        &quot;qualityScore&quot;: 0.393,
+        &quot;relevanceScore&quot;: 0.103,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150&quot;,
+        &quot;excerpt&quot;: &quot;[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). * [Articles](https://www.factcheck.org/fake-news# \&quot;Articles\&quot;). * [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \&quot;Debunking Viral Claims\&quot;). * [President Trump](https://www.factcheck.org/person/donald-trump/ \&quot;President Trump\&quot;). * [About Us](https://www.factcheck.org/fake-news# \&quot;About Us\&quot;). * [More](https://www.factcheck.org/fake-news# \&quot;More\&quot;). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/vira&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_004&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_005&quot;,
+        &quot;title&quot;: &quot;True: Fact checkers tend to agree on validity of news claims ...&quot;,
+        &quot;url&quot;: &quot;https://www.psu.edu/news/information-sciences-and-technology/story/true-fact-checkers-tend-agree-validity-news-claims&quot;,
+        &quot;domain&quot;: &quot;psu.edu&quot;,
+        &quot;sourceType&quot;: &quot;official&quot;,
+        &quot;sourceTier&quot;: &quot;primary&quot;,
+        &quot;qualityScore&quot;: 0.469,
+        &quot;relevanceScore&quot;: 0.099,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;1187eccb28a9ebe915e2863b4108185f2df2a772268ba135a77081c3939fe139&quot;,
+        &quot;excerpt&quot;: &quot;# True: Fact checkers tend to agree on validity of news claims, researchers say. Researchers from the Penn State College of IST studied the practices used by fact-checking organizations to assess the validity of news claims. Fortunately, the fact checkers have generally agreed in their assessments of whether news claims are true or false, according to researchers from the Penn State College of Information Sciences and Technology (IST). In their work, which appeared in the Harvard Kennedy School Misinformation Review in October, the researchers studied the practices used by fact-checking organizations to assess the validity of news claims. “Half of U.S. adults regularly get their news from social media like X, Facebook, Instagram and TikTok,” said Sian Lee, doctoral student in the College of IST and first author of the research article. When multiple fact-checking organizations consistent&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_004&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relevanceGate&quot;: &quot;low_relevance&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_005&quot;
+          }
+        ]
+      }
+    ],
+    &quot;challenges&quot;: [
+      {
+        &quot;source&quot;: &quot;challenge_ledger&quot;,
+        &quot;id&quot;: &quot;ch_001&quot;,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;claimText&quot;: &quot;团队试图隐瞒消息&quot;,
+        &quot;challengeText&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+        &quot;status&quot;: &quot;upheld&quot;,
+        &quot;challengeScore&quot;: 1,
+        &quot;challengeValidityScore&quot;: 1,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: 0,
+        &quot;citedEvidenceIds&quot;: [
+          &quot;ev_003&quot;
+        ]
+      },
+      {
+        &quot;source&quot;: &quot;v3_rejection&quot;,
+        &quot;claimId&quot;: &quot;claim_004&quot;,
+        &quot;challengeText&quot;: &quot;The claim is too vague to verify: it does not identify which team or what message. The only potentially relevant evidence (ev_002) describes a specific Uber security team hiding a data breach, but the claim does not specify any team, context, or message, making direct verification impossible.&quot;,
+        &quot;status&quot;: &quot;jury_rejected&quot;,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeScore&quot;: null,
+        &quot;challengeValidityScore&quot;: null,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: null,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      }
+    ],
+    &quot;truthScoreCalculation&quot;: {
+      &quot;priorSupportScore&quot;: 32,
+      &quot;modelFinalScores&quot;: [
+        {
+          &quot;model&quot;: &quot;judge_a_deepseek_flash&quot;,
+          &quot;finalScore&quot;: 30
+        }
+      ],
+      &quot;modelMedianScore&quot;: 30,
+      &quot;riskPenalty&quot;: 0,
+      &quot;disagreementPenalty&quot;: 7,
+      &quot;evidencePenalty&quot;: 0,
+      &quot;deterministicScore&quot;: 25,
+      &quot;blendedScore&quot;: 26,
+      &quot;reliabilityApplied&quot;: true,
+      &quot;reliabilityCap&quot;: 70,
+      &quot;reliabilityFloor&quot;: 30,
+      &quot;rawTruthScore&quot;: 26,
+      &quot;finalTruthScore&quot;: 30,
+      &quot;finalVerdict&quot;: &quot;likely_refuted&quot;,
+      &quot;indictmentCount&quot;: 0,
+      &quot;formula&quot;: &quot;deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore&quot;
+    }
+  },
+  &quot;scoreSemantics&quot;: {
+    &quot;truthScoreBands&quot;: [
+      {
+        &quot;id&quot;: &quot;highly_credible&quot;,
+        &quot;min&quot;: 85,
+        &quot;max&quot;: 100,
+        &quot;verdict&quot;: &quot;supported&quot;,
+        &quot;label&quot;: &quot;Highly Credible&quot;,
+        &quot;zhLabel&quot;: &quot;基本可信&quot;,
+        &quot;description&quot;: &quot;Strong support from evidence and no material unresolved challenge.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;likely_true&quot;,
+        &quot;min&quot;: 70,
+        &quot;max&quot;: 84,
+        &quot;verdict&quot;: &quot;likely_supported&quot;,
+        &quot;label&quot;: &quot;Likely True&quot;,
+        &quot;zhLabel&quot;: &quot;大概率真实&quot;,
+        &quot;description&quot;: &quot;Broadly supported, but still has limitations or moderate uncertainty.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;uncertain_mixed&quot;,
+        &quot;min&quot;: 45,
+        &quot;max&quot;: 69,
+        &quot;verdict&quot;: &quot;uncertain&quot;,
+        &quot;label&quot;: &quot;Uncertain / Mixed&quot;,
+        &quot;zhLabel&quot;: &quot;证据混合或不足&quot;,
+        &quot;description&quot;: &quot;Evidence is insufficient, mixed, or materially disputed.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;likely_false&quot;,
+        &quot;min&quot;: 25,
+        &quot;max&quot;: 44,
+        &quot;verdict&quot;: &quot;likely_refuted&quot;,
+        &quot;label&quot;: &quot;Likely False&quot;,
+        &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+        &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;highly_doubtful&quot;,
+        &quot;min&quot;: 0,
+        &quot;max&quot;: 24,
+        &quot;verdict&quot;: &quot;refuted&quot;,
+        &quot;label&quot;: &quot;Highly Doubtful&quot;,
+        &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+        &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+      }
+    ],
+    &quot;dimensions&quot;: {
+      &quot;priorSupportScore&quot;: {
+        &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+        &quot;publicName&quot;: &quot;Prior Support Score&quot;,
+        &quot;zhName&quot;: &quot;先验支持分&quot;,
+        &quot;description&quot;: &quot;V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score.&quot;
+      },
+      &quot;challengeValidityScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_challenge_more_valid&quot;,
+        &quot;publicName&quot;: &quot;Challenge Validity&quot;,
+        &quot;zhName&quot;: &quot;质疑成立度&quot;,
+        &quot;description&quot;: &quot;How credible an admitted challenge is, based on challenger self-score and juror confidence.&quot;
+      },
+      &quot;challengeSeverityScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_more_damage_if_valid&quot;,
+        &quot;publicName&quot;: &quot;Challenge Severity&quot;,
+        &quot;zhName&quot;: &quot;质疑严重度&quot;,
+        &quot;description&quot;: &quot;How damaging the challenge would be to truthfulness if valid.&quot;
+      },
+      &quot;riskImpactScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_more_downside_risk&quot;,
+        &quot;publicName&quot;: &quot;Risk Impact&quot;,
+        &quot;zhName&quot;: &quot;风险杀伤力&quot;,
+        &quot;description&quot;: &quot;Combined downside risk from challenge validity and severity.&quot;
+      },
+      &quot;truthScore&quot;: {
+        &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+        &quot;publicName&quot;: &quot;Truth Score&quot;,
+        &quot;zhName&quot;: &quot;真相分&quot;,
+        &quot;description&quot;: &quot;Final event-level V3 truthfulness score. This is the only score exposed as Truth Score.&quot;
+      }
+    },
+    &quot;rule&quot;: &quot;Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact.&quot;
+  },
+  &quot;promptRegistry&quot;: {
+    &quot;version&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+    &quot;metaVerdictSchemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;,
+    &quot;modelAgnostic&quot;: true,
+    &quot;roles&quot;: {
+      &quot;claim_extractor&quot;: {
+        &quot;promptId&quot;: &quot;claim_extractor_v1&quot;,
+        &quot;objective&quot;: &quot;Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;claims\&quot;:[{\&quot;text\&quot;:\&quot;...\&quot;,\&quot;category\&quot;:\&quot;event|number|quote|causal|identity|other\&quot;,\&quot;importance\&quot;:\&quot;high|medium|low\&quot;}]}&quot;
+      },
+      &quot;verifier&quot;: {
+        &quot;promptId&quot;: &quot;verifier_v1&quot;,
+        &quot;objective&quot;: &quot;Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;verdict\&quot;:\&quot;supported|likely_supported|uncertain|likely_refuted|refuted\&quot;,\&quot;score\&quot;:0-100,\&quot;reasoning\&quot;:\&quot;one concise evidence-grounded reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;confidence\&quot;:0.0}&quot;
+      },
+      &quot;challenger&quot;: {
+        &quot;promptId&quot;: &quot;challenger_v1&quot;,
+        &quot;objective&quot;: &quot;Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeValidityScore\&quot;:0-100,\&quot;challengeText\&quot;:\&quot;one atomic challenge\&quot;,\&quot;reasonClaim\&quot;:\&quot;one atomic reason\&quot;,\&quot;failureMode\&quot;:\&quot;time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\&quot;,\&quot;requiredEvidence\&quot;:[\&quot;...\&quot;],\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;suggestedSearchQueries\&quot;:[\&quot;...\&quot;]}&quot;
+      },
+      &quot;rebuttal_reviewer&quot;: {
+        &quot;promptId&quot;: &quot;rebuttal_reviewer_v1&quot;,
+        &quot;objective&quot;: &quot;Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;position\&quot;:\&quot;dismiss|support|uncertain\&quot;,\&quot;reasoning\&quot;:\&quot;one concise evidence-grounded reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;confidence\&quot;:0.0,\&quot;evidenceSufficiency\&quot;:\&quot;sufficient|partial|insufficient\&quot;,\&quot;recommendedStatus\&quot;:\&quot;dismissed|upheld|unresolved\&quot;,\&quot;missingEvidence\&quot;:[\&quot;...\&quot;],\&quot;remainingUncertainty\&quot;:\&quot;...\&quot;}&quot;
+      },
+      &quot;juror&quot;: {
+        &quot;promptId&quot;: &quot;juror_v1&quot;,
+        &quot;objective&quot;: &quot;Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeValidityScore\&quot;:0-100,\&quot;isDuplicate\&quot;:false,\&quot;duplicateOfEntryId\&quot;:\&quot;optional\&quot;,\&quot;reasonClaim\&quot;:\&quot;one atomic reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;suggestedSearchQueries\&quot;:[\&quot;...\&quot;]}&quot;
+      },
+      &quot;severity_assessor&quot;: {
+        &quot;promptId&quot;: &quot;severity_assessor_v1&quot;,
+        &quot;objective&quot;: &quot;Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeSeverityScore\&quot;:0-100,\&quot;severityScore\&quot;:0-100,\&quot;reasonClaim\&quot;:\&quot;one atomic severity reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;]}&quot;
+      },
+      &quot;final_aggregator&quot;: {
+        &quot;promptId&quot;: &quot;final_aggregator_v1&quot;,
+        &quot;objective&quot;: &quot;Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;finalScore\&quot;:0-100,\&quot;summaryReasonClaim\&quot;:\&quot;one atomic event-level reason\&quot;,\&quot;reasonClaim\&quot;:\&quot;same or shorter reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;]}&quot;
+      }
+    },
+    &quot;qualityChecklist&quot;: [
+      &quot;Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.&quot;,
+      &quot;Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.&quot;,
+      &quot;Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.&quot;,
+      &quot;Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.&quot;,
+      &quot;Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.&quot;,
+      &quot;Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.&quot;,
+      &quot;Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.&quot;,
+      &quot;Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts.&quot;
+    ],
+    &quot;scoreSemantics&quot;: {
+      &quot;truthScore&quot;: &quot;0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.&quot;,
+      &quot;priorSupportScore&quot;: &quot;Initial evidence/verifier support before V3 adversarial review; not final Truth Score.&quot;,
+      &quot;challengeValidityScore&quot;: &quot;0-100: how likely the challenge is valid.&quot;,
+      &quot;challengeSeverityScore&quot;: &quot;0-100: how damaging the challenge would be if valid.&quot;,
+      &quot;riskImpactScore&quot;: &quot;0-100: combined downside risk from validity × severity.&quot;
+    }
+  },
+  &quot;globalEvidenceSummary&quot;: {
+    &quot;evidenceCount&quot;: 5,
+    &quot;supportCount&quot;: 1,
+    &quot;refuteCount&quot;: 1,
+    &quot;contextCount&quot;: 1,
+    &quot;unknownCount&quot;: 2,
+    &quot;primarySourceCount&quot;: 1,
+    &quot;independentDomainCount&quot;: 5,
+    &quot;duplicateCount&quot;: 0,
+    &quot;lowRelevanceCount&quot;: 2,
+    &quot;averageQualityScore&quot;: 0.349,
+    &quot;averageRelevanceScore&quot;: 0.235,
+    &quot;conflictLevel&quot;: 0.45,
+    &quot;freshnessSummary&quot;: &quot;mostly_old_or_unknown&quot;,
+    &quot;sourceTypeDistribution&quot;: {
+      &quot;social&quot;: 1,
+      &quot;unknown&quot;: 2,
+      &quot;fact_check&quot;: 1,
+      &quot;official&quot;: 1
+    }
+  },
+  &quot;convergenceSummary&quot;: {
+    &quot;totalRounds&quot;: 1,
+    &quot;totalFollowUpSearches&quot;: 0,
+    &quot;unresolvedHighRiskCount&quot;: 1,
+    &quot;stopReasons&quot;: [
+      &quot;no_high_risk_unresolved_challenge&quot;
+    ]
+  },
+  &quot;overallPriorSupport&quot;: {
+    &quot;priorSupportScore&quot;: 32,
+    &quot;priorSupportVerdict&quot;: &quot;likely_refuted&quot;,
+    &quot;priorSupportBand&quot;: {
+      &quot;score&quot;: 32,
+      &quot;bandId&quot;: &quot;likely_false&quot;,
+      &quot;verdict&quot;: &quot;likely_refuted&quot;,
+      &quot;label&quot;: &quot;Likely False&quot;,
+      &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+      &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+    },
+    &quot;summary&quot;: &quot;Overall prior support score is 32. 1 claim(s) were reviewed, with 1 suspicious point(s), 0 follow-up search(es), and 1 disputed model consensus result(s).&quot;,
+    &quot;whyNotHigher&quot;: [
+      &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;,
+      &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+      &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+      &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+      &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+      &quot;Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+      &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;
+    ],
+    &quot;whyNotLower&quot;: [
+      &quot;Evidence Room contains external evidence related to the claim.&quot;,
+      &quot;At least one evidence item appears to support the claim.&quot;,
+      &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;
+    ]
+  },
+  &quot;overallVerdict&quot;: &quot;likely_refuted&quot;,
+  &quot;truthScore&quot;: 30,
+  &quot;summary&quot;: &quot;Truth Score v3 is 26 (Likely False, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 26 to 30 (degraded).&quot;,
+  &quot;whyNotHigher&quot;: [
+    &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;,
+    &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+    &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+    &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+    &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+    &quot;Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=1, gap=35; deepseek-v4-flash: uncertain/30 vs deepseek-v4-flash: likely_supported/65); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+    &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+    &quot;本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。&quot;,
+    &quot;可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。&quot;,
+    &quot;可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。&quot;,
+    &quot;可靠性限制：7 次模型调用缺少可审计 request id。&quot;,
+    &quot;可靠性限制：运行阶段出现超时，流程完整性受限。&quot;,
+    &quot;可靠性限制：warnings 中存在失败、超时或 fallback 信号。&quot;
+  ],
+  &quot;whyNotLower&quot;: [
+    &quot;Evidence Room contains external evidence related to the claim.&quot;,
+    &quot;At least one evidence item appears to support the claim.&quot;,
+    &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+    &quot;V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.&quot;,
+    &quot;V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.&quot;,
+    &quot;Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.&quot;,
+    &quot;evidence_room timeout: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;claim_total timeout: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;Claim claim_001 failed: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;Tavily fetch failed (fetch failed); used curl fallback for real search.&quot;,
+    &quot;evidence_room timeout: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;claim_total timeout: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;Claim claim_002 failed: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;Search failed for q_001: network fetch failed&quot;,
+    &quot;evidence_room timeout: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;claim_total timeout: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;Claim claim_003 failed: Stage timed out after 60000ms: evidence_room&quot;,
+    &quot;Search failed for q_002: network fetch failed&quot;,
+    &quot;Model returned no challenge for claim_004; generated 1 rule-based challenge(s) from Evidence Room signals.&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;claimHashes&quot;: [
+      &quot;aa465956688b5f5244af5fd8eae83fd57d40b6bd1e40c4ac8e5e21069c37d2ed&quot;
+    ],
+    &quot;eventEvidenceIndexHash&quot;: &quot;79236ff231b8b67618a5d620f720ffab1a44055e7ba47f28a311e4f38a7d2197&quot;,
+    &quot;contentHashes&quot;: [
+      &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;,
+      &quot;12d4f0888a65ae1f69981a2027a2667e800920f7591ce1e88666c10c25b41182&quot;,
+      &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;,
+      &quot;22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150&quot;,
+      &quot;1187eccb28a9ebe915e2863b4108185f2df2a772268ba135a77081c3939fe139&quot;
+    ],
+    &quot;excerptHashes&quot;: [
+      &quot;14f877654eab46c114b901f4c4ba2e07ede1cba782a00344b75d747a0f566892&quot;,
+      &quot;b0cb5eb36532fb38b18866a284e6850174845b03849ccfde86021bdeb5183598&quot;,
+      &quot;c04250d8f0e1a1e83e7e35aa48dc263ac5a4e986991cc95af81d98a814516ecc&quot;,
+      &quot;60fbc58b6fa6c790d9a4dcf3af3783bd35c7904b4917e22f197b934323653e92&quot;,
+      &quot;a90365d127a8297f2370c9f5807bff12af674a4e7888fc5c73a363841950617b&quot;
+    ],
+    &quot;claimEvidenceViewHashes&quot;: [
+      &quot;2534ad76ad57c1ae1fb1769c9533075a07b26144d76ae4ce33cf14c233678ca7&quot;
+    ],
+    &quot;evidenceHashes&quot;: [
+      &quot;b7a7a7681db63091c3901bd127e15f2fdb79cb6aaf29c688a72d2e2fa2e30958&quot;,
+      &quot;285feb00c160e44c9cd0bb325262e69ab467509706be639473ce5691df95f72d&quot;,
+      &quot;c0a0a175f3d4de89d4fb10c0cf774f8d08c30df43e4acca3b66109af7c34c868&quot;,
+      &quot;30c1c46747f9f3feee8be42e7dc8a05e04fa578c0af795e6d9108a245bb9eac6&quot;,
+      &quot;99857d194f76876cfda7c56a681135e0549edbc18a63b8a6ccaad791083960c2&quot;
+    ],
+    &quot;evidenceRoomHashes&quot;: [
+      &quot;a37c2dd13b28f0641d0caac8efcbd2f4925e36fae39f3935514fdfb55b5fd8f6&quot;
+    ],
+    &quot;challengeLedgerHashes&quot;: [
+      &quot;7640adc655d093178ceed4e68c296ea3425af98edbb89323f6d3bd8c24124ec8&quot;
+    ],
+    &quot;indictmentRoomHashes&quot;: [
+      &quot;16429f83f0ea441cc4d65f186edffae2cec7be6af0e0120766f160d8d7da0467&quot;,
+      &quot;7902b0b0adf6cea44d487c22a7f199456e264a4af5d87748dd4fd381f561e230&quot;
+    ],
+    &quot;reportHash&quot;: &quot;fdb9bad58c08ee21fba69e9198734689489b9f8b60241dc6802e987354b715aa&quot;,
+    &quot;gonkaRequestIds&quot;: [],
+    &quot;modelTraces&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;26d7a80b-01d4-4039-b2f4-bedc587f5dd9&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 552,
+          &quot;completionTokens&quot;: 297,
+          &quot;totalTokens&quot;: 849
+        },
+        &quot;inputHash&quot;: &quot;d02a2ac5e3d21053f88db93b768750b0d23f5baacc155c0d854f3a3bf2008d82&quot;,
+        &quot;outputHash&quot;: &quot;be0d7d574e47f1e250d045f1bfb92a47cf79ea736140367fe2e4e15ecd9d4d29&quot;,
+        &quot;latencyMs&quot;: 3378,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:18:44.960Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;fb4179c2-db77-4b7d-ab5e-08e94c088bb1&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8183,
+          &quot;completionTokens&quot;: 274,
+          &quot;totalTokens&quot;: 8457
+        },
+        &quot;inputHash&quot;: &quot;60b773a1ad91a7dbdc8ce54c95a556b167cbe5d3948f08ccdf45e06417000aab&quot;,
+        &quot;outputHash&quot;: &quot;0f092e45a0dd145a7f2cb834b781b07dbecb8e247b598a1dc6269dc009d0e765&quot;,
+        &quot;latencyMs&quot;: 5004,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:22:28.467Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;9dd2c1b8-5871-4e47-98c4-bdd12d051af3&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8247,
+          &quot;completionTokens&quot;: 504,
+          &quot;totalTokens&quot;: 8751
+        },
+        &quot;inputHash&quot;: &quot;eef221f81c9f7aa5f89cb9e906bb111c7d15d1fb737cc2deba1181437bd28b2b&quot;,
+        &quot;outputHash&quot;: &quot;b7e64994b77de4ba13d659903808871bec5af596bef23cf1558443f01e18c65e&quot;,
+        &quot;latencyMs&quot;: 9112,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:22:32.578Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;d14e6bda-9b59-4087-aded-a5f40c846195&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8183,
+          &quot;completionTokens&quot;: 693,
+          &quot;totalTokens&quot;: 8876
+        },
+        &quot;inputHash&quot;: &quot;eb45f247c62ffa781cbe45a38c3eea4b16ce84918622fb9a59069847a0a27629&quot;,
+        &quot;outputHash&quot;: &quot;2fd29b7e0173cea14f0bc62e53796bfba16eeede02ec25efeec28e59af0a39ae&quot;,
+        &quot;latencyMs&quot;: 9461,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:22:32.926Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;044107cf-9554-4d44-8b26-9098c07999db&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8662,
+          &quot;completionTokens&quot;: 494,
+          &quot;totalTokens&quot;: 9156
+        },
+        &quot;inputHash&quot;: &quot;b0ca8d74f4c751779846447a1def04570a9719425839ac24772fd82e2f9e8b2c&quot;,
+        &quot;outputHash&quot;: &quot;b812e280118659a157d2408f1237cd3e1ad2b80763dac88677b04133efefa4ef&quot;,
+        &quot;latencyMs&quot;: 6560,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:22:39.487Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;26418cae-9741-4283-aedc-2126f0776bb0&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8813,
+          &quot;completionTokens&quot;: 872,
+          &quot;totalTokens&quot;: 9685
+        },
+        &quot;inputHash&quot;: &quot;233c462312e6268d1c57ae68a3eda8a1ac29ab844c738a0da8b6710294842d29&quot;,
+        &quot;outputHash&quot;: &quot;31990f35052c5b50a44ca685d27b79811d6b75325c089200c5d0f5b6f6e9c976&quot;,
+        &quot;latencyMs&quot;: 9824,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:22:49.313Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;6cb33c65-a700-4b59-99c9-9cd659b9c13e&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6617,
+          &quot;completionTokens&quot;: 426,
+          &quot;totalTokens&quot;: 7043
+        },
+        &quot;inputHash&quot;: &quot;6db8f3fe6ba2c4ed12bde2349f54ad40aa5b11be9bcb9d1aaa23fd03f39261aa&quot;,
+        &quot;outputHash&quot;: &quot;a291759bbb90c12a55e945ab524d0b9a8898523ba9d457b7857406f367ee7473&quot;,
+        &quot;latencyMs&quot;: 7032,
+        &quot;createdAt&quot;: &quot;2026-07-08T12:22:56.352Z&quot;
+      }
+    ],
+    &quot;onChainAnchor&quot;: {
+      &quot;method&quot;: &quot;opentimestamps&quot;,
+      &quot;timestampProof&quot;: &quot;ots-pending:65b527ced0f5c6c1d950640d1e2078fad100f06c116557e5ae8128c2557c6a1a&quot;,
+      &quot;anchoredAt&quot;: &quot;2026-07-08T12:22:56.356Z&quot;,
+      &quot;status&quot;: &quot;pending_local_proof&quot;,
+      &quot;note&quot;: &quot;No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast.&quot;
+    }
+  }
+}</pre>
+    </details>
+  </main>
+</body>
+</html>

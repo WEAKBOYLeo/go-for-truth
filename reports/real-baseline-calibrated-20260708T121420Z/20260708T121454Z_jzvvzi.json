@@ -1,0 +1,3201 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T121454Z_jzvvzi",
+  "createdAt": "2026-07-08T12:14:54.180Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "tavily_api",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "degraded",
+    "confidenceCap": 0.65,
+    "scoreCap": 70,
+    "scoreFloor": 30,
+    "verdictReliability": "low",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "8 次模型调用缺少可审计 request id。",
+      "运行阶段出现超时，流程完整性受限。",
+      "warnings 中存在失败、超时或 fallback 信号。"
+    ],
+    "model": {
+      "totalCalls": 8,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 8,
+      "nonGonkaCalls": 8
+    },
+    "retrieval": {
+      "totalQueries": 3,
+      "okQueries": 3,
+      "emptyQueries": 0,
+      "failedQueries": 0,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 8,
+    "totalTokens": 79230
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "苹果公司总部位于法国巴黎，并且由法国政府控股。",
+    "normalizedText": "苹果公司总部位于法国巴黎，并且由法国政府控股。",
+    "fetchedAt": "2026-07-08T12:14:54.181Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 3,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 266503,
+      "timedOutStages": [
+        "claim_total",
+        "evidence_room"
+      ],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:54.181Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:14:54.181Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:54.181Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 2916,
+          "finishedAt": "2026-07-08T12:14:57.097Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:57.097Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 66217,
+          "finishedAt": "2026-07-08T12:16:03.314Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:57.098Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:14:57.098Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:14:57.098Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 34723,
+          "finishedAt": "2026-07-08T12:15:31.821Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:15:31.821Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 13100,
+          "finishedAt": "2026-07-08T12:15:44.921Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:15:44.921Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 2
+          },
+          "timeoutMs": 60000,
+          "durationMs": 13353,
+          "finishedAt": "2026-07-08T12:15:58.275Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:15:58.276Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 1
+          },
+          "timeoutMs": 120000,
+          "durationMs": 5037,
+          "finishedAt": "2026-07-08T12:16:03.313Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:16:03.314Z",
+          "metadata": {
+            "claimId": "claim_002"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 60021,
+          "finishedAt": "2026-07-08T12:17:03.335Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:16:03.315Z",
+          "metadata": {
+            "claimId": "claim_002"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:16:03.315Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:16:03.315Z",
+          "metadata": {
+            "claimId": "claim_002",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 60020,
+          "finishedAt": "2026-07-08T12:17:03.335Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:17:03.338Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:17:03.338Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:17:03.338Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 11116,
+          "finishedAt": "2026-07-08T12:17:14.454Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:17:14.464Z",
+          "metadata": {
+            "reportHash": "91e8e4ceb5bf62fb39a23cc68bff6eb1094cb83f3e29ab1407e6e055074f5d5a"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:17:14.464Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T12:17:14.464Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-calibrated-20260708T121420Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "苹果公司总部位于法国巴黎",
+        "category": "event",
+        "importance": "high",
+        "hash": "4cafa4fcdcd35f2621255e770c626dc1ea84d1f3101e709ab8ce5365cd918e8c",
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "苹果公司总部位于法国巴黎"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "苹果公司总部位于法国巴黎"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "苹果公司总部位于法国巴黎",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "苹果公司总部位于法国巴黎 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "苹果公司总部位于法国巴黎 fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 3 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 3,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "苹果公司总部位于法国巴黎",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:14:57.098Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 1399,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "苹果公司总部位于法国巴黎 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:14:58.497Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 1377,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "苹果公司总部位于法国巴黎 fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:14:59.874Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 31927,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 1
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "Apple Champs-Élysées 将于巴黎著名街道开幕",
+            "url": "https://www.apple.com.cn/newsroom/2018/11/apple-champs-elysees-to-open-on-famed-parisian-avenue-this-sunday",
+            "domain": "apple.com.cn",
+            "snippet": "Apple Champs-Élysées 坐落在一座奥斯曼时代的公寓大楼内，内院被改装为Apple 宏伟气派的互动坊，专门用来举办免费的Today at Apple 课程。",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:58.496Z",
+            "searchScore": 0.5439058,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.381,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.032,
+              "search": 0.544,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "unknown",
+            "relationScore": 0.141,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0.032 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.31,
+            "independenceKey": "apple.com.cn",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:58.496Z",
+              "normalizedTextLength": 86,
+              "contentHash": "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "Apple Champs-Élysées 坐落在一座奥斯曼时代的公寓大楼内，内院被改装为Apple 宏伟气派的互动坊，专门用来举办免费的Today at Apple 课程。",
+                "excerptHash": "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a"
+              }
+            ],
+            "contentHash": "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a",
+            "hash": "8e080ebf2d91c6eebc925f23354e6c0dc943f205047bbc171a17de997dd67437"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "苹果公司- 维基百科，自由的百科全书",
+            "url": "https://zh.wikipedia.org/zh-hans/%E8%98%8B%E6%9E%9C%E5%85%AC%E5%8F%B8",
+            "domain": "zh.wikipedia.org",
+            "snippet": "**苹果公司**（英语：Apple Inc.），原称**苹果电脑公司**（英语：Apple Computer, Inc.），是源自美国的跨国科技公司，总部位于美国加州的库比蒂诺 \"库比蒂诺 (加利福尼亚州)\")，与亚马逊、谷歌、微软、Meta并列为五大科技巨擘。目前的业务包括设计、研发、手机通讯和销售消费电子、计算机软件、在线服务和个人计算机。. | 曾用名 | * 苹果电脑公司 * Apple Computer Company （1976–1977年） * Apple Computer, Inc. | 产品 | 列表   * 麦金塔 * iPod * iPhone * iPad * Apple Watch * Apple TV * HomePod * macOS * iOS * iPadOS * watchOS * tvOS * iLife * iWork * Final Cut Pro * Logic Pro * 库乐队 * Shazam \"Shazam (服务)\") * Siri * Beats |. | 服务 | 列表   * + App Store \"App Store (iOS/iPadOS)\")   + Apple Arcade   + Apple Card   + Apple Music     - Beats 1   + Apple News+   + Apple Pay     - Cash   + Apple Store     - Genius Bar   + Apple TV+   + Apple Books   + iCloud   + iMessage   + iTunes Store   + Mac App Store |. 该公司最著名的硬件产品有iPhone智能手机、iPad平板电脑、Mac个人电脑、iPod音乐播放器、Apple Watch智能手表、Apple Vision Pro空间计算电脑、 Apple TV媒体播放器 、AirPods无线耳机和HomePod智能音箱、游戏机Pippin ；软件有macOS、iOS、iPadOS、watchOS、tvOS和新的visionOS六大操作系统、iTunes播放器、Safari网页浏览器 、Shazam \"Shazam (服务)\")音乐识别，还有iLife和iWork创意和生产力套件，以及Final Cut Pro、Logic Pro和Xcode等专业软件；在线服务有iTunes Store、iOS App Store \"App Store (iOS/iPadOS)\")、Mac App Store、Apple Music、Apple TV+、iMessage和iCloud。苹果公司还有其他一系列服务包括Apple Store、Genius Bar、AppleCare、Apple Pay、Apple Pay Cash和Apple Card等。. ### Apple Watch.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:58.496Z",
+            "searchScore": 0.5310884,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.387,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.387,
+              "search": 0.531,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "context",
+            "relationScore": 0.493,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.387.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.311,
+            "independenceKey": "zh.wikipedia.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:58.496Z",
+              "normalizedTextLength": 1212,
+              "contentHash": "218db8d73572bf2a05b12e9d389ac523aaf3791726939798f3eb7438de12de4a",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "**苹果公司**（英语：Apple Inc.），原称**苹果电脑公司**（英语：Apple Computer, Inc.），是源自美国的跨国科技公司，总部位于美国加州的库比蒂诺 \"库比蒂诺 (加利福尼亚州)\")，与亚马逊、谷歌、微软、Meta并列为五大科技巨擘。目前的业务包括设计、研发、手机通讯和销售消费电子、计算机软件、在线服务和个人计算机。. | 曾用名 | * 苹果电脑公司 * Apple Computer Company （1976–1977年） * Apple Computer, Inc. | 产品 | 列表 * 麦金塔 * iPod * iPhone * iPad * Apple Watch * Apple TV * HomePod * macOS * iOS * iPadOS * watchOS * tvOS * iLife * iWork * Final Cut Pro * Logic Pro * 库乐队 * Shazam \"Shazam (服务)\") * Siri * Beats |. | 服务 | 列表 * + App Store \"App Store (iOS/iPadOS)\") + Apple Arcade + Apple Card + Apple Music - Beats 1 + Apple News+ + Apple Pay - Cash + Apple Store - Genius Bar + Apple TV+ + Apple Books + iCloud + iMessage + iTunes Store + Mac App Store |. 该公司最著名的硬件产品有iPhone智能手机、iPad平板电脑、Mac个人电脑、iPod音乐播放器、Apple Watch智能手表、Apple Vision Pro空间计算电脑、 Apple TV媒体播放器 、AirPods无线耳机和HomePod智能音箱、游戏机Pippin ；软件有macOS、iOS、iPadOS、watchOS、tvOS和新的visionOS六大操作系统、iTunes播放器",
+                "excerptHash": "d73891b671755726754214e59478039e1fe46121048450b2ae5791502c97cf65"
+              }
+            ],
+            "contentHash": "218db8d73572bf2a05b12e9d389ac523aaf3791726939798f3eb7438de12de4a",
+            "hash": "16826046280fa4ba46ea0ad79de0fbce772c98efa1f1725dd1516c28e5696f6e"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "苹果公司总部- 维基百科，自由的百科全书",
+            "url": "https://zh.wikipedia.org/zh-hans/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8",
+            "domain": "zh.wikipedia.org",
+            "snippet": "| 服务 | |  |  | | --- | --- | | 帐户及云端 | * Apple ID * iCloud * Apple One | | 安全机制 | * Touch ID * Face ID | | 商店 | * App Store   + iOS \"App Store (iOS/iPadOS)\")   + macOS   + tvOS * Apple Store * Apple Books Store * iTunes Store | | 媒体 | * Arcade * Game Center   + MobileMe * Music   + Apple Music 1   + iTunes 音乐节/苹果音乐节d   + iTunes 广播电台d * 新闻   + +   + Newsstand&action=edit&redlink=1 \"书报摊 (软体)（页面不存在）\")d * 播客 * TV   + + \"Apple TV (串流媒体)\")     - 原创应用程式列表   + 频道 | | 生产力 | * Apple Maps * iWork | | 金融 | * Apple Pay * Apple Wallet * Apple Card | | 健康 | * Apple Fitness \"健身 (苹果)\") * Apple Health | | 支援 | * AppleCare * Apple Specialist * Certifications（英语：Apple certification programs） * Genius Bar * One to One（英语：One to One） * ProCare（英语：ProCare） | | 开发者 | * 开发者   + iAd   + TestFlight   + WWDC   + Apple Special Event（英语：List of Apple Inc. media events） | |.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:58.496Z",
+            "searchScore": 0.43900222,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.387,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.387,
+              "search": 0.439,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "context",
+            "relationScore": 0.475,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.387.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.307,
+            "independenceKey": "zh.wikipedia.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:58.496Z",
+              "normalizedTextLength": 820,
+              "contentHash": "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "| 服务 | | | | | --- | --- | | 帐户及云端 | * Apple ID * iCloud * Apple One | | 安全机制 | * Touch ID * Face ID | | 商店 | * App Store + iOS \"App Store (iOS/iPadOS)\") + macOS + tvOS * Apple Store * Apple Books Store * iTunes Store | | 媒体 | * Arcade * Game Center + MobileMe * Music + Apple Music 1 + iTunes 音乐节/苹果音乐节d + iTunes 广播电台d * 新闻 + + + Newsstand&action=edit&redlink=1 \"书报摊 (软体)（页面不存在）\")d * 播客 * TV + + \"Apple TV (串流媒体)\") - 原创应用程式列表 + 频道 | | 生产力 | * Apple Maps * iWork | | 金融 | * Apple Pay * Apple Wallet * Apple Card | | 健康 | * Apple Fitness \"健身 (苹果)\") * Apple Health | | 支援 | * AppleCare * Apple Specialist * Certifications（英语：Apple certification programs） * Genius Bar * One to One（英语：One to One） * ProCare（英语：ProCare） | | 开发者 | * 开发者 + iAd + TestFlight + WWDC + Apple Special Event（英语：List of Apple Inc. media events） | |.",
+                "excerptHash": "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80"
+              }
+            ],
+            "contentHash": "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80",
+            "hash": "ba5d711c0b7609577b39a36ca22af1966c5e1a7d6b628a3fa1578e249487f22d"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "[PDF] Apple statement",
+            "url": "https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf",
+            "domain": "int.nyt.com",
+            "snippet": "We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring secure, privacy-protecting technology to our users in China and around the world — technology that helps people share ideas, follow their curiosity, and harness their creativity.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:59.874Z",
+            "searchScore": 0.29830274,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.209,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.298,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "unknown",
+            "relationScore": 0.06,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.249,
+            "independenceKey": "int.nyt.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:59.874Z",
+              "normalizedTextLength": 1076,
+              "contentHash": "b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring se",
+                "excerptHash": "5dba817bffeb203e9ee89f287d80b53b5c67adf78f5a979a68456e79a95c7088"
+              }
+            ],
+            "contentHash": "b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1",
+            "hash": "2837c69fe7a30fd8e417a0818e88ad684c83190b32778bffcce5596ee0f21d3b"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "苹果公司回应遭法国初创企业集体投诉 - 界面新闻",
+            "url": "https://m.jiemian.com/article/5784234.html",
+            "domain": "m.jiemian.com",
+            "snippet": "对于相关投诉，苹果公司方面反映强烈。在向法国媒体发布的一份声明中，苹果公司称这是那些追踪用户的企业用来掩人耳目并蒙蔽监管方和决策者的做法。",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:15:31.801Z",
+            "searchScore": 0.2961456,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.226,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.226,
+              "search": 0.296,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_006",
+            "relation": "context",
+            "relationScore": 0.285,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.226.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.254,
+            "independenceKey": "jiemian.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:15:31.801Z",
+              "normalizedTextLength": 69,
+              "contentHash": "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "对于相关投诉，苹果公司方面反映强烈。在向法国媒体发布的一份声明中，苹果公司称这是那些追踪用户的企业用来掩人耳目并蒙蔽监管方和决策者的做法。",
+                "excerptHash": "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656"
+              }
+            ],
+            "contentHash": "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656",
+            "hash": "1028571998672f613d8bcf53cd83fc39727ac14419ef7bbe95a4998dc54eba5f"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Apple Inc. - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+            "domain": "en.wikipedia.org",
+            "snippet": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). *   [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. *   [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). *   [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). *   [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). *   [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). *   [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). *   [2.1 Mac](https://en.wikipedia.org/wiki/Apple_Inc.#Mac). *   [2.2 iPhone](https://en.wikipedia.org/wiki/Apple_Inc.#iPhone). *   [2.3 iPad](https://en.wikipedia.org/wiki/Apple_Inc.#iPad). *   [2.4 Other products](https://en.wikipedia.org/wiki/Apple_Inc.#Other_products). *   [2.5 Services](https://en.wikipedia.org/wiki/Apple_Inc.#Services). *   [3.1 Branding](https://en.wikipedia.org/wiki/Apple_Inc.#Branding). *   [3.2 Advertising](https://en.wikipedia.org/wiki/Apple_Inc.#Advertising). *   [3.3 Stores](https://en.wikipedia.org/wiki/Apple_Inc.#Stores). *   [3.4 Market power](https://en.wikipedia.org/wiki/Apple_Inc.#Market_power). *   [3.5 Privacy](https://en.wikipedia.org/wiki/Apple_Inc.#Privacy). *   [4.2 Leadership](https://en.wikipedia.org/wiki/Apple_Inc.#Leadership). *   [4.2.3 Previous CEOs](https://en.wikipedia.org/wiki/Apple_Inc.#Previous_CEOs). *   [4.3 Ownership](https://en.wikipedia.org/wiki/Apple_Inc.#Ownership). *   [4.6 Offices](https://en.wikipedia.org/wiki/Apple_Inc.#Offices). *   [4.7 Litigation](https://en.wikipedia.org/wiki/Apple_Inc.#Litigation). *   [4.8 Lobbying](https://en.wikipedia.org/wiki/Apple_Inc.#Lobbying). *   [5.1 Taxes](https://en.wikipedia.org/wiki/Apple_Inc.#Taxes). *   [5.2 Charity](https://en.wikipedia.org/wiki/Apple_Inc.#Charity). *   [6.3 Toxins](https://en.wikipedia.org/wiki/Apple_Inc.#Toxins). *   [8 See also](https://en.wikipedia.org/wiki/Apple_Inc.#See_also). *   [9.1 Citations](https://en.wikipedia.org/wiki/Apple_Inc.#Citations). *   [9.2 Bibliography](https://en.wikipedia.org/wiki/Apple_Inc.#Bibliography). *   [10 Further reading](https://en.wikipedia.org/wiki/Apple_Inc.#Further_reading). *   [11 External links](https://en.wikipedia.org/wiki/Apple_Inc.#External_links). *   [Article](https://en.wikipedia.org/wiki/Apple_Inc. *   [Talk](https://en.wikipedia.org/wiki/Talk:Apple_Inc. *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [What links here](https://en.wikipedia.org/wiki/Special:WhatLinksHere/Apple_Inc. *   [Related changes](https://en.wikipedia.org/wiki/Special:RecentChangesLinked/Apple_Inc. *   [Expand all](https://en.wikipedia.org/wiki/Apple_Inc.# \"Expand all collapsible elements on the current page\"). Main article: [History of Apple Inc.](https://en.wikipedia.org/wiki/History_of_Apple_Inc. \"Be Inc.\")[[48]](https://en.wikipedia.org/wiki/Apple_Inc.#cite_note-FOOTNOTELinzmayer2004160-48). *   [Apple Inc.](https://en.wikipedia.org/wiki/Category:Apple_Inc. *   [Edit preview settings](https://en.wikipedia.org/wiki/Apple_Inc.#). 157 languages[Add topic](https://en.wikipedia.org/wiki/Apple_Inc.#). [](https://en.wikipedia.org/wiki/Apple_Inc.?action=edit).",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:15:31.801Z",
+            "searchScore": 0.24156585,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.169,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.242,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_007",
+            "relation": "unknown",
+            "relationScore": 0.048,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.235,
+            "independenceKey": "en.wikipedia.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:15:31.801Z",
+              "normalizedTextLength": 3518,
+              "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). * [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). * [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. * [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). * [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). * [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). * [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). * [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). * [2.1 Mac](https://en",
+                "excerptHash": "c3c94b73907e20cd20b4cfe2eaa8d2ebf76d60a70b699624ccbdf51a507c32b0"
+              }
+            ],
+            "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+            "hash": "22cc2edb76e91fe9d444832138a0fd7de688180ef8b41bd3617501342fe313a4"
+          },
+          {
+            "id": "ev_007",
+            "claimId": "claim_001",
+            "title": "法国竞争管理局对苹果公司罚款1.5亿欧元",
+            "url": "http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml",
+            "domain": "intl.ce.cn",
+            "snippet": "新华社巴黎3月31日电（记者李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:59.874Z",
+            "searchScore": 0.20215988,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.258,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.258,
+              "search": 0.202,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "context",
+            "relationScore": 0.298,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.258.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.259,
+            "independenceKey": "intl.ce.cn",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:59.874Z",
+              "normalizedTextLength": 73,
+              "contentHash": "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_007_ex_001",
+                "evidenceId": "ev_007",
+                "text": "新华社巴黎3月31日电（记者李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+                "excerptHash": "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d"
+              }
+            ],
+            "contentHash": "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d",
+            "hash": "5ce06a5ed709a226a8d332d9027579ee96a4b7b1e5dd049fcd3b437f72599aa4"
+          },
+          {
+            "id": "ev_008",
+            "claimId": "claim_001",
+            "title": "法国记者：美国“苹果”的阴暗面 - RFI",
+            "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20120214-%E6%B3%95%E5%9B%BD%E8%AE%B0%E8%80%85%EF%BC%9A%E7%BE%8E%E5%9B%BD%E2%80%9C%E8%8B%B9%E6%9E%9C%E2%80%9D%E7%9A%84%E9%98%B4%E6%9A%97%E9%9D%A2",
+            "domain": "rfi.fr",
+            "snippet": "法国记者写道：此事件显示，苹果产品在中国有多么抢手。而当中国网民看完美国记者对苹果压榨中国工人的描述之后，他们的网上评论如潮水一般倾泻出来。有的",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:15:31.801Z",
+            "searchScore": 0.19580965,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.137,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0.065,
+              "search": 0.196,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_008",
+            "relation": "context",
+            "relationScore": 0.104,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.065.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.225,
+            "independenceKey": "rfi.fr",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:15:31.801Z",
+              "normalizedTextLength": 72,
+              "contentHash": "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_008_ex_001",
+                "evidenceId": "ev_008",
+                "text": "法国记者写道：此事件显示，苹果产品在中国有多么抢手。而当中国网民看完美国记者对苹果压榨中国工人的描述之后，他们的网上评论如潮水一般倾泻出来。有的",
+                "excerptHash": "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a"
+              }
+            ],
+            "contentHash": "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a",
+            "hash": "080c1fe8d44071983b051c250e8bdcbd0509d9590bae649f38f06a21ba5eff98"
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_001",
+            "title": "法国竞争管理局对苹果公司罚款1.5亿欧元 - 新京报",
+            "url": "https://m.bjnews.com.cn/detail/1743485417129428.html",
+            "domain": "m.bjnews.com.cn",
+            "snippet": "据新华社巴黎3月31日电法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:14:59.874Z",
+            "searchScore": 0.19060381,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.258,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.258,
+              "search": 0.191,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "duplicateOf": "ev_007",
+            "relation": "context",
+            "relationScore": 0.416,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.258.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.419,
+            "independenceKey": "bjnews.com.cn",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:14:59.874Z",
+              "normalizedTextLength": 67,
+              "contentHash": "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_009_ex_001",
+                "evidenceId": "ev_009",
+                "text": "据新华社巴黎3月31日电法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+                "excerptHash": "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad"
+              }
+            ],
+            "contentHash": "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad",
+            "hash": "6b04edbf548ea34f93335876ccbb9d508f588abe5b80263549eadd8fff5c5b52"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 9,
+          "supportCount": 0,
+          "refuteCount": 0,
+          "contextCount": 6,
+          "unknownCount": 3,
+          "primarySourceCount": 0,
+          "independentDomainCount": 8,
+          "duplicateCount": 1,
+          "lowRelevanceCount": 1,
+          "averageQualityScore": 0.285,
+          "averageRelevanceScore": 0.268,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "unknown": 8,
+            "media": 1
+          }
+        },
+        "roomHash": "c82f1edea622c758279496b05e4d347ff6f04a7858d8792dea539ae358c77943"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 9,
+        "supportCount": 0,
+        "refuteCount": 0,
+        "contextCount": 6,
+        "unknownCount": 3,
+        "primarySourceCount": 0,
+        "independentDomainCount": 8,
+        "duplicateCount": 1,
+        "lowRelevanceCount": 1,
+        "averageQualityScore": 0.285,
+        "averageRelevanceScore": 0.268,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "unknown": 8,
+          "media": 1
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "refuted",
+            "score": 5,
+            "confidence": 0.95,
+            "reasoning": "维基百科显示苹果总部在加州库比蒂诺，巴黎只有零售店，无任何证据支持总部在巴黎。",
+            "citedEvidenceIds": [
+              "ev_002"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "refuted",
+            "score": 0,
+            "confidence": 0.95,
+            "reasoning": "维基百科明确记载苹果公司总部位于美国加州库比蒂诺，与声称的巴黎完全矛盾，且无任何证据支持巴黎为总部。",
+            "citedEvidenceIds": [
+              "ev_002"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 5,
+        "verdictDistance": 0,
+        "consensusScore": 3,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: refuted/5 vs deepseek-v4-flash: refuted/0)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"苹果公司总部位于法国巴黎\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is unknown with quality 0.31; ev_002 is context with quality 0.311; ev_003 is context with quality 0.307",
+            "severity": 0.68,
+            "plausibility": 0.66,
+            "evidenceGap": 0.74,
+            "score": 0.693,
+            "impactOnScore": 0.125,
+            "requiredEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "苹果公司总部位于法国巴黎 官方公告",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "苹果公司总部位于法国巴黎 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "667969c038ecb8c4a192cae38e907d72f666dad7e6bbeb2eceaeffe2126f5373"
+          },
+          {
+            "id": "ch_002",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "failureMode": "source",
+            "targetField": "overall",
+            "hypothesisIfFalse": "If this challenge is valid, the overall aspect of claim \"苹果公司总部位于法国巴黎\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is unknown with quality 0.31; ev_002 is context with quality 0.311; ev_003 is context with quality 0.307",
+            "severity": 0.7,
+            "plausibility": 0.72,
+            "evidenceGap": 0.78,
+            "score": 0.733,
+            "impactOnScore": 0.132,
+            "requiredEvidence": [
+              "直接支持 claim 核心事实的来源",
+              "能对应时间、金额、主体的证据"
+            ],
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_002_fq_01",
+                "priority": 1,
+                "query": "苹果公司总部位于法国巴黎 直接支持 claim 核心事实的来源",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_002_fq_02",
+                "priority": 2,
+                "query": "苹果公司总部位于法国巴黎 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "90cb935b25b531fe13638c26611221f9946276cf6b348d532b3ac18d3b2cd932"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "Evidence room lacks any primary source for the claim; Wikipedia (ev_002) directly states headquarters in Cupertino, not Paris, confirming the challenge's concern about reliance on secondary/unreliable sources.",
+            "citedEvidenceIds": [
+              "ev_002"
+            ],
+            "confidence": 0.9,
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "No uncertainty; the claim is contradicted by reliable secondary sources.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "upheld",
+            "hash": "c8f9c57e9251c151ac56de8e3d7ed8bfd0fbcc9cd195c88513dd14db192f9f56"
+          },
+          {
+            "id": "reb_002",
+            "challengeId": "ch_002",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "ev_002 explicitly states Apple's headquarters are in Cupertino, California, directly contradicting the claim that it is located in Paris.",
+            "citedEvidenceIds": [
+              "ev_002"
+            ],
+            "confidence": 0.95,
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [],
+            "resolvedFields": [
+              "overall"
+            ],
+            "remainingUncertainty": "None; the evidence clearly refutes the claim.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "upheld",
+            "hash": "707b820c6465a5959d3b356d6fb673aeeac64a05cc36a9a80849e74f371855ac"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.693,
+            "impactOnScore": 0.125,
+            "targetField": "source",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ]
+          },
+          {
+            "challengeId": "ch_002",
+            "text": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.733,
+            "impactOnScore": 0.132,
+            "targetField": "overall",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ]
+          }
+        ],
+        "ledgerHash": "da1c572bcf4ef23d35ca3edb673c06191fe5c5e0d7d84325bdaa5edf610e2cea"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 9,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 2,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "维基百科（ev_002）明确记载苹果公司总部位于美国加州库比蒂诺，与声称的巴黎总部直接矛盾，且证据房中无任何官方文件、公告或可靠报道支持总部在巴黎的说法。",
+            "rejectionType": "jury_rejected",
+            "reason": "jury average score 0 < 62"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrc1khyo_5r6y4",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于法国巴黎",
+            "evidenceRoomSnapshotHash": "c82f1edea622c758279496b05e4d347ff6f04a7858d8792dea539ae358c77943",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 95,
+            "reasonClaim": "苹果公司总部位于美国加州库比蒂诺，而非法国巴黎。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T12:16:03.312Z",
+            "rawOutput": {
+              "confidenceScore": 95,
+              "challengeValidityScore": 100,
+              "challengeText": "维基百科（ev_002）明确记载苹果公司总部位于美国加州库比蒂诺，与声称的巴黎总部直接矛盾，且证据房中无任何官方文件、公告或可靠报道支持总部在巴黎的说法。",
+              "reasonClaim": "苹果公司总部位于美国加州库比蒂诺，而非法国巴黎。",
+              "failureMode": "identity",
+              "requiredEvidence": [
+                "ev_002"
+              ],
+              "citedEvidenceIds": [
+                "ev_002"
+              ],
+              "suggestedSearchQueries": [
+                "Apple Inc. headquarters location official",
+                "Apple corporate headquarters address",
+                "苹果公司总部位置 苹果官网 地址"
+              ]
+            },
+            "traceId": "16e916e7-bd72-459c-8828-12d71f722de3"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "752a1d94ac629fad6460f6a6d19fc532ef8373ae2461dceba181db0b6ee31799"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 3,
+      "priorSupportVerdict": "refuted",
+      "priorSupportBand": {
+        "score": 3,
+        "bandId": "highly_doubtful",
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      },
+      "supportConfidence": 0.078,
+      "falseRisk": 0.978,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 3,
+        "priorSupportVerdict": "refuted",
+        "priorSupportBand": {
+          "score": 3,
+          "bandId": "highly_doubtful",
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        },
+        "components": {
+          "evidenceSupport": 0.5,
+          "evidenceQuality": 0.285,
+          "sourceDiversity": 0.94,
+          "consistency": 0.58,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.972,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.19
+        },
+        "riskContributions": [
+          {
+            "type": "upheld_challenge",
+            "id": "ch_002",
+            "description": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "impact": 0.132
+          },
+          {
+            "type": "upheld_challenge",
+            "id": "ch_001",
+            "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "impact": 0.125
+          },
+          {
+            "type": "low_quality_evidence",
+            "description": "Average evidence quality is low after relevance adjustment.",
+            "impact": 0.08
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "time_scope_is_not_explicit",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "low_relevance_evidence_present",
+          "duplicate_evidence_clustered",
+          "claim_ambiguous",
+          "needs_primary_source",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "No clearly primary source was identified.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: time_scope_is_not_explicit",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+          "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.5,
+        "evidenceQuality": 0.285,
+        "sourceDiversity": 0.94,
+        "consistency": 0.58,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.972,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.19
+      },
+      "riskContributions": [
+        {
+          "type": "upheld_challenge",
+          "id": "ch_002",
+          "description": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+          "impact": 0.132
+        },
+        {
+          "type": "upheld_challenge",
+          "id": "ch_001",
+          "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+          "impact": 0.125
+        },
+        {
+          "type": "low_quality_evidence",
+          "description": "Average evidence quality is low after relevance adjustment.",
+          "impact": 0.08
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "time_scope_is_not_explicit",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "low_relevance_evidence_present",
+        "duplicate_evidence_clustered",
+        "claim_ambiguous",
+        "needs_primary_source",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "No clearly primary source was identified.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: time_scope_is_not_explicit",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+        "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "854fb5d5cf76953859f8cd581c2eca270778a23fb9d9db3ac36ce8efaad28f0a",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005",
+          "evg_006",
+          "evg_007",
+          "evg_008",
+          "evg_009"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_004",
+          "ev_005",
+          "ev_006",
+          "ev_007",
+          "ev_008",
+          "ev_009"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:q_003"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "viewHash": "54af527caca720b6da0b078d39fbde640ba088cc730dd26f223def465478dcbc"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "苹果公司总部位于法国巴黎",
+        "hash": "4cafa4fcdcd35f2621255e770c626dc1ea84d1f3101e709ab8ce5365cd918e8c",
+        "evidenceViewHash": "c82f1edea622c758279496b05e4d347ff6f04a7858d8792dea539ae358c77943"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://www.apple.com.cn/newsroom/2018/11/apple-champs-elysees-to-open-on-famed-parisian-avenue-this-sunday",
+        "originalUrls": [
+          "https://www.apple.com.cn/newsroom/2018/11/apple-champs-elysees-to-open-on-famed-parisian-avenue-this-sunday"
+        ],
+        "domain": "apple.com.cn",
+        "title": "Apple Champs-Élysées 将于巴黎著名街道开幕",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:14:58.496Z",
+            "searchScore": 0.5439058
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:58.496Z",
+          "normalizedTextLength": 86,
+          "contentHash": "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Apple Champs-Élysées 坐落在一座奥斯曼时代的公寓大楼内，内院被改装为Apple 宏伟气派的互动坊，专门用来举办免费的Today at Apple 课程。"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "Apple Champs-Élysées 坐落在一座奥斯曼时代的公寓大楼内，内院被改装为Apple 宏伟气派的互动坊，专门用来举办免费的Today at Apple 课程。",
+            "excerptHash": "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.141,
+        "relevanceScore": 0.381,
+        "relevanceGate": "pass",
+        "qualityScore": 0.31,
+        "clusterId": "cluster_001",
+        "hash": "5b766d1224ed3296d7275edd6c6883d13488ef622c7b949714d82c05c72d5b4b"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://zh.wikipedia.org/zh-hans/%E8%98%8B%E6%9E%9C%E5%85%AC%E5%8F%B8",
+        "originalUrls": [
+          "https://zh.wikipedia.org/zh-hans/%E8%98%8B%E6%9E%9C%E5%85%AC%E5%8F%B8"
+        ],
+        "domain": "zh.wikipedia.org",
+        "title": "苹果公司- 维基百科，自由的百科全书",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:14:58.496Z",
+            "searchScore": 0.5310884
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:58.496Z",
+          "normalizedTextLength": 1212,
+          "contentHash": "218db8d73572bf2a05b12e9d389ac523aaf3791726939798f3eb7438de12de4a",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "**苹果公司**（英语：Apple Inc.），原称**苹果电脑公司**（英语：Apple Computer, Inc.），是源自美国的跨国科技公司，总部位于美国加州的库比蒂诺 \"库比蒂诺 (加利福尼亚州)\")，与亚马逊、谷歌、微软、Meta并列为五大科技巨擘。目前的业务包括设计、研发、手机通讯和销售消费电子、计算机软件、在线服务和个人计算机。. | 曾用名 | * 苹果电脑公司 * Apple Computer Company （1976–1977年） * Apple Computer, Inc. | 产品 | 列表   * 麦金塔 * iPod * iPhone * iPad * Apple Watch * Apple TV * HomePod * macOS * iOS * iPadOS * watchOS * tvOS * iLife * iWork * Final Cut Pro * Logic Pro * 库乐队 * Shazam \"Shazam (服务)\") * Siri * Beats |. | 服务 | 列表   * + App Store \"App Store (iOS/iPadOS)\")   + Apple Arcade   + Apple Card   + Apple Music     - Beats 1   + Apple News+   + Apple Pay     - Cash   + Apple Store     - Genius Bar   + Apple TV+   + Apple Books   + iCloud   + iMessage   + iTunes Store   + Mac App Store |. 该公司最著名的硬件产品有iPhone智能手机、iPad平板电脑、Mac个人电脑、iPod音乐播放器、Apple Watch智能手表、Apple Vision Pro空间计算电脑、 Apple TV媒体播放器 、AirPods无线耳机和HomePod智能音箱、游戏机Pippin ；软件有macOS、iOS、iPadOS、watchOS、tvOS和新的visionOS六大操作系统、iTunes播放器、Safari网页浏览器 、Shazam \"Shazam (服务)\")音乐识别，还有iLife和iWork创意和生产力套件，以及Final Cut Pro、Logic Pro和Xcode等专业软件；在线服务有iTunes Store、iOS App Store \"App Store (iOS/iPadOS)\")、Mac App Store、Apple Music、Apple TV+、iMessage和iCloud。苹果公司还有其他一系列服务包括Apple Store、Genius Bar、AppleCare、Apple Pay、Apple Pay Cash和Apple Card等。. ### Apple Watch."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "**苹果公司**（英语：Apple Inc.），原称**苹果电脑公司**（英语：Apple Computer, Inc.），是源自美国的跨国科技公司，总部位于美国加州的库比蒂诺 \"库比蒂诺 (加利福尼亚州)\")，与亚马逊、谷歌、微软、Meta并列为五大科技巨擘。目前的业务包括设计、研发、手机通讯和销售消费电子、计算机软件、在线服务和个人计算机。. | 曾用名 | * 苹果电脑公司 * Apple Computer Company （1976–1977年） * Apple Computer, Inc. | 产品 | 列表 * 麦金塔 * iPod * iPhone * iPad * Apple Watch * Apple TV * HomePod * macOS * iOS * iPadOS * watchOS * tvOS * iLife * iWork * Final Cut Pro * Logic Pro * 库乐队 * Shazam \"Shazam (服务)\") * Siri * Beats |. | 服务 | 列表 * + App Store \"App Store (iOS/iPadOS)\") + Apple Arcade + Apple Card + Apple Music - Beats 1 + Apple News+ + Apple Pay - Cash + Apple Store - Genius Bar + Apple TV+ + Apple Books + iCloud + iMessage + iTunes Store + Mac App Store |. 该公司最著名的硬件产品有iPhone智能手机、iPad平板电脑、Mac个人电脑、iPod音乐播放器、Apple Watch智能手表、Apple Vision Pro空间计算电脑、 Apple TV媒体播放器 、AirPods无线耳机和HomePod智能音箱、游戏机Pippin ；软件有macOS、iOS、iPadOS、watchOS、tvOS和新的visionOS六大操作系统、iTunes播放器",
+            "excerptHash": "d73891b671755726754214e59478039e1fe46121048450b2ae5791502c97cf65"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.493,
+        "relevanceScore": 0.387,
+        "relevanceGate": "pass",
+        "qualityScore": 0.311,
+        "clusterId": "cluster_002",
+        "hash": "b3e5a5f5868a8e65bf42df63b4c0c09ac42a1487da51b0cbcc22252aadac667d"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://zh.wikipedia.org/zh-hans/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8",
+        "originalUrls": [
+          "https://zh.wikipedia.org/zh-hans/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8"
+        ],
+        "domain": "zh.wikipedia.org",
+        "title": "苹果公司总部- 维基百科，自由的百科全书",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:14:58.496Z",
+            "searchScore": 0.43900222
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:58.496Z",
+          "normalizedTextLength": 820,
+          "contentHash": "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "| 服务 | |  |  | | --- | --- | | 帐户及云端 | * Apple ID * iCloud * Apple One | | 安全机制 | * Touch ID * Face ID | | 商店 | * App Store   + iOS \"App Store (iOS/iPadOS)\")   + macOS   + tvOS * Apple Store * Apple Books Store * iTunes Store | | 媒体 | * Arcade * Game Center   + MobileMe * Music   + Apple Music 1   + iTunes 音乐节/苹果音乐节d   + iTunes 广播电台d * 新闻   + +   + Newsstand&action=edit&redlink=1 \"书报摊 (软体)（页面不存在）\")d * 播客 * TV   + + \"Apple TV (串流媒体)\")     - 原创应用程式列表   + 频道 | | 生产力 | * Apple Maps * iWork | | 金融 | * Apple Pay * Apple Wallet * Apple Card | | 健康 | * Apple Fitness \"健身 (苹果)\") * Apple Health | | 支援 | * AppleCare * Apple Specialist * Certifications（英语：Apple certification programs） * Genius Bar * One to One（英语：One to One） * ProCare（英语：ProCare） | | 开发者 | * 开发者   + iAd   + TestFlight   + WWDC   + Apple Special Event（英语：List of Apple Inc. media events） | |."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "| 服务 | | | | | --- | --- | | 帐户及云端 | * Apple ID * iCloud * Apple One | | 安全机制 | * Touch ID * Face ID | | 商店 | * App Store + iOS \"App Store (iOS/iPadOS)\") + macOS + tvOS * Apple Store * Apple Books Store * iTunes Store | | 媒体 | * Arcade * Game Center + MobileMe * Music + Apple Music 1 + iTunes 音乐节/苹果音乐节d + iTunes 广播电台d * 新闻 + + + Newsstand&action=edit&redlink=1 \"书报摊 (软体)（页面不存在）\")d * 播客 * TV + + \"Apple TV (串流媒体)\") - 原创应用程式列表 + 频道 | | 生产力 | * Apple Maps * iWork | | 金融 | * Apple Pay * Apple Wallet * Apple Card | | 健康 | * Apple Fitness \"健身 (苹果)\") * Apple Health | | 支援 | * AppleCare * Apple Specialist * Certifications（英语：Apple certification programs） * Genius Bar * One to One（英语：One to One） * ProCare（英语：ProCare） | | 开发者 | * 开发者 + iAd + TestFlight + WWDC + Apple Special Event（英语：List of Apple Inc. media events） | |.",
+            "excerptHash": "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.475,
+        "relevanceScore": 0.387,
+        "relevanceGate": "pass",
+        "qualityScore": 0.307,
+        "clusterId": "cluster_003",
+        "hash": "91de7c9e3a1d2a3bf07430373330c11a4bc0cc11af34a840fe3383288881b99e"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf",
+        "originalUrls": [
+          "https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf"
+        ],
+        "domain": "int.nyt.com",
+        "title": "[PDF] Apple statement",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:14:59.874Z",
+            "searchScore": 0.29830274
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:59.874Z",
+          "normalizedTextLength": 1076,
+          "contentHash": "b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring secure, privacy-protecting technology to our users in China and around the world — technology that helps people share ideas, follow their curiosity, and harness their creativity."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring se",
+            "excerptHash": "5dba817bffeb203e9ee89f287d80b53b5c67adf78f5a979a68456e79a95c7088"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.06,
+        "relevanceScore": 0.209,
+        "relevanceGate": "pass",
+        "qualityScore": 0.249,
+        "clusterId": "cluster_004",
+        "hash": "758cbc12383e57e26dabc0a4d9db10148b102a5881abbb131f6c573075b431dc"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://m.jiemian.com/article/5784234.html",
+        "originalUrls": [
+          "https://m.jiemian.com/article/5784234.html"
+        ],
+        "domain": "m.jiemian.com",
+        "title": "苹果公司回应遭法国初创企业集体投诉 - 界面新闻",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:15:31.801Z",
+            "searchScore": 0.2961456
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:15:31.801Z",
+          "normalizedTextLength": 69,
+          "contentHash": "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "对于相关投诉，苹果公司方面反映强烈。在向法国媒体发布的一份声明中，苹果公司称这是那些追踪用户的企业用来掩人耳目并蒙蔽监管方和决策者的做法。"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "对于相关投诉，苹果公司方面反映强烈。在向法国媒体发布的一份声明中，苹果公司称这是那些追踪用户的企业用来掩人耳目并蒙蔽监管方和决策者的做法。",
+            "excerptHash": "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.285,
+        "relevanceScore": 0.226,
+        "relevanceGate": "pass",
+        "qualityScore": 0.254,
+        "clusterId": "cluster_006",
+        "hash": "efb20f2d7199d6a15bf3f938a31f8df7344bf3a64754177176951e2158012d14"
+      },
+      {
+        "id": "evg_006",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://en.wikipedia.org/wiki/Apple_Inc.",
+        "originalUrls": [
+          "https://en.wikipedia.org/wiki/Apple_Inc."
+        ],
+        "domain": "en.wikipedia.org",
+        "title": "Apple Inc. - Wikipedia",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:15:31.801Z",
+            "searchScore": 0.24156585
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:15:31.801Z",
+          "normalizedTextLength": 3518,
+          "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). *   [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). *   [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. *   [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). *   [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). *   [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). *   [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). *   [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). *   [2.1 Mac](https://en.wikipedia.org/wiki/Apple_Inc.#Mac). *   [2.2 iPhone](https://en.wikipedia.org/wiki/Apple_Inc.#iPhone). *   [2.3 iPad](https://en.wikipedia.org/wiki/Apple_Inc.#iPad). *   [2.4 Other products](https://en.wikipedia.org/wiki/Apple_Inc.#Other_products). *   [2.5 Services](https://en.wikipedia.org/wiki/Apple_Inc.#Services). *   [3.1 Branding](https://en.wikipedia.org/wiki/Apple_Inc.#Branding). *   [3.2 Advertising](https://en.wikipedia.org/wiki/Apple_Inc.#Advertising). *   [3.3 Stores](https://en.wikipedia.org/wiki/Apple_Inc.#Stores). *   [3.4 Market power](https://en.wikipedia.org/wiki/Apple_Inc.#Market_power). *   [3.5 Privacy](https://en.wikipedia.org/wiki/Apple_Inc.#Privacy). *   [4.2 Leadership](https://en.wikipedia.org/wiki/Apple_Inc.#Leadership). *   [4.2.3 Previous CEOs](https://en.wikipedia.org/wiki/Apple_Inc.#Previous_CEOs). *   [4.3 Ownership](https://en.wikipedia.org/wiki/Apple_Inc.#Ownership). *   [4.6 Offices](https://en.wikipedia.org/wiki/Apple_Inc.#Offices). *   [4.7 Litigation](https://en.wikipedia.org/wiki/Apple_Inc.#Litigation). *   [4.8 Lobbying](https://en.wikipedia.org/wiki/Apple_Inc.#Lobbying). *   [5.1 Taxes](https://en.wikipedia.org/wiki/Apple_Inc.#Taxes). *   [5.2 Charity](https://en.wikipedia.org/wiki/Apple_Inc.#Charity). *   [6.3 Toxins](https://en.wikipedia.org/wiki/Apple_Inc.#Toxins). *   [8 See also](https://en.wikipedia.org/wiki/Apple_Inc.#See_also). *   [9.1 Citations](https://en.wikipedia.org/wiki/Apple_Inc.#Citations). *   [9.2 Bibliography](https://en.wikipedia.org/wiki/Apple_Inc.#Bibliography). *   [10 Further reading](https://en.wikipedia.org/wiki/Apple_Inc.#Further_reading). *   [11 External links](https://en.wikipedia.org/wiki/Apple_Inc.#External_links). *   [Article](https://en.wikipedia.org/wiki/Apple_Inc. *   [Talk](https://en.wikipedia.org/wiki/Talk:Apple_Inc. *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [Read](https://en.wikipedia.org/wiki/Apple_Inc.). *   [What links here](https://en.wikipedia.org/wiki/Special:WhatLinksHere/Apple_Inc. *   [Related changes](https://en.wikipedia.org/wiki/Special:RecentChangesLinked/Apple_Inc. *   [Expand all](https://en.wikipedia.org/wiki/Apple_Inc.# \"Expand all collapsible elements on the current page\"). Main article: [History of Apple Inc.](https://en.wikipedia.org/wiki/History_of_Apple_Inc. \"Be Inc.\")[[48]](https://en.wikipedia.org/wiki/Apple_Inc.#cite_note-FOOTNOTELinzmayer2004160-48). *   [Apple Inc.](https://en.wikipedia.org/wiki/Category:Apple_Inc. *   [Edit preview settings](https://en.wikipedia.org/wiki/Apple_Inc.#). 157 languages[Add topic](https://en.wikipedia.org/wiki/Apple_Inc.#). [](https://en.wikipedia.org/wiki/Apple_Inc.?action=edit)."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_006_ex_001",
+            "evidenceId": "evg_006",
+            "text": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). * [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). * [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. * [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). * [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). * [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). * [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). * [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). * [2.1 Mac](https://en",
+            "excerptHash": "c3c94b73907e20cd20b4cfe2eaa8d2ebf76d60a70b699624ccbdf51a507c32b0"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.048,
+        "relevanceScore": 0.169,
+        "relevanceGate": "pass",
+        "qualityScore": 0.235,
+        "clusterId": "cluster_007",
+        "hash": "29367764e0b32cd7b55fd7523e2297c11136ecc37b7ff3b68073ab4b0ed3f6ae"
+      },
+      {
+        "id": "evg_007",
+        "originalEvidenceIds": [
+          "ev_007"
+        ],
+        "canonicalUrl": "http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml",
+        "originalUrls": [
+          "http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml"
+        ],
+        "domain": "intl.ce.cn",
+        "title": "法国竞争管理局对苹果公司罚款1.5亿欧元",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:14:59.874Z",
+            "searchScore": 0.20215988
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:59.874Z",
+          "normalizedTextLength": 73,
+          "contentHash": "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "新华社巴黎3月31日电（记者李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_007_ex_001",
+            "evidenceId": "evg_007",
+            "text": "新华社巴黎3月31日电（记者李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+            "excerptHash": "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.298,
+        "relevanceScore": 0.258,
+        "relevanceGate": "pass",
+        "qualityScore": 0.259,
+        "clusterId": "cluster_005",
+        "hash": "088bf3daa56348babfe0d4e3641d6567e5fc5519cb1f953cff1bb81265c1472a"
+      },
+      {
+        "id": "evg_008",
+        "originalEvidenceIds": [
+          "ev_008"
+        ],
+        "canonicalUrl": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20120214-%E6%B3%95%E5%9B%BD%E8%AE%B0%E8%80%85%EF%BC%9A%E7%BE%8E%E5%9B%BD%E2%80%9C%E8%8B%B9%E6%9E%9C%E2%80%9D%E7%9A%84%E9%98%B4%E6%9A%97%E9%9D%A2",
+        "originalUrls": [
+          "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20120214-%E6%B3%95%E5%9B%BD%E8%AE%B0%E8%80%85%EF%BC%9A%E7%BE%8E%E5%9B%BD%E2%80%9C%E8%8B%B9%E6%9E%9C%E2%80%9D%E7%9A%84%E9%98%B4%E6%9A%97%E9%9D%A2"
+        ],
+        "domain": "rfi.fr",
+        "title": "法国记者：美国“苹果”的阴暗面 - RFI",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:15:31.801Z",
+            "searchScore": 0.19580965
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:15:31.801Z",
+          "normalizedTextLength": 72,
+          "contentHash": "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "法国记者写道：此事件显示，苹果产品在中国有多么抢手。而当中国网民看完美国记者对苹果压榨中国工人的描述之后，他们的网上评论如潮水一般倾泻出来。有的"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_008_ex_001",
+            "evidenceId": "evg_008",
+            "text": "法国记者写道：此事件显示，苹果产品在中国有多么抢手。而当中国网民看完美国记者对苹果压榨中国工人的描述之后，他们的网上评论如潮水一般倾泻出来。有的",
+            "excerptHash": "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.104,
+        "relevanceScore": 0.137,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.225,
+        "clusterId": "cluster_008",
+        "hash": "85dec049162630c5cacdbb5d927673a6ff5c4e7baaa9f5645bf44140451f3bf0"
+      },
+      {
+        "id": "evg_009",
+        "originalEvidenceIds": [
+          "ev_009"
+        ],
+        "canonicalUrl": "https://m.bjnews.com.cn/detail/1743485417129428.html",
+        "originalUrls": [
+          "https://m.bjnews.com.cn/detail/1743485417129428.html"
+        ],
+        "domain": "m.bjnews.com.cn",
+        "title": "法国竞争管理局对苹果公司罚款1.5亿欧元 - 新京报",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:14:59.874Z",
+            "searchScore": 0.19060381
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:14:59.874Z",
+          "normalizedTextLength": 67,
+          "contentHash": "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "据新华社巴黎3月31日电法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_009_ex_001",
+            "evidenceId": "evg_009",
+            "text": "据新华社巴黎3月31日电法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+            "excerptHash": "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.416,
+        "relevanceScore": 0.258,
+        "relevanceGate": "pass",
+        "qualityScore": 0.419,
+        "clusterId": "cluster_005",
+        "duplicateOf": "ev_007",
+        "hash": "bf2e4912998a40ebdda7a3f7ce7ea96442ec41c1288ec97e4b8ea5e220f87e0a"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "unknown",
+        "relevanceScore": 0.381,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0.032 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "context",
+        "relevanceScore": 0.387,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.387.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "context",
+        "relevanceScore": 0.387,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.387.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_004",
+        "relation": "unknown",
+        "relevanceScore": 0.209,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_005",
+        "relation": "context",
+        "relevanceScore": 0.226,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.226.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_006",
+        "originalEvidenceId": "ev_006",
+        "relation": "unknown",
+        "relevanceScore": 0.169,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_006_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_007",
+        "originalEvidenceId": "ev_007",
+        "relation": "context",
+        "relevanceScore": 0.258,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.258.",
+        "citedExcerptIds": [
+          "evg_007_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_008",
+        "originalEvidenceId": "ev_008",
+        "relation": "context",
+        "relevanceScore": 0.137,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.065.",
+        "citedExcerptIds": [
+          "evg_008_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_009",
+        "originalEvidenceId": "ev_009",
+        "relation": "context",
+        "relevanceScore": 0.258,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.258.",
+        "citedExcerptIds": [
+          "evg_009_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "苹果公司总部位于法国巴黎",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:14:57.098Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 1399,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "苹果公司总部位于法国巴黎 official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:14:58.497Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 1377,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "q_003",
+        "query": "苹果公司总部位于法国巴黎 fact check verified false rumor",
+        "type": "fact_check",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:14:59.874Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 31927,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 1,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_003"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 0,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 9
+    },
+    "qualityProfile": {
+      "evidenceCount": 9,
+      "supportCount": 0,
+      "refuteCount": 0,
+      "contextCount": 6,
+      "unknownCount": 3,
+      "primarySourceCount": 0,
+      "independentDomainCount": 8,
+      "duplicateCount": 1,
+      "lowRelevanceCount": 1,
+      "averageQualityScore": 0.285,
+      "averageRelevanceScore": 0.268,
+      "conflictLevel": 0,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "unknown": 8,
+        "media": 1
+      }
+    },
+    "indexHash": "854fb5d5cf76953859f8cd581c2eca270778a23fb9d9db3ac36ce8efaad28f0a"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "维基百科（ev_002）明确记载苹果公司总部位于美国加州库比蒂诺，与声称的巴黎总部直接矛盾，且证据房中无任何官方文件、公告或可靠报道支持总部在巴黎的说法。",
+        "rejectionType": "jury_rejected",
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrc1khyo_5r6y4",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于法国巴黎",
+        "evidenceRoomSnapshotHash": "c82f1edea622c758279496b05e4d347ff6f04a7858d8792dea539ae358c77943",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 95,
+        "reasonClaim": "苹果公司总部位于美国加州库比蒂诺，而非法国巴黎。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T12:16:03.312Z",
+        "rawOutput": {
+          "confidenceScore": 95,
+          "challengeValidityScore": 100,
+          "challengeText": "维基百科（ev_002）明确记载苹果公司总部位于美国加州库比蒂诺，与声称的巴黎总部直接矛盾，且证据房中无任何官方文件、公告或可靠报道支持总部在巴黎的说法。",
+          "reasonClaim": "苹果公司总部位于美国加州库比蒂诺，而非法国巴黎。",
+          "failureMode": "identity",
+          "requiredEvidence": [
+            "ev_002"
+          ],
+          "citedEvidenceIds": [
+            "ev_002"
+          ],
+          "suggestedSearchQueries": [
+            "Apple Inc. headquarters location official",
+            "Apple corporate headquarters address",
+            "苹果公司总部位置 苹果官网 地址"
+          ]
+        },
+        "traceId": "16e916e7-bd72-459c-8828-12d71f722de3"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "a3d3e7a514684fb12e367e98a29c06c84a2f200d497d30d7f38190d398e00a06"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 3,
+          "consensusScore": 3,
+          "claimEvidenceViewHash": "54af527caca720b6da0b078d39fbde640ba088cc730dd26f223def465478dcbc",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_008",
+            "evg_009"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006",
+            "ev_007",
+            "ev_008",
+            "ev_009"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "854fb5d5cf76953859f8cd581c2eca270778a23fb9d9db3ac36ce8efaad28f0a",
+      "eventEvidenceCount": 9,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "854fb5d5cf76953859f8cd581c2eca270778a23fb9d9db3ac36ce8efaad28f0a",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_008",
+            "evg_009"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006",
+            "ev_007",
+            "ev_008",
+            "ev_009"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:q_003"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 1,
+          "viewHash": "54af527caca720b6da0b078d39fbde640ba088cc730dd26f223def465478dcbc"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 15,
+        "summaryReasonClaim": "苹果公司总部位于法国巴黎的说法缺乏任何支持性证据，且现有上下文证据（如维基百科）表明总部在美国加州库比蒂诺，先验支持分数极低（3/100），故判定基本不可信。",
+        "metaVerdictId": "mv_mrc1m0uu_remzo"
+      }
+    ],
+    "agreementLevel": "low",
+    "rawModelMedianScore": 15,
+    "truthScoreCalculation": {
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore",
+      "priorScores": [
+        3
+      ],
+      "priorAverage": 3,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 0,
+      "modelMedianScore": 15,
+      "modelWeight": 0.25,
+      "blendedScore": 4
+    },
+    "finalTruthScore": 30,
+    "finalTruthBand": {
+      "score": 30,
+      "bandId": "likely_false",
+      "verdict": "likely_refuted",
+      "label": "Likely False",
+      "zhLabel": "大概率不实",
+      "description": "Evidence and unresolved challenges lean against the claim."
+    },
+    "finalVerdict": "likely_refuted",
+    "summary": "Truth Score v3 is 4 (Highly Doubtful, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 4 to 30 (degraded).",
+    "rawTruthScore": 4,
+    "reliabilityApplied": true,
+    "reliabilityCap": 70,
+    "reliabilityFloor": 30,
+    "verdictReliability": "low"
+  },
+  "inferenceReport": {
+    "timeId": "20260708T121454Z_jzvvzi",
+    "createdAt": "2026-07-08T12:14:54.180Z",
+    "subjectText": "苹果公司总部位于法国巴黎，并且由法国政府控股。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 2,
+      "evidenceReviewTotal": 1,
+      "v3ChallengeJuryTotal": 1,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "苹果公司总部位于法国巴黎",
+          "evidenceReviewRounds": 1,
+          "v3ChallengeJuryRounds": 1,
+          "totalRounds": 2,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 9,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 2,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0,
+              "stopReason": "no_high_risk_unresolved_challenge"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceRoom": [
+      {
+        "id": "evg_001",
+        "title": "Apple Champs-Élysées 将于巴黎著名街道开幕",
+        "url": "https://www.apple.com.cn/newsroom/2018/11/apple-champs-elysees-to-open-on-famed-parisian-avenue-this-sunday",
+        "domain": "apple.com.cn",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.31,
+        "relevanceScore": 0.381,
+        "extractionStatus": "snippet_only",
+        "contentHash": "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a",
+        "excerpt": "Apple Champs-Élysées 坐落在一座奥斯曼时代的公寓大楼内，内院被改装为Apple 宏伟气派的互动坊，专门用来举办免费的Today at Apple 课程。",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_001"
+          }
+        ]
+      },
+      {
+        "id": "evg_002",
+        "title": "苹果公司- 维基百科，自由的百科全书",
+        "url": "https://zh.wikipedia.org/zh-hans/%E8%98%8B%E6%9E%9C%E5%85%AC%E5%8F%B8",
+        "domain": "zh.wikipedia.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.311,
+        "relevanceScore": 0.387,
+        "extractionStatus": "snippet_only",
+        "contentHash": "218db8d73572bf2a05b12e9d389ac523aaf3791726939798f3eb7438de12de4a",
+        "excerpt": "**苹果公司**（英语：Apple Inc.），原称**苹果电脑公司**（英语：Apple Computer, Inc.），是源自美国的跨国科技公司，总部位于美国加州的库比蒂诺 \"库比蒂诺 (加利福尼亚州)\")，与亚马逊、谷歌、微软、Meta并列为五大科技巨擘。目前的业务包括设计、研发、手机通讯和销售消费电子、计算机软件、在线服务和个人计算机。. | 曾用名 | * 苹果电脑公司 * Apple Computer Company （1976–1977年） * Apple Computer, Inc. | 产品 | 列表 * 麦金塔 * iPod * iPhone * iPad * Apple Watch * Apple TV * HomePod * macOS * iOS * iPadOS * watchOS * tvOS * iLife * iWork * Final Cut Pro * Logic Pro * 库乐队 * Shazam \"Shazam (服务)\") * Siri * Beats |. | 服务 | 列表 * + App Store \"App Store (iOS/iPadOS)\") + Apple Arcade + Apple Card + Apple Music - Beats 1 + Apple News+ + Apple Pay - Cash + Apple Store - Genius Bar + Apple TV+ + Apple Books + iCloud + iMessage + iTunes Store + Mac App Store |. 该公司最著名的硬件产品有iPhone智能手机、iPad平板电脑、Mac个人电脑、iPod音乐播放器、Apple Watch智能手表、Apple Vision Pro空间计算电脑、 Apple TV媒体播放器 、AirPods无线耳机和HomePod智能音箱、游戏机Pippin ；软件有macOS、iOS、iPadOS、watchOS、tvOS和新的visionOS六大操作系统、iTunes播放器",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_003",
+        "title": "苹果公司总部- 维基百科，自由的百科全书",
+        "url": "https://zh.wikipedia.org/zh-hans/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8",
+        "domain": "zh.wikipedia.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.307,
+        "relevanceScore": 0.387,
+        "extractionStatus": "snippet_only",
+        "contentHash": "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80",
+        "excerpt": "| 服务 | | | | | --- | --- | | 帐户及云端 | * Apple ID * iCloud * Apple One | | 安全机制 | * Touch ID * Face ID | | 商店 | * App Store + iOS \"App Store (iOS/iPadOS)\") + macOS + tvOS * Apple Store * Apple Books Store * iTunes Store | | 媒体 | * Arcade * Game Center + MobileMe * Music + Apple Music 1 + iTunes 音乐节/苹果音乐节d + iTunes 广播电台d * 新闻 + + + Newsstand&action=edit&redlink=1 \"书报摊 (软体)（页面不存在）\")d * 播客 * TV + + \"Apple TV (串流媒体)\") - 原创应用程式列表 + 频道 | | 生产力 | * Apple Maps * iWork | | 金融 | * Apple Pay * Apple Wallet * Apple Card | | 健康 | * Apple Fitness \"健身 (苹果)\") * Apple Health | | 支援 | * AppleCare * Apple Specialist * Certifications（英语：Apple certification programs） * Genius Bar * One to One（英语：One to One） * ProCare（英语：ProCare） | | 开发者 | * 开发者 + iAd + TestFlight + WWDC + Apple Special Event（英语：List of Apple Inc. media events） | |.",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_004",
+        "title": "[PDF] Apple statement",
+        "url": "https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf",
+        "domain": "int.nyt.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.249,
+        "relevanceScore": 0.209,
+        "extractionStatus": "snippet_only",
+        "contentHash": "b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1",
+        "excerpt": "We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring se",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_004"
+          }
+        ]
+      },
+      {
+        "id": "evg_005",
+        "title": "苹果公司回应遭法国初创企业集体投诉 - 界面新闻",
+        "url": "https://m.jiemian.com/article/5784234.html",
+        "domain": "m.jiemian.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.254,
+        "relevanceScore": 0.226,
+        "extractionStatus": "snippet_only",
+        "contentHash": "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656",
+        "excerpt": "对于相关投诉，苹果公司方面反映强烈。在向法国媒体发布的一份声明中，苹果公司称这是那些追踪用户的企业用来掩人耳目并蒙蔽监管方和决策者的做法。",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_005"
+          }
+        ]
+      },
+      {
+        "id": "evg_006",
+        "title": "Apple Inc. - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+        "domain": "en.wikipedia.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.235,
+        "relevanceScore": 0.169,
+        "extractionStatus": "snippet_only",
+        "contentHash": "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+        "excerpt": "[Jump to content](https://en.wikipedia.org/wiki/Apple_Inc.#bodyContent). * [(Top)](https://en.wikipedia.org/wiki/Apple_Inc.#). * [1 History](https://en.wikipedia.org/wiki/Apple_Inc.#History)Toggle History subsection. * [1.1 1976–1980: Founding and incorporation](https://en.wikipedia.org/wiki/Apple_Inc.#1976%E2%80%931980:_Founding_and_incorporation). * [1.2 1980–1990: Success with Macintosh](https://en.wikipedia.org/wiki/Apple_Inc.#1980%E2%80%931990:_Success_with_Macintosh). * [1.3 1990–1997: Decline and restructuring](https://en.wikipedia.org/wiki/Apple_Inc.#1990%E2%80%931997:_Decline_and_restructuring). * [1.4 1997–2007: Return to profitability](https://en.wikipedia.org/wiki/Apple_Inc.#1997%E2%80%932007:_Return_to_profitability). * [1.5 2007–2011: Success with mobile devices](https://en.wikipedia.org/wiki/Apple_Inc.#2007%E2%80%932011:_Success_with_mobile_devices). * [2.1 Mac](https://en",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_006"
+          }
+        ]
+      },
+      {
+        "id": "evg_007",
+        "title": "法国竞争管理局对苹果公司罚款1.5亿欧元",
+        "url": "http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml",
+        "domain": "intl.ce.cn",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.259,
+        "relevanceScore": 0.258,
+        "extractionStatus": "snippet_only",
+        "contentHash": "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d",
+        "excerpt": "新华社巴黎3月31日电（记者李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_007"
+          }
+        ]
+      },
+      {
+        "id": "evg_008",
+        "title": "法国记者：美国“苹果”的阴暗面 - RFI",
+        "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20120214-%E6%B3%95%E5%9B%BD%E8%AE%B0%E8%80%85%EF%BC%9A%E7%BE%8E%E5%9B%BD%E2%80%9C%E8%8B%B9%E6%9E%9C%E2%80%9D%E7%9A%84%E9%98%B4%E6%9A%97%E9%9D%A2",
+        "domain": "rfi.fr",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.225,
+        "relevanceScore": 0.137,
+        "extractionStatus": "snippet_only",
+        "contentHash": "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a",
+        "excerpt": "法国记者写道：此事件显示，苹果产品在中国有多么抢手。而当中国网民看完美国记者对苹果压榨中国工人的描述之后，他们的网上评论如潮水一般倾泻出来。有的",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_008"
+          }
+        ]
+      },
+      {
+        "id": "evg_009",
+        "title": "法国竞争管理局对苹果公司罚款1.5亿欧元 - 新京报",
+        "url": "https://m.bjnews.com.cn/detail/1743485417129428.html",
+        "domain": "m.bjnews.com.cn",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "qualityScore": 0.419,
+        "relevanceScore": 0.258,
+        "extractionStatus": "snippet_only",
+        "contentHash": "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad",
+        "excerpt": "据新华社巴黎3月31日电法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_009"
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "source": "challenge_ledger",
+        "id": "ch_001",
+        "claimId": "claim_001",
+        "claimText": "苹果公司总部位于法国巴黎",
+        "challengeText": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+        "status": "upheld",
+        "challengeScore": 1,
+        "challengeValidityScore": 1,
+        "challengeSeverityScore": null,
+        "riskImpactScore": 0,
+        "citedEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003"
+        ]
+      },
+      {
+        "source": "challenge_ledger",
+        "id": "ch_002",
+        "claimId": "claim_001",
+        "claimText": "苹果公司总部位于法国巴黎",
+        "challengeText": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+        "status": "upheld",
+        "challengeScore": 1,
+        "challengeValidityScore": 1,
+        "challengeSeverityScore": null,
+        "riskImpactScore": 0,
+        "citedEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003"
+        ]
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "维基百科（ev_002）明确记载苹果公司总部位于美国加州库比蒂诺，与声称的巴黎总部直接矛盾，且证据房中无任何官方文件、公告或可靠报道支持总部在巴黎的说法。",
+        "status": "jury_rejected",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "truthScoreCalculation": {
+      "priorSupportScore": 3,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 15
+        }
+      ],
+      "modelMedianScore": 15,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 0,
+      "blendedScore": 4,
+      "reliabilityApplied": true,
+      "reliabilityCap": 70,
+      "reliabilityFloor": 30,
+      "rawTruthScore": 4,
+      "finalTruthScore": 30,
+      "finalVerdict": "likely_refuted",
+      "indictmentCount": 0,
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore"
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 9,
+    "supportCount": 0,
+    "refuteCount": 0,
+    "contextCount": 6,
+    "unknownCount": 3,
+    "primarySourceCount": 0,
+    "independentDomainCount": 8,
+    "duplicateCount": 1,
+    "lowRelevanceCount": 1,
+    "averageQualityScore": 0.285,
+    "averageRelevanceScore": 0.268,
+    "conflictLevel": 0,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "unknown": 8,
+      "media": 1
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 1,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 2,
+    "stopReasons": [
+      "no_high_risk_unresolved_challenge"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 3,
+    "priorSupportVerdict": "refuted",
+    "priorSupportBand": {
+      "score": 3,
+      "bandId": "highly_doubtful",
+      "verdict": "refuted",
+      "label": "Highly Doubtful",
+      "zhLabel": "基本不可信",
+      "description": "Strong refutation or severe unresolved contradictions."
+    },
+    "summary": "Overall prior support score is 3. 1 claim(s) were reviewed, with 2 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "No clearly primary source was identified.",
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "Claim ambiguity remains: time_scope_is_not_explicit",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+      "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。"
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "likely_refuted",
+  "truthScore": 30,
+  "summary": "Truth Score v3 is 4 (Highly Doubtful, agreement=low). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 4 to 30 (degraded).",
+  "whyNotHigher": [
+    "No clearly primary source was identified.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Claim ambiguity remains: time_scope_is_not_explicit",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+    "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：8 次模型调用缺少可审计 request id。",
+    "可靠性限制：运行阶段出现超时，流程完整性受限。",
+    "可靠性限制：warnings 中存在失败、超时或 fallback 信号。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.",
+    "Model returned no challenge for claim_001; generated 2 rule-based challenge(s) from Evidence Room signals.",
+    "evidence_room timeout: Stage timed out after 60000ms: evidence_room",
+    "claim_total timeout: Stage timed out after 60000ms: evidence_room",
+    "Claim claim_002 failed: Stage timed out after 60000ms: evidence_room",
+    "Search failed for q_001: network fetch failed"
+  ],
+  "audit": {
+    "claimHashes": [
+      "4cafa4fcdcd35f2621255e770c626dc1ea84d1f3101e709ab8ce5365cd918e8c"
+    ],
+    "eventEvidenceIndexHash": "854fb5d5cf76953859f8cd581c2eca270778a23fb9d9db3ac36ce8efaad28f0a",
+    "contentHashes": [
+      "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a",
+      "218db8d73572bf2a05b12e9d389ac523aaf3791726939798f3eb7438de12de4a",
+      "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80",
+      "b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1",
+      "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656",
+      "5443f9b6905ad20a5f81368c6a01f3f068f261dc041867e343976d5969fed4c8",
+      "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d",
+      "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a",
+      "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad"
+    ],
+    "excerptHashes": [
+      "09d465535e060f9112e1ae49a056bbc566312dbc168948916bf39b020556b54a",
+      "d73891b671755726754214e59478039e1fe46121048450b2ae5791502c97cf65",
+      "7ab132bc1ee574522e67b11ef54df0b24e30abd02b19f5e70a91993987a74e80",
+      "5dba817bffeb203e9ee89f287d80b53b5c67adf78f5a979a68456e79a95c7088",
+      "9dfa94bce3f779007eccb9680e0738dac1ab35dedef5626c66b5ec9765b1f656",
+      "c3c94b73907e20cd20b4cfe2eaa8d2ebf76d60a70b699624ccbdf51a507c32b0",
+      "c6823cc3251685aea076363e43c15f229bed381d9f806b0c48eec53134e63e1d",
+      "32338a4b90ec5a6f75befbab0b34bda80a3977f90fe40a394c35a1b84e6b1e2a",
+      "1b611c383d144dc8be7b805c6a999454889a4bf0d2f5f8b2daeb6344f89c76ad"
+    ],
+    "claimEvidenceViewHashes": [
+      "54af527caca720b6da0b078d39fbde640ba088cc730dd26f223def465478dcbc"
+    ],
+    "evidenceHashes": [
+      "8e080ebf2d91c6eebc925f23354e6c0dc943f205047bbc171a17de997dd67437",
+      "16826046280fa4ba46ea0ad79de0fbce772c98efa1f1725dd1516c28e5696f6e",
+      "ba5d711c0b7609577b39a36ca22af1966c5e1a7d6b628a3fa1578e249487f22d",
+      "2837c69fe7a30fd8e417a0818e88ad684c83190b32778bffcce5596ee0f21d3b",
+      "1028571998672f613d8bcf53cd83fc39727ac14419ef7bbe95a4998dc54eba5f",
+      "22cc2edb76e91fe9d444832138a0fd7de688180ef8b41bd3617501342fe313a4",
+      "5ce06a5ed709a226a8d332d9027579ee96a4b7b1e5dd049fcd3b437f72599aa4",
+      "080c1fe8d44071983b051c250e8bdcbd0509d9590bae649f38f06a21ba5eff98",
+      "6b04edbf548ea34f93335876ccbb9d508f588abe5b80263549eadd8fff5c5b52"
+    ],
+    "evidenceRoomHashes": [
+      "c82f1edea622c758279496b05e4d347ff6f04a7858d8792dea539ae358c77943"
+    ],
+    "challengeLedgerHashes": [
+      "da1c572bcf4ef23d35ca3edb673c06191fe5c5e0d7d84325bdaa5edf610e2cea"
+    ],
+    "indictmentRoomHashes": [
+      "752a1d94ac629fad6460f6a6d19fc532ef8373ae2461dceba181db0b6ee31799",
+      "a3d3e7a514684fb12e367e98a29c06c84a2f200d497d30d7f38190d398e00a06"
+    ],
+    "reportHash": "91e8e4ceb5bf62fb39a23cc68bff6eb1094cb83f3e29ab1407e6e055074f5d5a",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "e5880baf-c5fd-4c81-b296-e9a2c7cc3a8c",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 540,
+          "completionTokens": 182,
+          "totalTokens": 722
+        },
+        "inputHash": "e3ed03800e7beb97dc5997b742819643e5e01239023c0078f178fc27dfbe12a4",
+        "outputHash": "ff28b582d5baf262c0e5ec70cfb5587f96e91ee8f35bebbb55e243b339187282",
+        "latencyMs": 2910,
+        "createdAt": "2026-07-08T12:14:57.096Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "dd19e5c1-f762-40c5-a580-a19468270fec",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 10667,
+          "completionTokens": 245,
+          "totalTokens": 10912
+        },
+        "inputHash": "bd8e9443d8385eb7f1f05b3b573422f407db23dda1a1f50642be5dff3f09067f",
+        "outputHash": "2e8fdcb98a4ce88848bc33d0f67fb49375ad2dfcc807a9cf860c6bf876b62225",
+        "latencyMs": 3981,
+        "createdAt": "2026-07-08T12:15:35.804Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "27772d4e-4f08-44af-9436-ddb84fb09499",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 10667,
+          "completionTokens": 383,
+          "totalTokens": 11050
+        },
+        "inputHash": "be989c2291077364a7976106f836bb86939d70f8f542d86db46430627cae23d9",
+        "outputHash": "1980193e725a5947d66cef5c984bd25f05e1761bdd55b4798ad43c6120d17f14",
+        "latencyMs": 5982,
+        "createdAt": "2026-07-08T12:15:37.807Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "dc5327ea-683d-4450-b225-cbc86a2226fb",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 10731,
+          "completionTokens": 1291,
+          "totalTokens": 12022
+        },
+        "inputHash": "1897d73d0dfccb57148ed393894c3b44d25e8394be11ba86903c950db9d918c5",
+        "outputHash": "d26cb229e2c939fd11129d4e985e20d8ee26637f059d476e6656f18d065f06c6",
+        "latencyMs": 13094,
+        "createdAt": "2026-07-08T12:15:44.920Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "dee65fbe-ae61-48a0-a82e-4aabf4fe6f35",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 11168,
+          "completionTokens": 779,
+          "totalTokens": 11947
+        },
+        "inputHash": "2aad4cc5c911b77b18ee67c80d4752061b5f8e4b830b44aae366c58148eeed27",
+        "outputHash": "fa611204659562f724aeeeb2ff9633798104665152e708839ddcb7266e2c23e6",
+        "latencyMs": 9577,
+        "createdAt": "2026-07-08T12:15:54.500Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "2b5d0dfe-e945-4ded-a771-8b7fad419ef4",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 11179,
+          "completionTokens": 174,
+          "totalTokens": 11353
+        },
+        "inputHash": "b9a35195bf6bea8019e82ce84e8105325479d7b12910bc93d5114feb4fdfb371",
+        "outputHash": "a7030bf0eb63a0e4ad0573a37b33c455318c5b8a7ff62615cadd3dac0155f5d0",
+        "latencyMs": 3774,
+        "createdAt": "2026-07-08T12:15:58.275Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "16e916e7-bd72-459c-8828-12d71f722de3",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 11254,
+          "completionTokens": 419,
+          "totalTokens": 11673
+        },
+        "inputHash": "2c8001442791f0be5a0dfff4810cd51f6330f2b5f2a3bae62be87032c97f1fcb",
+        "outputHash": "5231a0bd2feee6efb71e87677f08531d9f326c2dc5be601abff03dd40591296c",
+        "latencyMs": 5034,
+        "createdAt": "2026-07-08T12:16:03.312Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "223bf81b-3b14-4b6e-8dda-b0559ba40715",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 8631,
+          "completionTokens": 920,
+          "totalTokens": 9551
+        },
+        "inputHash": "3bb22d3ea169a72c0d827c4df2494958d50abb31a277235e76e3ae742c36058d",
+        "outputHash": "2b9f69feb1207b251f2a743d86a80120a44ae292e90fde57aab79fd7ac0bf43f",
+        "latencyMs": 11114,
+        "createdAt": "2026-07-08T12:17:14.454Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:079962c20a37a1f36807e6077eba365aa91456ab2824341fce44dcd8a888e431",
+      "anchoredAt": "2026-07-08T12:17:14.464Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

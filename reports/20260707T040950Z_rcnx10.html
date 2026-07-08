@@ -1,0 +1,3170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gonka Truth Agent · 20260707T040950Z_rcnx10</title>
+  <style>
+    :root { color-scheme: dark; --bg: #08111f; --panel: #101c2e; --panel2: #14243a; --text: #edf6ff; --muted: #9db3ce; --accent: #64f4c6; --warn: #ffd166; --bad: #ff6b6b; --line: rgba(255,255,255,.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at top left, #17345c, var(--bg) 42rem); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
+    header, section, details { border: 1px solid var(--line); background: rgba(16,28,46,.88); border-radius: 18px; box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+    header { padding: 28px; margin-bottom: 18px; }
+    section, details { padding: 20px; margin: 16px 0; }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: clamp(28px, 5vw, 48px); }
+    h2 { color: var(--accent); }
+    h3 { color: #cfe7ff; }
+    p { margin: 8px 0; }
+    a { color: var(--accent); }
+    code { color: #b9ffdf; background: rgba(100,244,198,.1); padding: 2px 6px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .value { font-size: 22px; font-weight: 750; margin-top: 4px; }
+    .badge { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; margin: 3px 6px 3px 0; background: rgba(255,255,255,.06); color: var(--text); }
+    .badge.warn { color: var(--warn); border-color: rgba(255,209,102,.35); }
+    .badge.bad { color: var(--bad); border-color: rgba(255,107,107,.35); }
+    .muted { color: var(--muted); }
+    .score { font-size: 64px; font-weight: 850; color: var(--accent); }
+    .evidence { padding: 12px 0; border-top: 1px solid var(--line); }
+    .evidence:first-child { border-top: 0; }
+    summary { cursor: pointer; font-size: 20px; font-weight: 760; color: var(--accent); }
+    ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .json { white-space: pre-wrap; overflow-x: auto; max-height: 520px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="badge warn">mock</p>
+      <h1>Gonka Truth Agent Verification Report</h1>
+      <p class="muted">Report <code>20260707T040950Z_rcnx10</code> · 2026-07-07T04:09:50.277Z</p>
+      <div class="grid">
+        <div class="card"><div class="label">Truth Score</div><div class="score">57</div></div>
+        <div class="card"><div class="label">Verdict</div><div class="value">uncertain</div></div>
+        <div class="card"><div class="label">Schema</div><div class="value">v3</div></div>
+        <div class="card"><div class="label">Claims</div><div class="value">1</div></div>
+      </div>
+      <p>Truth Score v3 is 57 (high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.</p>
+    </header>
+
+    <section>
+      <h2>Gonka Network</h2>
+      <div class="grid">
+        <div class="card"><div class="label">Router</div><div>https://api.gonkascan.com/v1</div></div>
+        <div class="card"><div class="label">Requests</div><div class="value">0</div></div>
+        <div class="card"><div class="label">Tokens</div><div class="value">0</div></div>
+        <div class="card"><div class="label">Shards</div><div>n/a</div></div>
+      </div>
+      <p class="muted">Models: none</p>
+    </section>
+
+    <section>
+      <h2>Input</h2>
+      <p><strong>text:</strong> 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。</p>
+    </section>
+
+    <section>
+    <h2>Claim claim_001</h2>
+    <p>某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息</p>
+    <p><span class="badge">score 40</span><span class="badge">uncertain</span><span class="badge warn">duplicate_evidence_clustered</span><span class="badge warn">conflicting_evidence</span><span class="badge warn">claim_ambiguous</span><span class="badge warn">unresolved_challenge</span></p>
+    <div class="grid">
+      <div class="card"><div class="label">Consensus</div><div class="value">high</div><p>Independent verifiers strongly agree (mock-gonka-model: uncertain/58 vs mock-gonka-model: uncertain/54).</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">12</div><p class="muted">independent clusters/domains: 7</p></div>
+      <div class="card"><div class="label">Relevance</div><div class="value">1</div><p class="muted">low relevance: 0, duplicates: 5</p></div>
+    </div>
+    <h3>Model Consensus</h3>
+    <table><thead><tr><th>Role</th><th>Model</th><th>Verdict</th><th>Request</th><th>Shard</th></tr></thead><tbody><tr><td>verifier_a</td><td>mock-gonka-model</td><td>uncertain / 58</td><td><code>mock_verifier_a_mra4rd8z</code></td><td>mock-shard</td></tr><tr><td>verifier_b</td><td>mock-gonka-model</td><td>uncertain / 54</td><td><code>mock_verifier_b_mra4rd8z</code></td><td>mock-shard</td></tr></tbody></table>
+    <h3>Evidence Room</h3>
+    <div class="evidence"><p><strong>ev_001:</strong> <a href="https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF">Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息</a></p><p class="muted">official.example.org · official / primary · relevance 1 (pass) · cluster cluster_001</p><p>A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息</p></div><div class="evidence"><p><strong>ev_002:</strong> <a href="https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF">Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息</a></p><p class="muted">news.example.com · media / secondary · relevance 1 (pass) · cluster cluster_002</p><p>A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息</p></div><div class="evidence"><p><strong>ev_003:</strong> <a href="https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF">Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息</a></p><p class="muted">research.example.net · unknown / unknown · relevance 1 (pass) · cluster cluster_003</p><p>A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息</p></div><div class="evidence"><p><strong>ev_004:</strong> <a href="https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_">Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text</a></p><p class="muted">official.example.org · official / primary · relevance 1 (pass) · cluster cluster_004</p><p>A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text</p></div><div class="evidence"><p><strong>ev_005:</strong> <a href="https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_">Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text</a></p><p class="muted">news.example.com · media / secondary · relevance 1 (pass) · cluster cluster_004 duplicateOf=ev_004</p><p>A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text</p></div><div class="evidence"><p><strong>ev_006:</strong> <a href="https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_">Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text</a></p><p class="muted">research.example.net · unknown / unknown · relevance 1 (pass) · cluster cluster_004 duplicateOf=ev_004</p><p>A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text</p></div><div class="evidence"><p><strong>ev_007:</strong> <a href="https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem">Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement</a></p><p class="muted">official.example.org · official / primary · relevance 1 (pass) · cluster cluster_001 duplicateOf=ev_001</p><p>A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement</p></div><div class="evidence"><p><strong>ev_008:</strong> <a href="https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem">Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement</a></p><p class="muted">news.example.com · media / secondary · relevance 1 (pass) · cluster cluster_002 duplicateOf=ev_002</p><p>A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement</p></div><div class="evidence"><p><strong>ev_009:</strong> <a href="https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem">Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement</a></p><p class="muted">research.example.net · unknown / unknown · relevance 1 (pass) · cluster cluster_003 duplicateOf=ev_003</p><p>A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement</p></div><div class="evidence"><p><strong>ev_010:</strong> <a href="https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru">Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor</a></p><p class="muted">official.example.org · official / primary · relevance 1 (pass) · cluster cluster_005</p><p>A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor</p></div><div class="evidence"><p><strong>ev_011:</strong> <a href="https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru">Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor</a></p><p class="muted">news.example.com · media / secondary · relevance 1 (pass) · cluster cluster_006</p><p>A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor</p></div><div class="evidence"><p><strong>ev_012:</strong> <a href="https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru">Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor</a></p><p class="muted">research.example.net · unknown / unknown · relevance 1 (pass) · cluster cluster_007</p><p>A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor</p></div>
+    <h3>Why Not Higher</h3>
+    <ul><li>At least one evidence item appears to refute or correct the claim.</li><li>At least one high-impact challenge remains unresolved or upheld.</li><li>Claim ambiguity remains: subject_or_entity_is_underspecified</li><li>FalseRisk remains elevated after evidence and challenge review.</li><li>Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1.</li></ul>
+    <h3>Why Not Lower</h3>
+    <ul><li>Evidence Room contains external evidence related to the claim.</li><li>At least one evidence item appears to support the claim.</li><li>Evidence comes from multiple independent semantic clusters or domains.</li><li>Independent vendor models were broadly aligned.</li></ul>
+  </section>
+
+    <section>
+      <h2>Audit</h2>
+      <p>Report Hash: <code>4317a91e2df288a06914b7c8ec5711455f527d9d1ce784ce98309854165da977</code></p>
+      <div class="card"><p><span class="badge">opentimestamps</span><span class="badge warn">pending_local_proof</span></p><p>Anchored At: 2026-07-07T04:09:50.305Z</p><p>Timestamp Proof: <code>ots-pending:b92aca617695dc6c55301ad3d1e4e83d5dadf7dc556e711a5fd0d24dac904010</code></p></div>
+      <h3>Model Request IDs</h3>
+      <table><thead><tr><th>Role</th><th>Provider/Model</th><th>Request</th><th>Shard</th><th>Latency</th><th>Fallback</th></tr></thead><tbody><tr><td>claim_extractor</td><td>mock / mock-gonka-model</td><td><code>mock_claim_extractor_mra4rd8m</code></td><td>mock-shard</td><td>4ms</td><td>false</td></tr><tr><td>verifier_a</td><td>mock / mock-gonka-model</td><td><code>mock_verifier_a_mra4rd8z</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>verifier_b</td><td>mock / mock-gonka-model</td><td><code>mock_verifier_b_mra4rd8z</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>challenger</td><td>mock / mock-gonka-model</td><td><code>mock_challenger_mra4rd8z</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>rebutter</td><td>mock / mock-gonka-model</td><td><code>mock_rebutter_mra4rd90</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_challenger_mra4rd97</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_juror_mra4rd97</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd97</code></td><td>mock-shard</td><td>1ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_challenger_mra4rd98</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd98</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd98</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_challenger_mra4rd98</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd98</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_juror_mra4rd99</code></td><td>mock-shard</td><td>1ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_challenger_mra4rd99</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_juror_mra4rd99</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd99</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_challenger_mra4rd99</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd99</code></td><td>mock-shard</td><td>1ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd9a</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_challenger_mra4rd9a</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_juror_mra4rd9a</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_juror</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_juror_mra4rd9a</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_severity_assessor</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_severity_assessor_mra4rd9b</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_severity_assessor</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_severity_assessor_mra4rd9b</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_severity_assessor</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_severity_assessor_mra4rd9b</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_final_aggregator_mra4rd9b</code></td><td>mock-shard</td><td>1ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>mock / MiniMaxAI/MiniMax-M2.7</td><td><code>mock_v3_final_aggregator_mra4rd9c</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>mock / moonshotai/Kimi-K2.6</td><td><code>mock_v3_final_aggregator_mra4rd9c</code></td><td>mock-shard</td><td>0ms</td><td>false</td></tr></tbody></table>
+    </section>
+
+    <details>
+      <summary>Raw JSON</summary>
+      <pre class="json">{
+  &quot;schemaVersion&quot;: &quot;v3&quot;,
+  &quot;id&quot;: &quot;20260707T040950Z_rcnx10&quot;,
+  &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.277Z&quot;,
+  &quot;runMode&quot;: &quot;mock&quot;,
+  &quot;searchMode&quot;: &quot;mock&quot;,
+  &quot;degradationStatus&quot;: {
+    &quot;overallMode&quot;: &quot;mock&quot;,
+    &quot;degradedCalls&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_severity_assessor&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_severity_assessor&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_severity_assessor&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;reason&quot;: &quot;provider=mock&quot;,
+        &quot;fallbackUsed&quot;: &quot;mock&quot;
+      }
+    ],
+    &quot;jsonRepairCount&quot;: 0,
+    &quot;v3ProtocolDegradations&quot;: [
+      &quot;simulated_third_identity&quot;
+    ]
+  },
+  &quot;gonkaNetwork&quot;: {
+    &quot;router&quot;: &quot;https://api.gonkascan.com/v1&quot;,
+    &quot;modelsUsed&quot;: [],
+    &quot;shardsHit&quot;: [],
+    &quot;totalRequests&quot;: 0,
+    &quot;totalTokens&quot;: 0
+  },
+  &quot;input&quot;: {
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;rawInput&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。&quot;,
+    &quot;normalizedText&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。&quot;,
+    &quot;fetchedAt&quot;: &quot;2026-07-07T04:09:50.278Z&quot;,
+    &quot;warnings&quot;: []
+  },
+  &quot;v3Protocol&quot;: {
+    &quot;participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;realIdentity&quot;: true
+      },
+      {
+        &quot;label&quot;: &quot;judge_b&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;realIdentity&quot;: true
+      },
+      {
+        &quot;label&quot;: &quot;judge_c_simulated&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;realIdentity&quot;: false,
+        &quot;simulationNote&quot;: &quot;Third V3 identity reuses an available model with an independent clean prompt.&quot;
+      }
+    ],
+    &quot;selfVetoThreshold&quot;: 58,
+    &quot;juryAdmissionThreshold&quot;: 62,
+    &quot;maxChallengeCycles&quot;: 2
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;claim&quot;: {
+        &quot;id&quot;: &quot;claim_001&quot;,
+        &quot;text&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;category&quot;: &quot;number&quot;,
+        &quot;importance&quot;: &quot;high&quot;,
+        &quot;hash&quot;: &quot;8e49512f687c4ba833c4734314f63daab289052f1924b1c619d0e79fe93b4949&quot;,
+        &quot;atomicity&quot;: &quot;compound&quot;,
+        &quot;checkability&quot;: 0.81,
+        &quot;ambiguityWarnings&quot;: [
+          &quot;subject_or_entity_is_underspecified&quot;
+        ],
+        &quot;entities&quot;: [
+          &quot;某项目昨天被黑客攻击&quot;,
+          &quot;团队试图隐瞒消息&quot;
+        ],
+        &quot;timeScope&quot;: &quot;detected_in_text&quot;,
+        &quot;quantity&quot;: &quot;detected_in_text&quot;
+      },
+      &quot;claimQuality&quot;: {
+        &quot;atomicity&quot;: &quot;compound&quot;,
+        &quot;checkability&quot;: 0.81,
+        &quot;ambiguityWarnings&quot;: [
+          &quot;subject_or_entity_is_underspecified&quot;
+        ],
+        &quot;entities&quot;: [
+          &quot;某项目昨天被黑客攻击&quot;,
+          &quot;团队试图隐瞒消息&quot;
+        ],
+        &quot;timeScope&quot;: &quot;detected_in_text&quot;,
+        &quot;quantity&quot;: &quot;detected_in_text&quot;
+      },
+      &quot;queryPlan&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queries&quot;: [
+          {
+            &quot;id&quot;: &quot;q_001&quot;,
+            &quot;priority&quot;: 1,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_002&quot;,
+            &quot;priority&quot;: 2,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;type&quot;: &quot;number_check&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;data&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_003&quot;,
+            &quot;priority&quot;: 3,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_004&quot;,
+            &quot;priority&quot;: 4,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;type&quot;: &quot;fact_check&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          }
+        ],
+        &quot;rationale&quot;: &quot;Generated 4 claim-aware queries for a number claim using direct, source, contradiction, and context search strategies.&quot;,
+        &quot;budget&quot;: {
+          &quot;initial&quot;: 5,
+          &quot;followUp&quot;: 2
+        }
+      },
+      &quot;followUpSearchPlans&quot;: [
+        {
+          &quot;challengeId&quot;: &quot;ch_001&quot;,
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;queries&quot;: [
+            {
+              &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+              &quot;priority&quot;: 1,
+              &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道&quot;,
+              &quot;type&quot;: &quot;number_check&quot;,
+              &quot;expectedEvidenceType&quot;: &quot;data&quot;,
+              &quot;generatedFrom&quot;: &quot;challenge&quot;
+            },
+            {
+              &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+              &quot;priority&quot;: 2,
+              &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified&quot;,
+              &quot;type&quot;: &quot;contradiction&quot;,
+              &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+              &quot;generatedFrom&quot;: &quot;challenge&quot;
+            }
+          ],
+          &quot;rationale&quot;: &quot;Generated targeted follow-up queries for unresolved quantity risk.&quot;,
+          &quot;expectedResolution&quot;: &quot;reduce_uncertainty&quot;
+        }
+      ],
+      &quot;evidenceRoom&quot;: {
+        &quot;id&quot;: &quot;room_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queryLog&quot;: [
+          {
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;type&quot;: &quot;number_check&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;type&quot;: &quot;fact_check&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;ch_001_fq_01&quot;,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道&quot;,
+            &quot;type&quot;: &quot;number_check&quot;,
+            &quot;generatedFrom&quot;: &quot;challenge&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T04:09:50.292Z&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;ch_001_fq_02&quot;,
+            &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified&quot;,
+            &quot;type&quot;: &quot;contradiction&quot;,
+            &quot;generatedFrom&quot;: &quot;challenge&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T04:09:50.292Z&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          }
+        ],
+        &quot;rejectedEvidenceCount&quot;: 0,
+        &quot;lowRelevanceEvidenceCount&quot;: 0,
+        &quot;evidences&quot;: [
+          {
+            &quot;id&quot;: &quot;ev_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;url&quot;: &quot;https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF&quot;,
+            &quot;domain&quot;: &quot;official.example.org&quot;,
+            &quot;snippet&quot;: &quot;A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;sourceType&quot;: &quot;official&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_001&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;primary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 1,
+            &quot;independenceKey&quot;: &quot;official.example.org&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;199829e56eefa7ec568a8c57e371980218b089923745034d4cf4c2b946d82125&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_001&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_002&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;url&quot;: &quot;https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF&quot;,
+            &quot;domain&quot;: &quot;news.example.com&quot;,
+            &quot;snippet&quot;: &quot;A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;sourceType&quot;: &quot;media&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_002&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;secondary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.79,
+            &quot;independenceKey&quot;: &quot;news.example.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;cc882758ede5f69136a11c0095a2bda2c3c7053438ed6b32b06950c45fef7fa6&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_002&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_003&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;url&quot;: &quot;https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF&quot;,
+            &quot;domain&quot;: &quot;research.example.net&quot;,
+            &quot;snippet&quot;: &quot;A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_003&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.5,
+            &quot;independenceKey&quot;: &quot;research.example.net&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;adafbfa1a4b6d122da43f97f1bb712fdc8865e987294145cd546f29cfc09706b&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_003&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_004&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;url&quot;: &quot;https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_&quot;,
+            &quot;domain&quot;: &quot;official.example.org&quot;,
+            &quot;snippet&quot;: &quot;A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;sourceType&quot;: &quot;official&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;number_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_004&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;primary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 1,
+            &quot;independenceKey&quot;: &quot;official.example.org&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;5a38070e1332d686aea6a46f344c1d293cdfccbc5bce3a27257e9c617eac01f1&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_004&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_005&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;url&quot;: &quot;https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_&quot;,
+            &quot;domain&quot;: &quot;news.example.com&quot;,
+            &quot;snippet&quot;: &quot;A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;sourceType&quot;: &quot;media&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;number_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_004&quot;,
+            &quot;duplicateOf&quot;: &quot;ev_004&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;secondary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.79,
+            &quot;independenceKey&quot;: &quot;news.example.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;1e29d337c86ffe10f87e69b9c0d2031d2f2a6ca24b9f7f16f390ec6d4b46d732&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_004&quot;,
+            &quot;duplicateOfKey&quot;: &quot;rep_004&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_006&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;url&quot;: &quot;https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-amount-loss-number-detected_&quot;,
+            &quot;domain&quot;: &quot;research.example.net&quot;,
+            &quot;snippet&quot;: &quot;A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 amount loss number detected_in_text&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;number_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_004&quot;,
+            &quot;duplicateOf&quot;: &quot;ev_004&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.5,
+            &quot;independenceKey&quot;: &quot;research.example.net&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;80d9fb4c230fada6b8fdf292c7977bb929dc0adc994515b8204bd1b8815ee6a3&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_004&quot;,
+            &quot;duplicateOfKey&quot;: &quot;rep_004&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_007&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;url&quot;: &quot;https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem&quot;,
+            &quot;domain&quot;: &quot;official.example.org&quot;,
+            &quot;snippet&quot;: &quot;A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;sourceType&quot;: &quot;official&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_001&quot;,
+            &quot;duplicateOf&quot;: &quot;ev_001&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;primary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 1,
+            &quot;independenceKey&quot;: &quot;official.example.org&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;159f84cdbb941366ed3b1bb946174410731c613bf2275f39e31f04d33d073216&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_001&quot;,
+            &quot;duplicateOfKey&quot;: &quot;rep_001&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_008&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;url&quot;: &quot;https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem&quot;,
+            &quot;domain&quot;: &quot;news.example.com&quot;,
+            &quot;snippet&quot;: &quot;A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;sourceType&quot;: &quot;media&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_002&quot;,
+            &quot;duplicateOf&quot;: &quot;ev_002&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;secondary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.79,
+            &quot;independenceKey&quot;: &quot;news.example.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;8bc0f4b13beb80b701716800e09f98a7d8fd310848e6f9360cb8cc52a311a356&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_002&quot;,
+            &quot;duplicateOfKey&quot;: &quot;rep_002&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_009&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;url&quot;: &quot;https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-official-announcement-statem&quot;,
+            &quot;domain&quot;: &quot;research.example.net&quot;,
+            &quot;snippet&quot;: &quot;A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 official announcement statement&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_003&quot;,
+            &quot;duplicateOf&quot;: &quot;ev_003&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.5,
+            &quot;independenceKey&quot;: &quot;research.example.net&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;6a25ada45e18555cb5667f6166b9f21f1aba49b473df10d9ff0bc8a40c4a6bb1&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_003&quot;,
+            &quot;duplicateOfKey&quot;: &quot;rep_003&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_010&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Official context for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;url&quot;: &quot;https://official.example.org/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru&quot;,
+            &quot;domain&quot;: &quot;official.example.org&quot;,
+            &quot;snippet&quot;: &quot;A mock official source containing relevant context about: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;sourceType&quot;: &quot;official&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_005&quot;,
+            &quot;relation&quot;: &quot;refutes&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;primary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 1,
+            &quot;independenceKey&quot;: &quot;official.example.org&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;3fd88365c9302d75ea9836b0aa6e139fd7d30d54b77b41201371abe4e3305127&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_005&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_011&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Independent reporting on 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;url&quot;: &quot;https://news.example.com/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru&quot;,
+            &quot;domain&quot;: &quot;news.example.com&quot;,
+            &quot;snippet&quot;: &quot;A mock independent media result discussing the claim and related timeline: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;sourceType&quot;: &quot;media&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_006&quot;,
+            &quot;relation&quot;: &quot;refutes&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;secondary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.79,
+            &quot;independenceKey&quot;: &quot;news.example.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;4f604a9bd0937b723fe8f4a88c062343e0ed8e46f7235762c8be913877398152&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_006&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_012&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Background analysis for 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;url&quot;: &quot;https://research.example.net/%E6%9F%90%E9%A1%B9%E7%9B%AE%E6%98%A8%E5%A4%A9%E8%A2%AB%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E6%8D%9F%E5%A4%B1-5000-%E4%B8%87%E7%BE%8E%E5%85%83%EF%BC%8C%E5%9B%A2%E9%98%9F%E8%AF%95%E5%9B%BE%E9%9A%90%E7%9E%92%E6%B6%88%E6%81%AF-fact-check-verified-false-ru&quot;,
+            &quot;domain&quot;: &quot;research.example.net&quot;,
+            &quot;snippet&quot;: &quot;A mock background source that helps evaluate evidence gaps and uncertainty: 某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 fact check verified false rumor&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T04:09:50.283Z&quot;,
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;queryType&quot;: &quot;fact_check&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 1,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 1,
+              &quot;search&quot;: 0,
+              &quot;entity&quot;: 0.3,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_007&quot;,
+            &quot;relation&quot;: &quot;refutes&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.5,
+            &quot;independenceKey&quot;: &quot;research.example.net&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;1e29ec56c6440856badbb8eaeccebe6e6aeddbca9c7de5aaacc3617f25c92501&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_007&quot;
+          }
+        ],
+        &quot;evidenceQualityProfile&quot;: {
+          &quot;evidenceCount&quot;: 12,
+          &quot;supportCount&quot;: 9,
+          &quot;refuteCount&quot;: 3,
+          &quot;contextCount&quot;: 0,
+          &quot;unknownCount&quot;: 0,
+          &quot;primarySourceCount&quot;: 4,
+          &quot;independentDomainCount&quot;: 7,
+          &quot;duplicateCount&quot;: 5,
+          &quot;lowRelevanceCount&quot;: 0,
+          &quot;averageQualityScore&quot;: 0.763,
+          &quot;averageRelevanceScore&quot;: 1,
+          &quot;conflictLevel&quot;: 0.5,
+          &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+          &quot;sourceTypeDistribution&quot;: {
+            &quot;official&quot;: 4,
+            &quot;media&quot;: 4,
+            &quot;unknown&quot;: 4
+          }
+        },
+        &quot;roomHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;newEvidenceCount&quot;: 0
+      },
+      &quot;evidenceQualityProfile&quot;: {
+        &quot;evidenceCount&quot;: 12,
+        &quot;supportCount&quot;: 9,
+        &quot;refuteCount&quot;: 3,
+        &quot;contextCount&quot;: 0,
+        &quot;unknownCount&quot;: 0,
+        &quot;primarySourceCount&quot;: 4,
+        &quot;independentDomainCount&quot;: 7,
+        &quot;duplicateCount&quot;: 5,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;averageQualityScore&quot;: 0.763,
+        &quot;averageRelevanceScore&quot;: 1,
+        &quot;conflictLevel&quot;: 0.5,
+        &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+        &quot;sourceTypeDistribution&quot;: {
+          &quot;official&quot;: 4,
+          &quot;media&quot;: 4,
+          &quot;unknown&quot;: 4
+        }
+      },
+      &quot;modelConsensus&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;verifierResults&quot;: [
+          {
+            &quot;role&quot;: &quot;verifier_a&quot;,
+            &quot;provider&quot;: &quot;mock&quot;,
+            &quot;model&quot;: &quot;mock-gonka-model&quot;,
+            &quot;verdict&quot;: &quot;uncertain&quot;,
+            &quot;score&quot;: 58,
+            &quot;confidence&quot;: 0.58,
+            &quot;reasoning&quot;: &quot;Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;mock_verifier_a_mra4rd8z&quot;,
+            &quot;shardId&quot;: &quot;mock-shard&quot;,
+            &quot;fallback&quot;: false
+          },
+          {
+            &quot;role&quot;: &quot;verifier_b&quot;,
+            &quot;provider&quot;: &quot;mock&quot;,
+            &quot;model&quot;: &quot;mock-gonka-model&quot;,
+            &quot;verdict&quot;: &quot;uncertain&quot;,
+            &quot;score&quot;: 54,
+            &quot;confidence&quot;: 0.58,
+            &quot;reasoning&quot;: &quot;Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;mock_verifier_b_mra4rd8z&quot;,
+            &quot;shardId&quot;: &quot;mock-shard&quot;,
+            &quot;fallback&quot;: false
+          }
+        ],
+        &quot;agreementLevel&quot;: &quot;high&quot;,
+        &quot;maxScoreGap&quot;: 4,
+        &quot;verdictDistance&quot;: 0,
+        &quot;consensusScore&quot;: 56,
+        &quot;consensusNote&quot;: &quot;Independent verifiers strongly agree (mock-gonka-model: uncertain/58 vs mock-gonka-model: uncertain/54).&quot;
+      },
+      &quot;challengeLedger&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;challenges&quot;: [
+          {
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;raisedBy&quot;: &quot;mock-gonka-model&quot;,
+            &quot;source&quot;: &quot;model&quot;,
+            &quot;round&quot;: 0,
+            &quot;text&quot;: &quot;现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。&quot;,
+            &quot;failureMode&quot;: &quot;source&quot;,
+            &quot;targetField&quot;: &quot;quantity&quot;,
+            &quot;hypothesisIfFalse&quot;: &quot;If this challenge is valid, the quantity aspect of claim \&quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息\&quot; may be unsupported, exaggerated, or contradicted by available evidence.&quot;,
+            &quot;evidenceAssessment&quot;: &quot;ev_001 is supports with quality 1&quot;,
+            &quot;severity&quot;: 0.72,
+            &quot;plausibility&quot;: 0.62,
+            &quot;evidenceGap&quot;: 0.68,
+            &quot;score&quot;: 0.673,
+            &quot;impactOnScore&quot;: 0.121,
+            &quot;requiredEvidence&quot;: [
+              &quot;官方公告、原始数据或权威媒体报道&quot;
+            ],
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;
+            ],
+            &quot;status&quot;: &quot;unresolved&quot;,
+            &quot;followUpQueries&quot;: [
+              {
+                &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+                &quot;priority&quot;: 1,
+                &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 官方公告、原始数据或权威媒体报道&quot;,
+                &quot;type&quot;: &quot;number_check&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;data&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              },
+              {
+                &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+                &quot;priority&quot;: 2,
+                &quot;query&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息 contradiction OR denied OR clarified&quot;,
+                &quot;type&quot;: &quot;contradiction&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              }
+            ],
+            &quot;hash&quot;: &quot;1019868da8d3490bbf3d2c82d08a66cd36458a8712853fa0adb9c15ee26b7151&quot;
+          }
+        ],
+        &quot;rebuttals&quot;: [
+          {
+            &quot;id&quot;: &quot;reb_001&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;byModel&quot;: &quot;mock-gonka-model&quot;,
+            &quot;position&quot;: &quot;uncertain&quot;,
+            &quot;reasoning&quot;: &quot;Evidence Room 提供了相关上下文，但不足以完全驳回来源单一或原始证据缺失的质疑。&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;
+            ],
+            &quot;confidence&quot;: 0.62,
+            &quot;requestId&quot;: &quot;mock_rebutter_mra4rd90&quot;,
+            &quot;evidenceSufficiency&quot;: &quot;sufficient&quot;,
+            &quot;missingEvidence&quot;: [
+              &quot;官方公告、原始数据或权威媒体报道&quot;
+            ],
+            &quot;resolvedFields&quot;: [
+              &quot;quantity&quot;
+            ],
+            &quot;remainingUncertainty&quot;: &quot;No major evidence sufficiency gap was detected by V1-refine rules.&quot;,
+            &quot;recommendedStatus&quot;: &quot;unresolved&quot;,
+            &quot;hash&quot;: &quot;24e1aa77c863bf3b1c057bb4c9fdfca3872bfb49be2e768bd129be11eae9afd0&quot;
+          }
+        ],
+        &quot;suspiciousPoints&quot;: [
+          {
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;text&quot;: &quot;现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。&quot;,
+            &quot;reason&quot;: &quot;The challenge remains unresolved after rebuttal review.&quot;,
+            &quot;riskScore&quot;: 0.673,
+            &quot;impactOnScore&quot;: 0.121,
+            &quot;targetField&quot;: &quot;quantity&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;
+            ]
+          }
+        ],
+        &quot;ledgerHash&quot;: &quot;6127d51477ee1107bca6d40b73f971d7aa7b90b8b60ea2bbdc7658031eb9e688&quot;
+      },
+      &quot;convergenceTrace&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;newEvidenceCount&quot;: 12,
+            &quot;unresolvedChallengeCount&quot;: 1,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 0,
+            &quot;followUpSearchCount&quot;: 0
+          },
+          {
+            &quot;round&quot;: 1,
+            &quot;newEvidenceCount&quot;: 0,
+            &quot;unresolvedChallengeCount&quot;: 1,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 0,
+            &quot;followUpSearchCount&quot;: 2,
+            &quot;stopReason&quot;: &quot;follow_up_found_no_new_evidence&quot;
+          }
+        ]
+      },
+      &quot;indictmentRoom&quot;: {
+        &quot;id&quot;: &quot;indictment_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;entries&quot;: [
+          {
+            &quot;id&quot;: &quot;ind_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a&quot;,
+            &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+            &quot;challengerSelfScore&quot;: 72,
+            &quot;jurorScores&quot;: [
+              68,
+              68
+            ],
+            &quot;jurorAvgScore&quot;: 68,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;
+            ],
+            &quot;admittedAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+            &quot;hash&quot;: &quot;8ab0e7781179220caccea66b49432238afb5d782f5439b8f4b5e456fa5fb9fa2&quot;,
+            &quot;severity&quot;: {
+              &quot;scores&quot;: [
+                66,
+                66,
+                66
+              ],
+              &quot;avgScore&quot;: 66,
+              &quot;disagreement&quot;: &quot;low&quot;,
+              &quot;metaVerdictIds&quot;: [
+                &quot;mv_mra4rd9b_s5vfa&quot;,
+                &quot;mv_mra4rd9b_hm6y1&quot;,
+                &quot;mv_mra4rd9b_g2fng&quot;
+              ]
+            }
+          }
+        ],
+        &quot;rejections&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 1,
+            &quot;challengerModel&quot;: &quot;judge_b&quot;,
+            &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+            &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+            &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+          },
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 2,
+            &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+            &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+            &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+            &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+          },
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 3,
+            &quot;challengerModel&quot;: &quot;judge_a&quot;,
+            &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+            &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+            &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+          },
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 4,
+            &quot;challengerModel&quot;: &quot;judge_b&quot;,
+            &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+            &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+            &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+          },
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 5,
+            &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+            &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+            &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+            &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+          }
+        ],
+        &quot;metaVerdicts&quot;: [
+          {
+            &quot;id&quot;: &quot;mv_mra4rd97_s4rvn&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 72,
+            &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.299Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 72,
+              &quot;score&quot;: 72,
+              &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+              &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd97&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd97_pgoch&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 68,
+            &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.299Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 68,
+              &quot;score&quot;: 68,
+              &quot;isDuplicate&quot;: false,
+              &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd97&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd98_hg3ba&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 68,
+            &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 68,
+              &quot;score&quot;: 68,
+              &quot;isDuplicate&quot;: false,
+              &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd97&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd98_yol6y&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 72,
+            &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 72,
+              &quot;score&quot;: 72,
+              &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+              &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd98&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd98_gtglm&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd98&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd98_dg61p&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd98&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd98_79g7s&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 72,
+            &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 72,
+              &quot;score&quot;: 72,
+              &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+              &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd98&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd98_gp8hg&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd98&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd99_tuojt&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd99_yejho&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 72,
+            &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 72,
+              &quot;score&quot;: 72,
+              &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+              &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd99&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd99_xqsbg&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd99_d0tq5&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd99_elrbh&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 72,
+            &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 72,
+              &quot;score&quot;: 72,
+              &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+              &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd99&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd9a_9rsyx&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd9a_8f3f2&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd9a_kubzr&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 72,
+            &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 72,
+              &quot;score&quot;: 72,
+              &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+              &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd9a&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd9a_0njqj&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra4rd9a_n8xal&quot;,
+            &quot;role&quot;: &quot;juror&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+            &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 76,
+            &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 76,
+              &quot;score&quot;: 76,
+              &quot;isDuplicate&quot;: true,
+              &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+              &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_001&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: []
+            },
+            &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;
+          }
+        ],
+        &quot;convergenceTraceV3&quot;: {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;rounds&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a&quot;,
+              &quot;outcome&quot;: &quot;admitted&quot;,
+              &quot;entryId&quot;: &quot;ind_001&quot;
+            },
+            {
+              &quot;round&quot;: 1,
+              &quot;challengerModel&quot;: &quot;judge_b&quot;,
+              &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+            },
+            {
+              &quot;round&quot;: 2,
+              &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+              &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+            },
+            {
+              &quot;round&quot;: 3,
+              &quot;challengerModel&quot;: &quot;judge_a&quot;,
+              &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+            },
+            {
+              &quot;round&quot;: 4,
+              &quot;challengerModel&quot;: &quot;judge_b&quot;,
+              &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+            },
+            {
+              &quot;round&quot;: 5,
+              &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+              &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+            }
+          ],
+          &quot;saturationReached&quot;: true,
+          &quot;stoppedByHardCap&quot;: false
+        },
+        &quot;roomHash&quot;: &quot;f2e5b80669e66bd10e70e978811bf8b3d33f85a1d51a1d333a8e25261a13f1cd&quot;
+      },
+      &quot;convergenceTraceV3&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a&quot;,
+            &quot;outcome&quot;: &quot;admitted&quot;,
+            &quot;entryId&quot;: &quot;ind_001&quot;
+          },
+          {
+            &quot;round&quot;: 1,
+            &quot;challengerModel&quot;: &quot;judge_b&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;challengerModel&quot;: &quot;judge_a&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 4,
+            &quot;challengerModel&quot;: &quot;judge_b&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 5,
+            &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false
+      },
+      &quot;truthScoreV2&quot;: 40,
+      &quot;truthScore&quot;: 40,
+      &quot;verdictV2&quot;: &quot;uncertain&quot;,
+      &quot;verdict&quot;: &quot;uncertain&quot;,
+      &quot;supportConfidence&quot;: 0.435,
+      &quot;falseRisk&quot;: 0.981,
+      &quot;scoreBreakdown&quot;: {
+        &quot;truthScore&quot;: 40,
+        &quot;verdict&quot;: &quot;uncertain&quot;,
+        &quot;components&quot;: {
+          &quot;evidenceSupport&quot;: 0.855,
+          &quot;evidenceQuality&quot;: 0.763,
+          &quot;sourceDiversity&quot;: 0.94,
+          &quot;consistency&quot;: 0.71,
+          &quot;modelConsensusFactor&quot;: 1,
+          &quot;challengeRisk&quot;: 0.37,
+          &quot;refutationRisk&quot;: 0.966,
+          &quot;uncertaintyPenalty&quot;: 0.11
+        },
+        &quot;riskContributions&quot;: [
+          {
+            &quot;type&quot;: &quot;refuting_evidence&quot;,
+            &quot;id&quot;: &quot;ev_010&quot;,
+            &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;impact&quot;: 0.16
+          },
+          {
+            &quot;type&quot;: &quot;refuting_evidence&quot;,
+            &quot;id&quot;: &quot;ev_011&quot;,
+            &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;impact&quot;: 0.143
+          },
+          {
+            &quot;type&quot;: &quot;unresolved_challenge&quot;,
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;description&quot;: &quot;现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。&quot;,
+            &quot;impact&quot;: 0.121
+          },
+          {
+            &quot;type&quot;: &quot;refuting_evidence&quot;,
+            &quot;id&quot;: &quot;ev_012&quot;,
+            &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+            &quot;impact&quot;: 0.12
+          },
+          {
+            &quot;type&quot;: &quot;claim_ambiguity&quot;,
+            &quot;description&quot;: &quot;subject_or_entity_is_underspecified&quot;,
+            &quot;impact&quot;: 0.06
+          }
+        ],
+        &quot;verdictModifiers&quot;: [
+          &quot;duplicate_evidence_clustered&quot;,
+          &quot;conflicting_evidence&quot;,
+          &quot;claim_ambiguous&quot;,
+          &quot;unresolved_challenge&quot;
+        ],
+        &quot;whyNotHigher&quot;: [
+          &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+          &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+          &quot;Claim ambiguity remains: subject_or_entity_is_underspecified&quot;,
+          &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+          &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;
+        ],
+        &quot;whyNotLower&quot;: [
+          &quot;Evidence Room contains external evidence related to the claim.&quot;,
+          &quot;At least one evidence item appears to support the claim.&quot;,
+          &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+          &quot;Independent vendor models were broadly aligned.&quot;
+        ]
+      },
+      &quot;components&quot;: {
+        &quot;evidenceSupport&quot;: 0.855,
+        &quot;evidenceQuality&quot;: 0.763,
+        &quot;sourceDiversity&quot;: 0.94,
+        &quot;consistency&quot;: 0.71,
+        &quot;modelConsensusFactor&quot;: 1,
+        &quot;challengeRisk&quot;: 0.37,
+        &quot;refutationRisk&quot;: 0.966,
+        &quot;uncertaintyPenalty&quot;: 0.11
+      },
+      &quot;riskContributions&quot;: [
+        {
+          &quot;type&quot;: &quot;refuting_evidence&quot;,
+          &quot;id&quot;: &quot;ev_010&quot;,
+          &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+          &quot;impact&quot;: 0.16
+        },
+        {
+          &quot;type&quot;: &quot;refuting_evidence&quot;,
+          &quot;id&quot;: &quot;ev_011&quot;,
+          &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+          &quot;impact&quot;: 0.143
+        },
+        {
+          &quot;type&quot;: &quot;unresolved_challenge&quot;,
+          &quot;id&quot;: &quot;ch_001&quot;,
+          &quot;description&quot;: &quot;现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。&quot;,
+          &quot;impact&quot;: 0.121
+        },
+        {
+          &quot;type&quot;: &quot;refuting_evidence&quot;,
+          &quot;id&quot;: &quot;ev_012&quot;,
+          &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+          &quot;impact&quot;: 0.12
+        },
+        {
+          &quot;type&quot;: &quot;claim_ambiguity&quot;,
+          &quot;description&quot;: &quot;subject_or_entity_is_underspecified&quot;,
+          &quot;impact&quot;: 0.06
+        }
+      ],
+      &quot;verdictModifiers&quot;: [
+        &quot;duplicate_evidence_clustered&quot;,
+        &quot;conflicting_evidence&quot;,
+        &quot;claim_ambiguous&quot;,
+        &quot;unresolved_challenge&quot;
+      ],
+      &quot;whyNotHigher&quot;: [
+        &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+        &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+        &quot;Claim ambiguity remains: subject_or_entity_is_underspecified&quot;,
+        &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+        &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;
+      ],
+      &quot;whyNotLower&quot;: [
+        &quot;Evidence Room contains external evidence related to the claim.&quot;,
+        &quot;At least one evidence item appears to support the claim.&quot;,
+        &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+        &quot;Independent vendor models were broadly aligned.&quot;
+      ]
+    }
+  ],
+  &quot;eventIndictmentRoom&quot;: {
+    &quot;id&quot;: &quot;event_indictment_room&quot;,
+    &quot;entries&quot;: [
+      {
+        &quot;id&quot;: &quot;ind_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 0,
+        &quot;challengerModel&quot;: &quot;judge_a&quot;,
+        &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+        &quot;challengerSelfScore&quot;: 72,
+        &quot;jurorScores&quot;: [
+          68,
+          68
+        ],
+        &quot;jurorAvgScore&quot;: 68,
+        &quot;citedEvidenceIds&quot;: [
+          &quot;ev_001&quot;
+        ],
+        &quot;admittedAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+        &quot;hash&quot;: &quot;8ab0e7781179220caccea66b49432238afb5d782f5439b8f4b5e456fa5fb9fa2&quot;,
+        &quot;severity&quot;: {
+          &quot;scores&quot;: [
+            66,
+            66,
+            66
+          ],
+          &quot;avgScore&quot;: 66,
+          &quot;disagreement&quot;: &quot;low&quot;,
+          &quot;metaVerdictIds&quot;: [
+            &quot;mv_mra4rd9b_s5vfa&quot;,
+            &quot;mv_mra4rd9b_hm6y1&quot;,
+            &quot;mv_mra4rd9b_g2fng&quot;
+          ]
+        }
+      }
+    ],
+    &quot;rejections&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 1,
+        &quot;challengerModel&quot;: &quot;judge_b&quot;,
+        &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+        &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+        &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 2,
+        &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+        &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+        &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+        &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 3,
+        &quot;challengerModel&quot;: &quot;judge_a&quot;,
+        &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+        &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+        &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 4,
+        &quot;challengerModel&quot;: &quot;judge_b&quot;,
+        &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+        &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+        &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 5,
+        &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+        &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+        &quot;rejectionType&quot;: &quot;duplicate_rejected&quot;,
+        &quot;reason&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;
+      }
+    ],
+    &quot;metaVerdicts&quot;: [
+      {
+        &quot;id&quot;: &quot;mv_mra4rd97_s4rvn&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 72,
+        &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.299Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 72,
+          &quot;score&quot;: 72,
+          &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+          &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd97&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd97_pgoch&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 68,
+        &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.299Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 68,
+          &quot;score&quot;: 68,
+          &quot;isDuplicate&quot;: false,
+          &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd97&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd98_hg3ba&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 68,
+        &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 68,
+          &quot;score&quot;: 68,
+          &quot;isDuplicate&quot;: false,
+          &quot;reasonClaim&quot;: &quot;该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd97&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd98_yol6y&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 72,
+        &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 72,
+          &quot;score&quot;: 72,
+          &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+          &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd98&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd98_gtglm&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd98&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd98_dg61p&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd98&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd98_79g7s&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 72,
+        &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 72,
+          &quot;score&quot;: 72,
+          &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+          &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd98&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd98_gp8hg&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd98&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd99_tuojt&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd99_yejho&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 72,
+        &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 72,
+          &quot;score&quot;: 72,
+          &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+          &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd99&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd99_xqsbg&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd99_d0tq5&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd99_elrbh&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 72,
+        &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 72,
+          &quot;score&quot;: 72,
+          &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+          &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd99&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd9a_9rsyx&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd99&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd9a_8f3f2&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd9a_kubzr&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_c_simulated&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 72,
+        &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 72,
+          &quot;score&quot;: 72,
+          &quot;challengeText&quot;: &quot;现有证据尚未充分证明该说法的核心事实直接来自一手来源。&quot;,
+          &quot;reasonClaim&quot;: &quot;Evidence Room 主要提供相关上下文，直接一手支撑仍不足。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_challenger_mra4rd9a&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd9a_0njqj&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra4rd9a_n8xal&quot;,
+        &quot;role&quot;: &quot;juror&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_b&quot;,
+        &quot;claimAnchor&quot;: &quot;某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 76,
+        &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 76,
+          &quot;score&quot;: 76,
+          &quot;isDuplicate&quot;: true,
+          &quot;duplicateOfEntryId&quot;: &quot;ind_001&quot;,
+          &quot;reasonClaim&quot;: &quot;该候选质疑与罪证室既有一手来源缺口条目实质重复。&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_001&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: []
+        },
+        &quot;traceId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;
+      }
+    ],
+    &quot;convergence&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a&quot;,
+            &quot;outcome&quot;: &quot;admitted&quot;,
+            &quot;entryId&quot;: &quot;ind_001&quot;
+          },
+          {
+            &quot;round&quot;: 1,
+            &quot;challengerModel&quot;: &quot;judge_b&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 3,
+            &quot;challengerModel&quot;: &quot;judge_a&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 4,
+            &quot;challengerModel&quot;: &quot;judge_b&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          },
+          {
+            &quot;round&quot;: 5,
+            &quot;challengerModel&quot;: &quot;judge_c_simulated&quot;,
+            &quot;outcome&quot;: &quot;duplicate_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false
+      }
+    ]
+  },
+  &quot;finalAggregation&quot;: {
+    &quot;eventId&quot;: &quot;event_claim_001&quot;,
+    &quot;inputSummary&quot;: {
+      &quot;verifierPriors&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;agreementLevel&quot;: &quot;high&quot;,
+          &quot;consensusScore&quot;: 56
+        }
+      ],
+      &quot;indictmentEntryCount&quot;: 1
+    },
+    &quot;modelVerdicts&quot;: [
+      {
+        &quot;model&quot;: &quot;judge_a&quot;,
+        &quot;finalScore&quot;: 57,
+        &quot;summaryReasonClaim&quot;: &quot;证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mra4rd9c_ekom0&quot;
+      },
+      {
+        &quot;model&quot;: &quot;judge_b&quot;,
+        &quot;finalScore&quot;: 57,
+        &quot;summaryReasonClaim&quot;: &quot;证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mra4rd9c_j0zkk&quot;
+      },
+      {
+        &quot;model&quot;: &quot;judge_c_simulated&quot;,
+        &quot;finalScore&quot;: 57,
+        &quot;summaryReasonClaim&quot;: &quot;证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mra4rd9c_i7v4d&quot;
+      }
+    ],
+    &quot;agreementLevel&quot;: &quot;high&quot;,
+    &quot;finalTruthScore&quot;: 57,
+    &quot;finalVerdict&quot;: &quot;uncertain&quot;,
+    &quot;summary&quot;: &quot;Truth Score v3 is 57 (high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.&quot;
+  },
+  &quot;globalEvidenceSummary&quot;: {
+    &quot;evidenceCount&quot;: 12,
+    &quot;supportCount&quot;: 9,
+    &quot;refuteCount&quot;: 3,
+    &quot;contextCount&quot;: 0,
+    &quot;unknownCount&quot;: 0,
+    &quot;primarySourceCount&quot;: 4,
+    &quot;independentDomainCount&quot;: 7,
+    &quot;duplicateCount&quot;: 5,
+    &quot;lowRelevanceCount&quot;: 0,
+    &quot;averageQualityScore&quot;: 0.763,
+    &quot;averageRelevanceScore&quot;: 1,
+    &quot;conflictLevel&quot;: 0.5,
+    &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+    &quot;sourceTypeDistribution&quot;: {
+      &quot;official&quot;: 4,
+      &quot;media&quot;: 4,
+      &quot;unknown&quot;: 4
+    }
+  },
+  &quot;convergenceSummary&quot;: {
+    &quot;totalRounds&quot;: 2,
+    &quot;totalFollowUpSearches&quot;: 2,
+    &quot;unresolvedHighRiskCount&quot;: 1,
+    &quot;stopReasons&quot;: [
+      &quot;follow_up_found_no_new_evidence&quot;
+    ]
+  },
+  &quot;overallV2&quot;: {
+    &quot;truthScore&quot;: 40,
+    &quot;verdict&quot;: &quot;uncertain&quot;,
+    &quot;summary&quot;: &quot;Overall Truth Score is 40. 1 claim(s) were reviewed, with 1 suspicious point(s), 2 follow-up search(es), and 0 disputed model consensus result(s).&quot;,
+    &quot;whyNotHigher&quot;: [
+      &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+      &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+      &quot;Claim ambiguity remains: subject_or_entity_is_underspecified&quot;,
+      &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+      &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;
+    ],
+    &quot;whyNotLower&quot;: [
+      &quot;Evidence Room contains external evidence related to the claim.&quot;,
+      &quot;At least one evidence item appears to support the claim.&quot;,
+      &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+      &quot;Independent vendor models were broadly aligned.&quot;
+    ]
+  },
+  &quot;overallVerdict&quot;: &quot;uncertain&quot;,
+  &quot;truthScore&quot;: 57,
+  &quot;summary&quot;: &quot;Truth Score v3 is 57 (high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.&quot;,
+  &quot;whyNotHigher&quot;: [
+    &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+    &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+    &quot;Claim ambiguity remains: subject_or_entity_is_underspecified&quot;,
+    &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+    &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 1.&quot;,
+    &quot;V3 罪证室存在经双人陪审准入的质疑条目。&quot;,
+    &quot;本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。&quot;
+  ],
+  &quot;whyNotLower&quot;: [
+    &quot;Evidence Room contains external evidence related to the claim.&quot;,
+    &quot;At least one evidence item appears to support the claim.&quot;,
+    &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+    &quot;Independent vendor models were broadly aligned.&quot;,
+    &quot;V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。&quot;,
+    &quot;终审三模型最终分数未出现方向性强冲突。&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;V3 model identity degraded: fewer than three distinct Gonka model names configured; judge_c is marked as simulated identity.&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;claimHashes&quot;: [
+      &quot;8e49512f687c4ba833c4734314f63daab289052f1924b1c619d0e79fe93b4949&quot;
+    ],
+    &quot;evidenceHashes&quot;: [
+      &quot;199829e56eefa7ec568a8c57e371980218b089923745034d4cf4c2b946d82125&quot;,
+      &quot;cc882758ede5f69136a11c0095a2bda2c3c7053438ed6b32b06950c45fef7fa6&quot;,
+      &quot;adafbfa1a4b6d122da43f97f1bb712fdc8865e987294145cd546f29cfc09706b&quot;,
+      &quot;5a38070e1332d686aea6a46f344c1d293cdfccbc5bce3a27257e9c617eac01f1&quot;,
+      &quot;1e29d337c86ffe10f87e69b9c0d2031d2f2a6ca24b9f7f16f390ec6d4b46d732&quot;,
+      &quot;80d9fb4c230fada6b8fdf292c7977bb929dc0adc994515b8204bd1b8815ee6a3&quot;,
+      &quot;159f84cdbb941366ed3b1bb946174410731c613bf2275f39e31f04d33d073216&quot;,
+      &quot;8bc0f4b13beb80b701716800e09f98a7d8fd310848e6f9360cb8cc52a311a356&quot;,
+      &quot;6a25ada45e18555cb5667f6166b9f21f1aba49b473df10d9ff0bc8a40c4a6bb1&quot;,
+      &quot;3fd88365c9302d75ea9836b0aa6e139fd7d30d54b77b41201371abe4e3305127&quot;,
+      &quot;4f604a9bd0937b723fe8f4a88c062343e0ed8e46f7235762c8be913877398152&quot;,
+      &quot;1e29ec56c6440856badbb8eaeccebe6e6aeddbca9c7de5aaacc3617f25c92501&quot;
+    ],
+    &quot;evidenceRoomHashes&quot;: [
+      &quot;2f542ffd6c9cc1c3d692475c34b645374e2909ad32dac43d3eda8d2eb47a6737&quot;
+    ],
+    &quot;challengeLedgerHashes&quot;: [
+      &quot;6127d51477ee1107bca6d40b73f971d7aa7b90b8b60ea2bbdc7658031eb9e688&quot;
+    ],
+    &quot;reportHash&quot;: &quot;4317a91e2df288a06914b7c8ec5711455f527d9d1ce784ce98309854165da977&quot;,
+    &quot;gonkaRequestIds&quot;: [
+      &quot;mock_claim_extractor_mra4rd8m&quot;,
+      &quot;mock_verifier_a_mra4rd8z&quot;,
+      &quot;mock_verifier_b_mra4rd8z&quot;,
+      &quot;mock_challenger_mra4rd8z&quot;,
+      &quot;mock_rebutter_mra4rd90&quot;,
+      &quot;mock_v3_challenger_mra4rd97&quot;,
+      &quot;mock_v3_juror_mra4rd97&quot;,
+      &quot;mock_v3_juror_mra4rd97&quot;,
+      &quot;mock_v3_challenger_mra4rd98&quot;,
+      &quot;mock_v3_juror_mra4rd98&quot;,
+      &quot;mock_v3_juror_mra4rd98&quot;,
+      &quot;mock_v3_challenger_mra4rd98&quot;,
+      &quot;mock_v3_juror_mra4rd98&quot;,
+      &quot;mock_v3_juror_mra4rd99&quot;,
+      &quot;mock_v3_challenger_mra4rd99&quot;,
+      &quot;mock_v3_juror_mra4rd99&quot;,
+      &quot;mock_v3_juror_mra4rd99&quot;,
+      &quot;mock_v3_challenger_mra4rd99&quot;,
+      &quot;mock_v3_juror_mra4rd99&quot;,
+      &quot;mock_v3_juror_mra4rd9a&quot;,
+      &quot;mock_v3_challenger_mra4rd9a&quot;,
+      &quot;mock_v3_juror_mra4rd9a&quot;,
+      &quot;mock_v3_juror_mra4rd9a&quot;,
+      &quot;mock_v3_severity_assessor_mra4rd9b&quot;,
+      &quot;mock_v3_severity_assessor_mra4rd9b&quot;,
+      &quot;mock_v3_severity_assessor_mra4rd9b&quot;,
+      &quot;mock_v3_final_aggregator_mra4rd9b&quot;,
+      &quot;mock_v3_final_aggregator_mra4rd9c&quot;,
+      &quot;mock_v3_final_aggregator_mra4rd9c&quot;
+    ],
+    &quot;modelTraces&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;requestId&quot;: &quot;mock_claim_extractor_mra4rd8m&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd8m&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;63a4cf4eb6bc7558dcd5c65deee2ff5bb474f9fc6249aa3676ec3e3e5a3e6438&quot;,
+        &quot;outputHash&quot;: &quot;cb5c86cfc99b7140ca9b53b9691b27225fe9570e5b8d93c1022fafa965d517d5&quot;,
+        &quot;latencyMs&quot;: 4,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.282Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;requestId&quot;: &quot;mock_verifier_a_mra4rd8z&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd8z&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;1c889f33be244bdccb9e987c924d7393f9db42c870757ebc178bf1f2dcf66d23&quot;,
+        &quot;outputHash&quot;: &quot;6790555dbc075a91ba98e9839de21f77de65a26bb61c826a588839df8dd4e47e&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.291Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;requestId&quot;: &quot;mock_verifier_b_mra4rd8z&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd8z&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;378c70f8baaed23c895e366ed1c004dfccc85c31acae2c8a310191df92f63f67&quot;,
+        &quot;outputHash&quot;: &quot;d62e41ee39a22163adcc2ea0bd47671375cfd351c87e5defa452fe304f91e0ba&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.291Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;requestId&quot;: &quot;mock_challenger_mra4rd8z&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd8z&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;13f5f084123e68ab7c8f05aeb51859d069e5f347308c5d7e288ea528248e9458&quot;,
+        &quot;outputHash&quot;: &quot;d3a07f8215c4975ad6ca0a4ad119376edca9dbf1c972ea453b20e4f541909b40&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.291Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;mock-gonka-model&quot;,
+        &quot;requestId&quot;: &quot;mock_rebutter_mra4rd90&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd90&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;2e5ea726dc2eaa2f89a35e051040ccbbe0783a287b004dfc2dff29821a2697a8&quot;,
+        &quot;outputHash&quot;: &quot;2f8584e8773bb5e6aa3bf9c5eafa824ed85cd71e8cd15a7d17be7f6fc61e11c5&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.292Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_challenger_mra4rd97&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd97&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;03cfd87cf9020a05791c77a41f15c4d86951889fc8e99574a29603ade76bdeee&quot;,
+        &quot;outputHash&quot;: &quot;1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.299Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd97&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd97&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;4a105ed6050ad7bea935a9ff7ad7d05ebd1b8ddc10edc22e24292ea7caa3c5cf&quot;,
+        &quot;outputHash&quot;: &quot;e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.299Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd97&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd97&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;6dde8733ca931e74ee1c7bfa83d68161694b904685d88e18ebec7b5152af5661&quot;,
+        &quot;outputHash&quot;: &quot;e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3&quot;,
+        &quot;latencyMs&quot;: 1,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_challenger_mra4rd98&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd98&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;d0ab39b76f36000717c8e1d238c700480c00666401f15cf829ac18319c5cda86&quot;,
+        &quot;outputHash&quot;: &quot;1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd98&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd98&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd98&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd98&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;e4455ab781c0af3fcfd417dcf26b41e55c362ae0eae64cb1be4b2da59ef7be7b&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_challenger_mra4rd98&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd98&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;d93d0d1ce737e775df69bd011eb0de03c659090f6deb2723fb5bf13f728e399d&quot;,
+        &quot;outputHash&quot;: &quot;1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd98&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd98&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.300Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd99&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd99&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;87010cf712c27ffb7f9bd150de6b5f87fe386f399db15ac81171b8deb39407a1&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 1,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_challenger_mra4rd99&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd99&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;4a6428ccbd14cd85cda579de7d0f9ec54a8ed66d74d2e7bbcae4aa7403cf6d4c&quot;,
+        &quot;outputHash&quot;: &quot;1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd99&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd99&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;87010cf712c27ffb7f9bd150de6b5f87fe386f399db15ac81171b8deb39407a1&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd99&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd99&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;e4455ab781c0af3fcfd417dcf26b41e55c362ae0eae64cb1be4b2da59ef7be7b&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_challenger_mra4rd99&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd99&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;d0ab39b76f36000717c8e1d238c700480c00666401f15cf829ac18319c5cda86&quot;,
+        &quot;outputHash&quot;: &quot;1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.301Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd99&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd99&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 1,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9a&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;e4455ab781c0af3fcfd417dcf26b41e55c362ae0eae64cb1be4b2da59ef7be7b&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_challenger_mra4rd9a&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9a&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;d93d0d1ce737e775df69bd011eb0de03c659090f6deb2723fb5bf13f728e399d&quot;,
+        &quot;outputHash&quot;: &quot;1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9a&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;6aecf0001fabb4548b28225a25541c4249bb7f10c1cddcdb0443858e237c1adf&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_juror&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_juror_mra4rd9a&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9a&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;87010cf712c27ffb7f9bd150de6b5f87fe386f399db15ac81171b8deb39407a1&quot;,
+        &quot;outputHash&quot;: &quot;f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.302Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_severity_assessor&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_severity_assessor_mra4rd9b&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9b&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;36535eb8e45aade2e1aeeaefedab4b4eab4b333bd4c0fe9b337b9a66665b2c04&quot;,
+        &quot;outputHash&quot;: &quot;a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.303Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_severity_assessor&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_severity_assessor_mra4rd9b&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9b&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;0ec71f92e6419ac325891f722f7da64dabfb1256fc30a1052ca9a1331d1a21e2&quot;,
+        &quot;outputHash&quot;: &quot;a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.303Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_severity_assessor&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_severity_assessor_mra4rd9b&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9b&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;1ccb2fd5b4f945a88b44537089437292b16763cf15cd6e4d0655db984c46fff8&quot;,
+        &quot;outputHash&quot;: &quot;a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.303Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_final_aggregator_mra4rd9b&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9b&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;4fb1a4d72165a1724be9a47ca73f088df254c9637ff5bcafe31212b4724500b6&quot;,
+        &quot;outputHash&quot;: &quot;922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092&quot;,
+        &quot;latencyMs&quot;: 1,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.304Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;MiniMaxAI/MiniMax-M2.7&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_final_aggregator_mra4rd9c&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9c&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;9bd23cca23b4d0e81afce72b09f4792b76dfe7c582f23682584b5437b01782d9&quot;,
+        &quot;outputHash&quot;: &quot;922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.304Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;model&quot;: &quot;moonshotai/Kimi-K2.6&quot;,
+        &quot;requestId&quot;: &quot;mock_v3_final_aggregator_mra4rd9c&quot;,
+        &quot;responseId&quot;: &quot;mock-response-mra4rd9c&quot;,
+        &quot;shardId&quot;: &quot;mock-shard&quot;,
+        &quot;requestIdUnavailable&quot;: false,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 0,
+          &quot;completionTokens&quot;: 0,
+          &quot;totalTokens&quot;: 0
+        },
+        &quot;inputHash&quot;: &quot;ae9fe79e40a8a00a13e95a72fbd387e54936542f08717824d50d694c84dbbf2d&quot;,
+        &quot;outputHash&quot;: &quot;922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092&quot;,
+        &quot;latencyMs&quot;: 0,
+        &quot;createdAt&quot;: &quot;2026-07-07T04:09:50.304Z&quot;
+      }
+    ],
+    &quot;onChainAnchor&quot;: {
+      &quot;method&quot;: &quot;opentimestamps&quot;,
+      &quot;timestampProof&quot;: &quot;ots-pending:b92aca617695dc6c55301ad3d1e4e83d5dadf7dc556e711a5fd0d24dac904010&quot;,
+      &quot;anchoredAt&quot;: &quot;2026-07-07T04:09:50.305Z&quot;,
+      &quot;status&quot;: &quot;pending_local_proof&quot;,
+      &quot;note&quot;: &quot;No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast.&quot;
+    }
+  }
+}</pre>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1875 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260707T051719Z_5sv1rv",
+  "createdAt": "2026-07-07T05:17:19.956Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "mixed",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity",
+      "challenge_loop_hard_cap"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> Pi model catalog",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 17,
+    "totalTokens": 103955
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "测试声明：某项目昨天损失5000万美元。",
+    "normalizedText": "测试声明：某项目昨天损失5000万美元。",
+    "fetchedAt": "2026-07-07T05:17:19.956Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/tmp/gta-routing-K6IB.json",
+    "catalogPath": "/home/lrt-asus/.pi/agent/models.json",
+    "requestDefaults": {
+      "maxTokens": 800,
+      "timeoutMs": 30000,
+      "temperature": 0.1
+    },
+    "defaultRoute": {
+      "source": "pi",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "pi",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "pi",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "pi",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "pi",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "某项目昨天损失5000万美元",
+        "category": "number",
+        "importance": "high",
+        "hash": "d29c88b5cded33c215c79d86902f6337d2e02c2bfa2442d54485545e78187993",
+        "atomicity": "atomic",
+        "checkability": 0.89,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天损失5000万美元"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.89,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [
+          "某项目昨天损失5000万美元"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "某项目昨天损失5000万美元",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "某项目昨天损失5000万美元 amount loss number detected_in_text",
+            "type": "number_check",
+            "expectedEvidenceType": "data",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "某项目昨天损失5000万美元 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_004",
+            "priority": 4,
+            "query": "某项目昨天损失5000万美元 fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 4 claim-aware queries for a number claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 5,
+          "followUp": 2
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "某项目昨天损失5000万美元",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T05:17:22.073Z",
+            "resultCount": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "某项目昨天损失5000万美元 amount loss number detected_in_text",
+            "type": "number_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T05:17:27.264Z",
+            "resultCount": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "某项目昨天损失5000万美元 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T05:17:32.468Z",
+            "resultCount": 5,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_004",
+            "query": "某项目昨天损失5000万美元 fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-07T05:17:35.801Z",
+            "resultCount": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "虚拟货币被盗噩梦：损失5000万美元 - 央广网",
+            "url": "http://m.cnr.cn/news/20160620/t20160620_522443388.html",
+            "domain": "m.cnr.cn",
+            "snippet": "# 虚拟货币被盗噩梦：损失5000万美元. 2016-06-20 07:39 新华社   编辑：龙明洁. :   新华社电 一个实验性基金旨在展示虚拟货币安全可靠，不会被盗，结果真被盗了，而且数额超过5000万美元！不明身份的黑客17日攻破这个实验性基金，总价超过5000万美元的以太币“不翼而飞”。. 受此消息冲击，以太币价格当天大幅下挫。一些业内人士惊呼，被视为比特币强劲对手的以太币“前途不妙”。. 作为比特币的竞争对手，以太币正在获得越来越多加密货币支持者的青睐，因此这一实验性项目受到全球投资者的支持。据美国《纽约时报》报道，来自世界各地的投资者共向该项目注资1.6亿美元。. 然而，剧情逆转。仅17日一天，黑客便从该基金中盗走超过5000万美元的以太币，相当于总投资的三分之一。为该项目编写代码的团队成员之一格里夫·格林当天表示：“‘分权自治组织’正在遭受攻击。这不是演习！”. 据了解，由于先前在相关代码中增设一道安全机制，这笔巨资遭黑客盗走后，很快被冻结。尽管如此，不少业内人士还是苦笑称，该项目非但没能论证以太币“牢不可破”，反而第一手演示了虚拟货币同样具有种种缺陷。. 不少人认为，17日黑客盗走资金一事，意味着以太币“前途不妙”。受这一消息冲击，以太币17日交易价格比一天前下跌33%，1个以太币价格降至13美元左右；比特币也受影响，1个比特币价格降至750美元左右。. 此前，不少国家的中央银行和金融机构一直在探索如何借鉴虚拟货币的数据区块链技术来加强资金安全防护。上星期，美国联邦储备委员会主席珍妮特·耶伦在一次贸易会议上呼吁各国央行加快研究如何利用数据区块链技术。今年5月下旬，一些计算机专家提出，虚拟货币的代码存在某些漏洞。. 比特币基金会董事会成员布鲁斯·芬顿17日表示，虚拟货币不应受到人为的“审查、改变、要求或攻击”。业内人士介绍，虚拟货币的治理结构颇为复杂，并非由某家公司或某个人“说了算”，而是所有提供虚拟货币的人进行“共同决策”。. ### 相关新闻. ### 头条推荐. ### 热门图集.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T05:17:35.801Z",
+            "searchScore": 0.56920683,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.398,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.35,
+              "search": 0.569,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "supports",
+            "relationScore": 0.464,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.35.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.348,
+            "independenceKey": "cnr.cn",
+            "usedBy": [],
+            "hash": "4c7792ebe75e343190fe8e4221e58e3bc7a7f8609f5ccfe86aed5ab509351f13"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "虚拟货币被盗噩梦：损失超过5000万美元 - 经贸",
+            "url": "https://econ.taiwan.cn/info/201606/t20160620_11486447.htm",
+            "domain": "econ.taiwan.cn",
+            "snippet": "一个实验性基金旨在展示虚拟货币安全可靠,不会被盗,结果真被盗了,而且数额超过5000万美元!不明身份的黑客17日攻破这个实验性基金,总价超过5000万美元",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T05:17:35.801Z",
+            "searchScore": 0.3941782,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.3,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.3,
+              "search": 0.394,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "supports",
+            "relationScore": 0.379,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.3.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.308,
+            "independenceKey": "econ.taiwan.cn",
+            "usedBy": [],
+            "hash": "b4f6c9f16f4aeb67940070e8f17802bceba543ad48bf86730f9a7683700c27cf"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "加密交易员在一次失败的DeFi 交易中几乎损失了5,000 万美元",
+            "url": "https://www.coindesk.com/zh/markets/2026/03/12/crypto-investor-turns-usd50-million-into-usd36-000-in-one-botched-move",
+            "domain": "coindesk.com",
+            "snippet": "## Aave 创始人 Stani Kulechov 表示，界面显示了多次滑点警告，用户在移动设备上手动确认了这些警告。. *   Aave 创始人 Stani Kulechov 表示，界面已警告用户关于异常滑点的情况，并要求用户进行明确确认，用户在其移动设备上已确认该操作。. When you visit any website, it may store or retrieve information on your browser, mostly in the form of cookies. Because we respect your right to privacy, you can choose not to allow some types of cookies. However, blocking some types of cookies may impact your experience of the site and the services we are able to offer. If you do not allow these cookies we will not know when you have visited our site, and will not be able to monitor its performance. If you do not allow these cookies then some or all of these services may not function properly. You can set your browser to block or alert you about these cookies, but some parts of the site will not then work. These cookies are set by a range of social media services that we have added to the site to enable you to share our content with your friends and networks.",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T05:17:35.801Z",
+            "searchScore": 0.33928064,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.25,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.25,
+              "search": 0.339,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "supports",
+            "relationScore": 0.438,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.25.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.449,
+            "independenceKey": "coindesk.com",
+            "usedBy": [],
+            "hash": "17fc9eb320635c8874b05b9eb10e53e65fc68a099aa9a5e572b331224b28edd8"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "虛擬貨幣安全性遭打臉：遭黑客攻擊損失5000萬美元 - 鉅亨網",
+            "url": "https://m.cnyes.com/news/id/2038729",
+            "domain": "m.cnyes.com",
+            "snippet": "### 人氣排行. AI算力成本腰斬！AMD MI355X跑GLM 5.2 成本僅輝達一半. 〈能源盤後〉沙國大砍亞洲售價 OPEC+再增產 油價跌回美伊戰前價位. ### 鉅亨熱AI. ### 主編精選. ### 熱門時事. ### ‌. ### 台股專家觀點. # 虛擬貨幣安全性遭打臉：遭黑客攻擊損失5000萬美元. 鉅亨網新聞中心2016-06-20 09:02. 一個實驗性基金旨在展示虛擬貨幣安全可靠，不會被盜，結果真被盜了，而且數額超過5000萬美元！不明身份的黑客17日攻破這個實驗性基金，總價超過5000萬美元的以太幣「不翼而飛」。. 受此消息沖擊，以太幣價格當天大幅下挫。一些業內人士驚呼，被視為比特幣強勁對手的以太幣「前途不妙」。. 新華社電 據美國媒體報道，這個實驗性基金名為「分權自治組織」，主要是為了向世人展示虛擬貨幣的安全性能，打消人們對以太幣所持任何疑慮。. 作為比特幣的競爭對手，以太幣正在獲得越來越多加密貨幣支持者的青睞，因此這一實驗性項目受到全球投資者的支持。據美國《紐約時報》報道，來自世界各地的投資者共向該項目注資1.6億美元。. 然而，劇情逆轉。僅17日一天，黑客便從該基金中盜走超過5000萬美元的以太幣，相當於總投資的三分之一。. 為該項目編寫代碼的團隊成員之一格里夫·格林當天表示：「『分權自治組織』正在遭受攻擊。這不是演習！」. 據了解，由於先前在相關代碼中增設一道安全機制，這筆巨資遭黑客盜走後，很快被凍結。盡管如此，不少業內人士還是苦笑稱，該項目非但沒能論證以太幣「牢不可破」，反而第一手演示了虛擬貨幣同樣具有種種缺陷。. 「這是大家擔憂的一個噩夢：有人找到代碼漏洞，盜走一大筆錢，」美國康奈爾大學計算機科學教授埃明·岡·西雷爾說。. 受這一消息沖擊，以太幣17日交易價格比一天前下跌33％，1個以太幣價格降至13美元左右；比特幣也受影響，1個比特幣價格降至750美元左右。. 此前，不少國家的中央銀行和金融機構一直在探索如何借鑒虛擬貨幣的數據區塊鏈技術來加強資金安全防護。上星期，美國聯邦儲備委員會主席珍妮特·耶倫在一次貿易會議上呼吁各國央行加快研究如何利用數據區塊鏈技術。. 今年5月下旬，一些計算機專家提出，虛擬貨幣的代碼存在某些漏洞。就在人們對此半信半疑之際，此次黑客攻擊事件印證了這一說法。. 這起事件也令人聯想起2014年2月世界最大規模的比特幣交易所運營商Mt.Gox破產一事。當時,該交易平台的85萬個比特幣遭黑客盜走,損失估計約4.67億美元。. 比特幣基金會董事會成員布魯斯·芬頓17日表示,虛擬貨幣不應受到人為的「審查、改變、要求或攻擊」。. 業內人士介紹,虛擬貨幣的治理結構頗為復雜,並非由某家公司或某個人「說了算」,而是所有提供虛擬貨幣的人進行「共同決策」。. ### 文章標籤.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T05:17:35.801Z",
+            "searchScore": 0.3250174,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.228,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.1,
+              "search": 0.325,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "context",
+            "relationScore": 0.165,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.256,
+            "independenceKey": "cnyes.com",
+            "usedBy": [],
+            "hash": "25750406417659e7afb55a98525b89661660fc19718ff4883424be26b8c89222"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "受害者损失5000万美元USDT，资金通过Tornado Cash转移",
+            "url": "https://www.binance.com/zh-CN/square/post/33966305778401",
+            "domain": "binance.com",
+            "snippet": "**一名加密货币投资者在错误地将资金发送到一个被污染的地址后，成为了一起价值5000万美元USDT诈骗的受害者。区块链安全公司SlowMist透露，在收到5000万美元USDT后，攻击者在30分钟内将整个金额通过MetaMask Swap转换为DAI。**. 区块链安全公司表示，黑客将整个金额转换为16,690 ETH，并通过Tornado Cash转移了16,680 ETH，以隐藏交易痕迹。Etherscan链上数据揭示交易时间戳显示攻击发生在几分钟内。. 0xbaff2f13638c04b10f8119760b2d2ae86b08f8b5… https://t.co/ySGWtg3VIB pic.twitter.com/3BsWndrrJC. 最初，链上数据揭示，用户向正确地址提交了一笔0.005 USDT的小额测试交易。几分钟后，受害者将5000万美元转移到一个被污染的地址0xBaFF2F13638C04B10F8119760B2D2aE86b08f8b5，该地址是从交易历史中复制的。Etherscan揭示，测试交易发生在06:20:35，而大额转账发生在06:32:59。. 该钱包已活跃近两年的链上活动。受害者主要将该钱包用于USDT交易。Web3 Antivirus揭示，5000万美元是在有毒转账之前从Binance提取的。目前，被盗的USDT仍在目标地址。. 此次攻击跟随最近对0G基金会的攻击。0G基金会在12月13日报告称，由于发生在12月11日的定向攻击，激励合约被违反。该公司表示，攻击者通过利用0G奖励合约的紧急提款条款，盗取了520,010个0G代币、9.93 ETH和价值约4,200美元的USDT。. 0G基金会解释说，攻击者通过内部IP地址进行横向移动，因在12月5日被利用的严重Next.js漏洞（CVE-2025-66478）。报告指出，此次泄露影响了校准、验证节点、重力NFT服务、节点销售服务、计算、Aiverse、Perpdex、Ascend等服务。. 报告揭示，基金会立即采取行动，关闭并重建受影响的服务，同时撤销和轮换所有被泄露的密钥。此外，公司购买并实施了增强版的阿里云防火墙 + 安全套件，并解决了关键依赖关系，包括 Next.js。. 5月3日，Web3反欺诈平台Scam Sniffer宣布，一只鲸鱼损失了1,155 WBTC，约合7000万美元。根据Scam Sniffer，7000万美元的损失是由于使用相同地址的钓鱼攻击造成的，该地址具有相同的首尾数字。. 使用链上追踪工具MistTrack的分析显示，黑客将1,155 WBTC兑换为22,955 ETH，并转移到十个不同的地址。. 区块链分析公司Chainalysis表示，从2025年1月到12月初，加密货币盗窃总额超过34.1亿美元。根据该区块链情报公司的数据，该金额超过了去年33.8亿美元的水平。. Chainalysis声称，Bybit交易所的15亿美元黑客攻击约占年度加密黑客总数的44%。该区块链情报公司表示，前三大攻击占所有服务损失的69%，显示出重大漏洞日益严重。. 根据Chainalysis，今年对集中式加密货币服务和个人加密货币钱包的私钥攻击显著增加。该公司表示，个人钱包的泄露迅速从2022年总盗窃价值的7.3%增加到2024年的44%。. 该区块链分析公司声称，至少有80,000名不同的受害者涉及158,000起个人钱包入侵事件。从个人手中被盗的总金额从前一年的15亿美元减少到7.13亿美元。. 免责声明：含第三方内容，不构成任何建议。使用币安 AI 服务不保证其有效性。详见《条款和条件》。. ETH+0.21%WBTC 0.00%. ## 隐私偏好中心. 当您访问任何网站时，该网站可能会在您的浏览器中存储或检索信息，主要以 Cookie 的形式。这些信息可能与您、您的偏好或您的设备有关，主要用于使网站按您的预期运行。这些信息通常不会直接识别您的身份，但可以为您提供更加个性化的网络体验。由于我们尊重您的隐私权，您可以选择不允许某些类型的 Cookie。点击不同类别的标题以了解更多信息并更改我们的默认设置。阻止某些类型的 Cookie 可能会影响您对网站的使用体验以及我们能够提供的服务。. ### 管理许可偏好. #### 绝对必要的 Cookie. 网站运行离不开这些 Cookie 且您不能在系统中将其关闭。通常仅根据您所做出的操作（即服务请求）来设置这些 Cookie，如设置隐私偏好、登录或填充表格。您可以将您的浏览器设置为阻止或向您提示这些 Cookie，但可能会导致某些网站功能无法工作。. #### 功能 Cookie. 这些 Cookie 允许提供增强功能和个性化内容，如视频和实时聊天。我们或我们已将其服务添加至我们页面上的第三方提供者可以进行设置。如果您不允许使用这些 Cookie，则可能无法实现部分或全部功能的正常工作。. 这些 Cookie 由广告合作伙伴通过我们的网站进行设置。这些公司可能利用 Cookie 构建您的兴趣分布图并向您展示其他网站上的相关广告。它们只需识别您的浏览器和设备便可发挥作用。如果您不允许使用这些 Cookie，您将不能体验不同网站上的定向广告。. 使用 Cookie，我们可以计算访问量和流量来源，以便衡量和提高我们网站的性能。Cookie 有助于我们了解哪些页面最受欢迎、哪些最不受欢迎，并查看访问者如何浏览网站。这些 Cookie 收集的所有信息都聚合在一起，因此是匿名处理方式。如果您不允许使用这些 Cookie，我们将不知道您何时访问了我们的网站。. ### Cookie 列表. Image 5: Powered by Onetrust.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-07T05:17:35.801Z",
+            "searchScore": 0.32120493,
+            "queryId": "q_003",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.3,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.3,
+              "search": 0.321,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "refutes",
+            "relationScore": 0.364,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 0.3.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.305,
+            "independenceKey": "binance.com",
+            "usedBy": [],
+            "hash": "6a84a127eb99ba80d28883cb9adb8d4a8b620d3f5296f356fad58622022abeef"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 5,
+          "supportCount": 3,
+          "refuteCount": 1,
+          "contextCount": 1,
+          "unknownCount": 0,
+          "primarySourceCount": 0,
+          "independentDomainCount": 5,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0.333,
+          "averageRelevanceScore": 0.295,
+          "conflictLevel": 0.45,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "unknown": 4,
+            "media": 1
+          }
+        },
+        "roomHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 5,
+        "supportCount": 3,
+        "refuteCount": 1,
+        "contextCount": 1,
+        "unknownCount": 0,
+        "primarySourceCount": 0,
+        "independentDomainCount": 5,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0.333,
+        "averageRelevanceScore": 0.295,
+        "conflictLevel": 0.45,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "unknown": 4,
+          "media": 1
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 40,
+            "confidence": 0.4,
+            "reasoning": "The claim states a project lost $50 million yesterday, but the evidence refers to losses of $50 million on different dates (2016, March 2026, unspecified date). No evidence directly supports a loss specifically occurring yesterday (2026-07-06).",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_003",
+              "ev_005"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 30,
+            "confidence": 0.3,
+            "reasoning": "证据中提及的损失事件（如2016年虚拟货币被盗、2026年DeFi交易损失、USDT诈骗）均未明确发生在“昨天”（检索日期2026-07-06），因此无法确认该具体时间点的损失。时间不匹配导致证据不足以支持或反驳索赔。",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 10,
+        "verdictDistance": 0,
+        "consensusScore": 36,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: uncertain/40 vs deepseek-v4-flash: uncertain/30)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "evidence_conflict",
+            "round": 0,
+            "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+            "failureMode": "source",
+            "targetField": "quantity",
+            "hypothesisIfFalse": "If this challenge is valid, the quantity aspect of claim \"某项目昨天损失5000万美元\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_005 is refutes with quality 0.305",
+            "severity": 0.82,
+            "plausibility": 0.78,
+            "evidenceGap": 0.42,
+            "score": 0.673,
+            "impactOnScore": 0.121,
+            "requiredEvidence": [
+              "核对 refutes 证据的原文上下文",
+              "寻找原始来源确认冲突点"
+            ],
+            "citedEvidenceIds": [
+              "ev_005"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "某项目昨天损失5000万美元 核对 refutes 证据的原文上下文",
+                "type": "number_check",
+                "expectedEvidenceType": "data",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "某项目昨天损失5000万美元 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "565609d7c0e6c676968d0ebcf8cb3c9506c100df23b82eae09a443cfa7440c99"
+          },
+          {
+            "id": "ch_002",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"某项目昨天损失5000万美元\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is supports with quality 0.348; ev_002 is supports with quality 0.308; ev_003 is supports with quality 0.449",
+            "severity": 0.68,
+            "plausibility": 0.66,
+            "evidenceGap": 0.74,
+            "score": 0.693,
+            "impactOnScore": 0.125,
+            "requiredEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_002_fq_01",
+                "priority": 1,
+                "query": "某项目昨天损失5000万美元 官方公告",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_002_fq_02",
+                "priority": 2,
+                "query": "某项目昨天损失5000万美元 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "0ba8e61aa073772f74c601f1251a834203eb340f00aa323e5cf12c34e7a1aadf"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "The claim states a loss of $50 million yesterday, but the evidence room contains multiple reports of $50 million losses at different times (e.g., 2016, March 2026, and a recent scam), none specifically from yesterday. This suggests the claim may be a misattribution or exaggerated version of actual events, lacking temporal accuracy.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_005"
+            ],
+            "confidence": 0.7,
+            "evidenceSufficiency": "partial",
+            "missingEvidence": [
+              "核对 refutes 证据的原文上下文",
+              "寻找原始来源确认冲突点"
+            ],
+            "resolvedFields": [
+              "quantity"
+            ],
+            "remainingUncertainty": "The cited evidence partially addresses the challenge but does not fully resolve all required evidence.",
+            "recommendedStatus": "upheld",
+            "hash": "a439b26700a5bf518163e35f102d295bd2533d5038db37a754e6f1320ab25413"
+          },
+          {
+            "id": "reb_002",
+            "challengeId": "ch_002",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "The evidence room contains only media reports and secondary sources (e.g., cnr.cn, econ.taiwan.cn, Coindesk), with zero primary source evidence (primarySourceCount: 0). No official project announcements, financial statements, or direct verifiable data are present. Key facts rely on second-hand reporting, as highlighted by the challenge. Therefore, the challenge is supported.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "confidence": 0.95,
+            "evidenceSufficiency": "partial",
+            "missingEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "The cited evidence partially addresses the challenge but does not fully resolve all required evidence.",
+            "recommendedStatus": "upheld",
+            "hash": "9904f995962a252101c44f3a991f6c6aad1453a38d4a50ea8854fdc9e4d866b5"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.673,
+            "impactOnScore": 0.121,
+            "targetField": "quantity",
+            "citedEvidenceIds": [
+              "ev_005"
+            ]
+          },
+          {
+            "challengeId": "ch_002",
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.693,
+            "impactOnScore": 0.125,
+            "targetField": "source",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ]
+          }
+        ],
+        "ledgerHash": "4d4181b4a44e0a817e8c356e5bfd20f0c35af0319065cd8adf2fbde5214eacfa"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 5,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 2,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [
+          {
+            "id": "ind_001",
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "The claim asserts a loss of $50 million by '某项目' yesterday, but the evidence shows multiple distinct incidents on different dates (2016, March 2026, unspecified), none explicitly occurring yesterday. The project identity is ambiguous.",
+            "challengerSelfScore": 85,
+            "jurorScores": [
+              85,
+              90
+            ],
+            "jurorAvgScore": 88,
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_003",
+              "ev_005",
+              "ev_002"
+            ],
+            "admittedAt": "2026-07-07T05:18:24.584Z",
+            "hash": "8098f880f7bdb3cd8431d151ee80ee522e38b6dd4d3e38e475d1770ffbcaf886",
+            "severity": {
+              "scores": [
+                88,
+                92,
+                90
+              ],
+              "avgScore": 90,
+              "disagreement": "low",
+              "metaVerdictIds": [
+                "mv_mra7822n_uxybw",
+                "mv_mra78635_8ac6b",
+                "mv_mra789wc_dtoze"
+              ]
+            }
+          }
+        ],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "challengeText": "No atomic reason was returned.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 50 < 58"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "challengeText": "No atomic reason was returned.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 50 < 58"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mra77afn_xjpnr",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "某项目昨天损失5000万美元",
+            "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 85,
+            "reasonClaim": "Claim lacks specific project identity and date matching evidence.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T05:18:12.371Z",
+            "rawOutput": {
+              "confidenceScore": 85,
+              "reasonClaim": "Claim lacks specific project identity and date matching evidence.",
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_003",
+                "ev_005"
+              ],
+              "suggestedSearchQueries": [
+                "某项目 昨天 损失 5000万 美元 2026-07-06",
+                "project lost $50 million yesterday 2026"
+              ],
+              "challengeText": "The claim asserts a loss of $50 million by '某项目' yesterday, but the evidence shows multiple distinct incidents on different dates (2016, March 2026, unspecified), none explicitly occurring yesterday. The project identity is ambiguous.",
+              "score": 85
+            },
+            "traceId": "d71c3d97-9a05-46fd-99e9-5b665d8cc0e8"
+          },
+          {
+            "id": "mv_mra77fla_ffozt",
+            "role": "juror",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "某项目昨天损失5000万美元",
+            "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 85,
+            "reasonClaim": "The claim's 'yesterday' is not supported by any evidence; all referenced incidents occurred on different dates.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T05:18:19.054Z",
+            "rawOutput": {
+              "confidenceScore": 85,
+              "reasonClaim": "The claim's 'yesterday' is not supported by any evidence; all referenced incidents occurred on different dates.",
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_005"
+              ],
+              "suggestedSearchQueries": [],
+              "isDuplicate": false,
+              "duplicateOfEntryId": "",
+              "score": 80
+            },
+            "traceId": "ff53c5ef-353f-409f-9df9-d4bbf8d04c04"
+          },
+          {
+            "id": "mv_mra77juw_1d5mr",
+            "role": "juror",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "某项目昨天损失5000万美元",
+            "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "confidenceScore": 90,
+            "reasonClaim": "Evidence shows incidents on different dates (2016, March 2026, etc.), none occurring yesterday; challenge is valid.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T05:18:24.584Z",
+            "rawOutput": {
+              "confidenceScore": 90,
+              "reasonClaim": "Evidence shows incidents on different dates (2016, March 2026, etc.), none occurring yesterday; challenge is valid.",
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_005"
+              ],
+              "suggestedSearchQueries": [],
+              "isDuplicate": false,
+              "duplicateOfEntryId": null,
+              "score": 90
+            },
+            "traceId": "ec17eb14-2e63-43c9-bacd-60bd3c0dd644"
+          },
+          {
+            "id": "mv_mra77qpc_05cyw",
+            "role": "challenger",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "某项目昨天损失5000万美元",
+            "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 50,
+            "reasonClaim": "No atomic reason was returned.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T05:18:33.456Z",
+            "rawOutput": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "traceId": "9c9643dd-2344-4400-a153-24e6d428e034"
+          },
+          {
+            "id": "mv_mra77xm7_suq13",
+            "role": "challenger",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "某项目昨天损失5000万美元",
+            "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "confidenceScore": 50,
+            "reasonClaim": "No atomic reason was returned.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-07T05:18:42.415Z",
+            "rawOutput": [
+              "ev_001",
+              "ev_003",
+              "ev_005"
+            ],
+            "traceId": "d353c6bd-b565-4ab2-9329-9057f768ae99"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "admitted",
+              "entryId": "ind_001"
+            },
+            {
+              "round": 1,
+              "challengerModel": "judge_b_deepseek_flash",
+              "outcome": "self_vetoed"
+            },
+            {
+              "round": 2,
+              "challengerModel": "judge_c_deepseek_flash",
+              "outcome": "self_vetoed"
+            }
+          ],
+          "saturationReached": false,
+          "stoppedByHardCap": true
+        },
+        "roomHash": "bb1c94b5235566e5cea0a3f7fc93a2397b4da5c898e85faedf5028dad705c845"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true
+      },
+      "truthScoreV2": 10,
+      "truthScore": 10,
+      "verdictV2": "refuted",
+      "verdict": "refuted",
+      "supportConfidence": 0.092,
+      "falseRisk": 0.981,
+      "scoreBreakdown": {
+        "truthScore": 10,
+        "verdict": "refuted",
+        "components": {
+          "evidenceSupport": 0.696,
+          "evidenceQuality": 0.333,
+          "sourceDiversity": 0.87,
+          "consistency": 0.454,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.961,
+          "refutationRisk": 0.406,
+          "uncertaintyPenalty": 0.19
+        },
+        "riskContributions": [
+          {
+            "type": "upheld_challenge",
+            "id": "ch_002",
+            "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "impact": 0.125
+          },
+          {
+            "type": "upheld_challenge",
+            "id": "ch_001",
+            "description": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+            "impact": 0.121
+          },
+          {
+            "type": "refuting_evidence",
+            "id": "ev_005",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.3.",
+            "impact": 0.104
+          },
+          {
+            "type": "low_quality_evidence",
+            "description": "Average evidence quality is low after relevance adjustment.",
+            "impact": 0.08
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "conflicting_evidence",
+          "claim_ambiguous",
+          "needs_primary_source",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "No clearly primary source was identified.",
+          "At least one evidence item appears to refute or correct the claim.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+          "Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.696,
+        "evidenceQuality": 0.333,
+        "sourceDiversity": 0.87,
+        "consistency": 0.454,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.961,
+        "refutationRisk": 0.406,
+        "uncertaintyPenalty": 0.19
+      },
+      "riskContributions": [
+        {
+          "type": "upheld_challenge",
+          "id": "ch_002",
+          "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+          "impact": 0.125
+        },
+        {
+          "type": "upheld_challenge",
+          "id": "ch_001",
+          "description": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+          "impact": 0.121
+        },
+        {
+          "type": "refuting_evidence",
+          "id": "ev_005",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.3.",
+          "impact": 0.104
+        },
+        {
+          "type": "low_quality_evidence",
+          "description": "Average evidence quality is low after relevance adjustment.",
+          "impact": 0.08
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "conflicting_evidence",
+        "claim_ambiguous",
+        "needs_primary_source",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "No clearly primary source was identified.",
+        "At least one evidence item appears to refute or correct the claim.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+        "Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ]
+    }
+  ],
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [
+      {
+        "id": "ind_001",
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "The claim asserts a loss of $50 million by '某项目' yesterday, but the evidence shows multiple distinct incidents on different dates (2016, March 2026, unspecified), none explicitly occurring yesterday. The project identity is ambiguous.",
+        "challengerSelfScore": 85,
+        "jurorScores": [
+          85,
+          90
+        ],
+        "jurorAvgScore": 88,
+        "citedEvidenceIds": [
+          "ev_001",
+          "ev_003",
+          "ev_005",
+          "ev_002"
+        ],
+        "admittedAt": "2026-07-07T05:18:24.584Z",
+        "hash": "8098f880f7bdb3cd8431d151ee80ee522e38b6dd4d3e38e475d1770ffbcaf886",
+        "severity": {
+          "scores": [
+            88,
+            92,
+            90
+          ],
+          "avgScore": 90,
+          "disagreement": "low",
+          "metaVerdictIds": [
+            "mv_mra7822n_uxybw",
+            "mv_mra78635_8ac6b",
+            "mv_mra789wc_dtoze"
+          ]
+        }
+      }
+    ],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 1,
+        "challengerModel": "judge_b_deepseek_flash",
+        "challengeText": "No atomic reason was returned.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 50 < 58"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 2,
+        "challengerModel": "judge_c_deepseek_flash",
+        "challengeText": "No atomic reason was returned.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 50 < 58"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mra77afn_xjpnr",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "某项目昨天损失5000万美元",
+        "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 85,
+        "reasonClaim": "Claim lacks specific project identity and date matching evidence.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T05:18:12.371Z",
+        "rawOutput": {
+          "confidenceScore": 85,
+          "reasonClaim": "Claim lacks specific project identity and date matching evidence.",
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_003",
+            "ev_005"
+          ],
+          "suggestedSearchQueries": [
+            "某项目 昨天 损失 5000万 美元 2026-07-06",
+            "project lost $50 million yesterday 2026"
+          ],
+          "challengeText": "The claim asserts a loss of $50 million by '某项目' yesterday, but the evidence shows multiple distinct incidents on different dates (2016, March 2026, unspecified), none explicitly occurring yesterday. The project identity is ambiguous.",
+          "score": 85
+        },
+        "traceId": "d71c3d97-9a05-46fd-99e9-5b665d8cc0e8"
+      },
+      {
+        "id": "mv_mra77fla_ffozt",
+        "role": "juror",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "某项目昨天损失5000万美元",
+        "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 85,
+        "reasonClaim": "The claim's 'yesterday' is not supported by any evidence; all referenced incidents occurred on different dates.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T05:18:19.054Z",
+        "rawOutput": {
+          "confidenceScore": 85,
+          "reasonClaim": "The claim's 'yesterday' is not supported by any evidence; all referenced incidents occurred on different dates.",
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_005"
+          ],
+          "suggestedSearchQueries": [],
+          "isDuplicate": false,
+          "duplicateOfEntryId": "",
+          "score": 80
+        },
+        "traceId": "ff53c5ef-353f-409f-9df9-d4bbf8d04c04"
+      },
+      {
+        "id": "mv_mra77juw_1d5mr",
+        "role": "juror",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "某项目昨天损失5000万美元",
+        "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "confidenceScore": 90,
+        "reasonClaim": "Evidence shows incidents on different dates (2016, March 2026, etc.), none occurring yesterday; challenge is valid.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T05:18:24.584Z",
+        "rawOutput": {
+          "confidenceScore": 90,
+          "reasonClaim": "Evidence shows incidents on different dates (2016, March 2026, etc.), none occurring yesterday; challenge is valid.",
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_005"
+          ],
+          "suggestedSearchQueries": [],
+          "isDuplicate": false,
+          "duplicateOfEntryId": null,
+          "score": 90
+        },
+        "traceId": "ec17eb14-2e63-43c9-bacd-60bd3c0dd644"
+      },
+      {
+        "id": "mv_mra77qpc_05cyw",
+        "role": "challenger",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "某项目昨天损失5000万美元",
+        "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 50,
+        "reasonClaim": "No atomic reason was returned.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T05:18:33.456Z",
+        "rawOutput": [
+          "ev_001",
+          "ev_002",
+          "ev_003"
+        ],
+        "traceId": "9c9643dd-2344-4400-a153-24e6d428e034"
+      },
+      {
+        "id": "mv_mra77xm7_suq13",
+        "role": "challenger",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "某项目昨天损失5000万美元",
+        "evidenceRoomSnapshotHash": "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "confidenceScore": 50,
+        "reasonClaim": "No atomic reason was returned.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-07T05:18:42.415Z",
+        "rawOutput": [
+          "ev_001",
+          "ev_003",
+          "ev_005"
+        ],
+        "traceId": "d353c6bd-b565-4ab2-9329-9057f768ae99"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true
+      }
+    ],
+    "roomHash": "fee112d011eedb338851554a7e89cfe117202d4c37889b9cac1b96f6f18c2ebe"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "consensusScore": 36
+        }
+      ],
+      "indictmentEntryCount": 1
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 25,
+        "summaryReasonClaim": "Claim likely false: no evidence of a project losing $50M yesterday; all referenced events are older or mismatched.",
+        "metaVerdictId": "mv_mra78fc7_u59ev"
+      },
+      {
+        "model": "judge_b_deepseek_flash",
+        "finalScore": 25,
+        "summaryReasonClaim": "The claim is likely false due to temporal mismatch and ambiguous project identity.",
+        "metaVerdictId": "mv_mra78k0b_tyavg"
+      },
+      {
+        "model": "judge_c_deepseek_flash",
+        "finalScore": 25,
+        "summaryReasonClaim": "Claim is unsubstantiated due to ambiguous project identity and mismatch in timing with available evidence.",
+        "metaVerdictId": "mv_mra78q5j_i8b71"
+      }
+    ],
+    "agreementLevel": "high",
+    "finalTruthScore": 25,
+    "finalVerdict": "likely_refuted",
+    "summary": "Truth Score v3 is 25 (high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, 1 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected."
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 5,
+    "supportCount": 3,
+    "refuteCount": 1,
+    "contextCount": 1,
+    "unknownCount": 0,
+    "primarySourceCount": 0,
+    "independentDomainCount": 5,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0.333,
+    "averageRelevanceScore": 0.295,
+    "conflictLevel": 0.45,
+    "freshnessSummary": "mostly_recent",
+    "sourceTypeDistribution": {
+      "unknown": 4,
+      "media": 1
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 1,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 2,
+    "stopReasons": [
+      "no_high_risk_unresolved_challenge"
+    ]
+  },
+  "overallV2": {
+    "truthScore": 10,
+    "verdict": "refuted",
+    "summary": "Overall Truth Score is 10. 1 claim(s) were reviewed, with 2 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "No clearly primary source was identified.",
+      "At least one evidence item appears to refute or correct the claim.",
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "Claim ambiguity remains: subject_or_entity_is_underspecified",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+      "Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。"
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "likely_refuted",
+  "truthScore": 25,
+  "summary": "Truth Score v3 is 25 (high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, 1 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.",
+  "whyNotHigher": [
+    "No clearly primary source was identified.",
+    "At least one evidence item appears to refute or correct the claim.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Claim ambiguity remains: subject_or_entity_is_underspecified",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+    "Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+    "V3 罪证室存在经双人陪审准入的质疑条目。",
+    "1 条罪证被评为高严重性，对最终 Truth Score 有显著杀伤力。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。",
+    "终审三模型最终分数未出现方向性强冲突。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from Pi models catalog; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Model returned no challenge for claim_001; generated 2 rule-based challenge(s) from Evidence Room signals.",
+    "V3 challenge loop for claim_001 stopped by hard cap before saturation."
+  ],
+  "audit": {
+    "claimHashes": [
+      "d29c88b5cded33c215c79d86902f6337d2e02c2bfa2442d54485545e78187993"
+    ],
+    "evidenceHashes": [
+      "4c7792ebe75e343190fe8e4221e58e3bc7a7f8609f5ccfe86aed5ab509351f13",
+      "b4f6c9f16f4aeb67940070e8f17802bceba543ad48bf86730f9a7683700c27cf",
+      "17fc9eb320635c8874b05b9eb10e53e65fc68a099aa9a5e572b331224b28edd8",
+      "25750406417659e7afb55a98525b89661660fc19718ff4883424be26b8c89222",
+      "6a84a127eb99ba80d28883cb9adb8d4a8b620d3f5296f356fad58622022abeef"
+    ],
+    "evidenceRoomHashes": [
+      "b3206d80851e68b987890cf8262695ed08f4d2dbf30675484fa7aafc0076178a"
+    ],
+    "challengeLedgerHashes": [
+      "4d4181b4a44e0a817e8c356e5bfd20f0c35af0319065cd8adf2fbde5214eacfa"
+    ],
+    "indictmentRoomHashes": [
+      "bb1c94b5235566e5cea0a3f7fc93a2397b4da5c898e85faedf5028dad705c845",
+      "fee112d011eedb338851554a7e89cfe117202d4c37889b9cac1b96f6f18c2ebe"
+    ],
+    "reportHash": "b5f6c65cab7b93f51b2f4cab9cf8679191587eed09c6a67548b0b3134ebc9963",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "36567c3d-b582-4e88-a90c-196a9cc18fa2",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 131,
+          "completionTokens": 90,
+          "totalTokens": 221
+        },
+        "inputHash": "04b21fdce23e1e9611293cca04f61f02ef27b988ed4eb1a7caba690d0ba46b2c",
+        "outputHash": "3ee81274cae5b46a26145113678ec1c90935d661019b4929dc346bced4e80659",
+        "latencyMs": 2111,
+        "createdAt": "2026-07-07T05:17:22.072Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "b994c7a6-c3d2-406e-a515-9a9d57b0edb4",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5529,
+          "completionTokens": 345,
+          "totalTokens": 5874
+        },
+        "inputHash": "68d3c55e4cfd15442fa2dedf43cdbcecc31ff6fea1ffc5d8056c0cff409b0b9f",
+        "outputHash": "75fb9f8dec5f1e521e230592954753e4581cd87af87c20f147ef1532e68fa676",
+        "latencyMs": 5446,
+        "createdAt": "2026-07-07T05:17:46.463Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "ae521aee-45e7-4726-97b3-5e348279a04a",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5529,
+          "completionTokens": 675,
+          "totalTokens": 6204
+        },
+        "inputHash": "e9b456e21a9d94d78c445c1a1c331eabd5448085cae741d608e07da1f8ed82ca",
+        "outputHash": "8ee33d41facfe3cfe4f7269498874198dc60dea1559a9a682c2baa489e70e9b7",
+        "latencyMs": 8246,
+        "createdAt": "2026-07-07T05:17:49.262Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "ec034b47-f355-4841-88ae-7ae373f35183",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5539,
+          "completionTokens": 800,
+          "totalTokens": 6339
+        },
+        "inputHash": "bf48e94cde044dc2e174ba56774acd09b9aab738df23775b890613006b50b8fa",
+        "outputHash": "513614322d7da9d9616a5d0e9e5a7b9009cbab2982db66c059a4ca330b46bb02",
+        "latencyMs": 10393,
+        "createdAt": "2026-07-07T05:17:51.410Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "4b93c944-b9b6-4cca-a714-bb8ed2c0a9e5",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5520,
+          "completionTokens": 683,
+          "totalTokens": 6203
+        },
+        "inputHash": "1b7387616a401252bae76e1980bd85944c160f3f3448bb48622eee7abe08b320",
+        "outputHash": "8b124d2a283fa3e5fe713ac3ee2162d4005129865947f1ddf37fede30b3bbdc1",
+        "latencyMs": 7171,
+        "createdAt": "2026-07-07T05:17:58.582Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "87316116-f69e-467a-997d-a20eb379a5a6",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5509,
+          "completionTokens": 489,
+          "totalTokens": 5998
+        },
+        "inputHash": "ba092bdc27747ee17c98b017ab48ab519a1d55363fdb1b445f3f9ff95116337f",
+        "outputHash": "d91dddf6e46ad717fdf4f8c883b903e21629171e3c02dd4045f865c0504e0156",
+        "latencyMs": 6041,
+        "createdAt": "2026-07-07T05:18:04.623Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "d71c3d97-9a05-46fd-99e9-5b665d8cc0e8",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6224,
+          "completionTokens": 703,
+          "totalTokens": 6927
+        },
+        "inputHash": "41230d223dad6dbe92b1d74532a54ddef17f6d2629c4851eb4f84d62977158cc",
+        "outputHash": "ac849081ff5106824d6c35e70792a58d575fd157c01d5bd0ec90851972277c3b",
+        "latencyMs": 7747,
+        "createdAt": "2026-07-07T05:18:12.371Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "ff53c5ef-353f-409f-9df9-d4bbf8d04c04",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5814,
+          "completionTokens": 608,
+          "totalTokens": 6422
+        },
+        "inputHash": "f876ad1384a6cea60416ed786894eef1c57ba63805d8535798b5b94deb84346e",
+        "outputHash": "dac68a0ef7a22e7ea0ee09792521e357fb7eae18edf6e1050a92d832259c4e40",
+        "latencyMs": 6680,
+        "createdAt": "2026-07-07T05:18:19.053Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "ec17eb14-2e63-43c9-bacd-60bd3c0dd644",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5814,
+          "completionTokens": 442,
+          "totalTokens": 6256
+        },
+        "inputHash": "ac4ab67f133369061a6d4d6ab6e107cf9b01dd32071536d123836036cfc80aa6",
+        "outputHash": "2cb7c25243bf255fdb0dc81c644421815baad6c63b77c2f9bdffb81036f2f05d",
+        "latencyMs": 5530,
+        "createdAt": "2026-07-07T05:18:24.584Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "9c9643dd-2344-4400-a153-24e6d428e034",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6314,
+          "completionTokens": 800,
+          "totalTokens": 7114
+        },
+        "inputHash": "8eaacec69d04ed5ada990202a1d7693e552a9137a12eec4116339f16ef82e665",
+        "outputHash": "a2218d55dd0d2f42e201e57befff8f176948f35419fa78c6d34a5b59134b4394",
+        "latencyMs": 8871,
+        "createdAt": "2026-07-07T05:18:33.456Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "d353c6bd-b565-4ab2-9329-9057f768ae99",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6314,
+          "completionTokens": 800,
+          "totalTokens": 7114
+        },
+        "inputHash": "55092764a4ca7986ddead72e4650dbc5193fdc0396f584e2676e1266b6db8e64",
+        "outputHash": "dbd933dd767d85763be63cb580f2cdcebc4eccfa0ab59d5ea4b4d2024f480229",
+        "latencyMs": 8958,
+        "createdAt": "2026-07-07T05:18:42.415Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "520cdaa4-eb0e-47fd-969f-5541c9a85f3d",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5996,
+          "completionTokens": 331,
+          "totalTokens": 6327
+        },
+        "inputHash": "32dba8cdf5aa31af36a9b3d1f7730ef40af6fbd8502b45ccf08a3ed9da160c61",
+        "outputHash": "3e57afc394f74d8acd71cb4a16dd129c7731c3e97c593fd7994857c364ba3a29",
+        "latencyMs": 5775,
+        "createdAt": "2026-07-07T05:18:48.191Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "e5c89f04-fdad-40cb-ba8d-9e8a6e037744",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5996,
+          "completionTokens": 380,
+          "totalTokens": 6376
+        },
+        "inputHash": "35e1fc8fd49637c554a56f5281fbfe31438d6e4030a1078912c568eb0523f2a6",
+        "outputHash": "914fa64d2762a0f76043a1974576068247692c7bea4fc65114b2dd93f226de5c",
+        "latencyMs": 5202,
+        "createdAt": "2026-07-07T05:18:53.393Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "e8277652-74f7-4574-aac0-4a445607ed82",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5996,
+          "completionTokens": 399,
+          "totalTokens": 6395
+        },
+        "inputHash": "e1f959b36ddd434b2aa9ff0dd5f7eff7dd222d496eb3c8e814b8f39a65173e66",
+        "outputHash": "c1089b764b7b899ffd496f01a8924fc0dc8b1853d00cb0a4c556b99cad527642",
+        "latencyMs": 4938,
+        "createdAt": "2026-07-07T05:18:58.332Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "82cb0492-1592-4822-a642-455d271147ae",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6140,
+          "completionTokens": 496,
+          "totalTokens": 6636
+        },
+        "inputHash": "6a6f2e8935873352db80df2cbd4e5dc510b5e6cad94dfedd753b33f1b4b3c561",
+        "outputHash": "9ad0b2904bd7a2f1f75a2fd6d76c54852e14dd878ddffe7016a06f639515644e",
+        "latencyMs": 7050,
+        "createdAt": "2026-07-07T05:19:05.383Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "6fd5631f-3fdd-4076-85f6-dd0c19d245bb",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6140,
+          "completionTokens": 530,
+          "totalTokens": 6670
+        },
+        "inputHash": "1bd91daaaa765d07a6510af62e581368dd0c14dd4fdb09ef59f8637cc016645b",
+        "outputHash": "580d489932ab14bab1e92422a9a5bb6f2d97a4fc5f167fd3d7dbd2f720a1959a",
+        "latencyMs": 6051,
+        "createdAt": "2026-07-07T05:19:11.435Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "2aeae1a4-f80c-4207-94ea-158ca3881c93",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6140,
+          "completionTokens": 739,
+          "totalTokens": 6879
+        },
+        "inputHash": "afd1333f3c71f74d23e781a91bb2e6a8c090415d3578c623883d45ff7f71a933",
+        "outputHash": "b41deec34e41608b88e6016562f503fb474ea298f3b3a1c69d5eb496a5f6807f",
+        "latencyMs": 7964,
+        "createdAt": "2026-07-07T05:19:19.399Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:c39ce2decf020bec52e4a0082b977545d3f6c369be74c974bc354d1900c51860",
+      "anchoredAt": "2026-07-07T05:19:19.402Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

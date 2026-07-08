@@ -1,0 +1,62 @@
+{
+  "version": "v1",
+  "description": "Debug routing layer. API keys are stored in the local SQLite secret DB; this file only selects provider/model and non-secret API metadata.",
+  "secretDatabase": ".local/model-secrets.sqlite",
+  "requestDefaults": {
+    "maxTokens": 2000,
+    "timeoutMs": 45000,
+    "temperature": 0.1
+  },
+  "providers": {
+    "deepseek": {
+      "baseUrl": "https://api.deepseek.com",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "api": "openai-completions",
+          "contextWindow": 1000000
+        }
+      ]
+    }
+  },
+  "defaultRoute": {
+    "source": "local-db",
+    "providerId": "deepseek",
+    "modelId": "deepseek-v4-flash",
+    "label": "deepseek/deepseek-v4-flash"
+  },
+  "roles": {
+    "claim_extractor": "deepseek/deepseek-v4-flash",
+    "verifier_a": "deepseek/deepseek-v4-flash",
+    "verifier_b": "deepseek/deepseek-v4-flash",
+    "challenger": "deepseek/deepseek-v4-flash",
+    "rebutter": "deepseek/deepseek-v4-flash",
+    "aggregator": "deepseek/deepseek-v4-flash",
+    "v3_challenger": "deepseek/deepseek-v4-flash",
+    "v3_juror": "deepseek/deepseek-v4-flash",
+    "v3_severity_assessor": "deepseek/deepseek-v4-flash",
+    "v3_final_aggregator": "deepseek/deepseek-v4-flash"
+  },
+  "v3Participants": [
+    {
+      "label": "judge_a_deepseek_flash",
+      "route": "deepseek/deepseek-v4-flash",
+      "realIdentity": false,
+      "independence": "debug_same_model"
+    },
+    {
+      "label": "judge_b_deepseek_flash",
+      "route": "deepseek/deepseek-v4-flash",
+      "realIdentity": false,
+      "independence": "debug_same_model"
+    },
+    {
+      "label": "judge_c_deepseek_flash",
+      "route": "deepseek/deepseek-v4-flash",
+      "realIdentity": false,
+      "independence": "debug_same_model"
+    }
+  ]
+}

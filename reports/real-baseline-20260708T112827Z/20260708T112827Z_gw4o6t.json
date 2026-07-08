@@ -1,0 +1,2085 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T112827Z_gw4o6t",
+  "createdAt": "2026-07-08T11:28:27.506Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "tavily_api",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "unreliable",
+    "confidenceCap": 0.45,
+    "scoreCap": 55,
+    "scoreFloor": 45,
+    "verdictReliability": "unreliable",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "11 次模型调用缺少可审计 request id。",
+      "3 次检索失败，不能等同于“无证据”。",
+      "至少一个关键 claim 的全部检索失败。",
+      "warnings 中存在失败、超时或 fallback 信号。"
+    ],
+    "model": {
+      "totalCalls": 11,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 11,
+      "nonGonkaCalls": 11
+    },
+    "retrieval": {
+      "totalQueries": 3,
+      "okQueries": 0,
+      "emptyQueries": 0,
+      "failedQueries": 3,
+      "criticalClaimSearchFailed": true
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 11,
+    "totalTokens": 29092
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "normalizedText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "fetchedAt": "2026-07-08T11:28:27.507Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 3,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 208129,
+      "timedOutStages": [],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:28:27.507Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:28:27.507Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:28:27.507Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 3078,
+          "finishedAt": "2026-07-08T11:28:30.585Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:28:30.585Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 75011,
+          "finishedAt": "2026-07-08T11:29:45.596Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:28:30.586Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:28:30.586Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:28:30.586Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 31476,
+          "finishedAt": "2026-07-08T11:29:02.062Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:29:02.062Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 8662,
+          "finishedAt": "2026-07-08T11:29:10.724Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:29:10.724Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 8487,
+          "finishedAt": "2026-07-08T11:29:19.211Z"
+        },
+        {
+          "stage": "follow_up_search",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:29:19.212Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "planCount": 0
+          },
+          "timeoutMs": 45000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:29:19.212Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:29:19.212Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 3
+          },
+          "timeoutMs": 120000,
+          "durationMs": 26383,
+          "finishedAt": "2026-07-08T11:29:45.595Z"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:29:45.597Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:29:45.597Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:29:45.597Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 55032,
+          "finishedAt": "2026-07-08T11:30:40.629Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:30:40.633Z",
+          "metadata": {
+            "reportHash": "229ed42e82c621e618e85f2c26956f4ca839a0096a43be6d9771d0d087f449ac"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:30:40.633Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T11:30:40.634Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-20260708T112827Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "category": "identity",
+        "importance": "high",
+        "hash": "7c623485a50cc905d87f705c25b6d364a7de8666d68bd48e230f4c8310b00f9e",
+        "atomicity": "atomic",
+        "checkability": 0.84,
+        "ambiguityWarnings": [],
+        "entities": [
+          "苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.84,
+        "ambiguityWarnings": [],
+        "entities": [
+          "苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile",
+            "type": "entity_context",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 3 claim-aware queries for a identity claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 3,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:28:30.586Z",
+            "provider": "tavily_api",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "network",
+            "errorMessage": "fetch failed",
+            "latencyMs": 10489,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:28:41.075Z",
+            "provider": "tavily_api",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "network",
+            "errorMessage": "fetch failed",
+            "latencyMs": 10492,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile",
+            "type": "entity_context",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:28:51.567Z",
+            "provider": "tavily_api",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "network",
+            "errorMessage": "fetch failed",
+            "latencyMs": 10494,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [],
+        "evidenceQualityProfile": {
+          "evidenceCount": 0,
+          "supportCount": 0,
+          "refuteCount": 0,
+          "contextCount": 0,
+          "unknownCount": 0,
+          "primarySourceCount": 0,
+          "independentDomainCount": 0,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0,
+          "averageRelevanceScore": 0,
+          "conflictLevel": 0,
+          "freshnessSummary": "no_evidence",
+          "sourceTypeDistribution": {}
+        },
+        "roomHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 0,
+        "supportCount": 0,
+        "refuteCount": 0,
+        "contextCount": 0,
+        "unknownCount": 0,
+        "primarySourceCount": 0,
+        "independentDomainCount": 0,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0,
+        "averageRelevanceScore": 0,
+        "conflictLevel": 0,
+        "freshnessSummary": "no_evidence",
+        "sourceTypeDistribution": {}
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 50,
+            "confidence": 0.1,
+            "reasoning": "No evidence retrieved due to network failures; cannot assess claim.",
+            "citedEvidenceIds": [],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 50,
+            "confidence": 0,
+            "reasoning": "No evidence retrieved from Evidence Room; all queries failed.",
+            "citedEvidenceIds": [],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 0,
+        "verdictDistance": 0,
+        "consensusScore": 50,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: uncertain/50 vs deepseek-v4-flash: uncertain/50)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"苹果公司总部位于美国加利福尼亚州库比蒂诺。\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "No evidence has been collected for this claim.",
+            "severity": 0.8,
+            "plausibility": 0.8,
+            "evidenceGap": 1,
+            "score": 0.867,
+            "impactOnScore": 0.156,
+            "requiredEvidence": [
+              "至少一个可访问的外部来源",
+              "原始公告、权威报道或可验证数据"
+            ],
+            "citedEvidenceIds": [],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 至少一个可访问的外部来源",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "e7f25232a025c0efa5bd25af318c14f96e270619fb5c4b5f84bdd8dfebfc3ece"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "All evidence searches failed due to network errors; no evidence was collected to support or refute the claim, confirming an evidence gap as asserted by the challenge.",
+            "citedEvidenceIds": [],
+            "confidence": 0.95,
+            "evidenceSufficiency": "insufficient",
+            "missingEvidence": [
+              "至少一个可访问的外部来源",
+              "原始公告、权威报道或可验证数据"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "No evidence is available to evaluate the claim; the challenge remains unresolved due to complete lack of evidence.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "upheld",
+            "hash": "7376dbabbd4665af8947e71807008d7c54241564bee8a2db8752dbb83e8dca39"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.867,
+            "impactOnScore": 0.156,
+            "targetField": "source",
+            "citedEvidenceIds": []
+          }
+        ],
+        "ledgerHash": "800b2dbe48c2b5d4d9cad208d4aff865baf0cbd8d8b3950c9b1d504e69c7c190"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 1,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 1,
+            "followUpSearchCount": 0,
+            "stopReason": "follow_up_found_no_new_evidence"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "No evidence available to challenge the claim; network failures prevented evidence retrieval, so no material challenge can be formed.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 10 < 58"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "challengeText": "The claim lacks any supporting evidence in the Evidence Room; all queries failed, so the verifiers cannot confirm the claim.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 10 < 58"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "challengeText": "Unable to raise a challenge because all evidence retrieval attempts failed, leaving no evidence to ground a challenge.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 0 < 58"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrbzwjzf_waxb2",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "evidenceRoomSnapshotHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 10,
+            "reasonClaim": "The claim itself is likely true based on general knowledge, but the evidence room lacks any supporting or refuting evidence due to query failures.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:29:26.571Z",
+            "rawOutput": {
+              "confidenceScore": 10,
+              "challengeValidityScore": 5,
+              "challengeText": "No evidence available to challenge the claim; network failures prevented evidence retrieval, so no material challenge can be formed.",
+              "reasonClaim": "The claim itself is likely true based on general knowledge, but the evidence room lacks any supporting or refuting evidence due to query failures.",
+              "failureMode": "other",
+              "requiredEvidence": [
+                "Search queries that successfully retrieve authoritative sources (e.g., Apple official website, recent news)."
+              ],
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple Inc headquarters location Cupertino",
+                "苹果公司总部地址",
+                "Apple corporate headquarters official"
+              ]
+            },
+            "traceId": "6a5b2ac2-3036-4301-b58f-0bab0178b92d"
+          },
+          {
+            "id": "mv_mrbzws5o_f0y0b",
+            "role": "challenger",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "evidenceRoomSnapshotHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 10,
+            "reasonClaim": "No evidence was retrieved to support the claim.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:29:37.164Z",
+            "rawOutput": {
+              "confidenceScore": 10,
+              "challengeValidityScore": 5,
+              "challengeText": "The claim lacks any supporting evidence in the Evidence Room; all queries failed, so the verifiers cannot confirm the claim.",
+              "reasonClaim": "No evidence was retrieved to support the claim.",
+              "failureMode": "source",
+              "requiredEvidence": [
+                "Official Apple company profile or announcement confirming headquarters location",
+                "Reputable encyclopedia or fact-check source"
+              ],
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple Inc. headquarters Cupertino official site",
+                "苹果公司总部 库比蒂诺 官方说法"
+              ]
+            },
+            "traceId": "df6e46a4-65fe-45c7-8a7e-629e5d0de4ab"
+          },
+          {
+            "id": "mv_mrbzwynu_89u03",
+            "role": "challenger",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+            "evidenceRoomSnapshotHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 0,
+            "reasonClaim": "The claim could not be verified or challenged due to complete absence of evidence.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:29:45.594Z",
+            "rawOutput": {
+              "confidenceScore": 0,
+              "challengeValidityScore": 0,
+              "challengeText": "Unable to raise a challenge because all evidence retrieval attempts failed, leaving no evidence to ground a challenge.",
+              "reasonClaim": "The claim could not be verified or challenged due to complete absence of evidence.",
+              "failureMode": "other",
+              "requiredEvidence": [],
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple Inc. headquarters location official Apple website",
+                "Apple headquarters Cupertino California address"
+              ]
+            },
+            "traceId": "4a4e53e1-6e85-49b9-a3b5-a74770115b8d"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "self_vetoed"
+            },
+            {
+              "round": 1,
+              "challengerModel": "judge_b_deepseek_flash",
+              "outcome": "self_vetoed"
+            },
+            {
+              "round": 2,
+              "challengerModel": "judge_c_deepseek_flash",
+              "outcome": "self_vetoed"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "89ac8a3b69a322bf68d43756a2edf53678148fa973a652eb605dcce6e014b43c"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 14,
+      "priorSupportVerdict": "refuted",
+      "priorSupportBand": {
+        "score": 14,
+        "bandId": "highly_doubtful",
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      },
+      "supportConfidence": 0.056,
+      "falseRisk": 0.914,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 14,
+        "priorSupportVerdict": "refuted",
+        "priorSupportBand": {
+          "score": 14,
+          "bandId": "highly_doubtful",
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        },
+        "components": {
+          "evidenceSupport": 0.42,
+          "evidenceQuality": 0.4,
+          "sourceDiversity": 0.45,
+          "consistency": 0.74,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.85,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.4
+        },
+        "riskContributions": [
+          {
+            "type": "upheld_challenge",
+            "id": "ch_001",
+            "description": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+            "impact": 0.156
+          }
+        ],
+        "verdictModifiers": [
+          "evidence_insufficient",
+          "needs_primary_source",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "Evidence Room contains fewer than three evidence items.",
+          "No clearly primary source was identified.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Average evidence relevance is low after V2 relevance-gate adjustment.",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。"
+        ],
+        "whyNotLower": [
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.42,
+        "evidenceQuality": 0.4,
+        "sourceDiversity": 0.45,
+        "consistency": 0.74,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.85,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.4
+      },
+      "riskContributions": [
+        {
+          "type": "upheld_challenge",
+          "id": "ch_001",
+          "description": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+          "impact": 0.156
+        }
+      ],
+      "verdictModifiers": [
+        "evidence_insufficient",
+        "needs_primary_source",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "Evidence Room contains fewer than three evidence items.",
+        "No clearly primary source was identified.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Average evidence relevance is low after V2 relevance-gate adjustment.",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。"
+      ],
+      "whyNotLower": [
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "d763c0aea4c58617b7e5218078df70f2b0b6b18cf8ed5fc92b233c4a092f5cd4",
+        "claimId": "claim_001",
+        "evidenceIds": [],
+        "originalEvidenceIds": [],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:q_003"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "viewHash": "448d3d4fbed74ded592887036f8345c7e2117219708e5eb9be0cffe89b7f5b52"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "hash": "7c623485a50cc905d87f705c25b6d364a7de8666d68bd48e230f4c8310b00f9e",
+        "evidenceViewHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575"
+      }
+    ],
+    "evidences": [],
+    "claimLinks": [],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:28:30.586Z",
+        "provider": "tavily_api",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "network",
+        "errorMessage": "fetch failed",
+        "latencyMs": 10489,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺。 official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:28:41.075Z",
+        "provider": "tavily_api",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "network",
+        "errorMessage": "fetch failed",
+        "latencyMs": 10492,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "q_003",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile",
+        "type": "entity_context",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:28:51.567Z",
+        "provider": "tavily_api",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "network",
+        "errorMessage": "fetch failed",
+        "latencyMs": 10494,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_003"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 0,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 0
+    },
+    "qualityProfile": {
+      "evidenceCount": 0,
+      "supportCount": 0,
+      "refuteCount": 0,
+      "contextCount": 0,
+      "unknownCount": 0,
+      "primarySourceCount": 0,
+      "independentDomainCount": 0,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 0,
+      "averageQualityScore": 0,
+      "averageRelevanceScore": 0,
+      "conflictLevel": 0,
+      "freshnessSummary": "no_evidence",
+      "sourceTypeDistribution": {}
+    },
+    "indexHash": "d763c0aea4c58617b7e5218078df70f2b0b6b18cf8ed5fc92b233c4a092f5cd4"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "No evidence available to challenge the claim; network failures prevented evidence retrieval, so no material challenge can be formed.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 10 < 58"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 1,
+        "challengerModel": "judge_b_deepseek_flash",
+        "challengeText": "The claim lacks any supporting evidence in the Evidence Room; all queries failed, so the verifiers cannot confirm the claim.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 10 < 58"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 2,
+        "challengerModel": "judge_c_deepseek_flash",
+        "challengeText": "Unable to raise a challenge because all evidence retrieval attempts failed, leaving no evidence to ground a challenge.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 0 < 58"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrbzwjzf_waxb2",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "evidenceRoomSnapshotHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 10,
+        "reasonClaim": "The claim itself is likely true based on general knowledge, but the evidence room lacks any supporting or refuting evidence due to query failures.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:29:26.571Z",
+        "rawOutput": {
+          "confidenceScore": 10,
+          "challengeValidityScore": 5,
+          "challengeText": "No evidence available to challenge the claim; network failures prevented evidence retrieval, so no material challenge can be formed.",
+          "reasonClaim": "The claim itself is likely true based on general knowledge, but the evidence room lacks any supporting or refuting evidence due to query failures.",
+          "failureMode": "other",
+          "requiredEvidence": [
+            "Search queries that successfully retrieve authoritative sources (e.g., Apple official website, recent news)."
+          ],
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple Inc headquarters location Cupertino",
+            "苹果公司总部地址",
+            "Apple corporate headquarters official"
+          ]
+        },
+        "traceId": "6a5b2ac2-3036-4301-b58f-0bab0178b92d"
+      },
+      {
+        "id": "mv_mrbzws5o_f0y0b",
+        "role": "challenger",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "evidenceRoomSnapshotHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 10,
+        "reasonClaim": "No evidence was retrieved to support the claim.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:29:37.164Z",
+        "rawOutput": {
+          "confidenceScore": 10,
+          "challengeValidityScore": 5,
+          "challengeText": "The claim lacks any supporting evidence in the Evidence Room; all queries failed, so the verifiers cannot confirm the claim.",
+          "reasonClaim": "No evidence was retrieved to support the claim.",
+          "failureMode": "source",
+          "requiredEvidence": [
+            "Official Apple company profile or announcement confirming headquarters location",
+            "Reputable encyclopedia or fact-check source"
+          ],
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple Inc. headquarters Cupertino official site",
+            "苹果公司总部 库比蒂诺 官方说法"
+          ]
+        },
+        "traceId": "df6e46a4-65fe-45c7-8a7e-629e5d0de4ab"
+      },
+      {
+        "id": "mv_mrbzwynu_89u03",
+        "role": "challenger",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "evidenceRoomSnapshotHash": "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 0,
+        "reasonClaim": "The claim could not be verified or challenged due to complete absence of evidence.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:29:45.594Z",
+        "rawOutput": {
+          "confidenceScore": 0,
+          "challengeValidityScore": 0,
+          "challengeText": "Unable to raise a challenge because all evidence retrieval attempts failed, leaving no evidence to ground a challenge.",
+          "reasonClaim": "The claim could not be verified or challenged due to complete absence of evidence.",
+          "failureMode": "other",
+          "requiredEvidence": [],
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple Inc. headquarters location official Apple website",
+            "Apple headquarters Cupertino California address"
+          ]
+        },
+        "traceId": "4a4e53e1-6e85-49b9-a3b5-a74770115b8d"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "b68a17214243d4bebbc0664f4b97df6eb3805489ea260b76d83b4f883c85a87b"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 14,
+          "consensusScore": 50,
+          "claimEvidenceViewHash": "448d3d4fbed74ded592887036f8345c7e2117219708e5eb9be0cffe89b7f5b52",
+          "citedEvidenceIds": [],
+          "localCitedEvidenceIds": []
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "d763c0aea4c58617b7e5218078df70f2b0b6b18cf8ed5fc92b233c4a092f5cd4",
+      "eventEvidenceCount": 0,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "d763c0aea4c58617b7e5218078df70f2b0b6b18cf8ed5fc92b233c4a092f5cd4",
+          "claimId": "claim_001",
+          "evidenceIds": [],
+          "originalEvidenceIds": [],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:q_003"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 0,
+          "viewHash": "448d3d4fbed74ded592887036f8345c7e2117219708e5eb9be0cffe89b7f5b52"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 14,
+        "summaryReasonClaim": "No evidence retrieved; prior support score is very low; no challenges admitted.",
+        "metaVerdictId": "mv_mrbzxeb5_6jkmf"
+      },
+      {
+        "model": "judge_b_deepseek_flash",
+        "finalScore": 50,
+        "summaryReasonClaim": "No evidence retrieved; known fact but unverifiable with available sources.",
+        "metaVerdictId": "mv_mrbzxugl_4lday"
+      },
+      {
+        "model": "judge_c_deepseek_flash",
+        "finalScore": 14,
+        "summaryReasonClaim": "No evidence retrieved; prior support score very low.",
+        "metaVerdictId": "mv_mrbzy54l_vulve"
+      }
+    ],
+    "agreementLevel": "disputed",
+    "rawModelMedianScore": 14,
+    "truthScoreCalculation": {
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore",
+      "priorScores": [
+        14
+      ],
+      "priorAverage": 14,
+      "riskPenalty": 0,
+      "disagreementPenalty": 12,
+      "evidencePenalty": 18,
+      "deterministicScore": 0,
+      "modelMedianScore": 14,
+      "modelWeight": 0.25,
+      "blendedScore": 4
+    },
+    "finalTruthScore": 45,
+    "finalTruthBand": {
+      "score": 4,
+      "bandId": "highly_doubtful",
+      "verdict": "refuted",
+      "label": "Highly Doubtful",
+      "zhLabel": "基本不可信",
+      "description": "Strong refutation or severe unresolved contradictions."
+    },
+    "finalVerdict": "uncertain",
+    "summary": "Truth Score v3 is 4 (Highly Doubtful, agreement=disputed). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 4 to 45 (unreliable).",
+    "rawTruthScore": 4,
+    "reliabilityApplied": true,
+    "reliabilityCap": 55,
+    "reliabilityFloor": 45,
+    "verdictReliability": "unreliable"
+  },
+  "inferenceReport": {
+    "timeId": "20260708T112827Z_gw4o6t",
+    "createdAt": "2026-07-08T11:28:27.506Z",
+    "subjectText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 5,
+      "evidenceReviewTotal": 2,
+      "v3ChallengeJuryTotal": 3,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+          "evidenceReviewRounds": 2,
+          "v3ChallengeJuryRounds": 3,
+          "totalRounds": 5,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 0,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 1,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0
+            },
+            {
+              "round": 1,
+              "newEvidenceCount": 0,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 1,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0,
+              "stopReason": "follow_up_found_no_new_evidence"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "self_vetoed"
+            },
+            {
+              "round": 1,
+              "challengerModel": "judge_b_deepseek_flash",
+              "outcome": "self_vetoed"
+            },
+            {
+              "round": 2,
+              "challengerModel": "judge_c_deepseek_flash",
+              "outcome": "self_vetoed"
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceRoom": [],
+    "challenges": [
+      {
+        "source": "challenge_ledger",
+        "id": "ch_001",
+        "claimId": "claim_001",
+        "claimText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+        "challengeText": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+        "status": "upheld",
+        "challengeScore": 1,
+        "challengeValidityScore": 1,
+        "challengeSeverityScore": null,
+        "riskImpactScore": 0,
+        "citedEvidenceIds": []
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "No evidence available to challenge the claim; network failures prevented evidence retrieval, so no material challenge can be formed.",
+        "status": "self_vetoed",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "challenger self score 10 < 58"
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "The claim lacks any supporting evidence in the Evidence Room; all queries failed, so the verifiers cannot confirm the claim.",
+        "status": "self_vetoed",
+        "challengerModel": "judge_b_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "challenger self score 10 < 58"
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "Unable to raise a challenge because all evidence retrieval attempts failed, leaving no evidence to ground a challenge.",
+        "status": "self_vetoed",
+        "challengerModel": "judge_c_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "challenger self score 0 < 58"
+      }
+    ],
+    "truthScoreCalculation": {
+      "priorSupportScore": 14,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 14
+        },
+        {
+          "model": "judge_b_deepseek_flash",
+          "finalScore": 50
+        },
+        {
+          "model": "judge_c_deepseek_flash",
+          "finalScore": 14
+        }
+      ],
+      "modelMedianScore": 14,
+      "riskPenalty": 0,
+      "disagreementPenalty": 12,
+      "evidencePenalty": 18,
+      "deterministicScore": 0,
+      "blendedScore": 4,
+      "reliabilityApplied": true,
+      "reliabilityCap": 55,
+      "reliabilityFloor": 45,
+      "rawTruthScore": 4,
+      "finalTruthScore": 45,
+      "finalVerdict": "uncertain",
+      "indictmentCount": 0,
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore"
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 0,
+    "supportCount": 0,
+    "refuteCount": 0,
+    "contextCount": 0,
+    "unknownCount": 0,
+    "primarySourceCount": 0,
+    "independentDomainCount": 0,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0,
+    "averageRelevanceScore": 0,
+    "conflictLevel": 0,
+    "freshnessSummary": "no_evidence",
+    "sourceTypeDistribution": {}
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 1,
+    "stopReasons": [
+      "follow_up_found_no_new_evidence"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 14,
+    "priorSupportVerdict": "refuted",
+    "priorSupportBand": {
+      "score": 14,
+      "bandId": "highly_doubtful",
+      "verdict": "refuted",
+      "label": "Highly Doubtful",
+      "zhLabel": "基本不可信",
+      "description": "Strong refutation or severe unresolved contradictions."
+    },
+    "summary": "Overall prior support score is 14. 1 claim(s) were reviewed, with 1 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "Evidence Room contains fewer than three evidence items.",
+      "No clearly primary source was identified.",
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "Average evidence relevance is low after V2 relevance-gate adjustment.",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。"
+    ],
+    "whyNotLower": [
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "uncertain",
+  "truthScore": 45,
+  "summary": "Truth Score v3 is 4 (Highly Doubtful, agreement=disputed). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 4 to 45 (unreliable).",
+  "whyNotHigher": [
+    "Evidence Room contains fewer than three evidence items.",
+    "No clearly primary source was identified.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Average evidence relevance is low after V2 relevance-gate adjustment.",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+    "终审三模型对最终分数存在显著分歧，报告保留原始意见而不强行抹平。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：11 次模型调用缺少可审计 request id。",
+    "可靠性限制：3 次检索失败，不能等同于“无证据”。",
+    "可靠性限制：至少一个关键 claim 的全部检索失败。",
+    "可靠性限制：warnings 中存在失败、超时或 fallback 信号。"
+  ],
+  "whyNotLower": [
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Search failed for q_001: network fetch failed",
+    "Search failed for q_002: network fetch failed",
+    "Search failed for q_003: network fetch failed",
+    "Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals."
+  ],
+  "audit": {
+    "claimHashes": [
+      "7c623485a50cc905d87f705c25b6d364a7de8666d68bd48e230f4c8310b00f9e"
+    ],
+    "eventEvidenceIndexHash": "d763c0aea4c58617b7e5218078df70f2b0b6b18cf8ed5fc92b233c4a092f5cd4",
+    "contentHashes": [],
+    "excerptHashes": [],
+    "claimEvidenceViewHashes": [
+      "448d3d4fbed74ded592887036f8345c7e2117219708e5eb9be0cffe89b7f5b52"
+    ],
+    "evidenceHashes": [],
+    "evidenceRoomHashes": [
+      "3e84983798b3c5027304d6b22d6fa5f02e7be720ba708850a699b78bc16e5575"
+    ],
+    "challengeLedgerHashes": [
+      "800b2dbe48c2b5d4d9cad208d4aff865baf0cbd8d8b3950c9b1d504e69c7c190"
+    ],
+    "indictmentRoomHashes": [
+      "89ac8a3b69a322bf68d43756a2edf53678148fa973a652eb605dcce6e014b43c",
+      "b68a17214243d4bebbc0664f4b97df6eb3805489ea260b76d83b4f883c85a87b"
+    ],
+    "reportHash": "229ed42e82c621e618e85f2c26956f4ca839a0096a43be6d9771d0d087f449ac",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "11b7dd03-6046-4eea-8078-110e0a9a3f71",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 541,
+          "completionTokens": 106,
+          "totalTokens": 647
+        },
+        "inputHash": "da613e048cccef1116c8486eebd0d13d30029828a942d4766f3de37a8f63888f",
+        "outputHash": "e7b9c39ae467fd5b31bcea678edda456657e6cf644020f227aba0e28a4d2cc79",
+        "latencyMs": 3073,
+        "createdAt": "2026-07-08T11:28:30.585Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "5ea211ca-09e4-4e79-acfc-abae9506314d",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1296,
+          "completionTokens": 187,
+          "totalTokens": 1483
+        },
+        "inputHash": "6b624043ffbc69304650d7f2abe8f05b00729af9a58cea6b65cf5ff6503231a2",
+        "outputHash": "838fcdb2ec98ab63a4a62fc3efa0cf9f3dfe25cdb73d3105fdc1d7d84492375a",
+        "latencyMs": 3296,
+        "createdAt": "2026-07-08T11:29:05.360Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "bcdbb4ab-8b6f-4efc-b298-e9482b00d456",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1296,
+          "completionTokens": 271,
+          "totalTokens": 1567
+        },
+        "inputHash": "1ca6c28e4ffe8b40da1720e7856f063ab8a7cefb1887365c8a1e42afa4d47605",
+        "outputHash": "379d804f29028d9bf3aea82e0d6ff8e39e0f528320ac9f939a19f45296048d44",
+        "latencyMs": 4018,
+        "createdAt": "2026-07-08T11:29:06.081Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "0040c863-c9f9-4ac9-8056-c897977a7c53",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1360,
+          "completionTokens": 681,
+          "totalTokens": 2041
+        },
+        "inputHash": "7961aa548a3fffdbf703b444d58aa0f4471eb3401df2656c8dcf94e1de195c6c",
+        "outputHash": "89d196fef3ace1f1deeb2f53c4d865de4b16b90de9e249bb907058e2273ae7af",
+        "latencyMs": 8657,
+        "createdAt": "2026-07-08T11:29:10.723Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "133bde66-6d89-4d5d-91e8-16048ca97812",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1783,
+          "completionTokens": 719,
+          "totalTokens": 2502
+        },
+        "inputHash": "84ec66e21875f8ac0a2ffde4291b197c3ebec00939d993ff83409045eee3a6fd",
+        "outputHash": "704a93dae2393c72ddf54be4adad0720becc22e69f047145f80199ea04101c16",
+        "latencyMs": 8486,
+        "createdAt": "2026-07-08T11:29:19.211Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "6a5b2ac2-3036-4301-b58f-0bab0178b92d",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1826,
+          "completionTokens": 659,
+          "totalTokens": 2485
+        },
+        "inputHash": "21b15fd1e6b5ab94a736b6fa72a6920270ed37a7c485bda0d74a3de84c9ca00f",
+        "outputHash": "2726477e070cbc8e124b3d3b992b8e7c297b8d30dc4b9b697c4abddf3ef13c68",
+        "latencyMs": 7358,
+        "createdAt": "2026-07-08T11:29:26.571Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "df6e46a4-65fe-45c7-8a7e-629e5d0de4ab",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1826,
+          "completionTokens": 1017,
+          "totalTokens": 2843
+        },
+        "inputHash": "24b9c7a03abdcd7b86adf844d246f12f5fe4f6cb5ee2d4db0b5ce529be6a126d",
+        "outputHash": "f56540d4e750e7793a126132fdb506f25a432443e780e899e2f9a8d06f1c04c4",
+        "latencyMs": 10592,
+        "createdAt": "2026-07-08T11:29:37.164Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "4a4e53e1-6e85-49b9-a3b5-a74770115b8d",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1826,
+          "completionTokens": 806,
+          "totalTokens": 2632
+        },
+        "inputHash": "83dbd484384b7b724602215d06e2c1b88057c6fc77c167bb18428035392236d0",
+        "outputHash": "4aeca9c3f89ea6f75630b7855473cd48b72eb9c6f7d4fa2f928fe4c547e59221",
+        "latencyMs": 8429,
+        "createdAt": "2026-07-08T11:29:45.594Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "328fb2dc-f64d-47c2-a82e-c3347e049169",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 2744,
+          "completionTokens": 1882,
+          "totalTokens": 4626
+        },
+        "inputHash": "f487df084b613cd947a8cce46048d23f0481d43927d46da2fcd55bdea21f613b",
+        "outputHash": "3792a22167f3eee6692267459f39ecbe36cb7e4ca984fceb2fdce636f827ece9",
+        "latencyMs": 20274,
+        "createdAt": "2026-07-08T11:30:05.873Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "7caa1521-4224-43a3-90a6-62ba417dca73",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 2744,
+          "completionTokens": 1565,
+          "totalTokens": 4309
+        },
+        "inputHash": "f4616bdfb9f244f83418ce904e2c73b81ff16b4bf8070f49ca0c343de0a5abc7",
+        "outputHash": "5f1b4dc890d8c66a858d659bc0676d8016ad9493e283ed46339e8513d5c02276",
+        "latencyMs": 20931,
+        "createdAt": "2026-07-08T11:30:26.805Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "153525cd-ad60-495d-a05b-b2d4dc4f7415",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 2744,
+          "completionTokens": 1213,
+          "totalTokens": 3957
+        },
+        "inputHash": "c9afb846fe47b8ffe6a3ed8f850e4fc1aa76fcc2a7fd5dbb7e057887eec8a49e",
+        "outputHash": "58e590f12599c891fcab0c7dc43905a12d7fa94fb958e191bfba116ea5e7b7d1",
+        "latencyMs": 13823,
+        "createdAt": "2026-07-08T11:30:40.629Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:831f33bd8b577365347dcb96f2ce7c379ea19bb8b81ec9084fdaf5c9ac2f4223",
+      "anchoredAt": "2026-07-08T11:30:40.633Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

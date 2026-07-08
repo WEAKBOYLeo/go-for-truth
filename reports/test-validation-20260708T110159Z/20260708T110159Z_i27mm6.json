@@ -1,0 +1,3658 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T110159Z_i27mm6",
+  "createdAt": "2026-07-08T11:01:59.781Z",
+  "runMode": "mock",
+  "searchMode": "mock",
+  "degradationStatus": {
+    "overallMode": "mock",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_a",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_b",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "challenger",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "rebutter",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "rebutter",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity",
+      "challenge_loop_hard_cap"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "unreliable",
+    "confidenceCap": 0.45,
+    "scoreCap": 55,
+    "scoreFloor": 45,
+    "verdictReliability": "unreliable",
+    "reasons": [
+      "mock 模式只能证明流程，不能作为真实核验结论。",
+      "V3 存在模拟模型身份，三方独立性不足。"
+    ],
+    "model": {
+      "totalCalls": 21,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 0,
+      "nonGonkaCalls": 21
+    },
+    "retrieval": {
+      "totalQueries": 3,
+      "okQueries": 3,
+      "emptyQueries": 0,
+      "failedQueries": 0,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "mock_mode",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "https://api.gonkascan.com/v1",
+    "modelsUsed": [],
+    "shardsHit": [],
+    "totalRequests": 0,
+    "totalTokens": 0
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "normalizedText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "fetchedAt": "2026-07-08T11:01:59.782Z",
+    "warnings": []
+  },
+  "modelRouting": null,
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 1,
+      "initialQueryBudget": 2,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 39,
+      "timedOutStages": [],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.782Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:01:59.782Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.782Z",
+          "metadata": {
+            "maxClaims": 1
+          },
+          "timeoutMs": 45000,
+          "durationMs": 6,
+          "finishedAt": "2026-07-08T11:01:59.788Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.789Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 16,
+          "finishedAt": "2026-07-08T11:01:59.805Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.789Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:01:59.789Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.789Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 2
+          },
+          "timeoutMs": 60000,
+          "durationMs": 6,
+          "finishedAt": "2026-07-08T11:01:59.795Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.795Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 2,
+          "finishedAt": "2026-07-08T11:01:59.797Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.797Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:01:59.797Z"
+        },
+        {
+          "stage": "follow_up_search",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.797Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "planCount": 1
+          },
+          "timeoutMs": 45000,
+          "durationMs": 4,
+          "finishedAt": "2026-07-08T11:01:59.801Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.801Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "reason": "after_follow_up"
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:01:59.801Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.801Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 3
+          },
+          "timeoutMs": 120000,
+          "durationMs": 3,
+          "finishedAt": "2026-07-08T11:01:59.804Z"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.806Z",
+          "metadata": {
+            "indictmentEntryCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T11:01:59.807Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.807Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 1
+          },
+          "timeoutMs": 90000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T11:01:59.808Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:01:59.811Z",
+          "metadata": {
+            "reportHash": "00d1cf94e5be0db96e5a1b82b19a140138ce25e9994bb4551554df6c1c595312"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:01:59.811Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T11:01:59.811Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/test-validation-20260708T110159Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "category": "identity",
+        "importance": "high",
+        "hash": "d77da0bd4175f311f8ef6071b34ff8036681194dcf316291a92bca4457b580e5",
+        "atomicity": "atomic",
+        "checkability": 0.84,
+        "ambiguityWarnings": [],
+        "entities": [
+          "苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.84,
+        "ambiguityWarnings": [],
+        "entities": [
+          "苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 2 claim-aware queries for a identity claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 2,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+              "type": "official",
+              "expectedEvidenceType": "primary",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved source risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:01:59.790Z",
+            "provider": "mock",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:01:59.790Z",
+            "provider": "mock",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "type": "official",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-08T11:01:59.798Z",
+            "provider": "mock",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "Official context for 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "url": "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.9,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.9,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.790Z",
+              "normalizedTextLength": 78,
+              "contentHash": "15e36b86e615351e0cce388e8887afebc6d1377cb4e34d0d9ae229d4ab792ade",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+                "excerptHash": "15e36b86e615351e0cce388e8887afebc6d1377cb4e34d0d9ae229d4ab792ade"
+              }
+            ],
+            "contentHash": "15e36b86e615351e0cce388e8887afebc6d1377cb4e34d0d9ae229d4ab792ade",
+            "hash": "1649c4866a3998395b67a70eb149c8682c9bc11333ce1db5b2a0cbc47d604cc6",
+            "existing": true,
+            "representativeKey": "rep_001"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "Official context for 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "url": "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.9,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.9,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "duplicateOf": "ev_001",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.790Z",
+              "normalizedTextLength": 110,
+              "contentHash": "1d85a813a5ac89839e22f3f9a155374c2ed6e85bc81c69d672339e888a993007",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+                "excerptHash": "1d85a813a5ac89839e22f3f9a155374c2ed6e85bc81c69d672339e888a993007"
+              }
+            ],
+            "contentHash": "1d85a813a5ac89839e22f3f9a155374c2ed6e85bc81c69d672339e888a993007",
+            "hash": "9652c237817f33a794d559582a868be1a25a7dd5355e9a8a7ec906cd7f110db0",
+            "existing": true,
+            "representativeKey": "rep_001",
+            "duplicateOfKey": "rep_001"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Official context for 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "url": "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.798Z",
+            "searchScore": 0.9,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.9,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.798Z",
+              "normalizedTextLength": 95,
+              "contentHash": "badd0501008888a80b9f94afb96670cd0553509d40986ad86baedc8ec0f23e75",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+                "excerptHash": "badd0501008888a80b9f94afb96670cd0553509d40986ad86baedc8ec0f23e75"
+              }
+            ],
+            "contentHash": "badd0501008888a80b9f94afb96670cd0553509d40986ad86baedc8ec0f23e75",
+            "hash": "4e0af1c9dab02b8c3fe5c07157649ae6fbabfce23843f24c4dfd8fe2c17ee788"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "url": "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.8,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.8,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "context",
+            "relationScore": 1,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.804,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.790Z",
+              "normalizedTextLength": 95,
+              "contentHash": "4642178fb8ca99baf26cadb6fc3e5a010f6f810730fd52fe3bbdc18a8d159353",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+                "excerptHash": "4642178fb8ca99baf26cadb6fc3e5a010f6f810730fd52fe3bbdc18a8d159353"
+              }
+            ],
+            "contentHash": "4642178fb8ca99baf26cadb6fc3e5a010f6f810730fd52fe3bbdc18a8d159353",
+            "hash": "92a54ed1fbe93e510227b2d508bf025c8d43958085f62114c768a8fb8a034be3",
+            "existing": true,
+            "representativeKey": "rep_002"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "url": "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.8,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.8,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "duplicateOf": "ev_003",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.854,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.790Z",
+              "normalizedTextLength": 127,
+              "contentHash": "af4478b4a38c805e6ba688e9923f38c9ca84fbca67fdb106b12a2ac0ad9da628",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+                "excerptHash": "af4478b4a38c805e6ba688e9923f38c9ca84fbca67fdb106b12a2ac0ad9da628"
+              }
+            ],
+            "contentHash": "af4478b4a38c805e6ba688e9923f38c9ca84fbca67fdb106b12a2ac0ad9da628",
+            "hash": "dce9aa10a97bba661b9e8d2665b340a1e53f339958d5a7b80ace164b19de1f2b",
+            "existing": true,
+            "representativeKey": "rep_002",
+            "duplicateOfKey": "rep_002"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Independent reporting on 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "url": "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.798Z",
+            "searchScore": 0.8,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.8,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "duplicateOf": "ev_003",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.854,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.798Z",
+              "normalizedTextLength": 112,
+              "contentHash": "7bff21f70726370d199e17c45ce48706139d2b440e7f19414418bca9ee16a33e",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+                "excerptHash": "7bff21f70726370d199e17c45ce48706139d2b440e7f19414418bca9ee16a33e"
+              }
+            ],
+            "contentHash": "7bff21f70726370d199e17c45ce48706139d2b440e7f19414418bca9ee16a33e",
+            "hash": "9507fd7f2092efb8d613f083fa6b153819bd1959706f4f4d9cd91198e1263b1d"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "Background analysis for 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "url": "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.7,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.7,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "context",
+            "relationScore": 1,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.506,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.790Z",
+              "normalizedTextLength": 96,
+              "contentHash": "8da2002998ca4c8a22b3d769149a6be5a730a1f962cae6f8fdc24a0956340fb9",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+                "excerptHash": "8da2002998ca4c8a22b3d769149a6be5a730a1f962cae6f8fdc24a0956340fb9"
+              }
+            ],
+            "contentHash": "8da2002998ca4c8a22b3d769149a6be5a730a1f962cae6f8fdc24a0956340fb9",
+            "hash": "95a381bf8b0c82d2c73110abb0fc9dbc3890e5bab3481f3c6a42a03dcdc1e02e",
+            "existing": true,
+            "representativeKey": "rep_003"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Background analysis for 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "url": "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.7,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.7,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "duplicateOf": "ev_005",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.556,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.790Z",
+              "normalizedTextLength": 128,
+              "contentHash": "7b3f33a1539239d645e9eef179e4580fdb25ba379c8e0470da322fe6b43bf69d",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+                "excerptHash": "7b3f33a1539239d645e9eef179e4580fdb25ba379c8e0470da322fe6b43bf69d"
+              }
+            ],
+            "contentHash": "7b3f33a1539239d645e9eef179e4580fdb25ba379c8e0470da322fe6b43bf69d",
+            "hash": "bb7a4b3e56bd1c8a665e4615607b65b8be4ec69e930318196f3982188794dcd2",
+            "existing": true,
+            "representativeKey": "rep_003",
+            "duplicateOfKey": "rep_003"
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_001",
+            "title": "Background analysis for 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "url": "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:01:59.798Z",
+            "searchScore": 0.7,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.7,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "duplicateOf": "ev_003",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.556,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:01:59.798Z",
+              "normalizedTextLength": 113,
+              "contentHash": "f68c00e91925607f6d20b1fc87a0901adb76c919a7ab9b336b9588c8fa474536",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_009_ex_001",
+                "evidenceId": "ev_009",
+                "text": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+                "excerptHash": "f68c00e91925607f6d20b1fc87a0901adb76c919a7ab9b336b9588c8fa474536"
+              }
+            ],
+            "contentHash": "f68c00e91925607f6d20b1fc87a0901adb76c919a7ab9b336b9588c8fa474536",
+            "hash": "c6ac444dfded5b7c5ddf43c855667113f192d4354eeceed68dfd1fd1b50035d7"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 9,
+          "supportCount": 7,
+          "refuteCount": 0,
+          "contextCount": 2,
+          "unknownCount": 0,
+          "primarySourceCount": 3,
+          "independentDomainCount": 4,
+          "duplicateCount": 5,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0.792,
+          "averageRelevanceScore": 1,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "official": 3,
+            "media": 3,
+            "unknown": 3
+          }
+        },
+        "roomHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "newEvidenceCount": 3
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 9,
+        "supportCount": 7,
+        "refuteCount": 0,
+        "contextCount": 2,
+        "unknownCount": 0,
+        "primarySourceCount": 3,
+        "independentDomainCount": 4,
+        "duplicateCount": 5,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0.792,
+        "averageRelevanceScore": 1,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "official": 3,
+          "media": 3,
+          "unknown": 3
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 58,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_a_mrbyx9bo",
+            "shardId": "mock-shard",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 54,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_b_mrbyx9bo",
+            "shardId": "mock-shard",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 4,
+        "verdictDistance": 0,
+        "consensusScore": 56,
+        "consensusNote": "Independent verifiers strongly agree (mock-gonka-model: uncertain/58 vs mock-gonka-model: uncertain/54)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "mock-gonka-model",
+            "source": "model",
+            "round": 0,
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"苹果公司总部位于美国加利福尼亚州库比蒂诺\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is supports with quality 1",
+            "severity": 0.72,
+            "plausibility": 0.62,
+            "evidenceGap": 0.68,
+            "score": 0.673,
+            "impactOnScore": 0.121,
+            "requiredEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "status": "unresolved",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "7e67e1ed23fcaada3f5863bf92f275143aa3d9ead18c4116a4563c21686f4507"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "mock-gonka-model",
+            "position": "uncertain",
+            "reasoning": "Evidence Room 提供了相关上下文，但不足以完全驳回来源单一或原始证据缺失的质疑。",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "confidence": 0.62,
+            "requestId": "mock_rebutter_mrbyx9bt",
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "unresolved",
+            "hash": "bcde4053df86be939608cd1a8e882f5a6996cd558caf6a0f641a53c102bb775a"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.673,
+            "impactOnScore": 0.121,
+            "targetField": "source",
+            "citedEvidenceIds": [
+              "ev_001"
+            ]
+          }
+        ],
+        "ledgerHash": "a0bc2cad243c44dc11b48d90a3f28cfb0a06f0db3ec927f41927953cc52bc6b8"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 6,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 3,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 1,
+            "stopReason": "max_rounds_reached_after_follow_up"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [
+          {
+            "id": "ind_001",
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "challengerSelfScore": 72,
+            "jurorScores": [
+              68,
+              68
+            ],
+            "jurorAvgScore": 68,
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "admittedAt": "2026-07-08T11:01:59.803Z",
+            "hash": "3efce7467c85d355ffd1981177b2adad1e10efe6233486165556fb5f58a3ddfb",
+            "challengeValidityScore": 70,
+            "challengeSeverityScore": 66,
+            "riskImpactScore": 46,
+            "severity": {
+              "scores": [
+                66,
+                66,
+                66
+              ],
+              "avgScore": 66,
+              "disagreement": "low",
+              "metaVerdictIds": [
+                "mv_mrbyx9by_thxky",
+                "mv_mrbyx9by_7v8yy",
+                "mv_mrbyx9bz_0jyw6"
+              ]
+            }
+          }
+        ],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrbyx9bu_r8nko",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.802Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mrbyx9bu"
+          },
+          {
+            "id": "mv_mrbyx9bu_1sp5t",
+            "role": "juror",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 68,
+            "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.802Z",
+            "rawOutput": {
+              "confidenceScore": 68,
+              "score": 68,
+              "isDuplicate": false,
+              "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyx9bu"
+          },
+          {
+            "id": "mv_mrbyx9bv_y6fqe",
+            "role": "juror",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 68,
+            "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.803Z",
+            "rawOutput": {
+              "confidenceScore": 68,
+              "score": 68,
+              "isDuplicate": false,
+              "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyx9bu"
+          },
+          {
+            "id": "mv_mrbyx9bv_l5f1g",
+            "role": "challenger",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.803Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mrbyx9bv"
+          },
+          {
+            "id": "mv_mrbyx9bv_nhe4v",
+            "role": "juror",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.803Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyx9bv"
+          },
+          {
+            "id": "mv_mrbyx9bv_6cu54",
+            "role": "juror",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.803Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyx9bv"
+          },
+          {
+            "id": "mv_mrbyx9bw_v4yf0",
+            "role": "challenger",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.804Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mrbyx9bv"
+          },
+          {
+            "id": "mv_mrbyx9bw_tsa67",
+            "role": "juror",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.804Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyx9bw"
+          },
+          {
+            "id": "mv_mrbyx9bw_g43x9",
+            "role": "juror",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:01:59.804Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyx9bw"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "admitted",
+              "entryId": "ind_001"
+            },
+            {
+              "round": 1,
+              "challengerModel": "judge_b_deepseek_flash",
+              "outcome": "duplicate_rejected"
+            },
+            {
+              "round": 2,
+              "challengerModel": "judge_c_deepseek_flash",
+              "outcome": "duplicate_rejected"
+            }
+          ],
+          "saturationReached": false,
+          "stoppedByHardCap": true,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "cadbdfd596a31172acffe49d35ca9d8b5b80ceff3cf30e70b8b26e462e7da6df"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 40,
+      "priorSupportVerdict": "likely_refuted",
+      "priorSupportBand": {
+        "score": 40,
+        "bandId": "likely_false",
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      "supportConfidence": 0.481,
+      "falseRisk": 0.431,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 40,
+        "priorSupportVerdict": "likely_refuted",
+        "priorSupportBand": {
+          "score": 40,
+          "bandId": "likely_false",
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        "components": {
+          "evidenceSupport": 0.893,
+          "evidenceQuality": 0.792,
+          "sourceDiversity": 0.8,
+          "consistency": 0.85,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.37,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.06
+        },
+        "riskContributions": [
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_001",
+            "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "impact": 0.121
+          }
+        ],
+        "verdictModifiers": [
+          "duplicate_evidence_clustered",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.893,
+        "evidenceQuality": 0.792,
+        "sourceDiversity": 0.8,
+        "consistency": 0.85,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.37,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.06
+      },
+      "riskContributions": [
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_001",
+          "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+          "impact": 0.121
+        }
+      ],
+      "verdictModifiers": [
+        "duplicate_evidence_clustered",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "e1164fe99cdf64add1062444fbf0fd2f4a006ee776bce27a6ab02da18740270b",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005",
+          "evg_006",
+          "evg_007",
+          "evg_008",
+          "evg_009"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_003",
+          "ev_004",
+          "ev_006",
+          "ev_005",
+          "ev_006",
+          "ev_009"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:ch_001_fq_01"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "viewHash": "fabbb706db9beb8900ed677f8f5ac725c04282b163e1e66bec7eeb770b0021f6"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "hash": "d77da0bd4175f311f8ef6071b34ff8036681194dcf316291a92bca4457b580e5",
+        "evidenceViewHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA",
+        "originalUrls": [
+          "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA"
+        ],
+        "domain": "official.example.org",
+        "title": "Official context for 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.9
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.790Z",
+          "normalizedTextLength": 78,
+          "contentHash": "15e36b86e615351e0cce388e8887afebc6d1377cb4e34d0d9ae229d4ab792ade",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "excerptHash": "15e36b86e615351e0cce388e8887afebc6d1377cb4e34d0d9ae229d4ab792ade"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 1,
+        "clusterId": "cluster_001",
+        "hash": "351d762fa8c2f6672333919b13b67b376b8029ee41bac7dce98b81e91a1be875"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement",
+        "originalUrls": [
+          "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement"
+        ],
+        "domain": "official.example.org",
+        "title": "Official context for 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.9
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.790Z",
+          "normalizedTextLength": 110,
+          "contentHash": "1d85a813a5ac89839e22f3f9a155374c2ed6e85bc81c69d672339e888a993007",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "excerptHash": "1d85a813a5ac89839e22f3f9a155374c2ed6e85bc81c69d672339e888a993007"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 1,
+        "clusterId": "cluster_001",
+        "duplicateOf": "ev_001",
+        "hash": "8274b3ed635d8334c1c91fa7ad5837f4db28b46acea904b7b22b7e8c619a755a"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+        "originalUrls": [
+          "https://official.example.org/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93"
+        ],
+        "domain": "official.example.org",
+        "title": "Official context for 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:01:59.798Z",
+            "searchScore": 0.9
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.798Z",
+          "normalizedTextLength": 95,
+          "contentHash": "badd0501008888a80b9f94afb96670cd0553509d40986ad86baedc8ec0f23e75",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "A mock official source containing relevant context about: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "excerptHash": "badd0501008888a80b9f94afb96670cd0553509d40986ad86baedc8ec0f23e75"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 1,
+        "clusterId": "cluster_004",
+        "hash": "7a836258e235c3194c6b317572bde9095c7fc154d3455e929c3e46508c549abb"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA",
+        "originalUrls": [
+          "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA"
+        ],
+        "domain": "news.example.com",
+        "title": "Independent reporting on 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.8
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.790Z",
+          "normalizedTextLength": 95,
+          "contentHash": "4642178fb8ca99baf26cadb6fc3e5a010f6f810730fd52fe3bbdc18a8d159353",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "excerptHash": "4642178fb8ca99baf26cadb6fc3e5a010f6f810730fd52fe3bbdc18a8d159353"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.804,
+        "clusterId": "cluster_002",
+        "hash": "89ecdd33dff4e4dd968e91eb855840bf8848663b9edd698259b01ece0984a558"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement",
+        "originalUrls": [
+          "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement"
+        ],
+        "domain": "news.example.com",
+        "title": "Independent reporting on 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.8
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.790Z",
+          "normalizedTextLength": 127,
+          "contentHash": "af4478b4a38c805e6ba688e9923f38c9ca84fbca67fdb106b12a2ac0ad9da628",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "excerptHash": "af4478b4a38c805e6ba688e9923f38c9ca84fbca67fdb106b12a2ac0ad9da628"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.854,
+        "clusterId": "cluster_002",
+        "duplicateOf": "ev_003",
+        "hash": "db1370d13f8fe65ffc880a6e6de4561a431103f13b638bbe2cc07d5e8f623280"
+      },
+      {
+        "id": "evg_006",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+        "originalUrls": [
+          "https://news.example.com/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93"
+        ],
+        "domain": "news.example.com",
+        "title": "Independent reporting on 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:01:59.798Z",
+            "searchScore": 0.8
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.798Z",
+          "normalizedTextLength": 112,
+          "contentHash": "7bff21f70726370d199e17c45ce48706139d2b440e7f19414418bca9ee16a33e",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_006_ex_001",
+            "evidenceId": "evg_006",
+            "text": "A mock independent media result discussing the claim and related timeline: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "excerptHash": "7bff21f70726370d199e17c45ce48706139d2b440e7f19414418bca9ee16a33e"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.854,
+        "clusterId": "cluster_004",
+        "duplicateOf": "ev_003",
+        "hash": "310955598a883b1900a5ae3fc2e9dd8262b0b2483f1e681ce119a23102c27472"
+      },
+      {
+        "id": "evg_007",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA",
+        "originalUrls": [
+          "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA"
+        ],
+        "domain": "research.example.net",
+        "title": "Background analysis for 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.7
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.790Z",
+          "normalizedTextLength": 96,
+          "contentHash": "8da2002998ca4c8a22b3d769149a6be5a730a1f962cae6f8fdc24a0956340fb9",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_007_ex_001",
+            "evidenceId": "evg_007",
+            "text": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺",
+            "excerptHash": "8da2002998ca4c8a22b3d769149a6be5a730a1f962cae6f8fdc24a0956340fb9"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.506,
+        "clusterId": "cluster_003",
+        "hash": "09b1bfd07e3d23b8b3e90be174638ae61cdee23cb24e53a9c0797587bafc18b6"
+      },
+      {
+        "id": "evg_008",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement",
+        "originalUrls": [
+          "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-official-announcement-statement"
+        ],
+        "domain": "research.example.net",
+        "title": "Background analysis for 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:01:59.790Z",
+            "searchScore": 0.7
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.790Z",
+          "normalizedTextLength": 128,
+          "contentHash": "7b3f33a1539239d645e9eef179e4580fdb25ba379c8e0470da322fe6b43bf69d",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_008_ex_001",
+            "evidenceId": "evg_008",
+            "text": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+            "excerptHash": "7b3f33a1539239d645e9eef179e4580fdb25ba379c8e0470da322fe6b43bf69d"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.556,
+        "clusterId": "cluster_003",
+        "duplicateOf": "ev_005",
+        "hash": "147d00589524685c01126d1bb8add25480a27a68914f23e74e26a88d355ad4d2"
+      },
+      {
+        "id": "evg_009",
+        "originalEvidenceIds": [
+          "ev_009"
+        ],
+        "canonicalUrl": "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+        "originalUrls": [
+          "https://research.example.net/%E8%8B%B9%E6%9E%9C%E5%85%AC%E5%8F%B8%E6%80%BB%E9%83%A8%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BA-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93"
+        ],
+        "domain": "research.example.net",
+        "title": "Background analysis for 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:01:59.798Z",
+            "searchScore": 0.7
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:01:59.798Z",
+          "normalizedTextLength": 113,
+          "contentHash": "f68c00e91925607f6d20b1fc87a0901adb76c919a7ab9b336b9588c8fa474536",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_009_ex_001",
+            "evidenceId": "evg_009",
+            "text": "A mock background source that helps evaluate evidence gaps and uncertainty: 苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+            "excerptHash": "f68c00e91925607f6d20b1fc87a0901adb76c919a7ab9b336b9588c8fa474536"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.556,
+        "clusterId": "cluster_004",
+        "duplicateOf": "ev_003",
+        "hash": "cbf271ac69f7e3be755b13f59c3ef2a3c1f5b0b6fa95ed6cdcbcfeb88656aece"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_003",
+        "relation": "context",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_004",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_006",
+        "originalEvidenceId": "ev_006",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_006_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_007",
+        "originalEvidenceId": "ev_005",
+        "relation": "context",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+        "citedExcerptIds": [
+          "evg_007_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_008",
+        "originalEvidenceId": "ev_006",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_008_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_009",
+        "originalEvidenceId": "ev_009",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_009_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:01:59.790Z",
+        "provider": "mock",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 0,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:01:59.790Z",
+        "provider": "mock",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 0,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "ch_001_fq_01",
+        "query": "苹果公司总部位于美国加利福尼亚州库比蒂诺 官方公告、原始数据或权威媒体报道",
+        "type": "official",
+        "generatedFrom": "challenge",
+        "challengeId": "ch_001",
+        "searchedAt": "2026-07-08T11:01:59.798Z",
+        "provider": "mock",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 0,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:ch_001_fq_01"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 3,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 9
+    },
+    "qualityProfile": {
+      "evidenceCount": 9,
+      "supportCount": 7,
+      "refuteCount": 0,
+      "contextCount": 2,
+      "unknownCount": 0,
+      "primarySourceCount": 3,
+      "independentDomainCount": 4,
+      "duplicateCount": 5,
+      "lowRelevanceCount": 0,
+      "averageQualityScore": 0.792,
+      "averageRelevanceScore": 1,
+      "conflictLevel": 0,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "official": 3,
+        "media": 3,
+        "unknown": 3
+      }
+    },
+    "indexHash": "e1164fe99cdf64add1062444fbf0fd2f4a006ee776bce27a6ab02da18740270b"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [
+      {
+        "id": "ind_001",
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "challengerSelfScore": 72,
+        "jurorScores": [
+          68,
+          68
+        ],
+        "jurorAvgScore": 68,
+        "citedEvidenceIds": [
+          "ev_001"
+        ],
+        "admittedAt": "2026-07-08T11:01:59.803Z",
+        "hash": "3efce7467c85d355ffd1981177b2adad1e10efe6233486165556fb5f58a3ddfb",
+        "challengeValidityScore": 70,
+        "challengeSeverityScore": 66,
+        "riskImpactScore": 46,
+        "severity": {
+          "scores": [
+            66,
+            66,
+            66
+          ],
+          "avgScore": 66,
+          "disagreement": "low",
+          "metaVerdictIds": [
+            "mv_mrbyx9by_thxky",
+            "mv_mrbyx9by_7v8yy",
+            "mv_mrbyx9bz_0jyw6"
+          ]
+        }
+      }
+    ],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 1,
+        "challengerModel": "judge_b_deepseek_flash",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 2,
+        "challengerModel": "judge_c_deepseek_flash",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrbyx9bu_r8nko",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.802Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mrbyx9bu"
+      },
+      {
+        "id": "mv_mrbyx9bu_1sp5t",
+        "role": "juror",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 68,
+        "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.802Z",
+        "rawOutput": {
+          "confidenceScore": 68,
+          "score": 68,
+          "isDuplicate": false,
+          "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyx9bu"
+      },
+      {
+        "id": "mv_mrbyx9bv_y6fqe",
+        "role": "juror",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 68,
+        "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.803Z",
+        "rawOutput": {
+          "confidenceScore": 68,
+          "score": 68,
+          "isDuplicate": false,
+          "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyx9bu"
+      },
+      {
+        "id": "mv_mrbyx9bv_l5f1g",
+        "role": "challenger",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.803Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mrbyx9bv"
+      },
+      {
+        "id": "mv_mrbyx9bv_nhe4v",
+        "role": "juror",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.803Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyx9bv"
+      },
+      {
+        "id": "mv_mrbyx9bv_6cu54",
+        "role": "juror",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.803Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyx9bv"
+      },
+      {
+        "id": "mv_mrbyx9bw_v4yf0",
+        "role": "challenger",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.804Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mrbyx9bv"
+      },
+      {
+        "id": "mv_mrbyx9bw_tsa67",
+        "role": "juror",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.804Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyx9bw"
+      },
+      {
+        "id": "mv_mrbyx9bw_g43x9",
+        "role": "juror",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "苹果公司总部位于美国加利福尼亚州库比蒂诺",
+        "evidenceRoomSnapshotHash": "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:01:59.804Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyx9bw"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "9f3df5baa9b4d7bfc8080413619d23ad09cf6494040b55b63b91026cbc6704fb"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 40,
+          "consensusScore": 56,
+          "claimEvidenceViewHash": "fabbb706db9beb8900ed677f8f5ac725c04282b163e1e66bec7eeb770b0021f6",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_003",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_006",
+            "evg_009"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_003",
+            "ev_004",
+            "ev_006",
+            "ev_005",
+            "ev_006",
+            "ev_009"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 1,
+      "eventEvidenceIndexHash": "e1164fe99cdf64add1062444fbf0fd2f4a006ee776bce27a6ab02da18740270b",
+      "eventEvidenceCount": 9,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "e1164fe99cdf64add1062444fbf0fd2f4a006ee776bce27a6ab02da18740270b",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_008",
+            "evg_009"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_003",
+            "ev_004",
+            "ev_006",
+            "ev_005",
+            "ev_006",
+            "ev_009"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:ch_001_fq_01"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 0,
+          "viewHash": "fabbb706db9beb8900ed677f8f5ac725c04282b163e1e66bec7eeb770b0021f6"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 1,
+      "maxRiskImpactScore": 46,
+      "averageRiskImpactScore": 46,
+      "highRiskCount": 0,
+      "mediumRiskCount": 1
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mrbyx9bz_641uv"
+      },
+      {
+        "model": "judge_b_deepseek_flash",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mrbyx9c0_9gg0x"
+      },
+      {
+        "model": "judge_c_deepseek_flash",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mrbyx9c0_yxjlp"
+      }
+    ],
+    "agreementLevel": "high",
+    "finalTruthScore": 55,
+    "finalTruthBand": {
+      "score": 57,
+      "bandId": "uncertain_mixed",
+      "verdict": "uncertain",
+      "label": "Uncertain / Mixed",
+      "zhLabel": "证据混合或不足",
+      "description": "Evidence is insufficient, mixed, or materially disputed."
+    },
+    "finalVerdict": "uncertain",
+    "summary": "Truth Score v3 is 57 (Uncertain / Mixed, agreement=high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, max risk impact is 46, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 57 to 55 (unreliable).",
+    "rawTruthScore": 57,
+    "reliabilityApplied": true,
+    "reliabilityCap": 55,
+    "reliabilityFloor": 45,
+    "verdictReliability": "unreliable"
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 9,
+    "supportCount": 7,
+    "refuteCount": 0,
+    "contextCount": 2,
+    "unknownCount": 0,
+    "primarySourceCount": 3,
+    "independentDomainCount": 4,
+    "duplicateCount": 5,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0.792,
+    "averageRelevanceScore": 1,
+    "conflictLevel": 0,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "official": 3,
+      "media": 3,
+      "unknown": 3
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 1,
+    "unresolvedHighRiskCount": 1,
+    "stopReasons": [
+      "max_rounds_reached_after_follow_up"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 40,
+    "priorSupportVerdict": "likely_refuted",
+    "priorSupportBand": {
+      "score": 40,
+      "bandId": "likely_false",
+      "verdict": "likely_refuted",
+      "label": "Likely False",
+      "zhLabel": "大概率不实",
+      "description": "Evidence and unresolved challenges lean against the claim."
+    },
+    "summary": "Overall prior support score is 40. 1 claim(s) were reviewed, with 1 suspicious point(s), 1 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。"
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "uncertain",
+  "truthScore": 55,
+  "summary": "Truth Score v3 is 57 (Uncertain / Mixed, agreement=high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, max risk impact is 46, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 57 to 55 (unreliable).",
+  "whyNotHigher": [
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+    "V3 罪证室存在经双人陪审准入的质疑条目。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：mock 模式只能证明流程，不能作为真实核验结论。",
+    "可靠性限制：V3 存在模拟模型身份，三方独立性不足。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。",
+    "终审三模型最终分数未出现方向性强冲突。"
+  ],
+  "warnings": [
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "V3 challenge loop for claim_001 stopped by hard cap before saturation."
+  ],
+  "audit": {
+    "claimHashes": [
+      "d77da0bd4175f311f8ef6071b34ff8036681194dcf316291a92bca4457b580e5"
+    ],
+    "eventEvidenceIndexHash": "e1164fe99cdf64add1062444fbf0fd2f4a006ee776bce27a6ab02da18740270b",
+    "contentHashes": [
+      "15e36b86e615351e0cce388e8887afebc6d1377cb4e34d0d9ae229d4ab792ade",
+      "1d85a813a5ac89839e22f3f9a155374c2ed6e85bc81c69d672339e888a993007",
+      "badd0501008888a80b9f94afb96670cd0553509d40986ad86baedc8ec0f23e75",
+      "4642178fb8ca99baf26cadb6fc3e5a010f6f810730fd52fe3bbdc18a8d159353",
+      "af4478b4a38c805e6ba688e9923f38c9ca84fbca67fdb106b12a2ac0ad9da628",
+      "7bff21f70726370d199e17c45ce48706139d2b440e7f19414418bca9ee16a33e",
+      "8da2002998ca4c8a22b3d769149a6be5a730a1f962cae6f8fdc24a0956340fb9",
+      "7b3f33a1539239d645e9eef179e4580fdb25ba379c8e0470da322fe6b43bf69d",
+      "f68c00e91925607f6d20b1fc87a0901adb76c919a7ab9b336b9588c8fa474536"
+    ],
+    "excerptHashes": [
+      "15e36b86e615351e0cce388e8887afebc6d1377cb4e34d0d9ae229d4ab792ade",
+      "1d85a813a5ac89839e22f3f9a155374c2ed6e85bc81c69d672339e888a993007",
+      "badd0501008888a80b9f94afb96670cd0553509d40986ad86baedc8ec0f23e75",
+      "4642178fb8ca99baf26cadb6fc3e5a010f6f810730fd52fe3bbdc18a8d159353",
+      "af4478b4a38c805e6ba688e9923f38c9ca84fbca67fdb106b12a2ac0ad9da628",
+      "7bff21f70726370d199e17c45ce48706139d2b440e7f19414418bca9ee16a33e",
+      "8da2002998ca4c8a22b3d769149a6be5a730a1f962cae6f8fdc24a0956340fb9",
+      "7b3f33a1539239d645e9eef179e4580fdb25ba379c8e0470da322fe6b43bf69d",
+      "f68c00e91925607f6d20b1fc87a0901adb76c919a7ab9b336b9588c8fa474536"
+    ],
+    "claimEvidenceViewHashes": [
+      "fabbb706db9beb8900ed677f8f5ac725c04282b163e1e66bec7eeb770b0021f6"
+    ],
+    "evidenceHashes": [
+      "1649c4866a3998395b67a70eb149c8682c9bc11333ce1db5b2a0cbc47d604cc6",
+      "9652c237817f33a794d559582a868be1a25a7dd5355e9a8a7ec906cd7f110db0",
+      "4e0af1c9dab02b8c3fe5c07157649ae6fbabfce23843f24c4dfd8fe2c17ee788",
+      "92a54ed1fbe93e510227b2d508bf025c8d43958085f62114c768a8fb8a034be3",
+      "dce9aa10a97bba661b9e8d2665b340a1e53f339958d5a7b80ace164b19de1f2b",
+      "9507fd7f2092efb8d613f083fa6b153819bd1959706f4f4d9cd91198e1263b1d",
+      "95a381bf8b0c82d2c73110abb0fc9dbc3890e5bab3481f3c6a42a03dcdc1e02e",
+      "bb7a4b3e56bd1c8a665e4615607b65b8be4ec69e930318196f3982188794dcd2",
+      "c6ac444dfded5b7c5ddf43c855667113f192d4354eeceed68dfd1fd1b50035d7"
+    ],
+    "evidenceRoomHashes": [
+      "283117fdb5d00d850ab580ce5d0bea0055a52ad28c28525fb3195fc2e69e47dc"
+    ],
+    "challengeLedgerHashes": [
+      "a0bc2cad243c44dc11b48d90a3f28cfb0a06f0db3ec927f41927953cc52bc6b8"
+    ],
+    "indictmentRoomHashes": [
+      "cadbdfd596a31172acffe49d35ca9d8b5b80ceff3cf30e70b8b26e462e7da6df",
+      "9f3df5baa9b4d7bfc8080413619d23ad09cf6494040b55b63b91026cbc6704fb"
+    ],
+    "reportHash": "00d1cf94e5be0db96e5a1b82b19a140138ce25e9994bb4551554df6c1c595312",
+    "gonkaRequestIds": [
+      "mock_claim_extractor_mrbyx9ba",
+      "mock_verifier_a_mrbyx9bo",
+      "mock_verifier_b_mrbyx9bo",
+      "mock_challenger_mrbyx9bo",
+      "mock_rebutter_mrbyx9bp",
+      "mock_rebutter_mrbyx9bt",
+      "mock_v3_challenger_mrbyx9bu",
+      "mock_v3_juror_mrbyx9bu",
+      "mock_v3_juror_mrbyx9bu",
+      "mock_v3_challenger_mrbyx9bv",
+      "mock_v3_juror_mrbyx9bv",
+      "mock_v3_juror_mrbyx9bv",
+      "mock_v3_challenger_mrbyx9bv",
+      "mock_v3_juror_mrbyx9bw",
+      "mock_v3_juror_mrbyx9bw",
+      "mock_v3_severity_assessor_mrbyx9by",
+      "mock_v3_severity_assessor_mrbyx9by",
+      "mock_v3_severity_assessor_mrbyx9by",
+      "mock_v3_final_aggregator_mrbyx9bz",
+      "mock_v3_final_aggregator_mrbyx9bz",
+      "mock_v3_final_aggregator_mrbyx9c0"
+    ],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_claim_extractor_mrbyx9ba",
+        "responseId": "mock-response-mrbyx9ba",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "02cf536d2acbcec3b0ee47c81b852b83b4b8d5b4625ee43b8725e94e7d2849c0",
+        "outputHash": "8e7bbf107c05f542b42fb627d153dc41ceb39c4b6a71001ea364df850ddd4826",
+        "latencyMs": 6,
+        "createdAt": "2026-07-08T11:01:59.788Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_a_mrbyx9bo",
+        "responseId": "mock-response-mrbyx9bo",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "b0f71302942ee5b420c2ef5ef7df21c0cfca134784af23ad66e1fc4aec0c17c4",
+        "outputHash": "6790555dbc075a91ba98e9839de21f77de65a26bb61c826a588839df8dd4e47e",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.796Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_b_mrbyx9bo",
+        "responseId": "mock-response-mrbyx9bo",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "574495c0283fdd26f8e740b64255d663133235e13d26418a84757497b906d801",
+        "outputHash": "d62e41ee39a22163adcc2ea0bd47671375cfd351c87e5defa452fe304f91e0ba",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.796Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_challenger_mrbyx9bo",
+        "responseId": "mock-response-mrbyx9bo",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "8f70a17fe822d877354def78babcfee63f92d97e7a7adfde20d89812a85db707",
+        "outputHash": "d3a07f8215c4975ad6ca0a4ad119376edca9dbf1c972ea453b20e4f541909b40",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.796Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_rebutter_mrbyx9bp",
+        "responseId": "mock-response-mrbyx9bp",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "d6a64ab23940684933d7e3c031c1c6a4ae125cae3f5fe76d42e76e963bd32009",
+        "outputHash": "2f8584e8773bb5e6aa3bf9c5eafa824ed85cd71e8cd15a7d17be7f6fc61e11c5",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.797Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_rebutter_mrbyx9bt",
+        "responseId": "mock-response-mrbyx9bt",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "6a36328c6ce60d63cfd33829ffbdf28bbf1478363c88b528bf3fe6b2efbfe6eb",
+        "outputHash": "2f8584e8773bb5e6aa3bf9c5eafa824ed85cd71e8cd15a7d17be7f6fc61e11c5",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.801Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_challenger_mrbyx9bu",
+        "responseId": "mock-response-mrbyx9bu",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "2a5e9f09dedbbf842426d75c4f71ace56a27a8562bf46e9684f813665ef6296d",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.802Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyx9bu",
+        "responseId": "mock-response-mrbyx9bu",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "208d4e5738be739e127a124c81193e3671f5ee8da5d999d183c2c68d2abcf872",
+        "outputHash": "e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.802Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyx9bu",
+        "responseId": "mock-response-mrbyx9bu",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "f207d42a0a612fbd649e372aa710bb01fde28f7d2433d13bc1df477be03db572",
+        "outputHash": "e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3",
+        "latencyMs": 1,
+        "createdAt": "2026-07-08T11:01:59.803Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_challenger_mrbyx9bv",
+        "responseId": "mock-response-mrbyx9bv",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "fac476c1e347e424bffb0c03fa4140f9345d175a59d6d55cf6a4e1a99961cba0",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.803Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyx9bv",
+        "responseId": "mock-response-mrbyx9bv",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "ffce62b2ebe4c9095ff6d67224dad35cb54c8a680ea17833a88932c9e06a4fb6",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.803Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyx9bv",
+        "responseId": "mock-response-mrbyx9bv",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "c5956d9c5cd7da41e67958395364a0e9fd03d93fb81d65870dce32819b668e00",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.803Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_challenger_mrbyx9bv",
+        "responseId": "mock-response-mrbyx9bv",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "1d3dc00cb27aeb3dc9a371b47dc38f66eab4bfba91e3c16349a142e13779ee7b",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 1,
+        "createdAt": "2026-07-08T11:01:59.804Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyx9bw",
+        "responseId": "mock-response-mrbyx9bw",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "ffce62b2ebe4c9095ff6d67224dad35cb54c8a680ea17833a88932c9e06a4fb6",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.804Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyx9bw",
+        "responseId": "mock-response-mrbyx9bw",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "e93c519acb7139cd83ef6bf54b7ebbd00767754cb99a806398879f17bcd99e73",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.804Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_severity_assessor_mrbyx9by",
+        "responseId": "mock-response-mrbyx9by",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "23da4a196855552faf96a6c24425b9948adce9dd0f1b7885100faa77c1d99824",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.806Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_severity_assessor_mrbyx9by",
+        "responseId": "mock-response-mrbyx9by",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "23da4a196855552faf96a6c24425b9948adce9dd0f1b7885100faa77c1d99824",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.806Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_severity_assessor_mrbyx9by",
+        "responseId": "mock-response-mrbyx9by",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "23da4a196855552faf96a6c24425b9948adce9dd0f1b7885100faa77c1d99824",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 1,
+        "createdAt": "2026-07-08T11:01:59.807Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_final_aggregator_mrbyx9bz",
+        "responseId": "mock-response-mrbyx9bz",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "319a61b78e1bfdbffc99509093aaff96dc4c9fe4d466ad149d62731a65fd5689",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.807Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_final_aggregator_mrbyx9bz",
+        "responseId": "mock-response-mrbyx9bz",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "03db395904ab359ae0a387f77516df763369017e4c2852202b2b14f8b8253b8f",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 1,
+        "createdAt": "2026-07-08T11:01:59.808Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_final_aggregator_mrbyx9c0",
+        "responseId": "mock-response-mrbyx9c0",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "7c583014c8347e5fd5d9d339e29e6fd643be85a03a8fe27a1f2b44172cfecf26",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:01:59.808Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:ae0815ff3366916827af22fbd5cef3a3f68ab117a8ba08c669e0d71982601176",
+      "anchoredAt": "2026-07-08T11:01:59.811Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

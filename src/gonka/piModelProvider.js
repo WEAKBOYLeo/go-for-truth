@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { hashObject } from '../audit/hash.js';
 import { parseModelJson, repairJsonPrompt } from './parseModelJson.js';
+import { fetchWithTimeout, classifyFetchError } from '../utils/fetchWithTimeout.js';
 
 const ROLE_MODEL_ALIASES = {
   claim_extractor: 'ds-v4-flash',
@@ -40,8 +41,9 @@ export class PiModelProvider {
     let requestId;
 
     try {
-      const response = await fetch(this.resolveChatCompletionsEndpoint(resolved.provider), {
+      const response = await fetchWithTimeout(this.resolveChatCompletionsEndpoint(resolved.provider), {
         method: 'POST',
+        timeoutMs: this.config.modelRequestTimeoutMs,
         headers: {
           'content-type': 'application/json',
           authorization: `Bearer ${resolved.provider.apiKey}`,
@@ -66,7 +68,7 @@ export class PiModelProvider {
       this.warnings.push(`Pi model ${role} call failed (${resolved.providerId}/${resolved.modelId}): ${error.message}`);
       const fallback = piFallbackJsonForRole(role);
       raw = JSON.stringify(fallback);
-      return { json: fallback, raw, trace: this.trace(role, resolved, requestId, inputHash, raw, true) };
+      return { json: fallback, raw, trace: this.trace(role, resolved, requestId, inputHash, raw, true, false, error.name === 'AbortError' ? `timeout after ${error.timeoutMs || this.config.modelRequestTimeoutMs}ms` : error.message, error.name === 'AbortError' ? 'timeout' : 'failed', classifyFetchError(error)) };
     }
   }
 
@@ -74,8 +76,9 @@ export class PiModelProvider {
     try {
       return { json: parseModelJson(raw), repaired: false };
     } catch (parseError) {
-      const repairResponse = await fetch(this.resolveChatCompletionsEndpoint(resolved.provider), {
+      const repairResponse = await fetchWithTimeout(this.resolveChatCompletionsEndpoint(resolved.provider), {
         method: 'POST',
+        timeoutMs: this.config.modelRequestTimeoutMs,
         headers: {
           'content-type': 'application/json',
           authorization: `Bearer ${resolved.provider.apiKey}`,
@@ -130,7 +133,7 @@ export class PiModelProvider {
     return `${baseUrl}/chat/completions`;
   }
 
-  trace(role, resolved, requestId, inputHash, raw, fallback = false, repaired = false) {
+  trace(role, resolved, requestId, inputHash, raw, fallback = false, repaired = false, fallbackReason, callStatus, errorType) {
     return {
       role,
       provider: `pi:${resolved.providerId}`,
@@ -138,6 +141,10 @@ export class PiModelProvider {
       requestId,
       requestIdUnavailable: !requestId,
       fallback,
+      fallbackReason,
+      callStatus: callStatus || (fallback ? 'fallback' : 'ok'),
+      errorType,
+      timeoutMs: this.config.modelRequestTimeoutMs,
       repaired,
       inputHash,
       outputHash: hashObject(raw),

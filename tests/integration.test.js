@@ -22,6 +22,7 @@ test('mock verification generates complete report files', async () => {
   assert.ok(report.audit.reportHash);
   assert.equal(existsSync(paths.json), true);
   assert.equal(existsSync(paths.markdown), true);
+  assert.equal(existsSync(paths.html), true);
 
   await rm(cwd, { recursive: true, force: true });
 });

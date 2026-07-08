@@ -1,0 +1,3673 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T110200Z_we0orm",
+  "createdAt": "2026-07-08T11:02:00.125Z",
+  "runMode": "mock",
+  "searchMode": "mock",
+  "degradationStatus": {
+    "overallMode": "mock",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_a",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "verifier_b",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "challenger",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "rebutter",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "rebutter",
+        "model": "mock-gonka-model",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek/deepseek-v4-flash",
+        "reason": "provider=mock",
+        "fallbackUsed": "mock"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity",
+      "challenge_loop_hard_cap"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "unreliable",
+    "confidenceCap": 0.45,
+    "scoreCap": 55,
+    "scoreFloor": 45,
+    "verdictReliability": "unreliable",
+    "reasons": [
+      "mock 模式只能证明流程，不能作为真实核验结论。",
+      "V3 存在模拟模型身份，三方独立性不足。"
+    ],
+    "model": {
+      "totalCalls": 21,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 0,
+      "nonGonkaCalls": 21
+    },
+    "retrieval": {
+      "totalQueries": 3,
+      "okQueries": 3,
+      "emptyQueries": 0,
+      "failedQueries": 0,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "mock_mode",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "https://api.gonkascan.com/v1",
+    "modelsUsed": [],
+    "shardsHit": [],
+    "totalRequests": 0,
+    "totalTokens": 0
+  },
+  "input": {
+    "inputType": "url",
+    "rawInput": "https://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/",
+    "normalizedText": "Apple reports first quarter results - Apple\nApple today announced financial results for its fiscal 2024 first quarter ended December 30, 2023.\nApple reports first quarter results - Apple opens in new window PRESS RELEASE February 1, 2024 Apple reports first quarter results Services revenue reaches new all-time record EPS up 16 percent to new all-time high CUPERTINO, CALIFORNIA Apple today announced financial results for its fiscal 2024 first quarter ended December 30, 2023. The Company posted quarterly revenue of $119.6 billion, up 2 percent year over year, and quarterly earnings per diluted share of $2.18, up 16 percent year over year. “Today Apple is reporting revenue growth for the December quarter fueled by iPhone sales, and an all-time revenue record in Services,” said Tim Cook, Apple’s CEO. “We are pleased to announce that our installed base of active devices has now surpassed 2.2 billion, reaching an all-time high across all products and geographic segments. And as customers begin to experience the incredible Apple Vision Pro tomorrow, we are committed as ever to the pursuit of groundbreaking innovation — in line with our values and on behalf of our customers.” “Our December quarter top-line performance combined with margin expansion drove an all-time record EPS of $2.18, up 16 percent from last year,” said Luca Maestri, Apple’s CFO. “During the quarter, we generated nearly $40 billion of operating cash flow, and returned almost $27 billion to our shareholders. We are confident in our future, and continue to make significant investments across our business to support our long-term growth plans.” Apple’s board of directors has declared a cash dividend of $0.24 per share of the Company’s common stock. The dividend is payable on February 15, 2024 to shareholders of record as of the close of business on February 12, 2024. Based on the Company’s fiscal calendar, the Company’s fiscal 2024 first quarter had 13 weeks, while the Company’s fiscal 2023 first quarter had 14 weeks. Apple will provide live streaming of its Q1 2024 financial results conference call beginning at 2:00 p.m. PT on February 1, 2024 at apple.com/investor/earnings-call . The webcast will be available for replay for approximately two weeks thereafter. Share article Media Consolidated Financial Statements View PDF Apple periodically provides information for investors on its corporate website, apple.com , and its investor relations website, investor.apple.com . This includes press releases and other information about financial performance, reports filed or furnished with the SEC, information on corporate governance, and details related to its annual meeting of shareholders. This press release contains forward-looking statements, within the meaning of the Private Securities Litigation Reform Act of 1995. These forward-looking statements include without limitation those about payment of the Company’s quarterly dividend. These statements involve risks and uncertainties, and actual results may differ materially from any future results expressed or implied by the forward-looking statements. Risks and uncertainties include without limitation: effects of global and regional economic conditions, including as a result of government policies, war, terrorism, natural disasters, and public health issues; risks relating to the design, manufacture, introduction, and transition of products and services in highly competitive and rapidly changing markets, including from reliance on third parties for components, technology, manufacturing, applications, and content; risks relating to information technology system failures, network disruptions, and failure to protect, loss of, or unauthorized access to, or release of, data; and effects of unfavorable legal proceedings, government investigations, and complex and changing laws and regulations. More information on these risks and other potential factors that could affect the Company’s business, reputation, results of operations, financial condition, and stock price is included in the Company’s filings with the SEC, including in the “Risk Factors” and “Management’s Discussion and Analysis of Financial Condition and Results of Operations” sections of the Company’s most recently filed periodic reports on Form 10-K and Form 10-Q and subsequent filings. The Company assumes no obligation to update any forward-looking statements, which speak only as of the date they are made. About Apple Apple revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, Apple Watch, and Apple TV. Apple’s five software platforms — iOS, iPadOS, macOS, watchOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, and iCloud. Apple’s more than 100,000 employees are dedicated to making the best products on earth, and to leaving the world better than we found it. Press Contact Apple Media Helpline media.help@apple.com Apple Media Helpline media.uk@apple.com © 2024 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners. Apple Newsroom The latest news and updates, direct from Apple. Read more Stay up to date with the latest articles from Apple Newsroom. Dismiss Get Notifications\nhttps://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/",
+    "sourceUrl": "https://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/",
+    "sourceDomain": "apple.com",
+    "fetchedAt": "2026-07-08T11:02:00.126Z",
+    "warnings": []
+  },
+  "modelRouting": null,
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 1,
+      "initialQueryBudget": 2,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 2344,
+      "timedOutStages": [],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:00.126Z",
+          "metadata": {
+            "inputType": "url"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 2286,
+          "finishedAt": "2026-07-08T11:02:02.412Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.412Z",
+          "metadata": {
+            "maxClaims": 1
+          },
+          "timeoutMs": 45000,
+          "durationMs": 7,
+          "finishedAt": "2026-07-08T11:02:02.419Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.421Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 24,
+          "finishedAt": "2026-07-08T11:02:02.445Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.421Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T11:02:02.422Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.422Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 2
+          },
+          "timeoutMs": 60000,
+          "durationMs": 6,
+          "finishedAt": "2026-07-08T11:02:02.428Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.428Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 3,
+          "finishedAt": "2026-07-08T11:02:02.431Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.431Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T11:02:02.432Z"
+        },
+        {
+          "stage": "follow_up_search",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.432Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "planCount": 1
+          },
+          "timeoutMs": 45000,
+          "durationMs": 6,
+          "finishedAt": "2026-07-08T11:02:02.438Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.438Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "reason": "after_follow_up"
+          },
+          "timeoutMs": 60000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T11:02:02.439Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.439Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 3
+          },
+          "timeoutMs": 120000,
+          "durationMs": 5,
+          "finishedAt": "2026-07-08T11:02:02.444Z"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.447Z",
+          "metadata": {
+            "indictmentEntryCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T11:02:02.448Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.448Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 1
+          },
+          "timeoutMs": 90000,
+          "durationMs": 2,
+          "finishedAt": "2026-07-08T11:02:02.450Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:02:02.455Z",
+          "metadata": {
+            "reportHash": "4a997d52da6ec5fd859a54d10b0cfa0e6f80e845c402b6576497b4b883d9ed33"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T11:02:02.456Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T11:02:02.456Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/test-validation-20260708T110159Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "Apple reports first quarter results - Apple",
+        "category": "event",
+        "importance": "high",
+        "hash": "9c21c219f5b997f059f8db39c26c97e0a9435a5e11615f911f28d8f3843fd521",
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "Apple"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "Apple"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "Apple reports first quarter results - Apple",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "Apple reports first quarter results - Apple official announcement statement apple.com",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 2 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 2,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+              "type": "official",
+              "expectedEvidenceType": "primary",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved source risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "Apple reports first quarter results - Apple",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:02:02.422Z",
+            "provider": "mock",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "Apple reports first quarter results - Apple official announcement statement apple.com",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:02:02.422Z",
+            "provider": "mock",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "type": "official",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-08T11:02:02.432Z",
+            "provider": "mock",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 0,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "Official context for Apple reports first quarter results - Apple",
+            "url": "https://official.example.org/apple-reports-first-quarter-results---apple",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: Apple reports first quarter results - Apple",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.9,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.9,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.422Z",
+              "normalizedTextLength": 101,
+              "contentHash": "7297e2f86b96b2f70efc8244f7f8fbe45c338a0f59a8c8de38d256db6c440450",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "A mock official source containing relevant context about: Apple reports first quarter results - Apple",
+                "excerptHash": "7297e2f86b96b2f70efc8244f7f8fbe45c338a0f59a8c8de38d256db6c440450"
+              }
+            ],
+            "contentHash": "7297e2f86b96b2f70efc8244f7f8fbe45c338a0f59a8c8de38d256db6c440450",
+            "hash": "6dd55a3aa5c9167b75599d83b12b51943f2a5f115ad4e4c92f7e1dd8d6fb3515",
+            "existing": true,
+            "representativeKey": "rep_001"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "Official context for Apple reports first quarter results - Apple official announcement statement apple.com",
+            "url": "https://official.example.org/apple-reports-first-quarter-results---apple-official-announc",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: Apple reports first quarter results - Apple official announcement statement apple.com",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.9,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.9,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.422Z",
+              "normalizedTextLength": 143,
+              "contentHash": "f9c18c863d7735918b55e1dbc7e8b27ff2cc8042385ab29190e4b111ff4bb51a",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "A mock official source containing relevant context about: Apple reports first quarter results - Apple official announcement statement apple.com",
+                "excerptHash": "f9c18c863d7735918b55e1dbc7e8b27ff2cc8042385ab29190e4b111ff4bb51a"
+              }
+            ],
+            "contentHash": "f9c18c863d7735918b55e1dbc7e8b27ff2cc8042385ab29190e4b111ff4bb51a",
+            "hash": "3be9a273788d45b915dba8e3337c6e382c227c91d27e90910dca13fb173748b0",
+            "existing": true,
+            "representativeKey": "rep_002"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Official context for Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "url": "https://official.example.org/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+            "domain": "official.example.org",
+            "snippet": "A mock official source containing relevant context about: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.432Z",
+            "searchScore": 0.9,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.9,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_007",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "official.example.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.432Z",
+              "normalizedTextLength": 118,
+              "contentHash": "5cde33654ca35305a5caa84d1959afdca884bb4d685f28d4953cfa36ea7bede9",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "A mock official source containing relevant context about: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+                "excerptHash": "5cde33654ca35305a5caa84d1959afdca884bb4d685f28d4953cfa36ea7bede9"
+              }
+            ],
+            "contentHash": "5cde33654ca35305a5caa84d1959afdca884bb4d685f28d4953cfa36ea7bede9",
+            "hash": "7d214baca7c79ef3c025e1d3fa4fb727d5c514d5edecf6cee935b13dfcdf00ec"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "Independent reporting on Apple reports first quarter results - Apple",
+            "url": "https://news.example.com/apple-reports-first-quarter-results---apple",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.8,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.8,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "context",
+            "relationScore": 1,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.804,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.422Z",
+              "normalizedTextLength": 118,
+              "contentHash": "3dc21d60c704a5eab7632b5231bb4d99544c92413f025fb5e44381b1b77b9a09",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple",
+                "excerptHash": "3dc21d60c704a5eab7632b5231bb4d99544c92413f025fb5e44381b1b77b9a09"
+              }
+            ],
+            "contentHash": "3dc21d60c704a5eab7632b5231bb4d99544c92413f025fb5e44381b1b77b9a09",
+            "hash": "03f50d14071527d88b3e69c9dc857ad568f7b2246ca9573fa4be268c4ddf67ac",
+            "existing": true,
+            "representativeKey": "rep_003"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "Independent reporting on Apple reports first quarter results - Apple official announcement statement apple.com",
+            "url": "https://news.example.com/apple-reports-first-quarter-results---apple-official-announc",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple official announcement statement apple.com",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.8,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.8,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.854,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.422Z",
+              "normalizedTextLength": 160,
+              "contentHash": "f40cd8498a7eae4518c06e7f64f45477918823e82c69c3f2bf1e56489b77d3ad",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple official announcement statement apple.com",
+                "excerptHash": "f40cd8498a7eae4518c06e7f64f45477918823e82c69c3f2bf1e56489b77d3ad"
+              }
+            ],
+            "contentHash": "f40cd8498a7eae4518c06e7f64f45477918823e82c69c3f2bf1e56489b77d3ad",
+            "hash": "1cbba7d977ce3b3017a078f80febba868d22ed075c5d0e039d57c5b014f40d4d",
+            "existing": true,
+            "representativeKey": "rep_004"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Independent reporting on Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "url": "https://news.example.com/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+            "domain": "news.example.com",
+            "snippet": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.432Z",
+            "searchScore": 0.8,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.8,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_008",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.854,
+            "independenceKey": "news.example.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.432Z",
+              "normalizedTextLength": 135,
+              "contentHash": "4841dc34dbf85614bbb19064bce8e864eb26290d4d0ff92da632cd53ac470cdc",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+                "excerptHash": "4841dc34dbf85614bbb19064bce8e864eb26290d4d0ff92da632cd53ac470cdc"
+              }
+            ],
+            "contentHash": "4841dc34dbf85614bbb19064bce8e864eb26290d4d0ff92da632cd53ac470cdc",
+            "hash": "140ed6ab00b0fa77737ecd45c2d9a5f4770ba012698a7dcedf824608ecb9072c"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "Background analysis for Apple reports first quarter results - Apple",
+            "url": "https://research.example.net/apple-reports-first-quarter-results---apple",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.7,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.7,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "context",
+            "relationScore": 1,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.506,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.422Z",
+              "normalizedTextLength": 119,
+              "contentHash": "8dcc21fcf12599e5d65ec3ca4541ab541c1332f2c512ae4f182cc9ae3c6d8fa6",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple",
+                "excerptHash": "8dcc21fcf12599e5d65ec3ca4541ab541c1332f2c512ae4f182cc9ae3c6d8fa6"
+              }
+            ],
+            "contentHash": "8dcc21fcf12599e5d65ec3ca4541ab541c1332f2c512ae4f182cc9ae3c6d8fa6",
+            "hash": "55337a017913928771baba276dd5bdc6224cb7268040c5a454522ffe3e52c40c",
+            "existing": true,
+            "representativeKey": "rep_005"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "Background analysis for Apple reports first quarter results - Apple official announcement statement apple.com",
+            "url": "https://research.example.net/apple-reports-first-quarter-results---apple-official-announc",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple official announcement statement apple.com",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.7,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.7,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_006",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.556,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.422Z",
+              "normalizedTextLength": 161,
+              "contentHash": "e09bb2401e82dd215eac0057b00d0a238fee9ee34e023f3f128b6c1c715ef277",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple official announcement statement apple.com",
+                "excerptHash": "e09bb2401e82dd215eac0057b00d0a238fee9ee34e023f3f128b6c1c715ef277"
+              }
+            ],
+            "contentHash": "e09bb2401e82dd215eac0057b00d0a238fee9ee34e023f3f128b6c1c715ef277",
+            "hash": "792b27a0670512e46f5b458d8a62f1fb20faddaa05b3765dfa0305e88d96a16b",
+            "existing": true,
+            "representativeKey": "rep_006"
+          },
+          {
+            "id": "ev_009",
+            "claimId": "claim_001",
+            "title": "Background analysis for Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "url": "https://research.example.net/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+            "domain": "research.example.net",
+            "snippet": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T11:02:02.432Z",
+            "searchScore": 0.7,
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 1,
+              "search": 0.7,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_009",
+            "relation": "supports",
+            "relationScore": 1,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.556,
+            "independenceKey": "research.example.net",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T11:02:02.432Z",
+              "normalizedTextLength": 136,
+              "contentHash": "8c02d2501d081a95d9b95a99d98b93f63d0b3b5cdc02d98a110e2a4d9c6f7481",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_009_ex_001",
+                "evidenceId": "ev_009",
+                "text": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+                "excerptHash": "8c02d2501d081a95d9b95a99d98b93f63d0b3b5cdc02d98a110e2a4d9c6f7481"
+              }
+            ],
+            "contentHash": "8c02d2501d081a95d9b95a99d98b93f63d0b3b5cdc02d98a110e2a4d9c6f7481",
+            "hash": "2f94632e4d62a2f20641c3d149dba08d74c2d3e86c984617c044e3f1a8cef7e8"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 9,
+          "supportCount": 7,
+          "refuteCount": 0,
+          "contextCount": 2,
+          "unknownCount": 0,
+          "primarySourceCount": 3,
+          "independentDomainCount": 9,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0.792,
+          "averageRelevanceScore": 1,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "official": 3,
+            "media": 3,
+            "unknown": 3
+          }
+        },
+        "roomHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "newEvidenceCount": 3
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 9,
+        "supportCount": 7,
+        "refuteCount": 0,
+        "contextCount": 2,
+        "unknownCount": 0,
+        "primarySourceCount": 3,
+        "independentDomainCount": 9,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0.792,
+        "averageRelevanceScore": 1,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "official": 3,
+          "media": 3,
+          "unknown": 3
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 58,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_a_mrbyxbct",
+            "shardId": "mock-shard",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "mock",
+            "model": "mock-gonka-model",
+            "verdict": "uncertain",
+            "score": 54,
+            "confidence": 0.58,
+            "reasoning": "Mock verifier found some relevant evidence but insufficient primary support for a stronger conclusion.",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "gonkaRequestId": "mock_verifier_b_mrbyxbct",
+            "shardId": "mock-shard",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 4,
+        "verdictDistance": 0,
+        "consensusScore": 56,
+        "consensusNote": "Independent verifiers strongly agree (mock-gonka-model: uncertain/58 vs mock-gonka-model: uncertain/54)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "mock-gonka-model",
+            "source": "model",
+            "round": 0,
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"Apple reports first quarter results - Apple\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is supports with quality 1",
+            "severity": 0.72,
+            "plausibility": 0.62,
+            "evidenceGap": 0.68,
+            "score": 0.673,
+            "impactOnScore": 0.121,
+            "requiredEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "status": "unresolved",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "Apple reports first quarter results - Apple contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "cfa0173bb89b0374ffef7f66ff12ae78e9fb057afb4e972f188e84d6d42ed4f2"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "mock-gonka-model",
+            "position": "uncertain",
+            "reasoning": "Evidence Room 提供了相关上下文，但不足以完全驳回来源单一或原始证据缺失的质疑。",
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "confidence": 0.62,
+            "requestId": "mock_rebutter_mrbyxbd2",
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "官方公告、原始数据或权威媒体报道"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "unresolved",
+            "hash": "03516481a1e0d3b1cf3d758ae652d507f4555aeb958d0612d9dd07f1c5aaf4a0"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.673,
+            "impactOnScore": 0.121,
+            "targetField": "source",
+            "citedEvidenceIds": [
+              "ev_001"
+            ]
+          }
+        ],
+        "ledgerHash": "086025bef8537bd18b1919e836e65f8065604678df6e40072a0fafc42ff99d4f"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 6,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 3,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 1,
+            "stopReason": "max_rounds_reached_after_follow_up"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [
+          {
+            "id": "ind_001",
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "challengerSelfScore": 72,
+            "jurorScores": [
+              68,
+              68
+            ],
+            "jurorAvgScore": 68,
+            "citedEvidenceIds": [
+              "ev_001"
+            ],
+            "admittedAt": "2026-07-08T11:02:02.441Z",
+            "hash": "990877f6a8f36cc1f3d9b62d827f6d25284e3c90d37d127f8a03cf4d6b167812",
+            "challengeValidityScore": 70,
+            "challengeSeverityScore": 66,
+            "riskImpactScore": 46,
+            "severity": {
+              "scores": [
+                66,
+                66,
+                66
+              ],
+              "avgScore": 66,
+              "disagreement": "low",
+              "metaVerdictIds": [
+                "mv_mrbyxbdb_1i03z",
+                "mv_mrbyxbdb_d8ufq",
+                "mv_mrbyxbdc_l599a"
+              ]
+            }
+          }
+        ],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+            "rejectionType": "duplicate_rejected",
+            "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "duplicateOfEntryId": "ind_001"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrbyxbd4_7hiil",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.440Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mrbyxbd4"
+          },
+          {
+            "id": "mv_mrbyxbd5_g8y3y",
+            "role": "juror",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 68,
+            "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.441Z",
+            "rawOutput": {
+              "confidenceScore": 68,
+              "score": 68,
+              "isDuplicate": false,
+              "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyxbd5"
+          },
+          {
+            "id": "mv_mrbyxbd5_fudi6",
+            "role": "juror",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 68,
+            "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.441Z",
+            "rawOutput": {
+              "confidenceScore": 68,
+              "score": 68,
+              "isDuplicate": false,
+              "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyxbd5"
+          },
+          {
+            "id": "mv_mrbyxbd6_5lqfb",
+            "role": "challenger",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.442Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mrbyxbd6"
+          },
+          {
+            "id": "mv_mrbyxbd6_1snjz",
+            "role": "juror",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.442Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyxbd6"
+          },
+          {
+            "id": "mv_mrbyxbd6_x0x8m",
+            "role": "juror",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.442Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyxbd6"
+          },
+          {
+            "id": "mv_mrbyxbd7_q0l2b",
+            "role": "challenger",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 72,
+            "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.443Z",
+            "rawOutput": {
+              "confidenceScore": 72,
+              "score": 72,
+              "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+              "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_challenger_mrbyxbd7"
+          },
+          {
+            "id": "mv_mrbyxbd7_qdeuk",
+            "role": "juror",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.443Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyxbd7"
+          },
+          {
+            "id": "mv_mrbyxbd7_ye1oa",
+            "role": "juror",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "Apple reports first quarter results - Apple",
+            "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 76,
+            "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:02:02.443Z",
+            "rawOutput": {
+              "confidenceScore": 76,
+              "score": 76,
+              "isDuplicate": true,
+              "duplicateOfEntryId": "ind_001",
+              "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+              "citedEvidenceIds": [
+                "ev_001"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "mock_v3_juror_mrbyxbd7"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "admitted",
+              "entryId": "ind_001"
+            },
+            {
+              "round": 1,
+              "challengerModel": "judge_b_deepseek_flash",
+              "outcome": "duplicate_rejected"
+            },
+            {
+              "round": 2,
+              "challengerModel": "judge_c_deepseek_flash",
+              "outcome": "duplicate_rejected"
+            }
+          ],
+          "saturationReached": false,
+          "stoppedByHardCap": true,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "31782ec9fcffdfb17941a6a0e795a5ede18ab83242b2b9986c10cfb24246bcca"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 40,
+      "priorSupportVerdict": "likely_refuted",
+      "priorSupportBand": {
+        "score": 40,
+        "bandId": "likely_false",
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      "supportConfidence": 0.565,
+      "falseRisk": 0.462,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 40,
+        "priorSupportVerdict": "likely_refuted",
+        "priorSupportBand": {
+          "score": 40,
+          "bandId": "likely_false",
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        "components": {
+          "evidenceSupport": 0.893,
+          "evidenceQuality": 0.792,
+          "sourceDiversity": 0.94,
+          "consistency": 0.85,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.37,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.11
+        },
+        "riskContributions": [
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_001",
+            "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+            "impact": 0.121
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "time_scope_is_not_explicit",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "claim_ambiguous",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: time_scope_is_not_explicit",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+          "Risk contribution: time_scope_is_not_explicit"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned.",
+          "SupportConfidence remains moderate based on V2 evidence and consensus signals."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.893,
+        "evidenceQuality": 0.792,
+        "sourceDiversity": 0.94,
+        "consistency": 0.85,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.37,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.11
+      },
+      "riskContributions": [
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_001",
+          "description": "现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+          "impact": 0.121
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "time_scope_is_not_explicit",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "claim_ambiguous",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: time_scope_is_not_explicit",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+        "Risk contribution: time_scope_is_not_explicit"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned.",
+        "SupportConfidence remains moderate based on V2 evidence and consensus signals."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "94964ba75c250a0a07d380718a823aad7a195c1c58a53a606c751eed92f76183",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005",
+          "evg_006",
+          "evg_007",
+          "evg_008",
+          "evg_009"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_003",
+          "ev_004",
+          "ev_006",
+          "ev_005",
+          "ev_006",
+          "ev_009"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:ch_001_fq_01"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "viewHash": "de98ccae95cb7b877ce2c04610ca5fb5209fd7087fefa013155842c13ff8ab76"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "Apple reports first quarter results - Apple",
+        "hash": "9c21c219f5b997f059f8db39c26c97e0a9435a5e11615f911f28d8f3843fd521",
+        "evidenceViewHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://official.example.org/apple-reports-first-quarter-results---apple",
+        "originalUrls": [
+          "https://official.example.org/apple-reports-first-quarter-results---apple"
+        ],
+        "domain": "official.example.org",
+        "title": "Official context for Apple reports first quarter results - Apple",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.9
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.422Z",
+          "normalizedTextLength": 101,
+          "contentHash": "7297e2f86b96b2f70efc8244f7f8fbe45c338a0f59a8c8de38d256db6c440450",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock official source containing relevant context about: Apple reports first quarter results - Apple"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "A mock official source containing relevant context about: Apple reports first quarter results - Apple",
+            "excerptHash": "7297e2f86b96b2f70efc8244f7f8fbe45c338a0f59a8c8de38d256db6c440450"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 1,
+        "clusterId": "cluster_001",
+        "hash": "1a6af55626f68e18dd9ef06540e6655562eae464157c6e3be23d499487cd9a12"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://official.example.org/apple-reports-first-quarter-results---apple-official-announc",
+        "originalUrls": [
+          "https://official.example.org/apple-reports-first-quarter-results---apple-official-announc"
+        ],
+        "domain": "official.example.org",
+        "title": "Official context for Apple reports first quarter results - Apple official announcement statement apple.com",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.9
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.422Z",
+          "normalizedTextLength": 143,
+          "contentHash": "f9c18c863d7735918b55e1dbc7e8b27ff2cc8042385ab29190e4b111ff4bb51a",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock official source containing relevant context about: Apple reports first quarter results - Apple official announcement statement apple.com"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "A mock official source containing relevant context about: Apple reports first quarter results - Apple official announcement statement apple.com",
+            "excerptHash": "f9c18c863d7735918b55e1dbc7e8b27ff2cc8042385ab29190e4b111ff4bb51a"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 1,
+        "clusterId": "cluster_002",
+        "hash": "4f971bdfc7da802cec505a36db04b1b9ed400b9a7bf5f4d41f1a36a46b71d284"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://official.example.org/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+        "originalUrls": [
+          "https://official.example.org/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93"
+        ],
+        "domain": "official.example.org",
+        "title": "Official context for Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:02:02.432Z",
+            "searchScore": 0.9
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.432Z",
+          "normalizedTextLength": 118,
+          "contentHash": "5cde33654ca35305a5caa84d1959afdca884bb4d685f28d4953cfa36ea7bede9",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock official source containing relevant context about: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "A mock official source containing relevant context about: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "excerptHash": "5cde33654ca35305a5caa84d1959afdca884bb4d685f28d4953cfa36ea7bede9"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 1,
+        "clusterId": "cluster_007",
+        "hash": "dc45c3b0088aa8b3422252bc15a79e20e25a637f62778982c15c39c384e45e56"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://news.example.com/apple-reports-first-quarter-results---apple",
+        "originalUrls": [
+          "https://news.example.com/apple-reports-first-quarter-results---apple"
+        ],
+        "domain": "news.example.com",
+        "title": "Independent reporting on Apple reports first quarter results - Apple",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.8
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.422Z",
+          "normalizedTextLength": 118,
+          "contentHash": "3dc21d60c704a5eab7632b5231bb4d99544c92413f025fb5e44381b1b77b9a09",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple",
+            "excerptHash": "3dc21d60c704a5eab7632b5231bb4d99544c92413f025fb5e44381b1b77b9a09"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.804,
+        "clusterId": "cluster_003",
+        "hash": "1c6226b7f2cad7ecbd064ac8f51ad4ac7da81f31927624d33a2edfec8fa68061"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://news.example.com/apple-reports-first-quarter-results---apple-official-announc",
+        "originalUrls": [
+          "https://news.example.com/apple-reports-first-quarter-results---apple-official-announc"
+        ],
+        "domain": "news.example.com",
+        "title": "Independent reporting on Apple reports first quarter results - Apple official announcement statement apple.com",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.8
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.422Z",
+          "normalizedTextLength": 160,
+          "contentHash": "f40cd8498a7eae4518c06e7f64f45477918823e82c69c3f2bf1e56489b77d3ad",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple official announcement statement apple.com"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple official announcement statement apple.com",
+            "excerptHash": "f40cd8498a7eae4518c06e7f64f45477918823e82c69c3f2bf1e56489b77d3ad"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.854,
+        "clusterId": "cluster_004",
+        "hash": "16f2f84caf6bd22987582a0f65db8c9936a64f787654f1653e6b4e4c2219106f"
+      },
+      {
+        "id": "evg_006",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://news.example.com/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+        "originalUrls": [
+          "https://news.example.com/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93"
+        ],
+        "domain": "news.example.com",
+        "title": "Independent reporting on Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:02:02.432Z",
+            "searchScore": 0.8
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.432Z",
+          "normalizedTextLength": 135,
+          "contentHash": "4841dc34dbf85614bbb19064bce8e864eb26290d4d0ff92da632cd53ac470cdc",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_006_ex_001",
+            "evidenceId": "evg_006",
+            "text": "A mock independent media result discussing the claim and related timeline: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "excerptHash": "4841dc34dbf85614bbb19064bce8e864eb26290d4d0ff92da632cd53ac470cdc"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.854,
+        "clusterId": "cluster_008",
+        "hash": "04f6e913c2991ec7344ab87288ec8b74c69cc2e026f38900b4978bbb4dd557e0"
+      },
+      {
+        "id": "evg_007",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://research.example.net/apple-reports-first-quarter-results---apple",
+        "originalUrls": [
+          "https://research.example.net/apple-reports-first-quarter-results---apple"
+        ],
+        "domain": "research.example.net",
+        "title": "Background analysis for Apple reports first quarter results - Apple",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.7
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.422Z",
+          "normalizedTextLength": 119,
+          "contentHash": "8dcc21fcf12599e5d65ec3ca4541ab541c1332f2c512ae4f182cc9ae3c6d8fa6",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_007_ex_001",
+            "evidenceId": "evg_007",
+            "text": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple",
+            "excerptHash": "8dcc21fcf12599e5d65ec3ca4541ab541c1332f2c512ae4f182cc9ae3c6d8fa6"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.506,
+        "clusterId": "cluster_005",
+        "hash": "2e7c97060d15e29f698a4ae6fd90d40aa3d391a9f12159ea2cc1b5fef658a474"
+      },
+      {
+        "id": "evg_008",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://research.example.net/apple-reports-first-quarter-results---apple-official-announc",
+        "originalUrls": [
+          "https://research.example.net/apple-reports-first-quarter-results---apple-official-announc"
+        ],
+        "domain": "research.example.net",
+        "title": "Background analysis for Apple reports first quarter results - Apple official announcement statement apple.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:02:02.422Z",
+            "searchScore": 0.7
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.422Z",
+          "normalizedTextLength": 161,
+          "contentHash": "e09bb2401e82dd215eac0057b00d0a238fee9ee34e023f3f128b6c1c715ef277",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple official announcement statement apple.com"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_008_ex_001",
+            "evidenceId": "evg_008",
+            "text": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple official announcement statement apple.com",
+            "excerptHash": "e09bb2401e82dd215eac0057b00d0a238fee9ee34e023f3f128b6c1c715ef277"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.556,
+        "clusterId": "cluster_006",
+        "hash": "bb36498ccff36984cd688b94ce6e945bacb0f68be9a7c1566712ad7197fe090b"
+      },
+      {
+        "id": "evg_009",
+        "originalEvidenceIds": [
+          "ev_009"
+        ],
+        "canonicalUrl": "https://research.example.net/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93",
+        "originalUrls": [
+          "https://research.example.net/apple-reports-first-quarter-results---apple-%E5%AE%98%E6%96%B9%E5%85%AC%E5%91%8A%E3%80%81%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E6%88%96%E6%9D%83%E5%A8%81%E5%AA%92%E4%BD%93%E6%8A%A5%E9%81%93"
+        ],
+        "domain": "research.example.net",
+        "title": "Background analysis for Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "ch_001_fq_01",
+            "queryType": "official",
+            "foundAt": "2026-07-08T11:02:02.432Z",
+            "searchScore": 0.7
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T11:02:02.432Z",
+          "normalizedTextLength": 136,
+          "contentHash": "8c02d2501d081a95d9b95a99d98b93f63d0b3b5cdc02d98a110e2a4d9c6f7481",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_009_ex_001",
+            "evidenceId": "evg_009",
+            "text": "A mock background source that helps evaluate evidence gaps and uncertainty: Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+            "excerptHash": "8c02d2501d081a95d9b95a99d98b93f63d0b3b5cdc02d98a110e2a4d9c6f7481"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 1,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.556,
+        "clusterId": "cluster_009",
+        "hash": "4dd8559bce1bfa0eeba2dc090ce6bc20f7991b57edaa5fab35448b11a0265c28"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_003",
+        "relation": "context",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_004",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_006",
+        "originalEvidenceId": "ev_006",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_006_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_007",
+        "originalEvidenceId": "ev_005",
+        "relation": "context",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 1.",
+        "citedExcerptIds": [
+          "evg_007_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_008",
+        "originalEvidenceId": "ev_006",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_008_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_009",
+        "originalEvidenceId": "ev_009",
+        "relation": "supports",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 1.",
+        "citedExcerptIds": [
+          "evg_009_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "Apple reports first quarter results - Apple",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:02:02.422Z",
+        "provider": "mock",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 0,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "Apple reports first quarter results - Apple official announcement statement apple.com",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:02:02.422Z",
+        "provider": "mock",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 0,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "ch_001_fq_01",
+        "query": "Apple reports first quarter results - Apple 官方公告、原始数据或权威媒体报道",
+        "type": "official",
+        "generatedFrom": "challenge",
+        "challengeId": "ch_001",
+        "searchedAt": "2026-07-08T11:02:02.432Z",
+        "provider": "mock",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 0,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:ch_001_fq_01"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 3,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 9
+    },
+    "qualityProfile": {
+      "evidenceCount": 9,
+      "supportCount": 7,
+      "refuteCount": 0,
+      "contextCount": 2,
+      "unknownCount": 0,
+      "primarySourceCount": 3,
+      "independentDomainCount": 9,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 0,
+      "averageQualityScore": 0.792,
+      "averageRelevanceScore": 1,
+      "conflictLevel": 0,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "official": 3,
+        "media": 3,
+        "unknown": 3
+      }
+    },
+    "indexHash": "94964ba75c250a0a07d380718a823aad7a195c1c58a53a606c751eed92f76183"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [
+      {
+        "id": "ind_001",
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "challengerSelfScore": 72,
+        "jurorScores": [
+          68,
+          68
+        ],
+        "jurorAvgScore": 68,
+        "citedEvidenceIds": [
+          "ev_001"
+        ],
+        "admittedAt": "2026-07-08T11:02:02.441Z",
+        "hash": "990877f6a8f36cc1f3d9b62d827f6d25284e3c90d37d127f8a03cf4d6b167812",
+        "challengeValidityScore": 70,
+        "challengeSeverityScore": 66,
+        "riskImpactScore": 46,
+        "severity": {
+          "scores": [
+            66,
+            66,
+            66
+          ],
+          "avgScore": 66,
+          "disagreement": "low",
+          "metaVerdictIds": [
+            "mv_mrbyxbdb_1i03z",
+            "mv_mrbyxbdb_d8ufq",
+            "mv_mrbyxbdc_l599a"
+          ]
+        }
+      }
+    ],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 1,
+        "challengerModel": "judge_b_deepseek_flash",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 2,
+        "challengerModel": "judge_c_deepseek_flash",
+        "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+        "rejectionType": "duplicate_rejected",
+        "reason": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "duplicateOfEntryId": "ind_001"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrbyxbd4_7hiil",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.440Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mrbyxbd4"
+      },
+      {
+        "id": "mv_mrbyxbd5_g8y3y",
+        "role": "juror",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 68,
+        "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.441Z",
+        "rawOutput": {
+          "confidenceScore": 68,
+          "score": 68,
+          "isDuplicate": false,
+          "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyxbd5"
+      },
+      {
+        "id": "mv_mrbyxbd5_fudi6",
+        "role": "juror",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 68,
+        "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.441Z",
+        "rawOutput": {
+          "confidenceScore": 68,
+          "score": 68,
+          "isDuplicate": false,
+          "reasonClaim": "该质疑聚焦一手来源缺口，和当前罪证室条目不构成明确重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyxbd5"
+      },
+      {
+        "id": "mv_mrbyxbd6_5lqfb",
+        "role": "challenger",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.442Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mrbyxbd6"
+      },
+      {
+        "id": "mv_mrbyxbd6_1snjz",
+        "role": "juror",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.442Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyxbd6"
+      },
+      {
+        "id": "mv_mrbyxbd6_x0x8m",
+        "role": "juror",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.442Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyxbd6"
+      },
+      {
+        "id": "mv_mrbyxbd7_q0l2b",
+        "role": "challenger",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 72,
+        "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.443Z",
+        "rawOutput": {
+          "confidenceScore": 72,
+          "score": 72,
+          "challengeText": "现有证据尚未充分证明该说法的核心事实直接来自一手来源。",
+          "reasonClaim": "Evidence Room 主要提供相关上下文，直接一手支撑仍不足。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_challenger_mrbyxbd7"
+      },
+      {
+        "id": "mv_mrbyxbd7_qdeuk",
+        "role": "juror",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.443Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyxbd7"
+      },
+      {
+        "id": "mv_mrbyxbd7_ye1oa",
+        "role": "juror",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "Apple reports first quarter results - Apple",
+        "evidenceRoomSnapshotHash": "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 76,
+        "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:02:02.443Z",
+        "rawOutput": {
+          "confidenceScore": 76,
+          "score": 76,
+          "isDuplicate": true,
+          "duplicateOfEntryId": "ind_001",
+          "reasonClaim": "该候选质疑与罪证室既有一手来源缺口条目实质重复。",
+          "citedEvidenceIds": [
+            "ev_001"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "mock_v3_juror_mrbyxbd7"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "duplicate_rejected"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "ac7fd9b578b1c53630033ed382028e106a42d8048180757947636521678d8861"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 40,
+          "consensusScore": 56,
+          "claimEvidenceViewHash": "de98ccae95cb7b877ce2c04610ca5fb5209fd7087fefa013155842c13ff8ab76",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_003",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_006",
+            "evg_009"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_003",
+            "ev_004",
+            "ev_006",
+            "ev_005",
+            "ev_006",
+            "ev_009"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 1,
+      "eventEvidenceIndexHash": "94964ba75c250a0a07d380718a823aad7a195c1c58a53a606c751eed92f76183",
+      "eventEvidenceCount": 9,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "94964ba75c250a0a07d380718a823aad7a195c1c58a53a606c751eed92f76183",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006",
+            "evg_007",
+            "evg_008",
+            "evg_009"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_003",
+            "ev_004",
+            "ev_006",
+            "ev_005",
+            "ev_006",
+            "ev_009"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:ch_001_fq_01"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 0,
+          "viewHash": "de98ccae95cb7b877ce2c04610ca5fb5209fd7087fefa013155842c13ff8ab76"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 1,
+      "maxRiskImpactScore": 46,
+      "averageRiskImpactScore": 46,
+      "highRiskCount": 0,
+      "mediumRiskCount": 1
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mrbyxbdd_1aihx"
+      },
+      {
+        "model": "judge_b_deepseek_flash",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mrbyxbde_0unc4"
+      },
+      {
+        "model": "judge_c_deepseek_flash",
+        "finalScore": 57,
+        "summaryReasonClaim": "证据相关但仍存在经陪审准入的一手来源缺口，最终结论保持谨慎。",
+        "metaVerdictId": "mv_mrbyxbde_ie3h4"
+      }
+    ],
+    "agreementLevel": "high",
+    "finalTruthScore": 55,
+    "finalTruthBand": {
+      "score": 57,
+      "bandId": "uncertain_mixed",
+      "verdict": "uncertain",
+      "label": "Uncertain / Mixed",
+      "zhLabel": "证据混合或不足",
+      "description": "Evidence is insufficient, mixed, or materially disputed."
+    },
+    "finalVerdict": "uncertain",
+    "summary": "Truth Score v3 is 57 (Uncertain / Mixed, agreement=high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, max risk impact is 46, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 57 to 55 (unreliable).",
+    "rawTruthScore": 57,
+    "reliabilityApplied": true,
+    "reliabilityCap": 55,
+    "reliabilityFloor": 45,
+    "verdictReliability": "unreliable"
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 9,
+    "supportCount": 7,
+    "refuteCount": 0,
+    "contextCount": 2,
+    "unknownCount": 0,
+    "primarySourceCount": 3,
+    "independentDomainCount": 9,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0.792,
+    "averageRelevanceScore": 1,
+    "conflictLevel": 0,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "official": 3,
+      "media": 3,
+      "unknown": 3
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 1,
+    "unresolvedHighRiskCount": 1,
+    "stopReasons": [
+      "max_rounds_reached_after_follow_up"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 40,
+    "priorSupportVerdict": "likely_refuted",
+    "priorSupportBand": {
+      "score": 40,
+      "bandId": "likely_false",
+      "verdict": "likely_refuted",
+      "label": "Likely False",
+      "zhLabel": "大概率不实",
+      "description": "Evidence and unresolved challenges lean against the claim."
+    },
+    "summary": "Overall prior support score is 40. 1 claim(s) were reviewed, with 1 suspicious point(s), 1 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "Claim ambiguity remains: time_scope_is_not_explicit",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+      "Risk contribution: time_scope_is_not_explicit"
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned.",
+      "SupportConfidence remains moderate based on V2 evidence and consensus signals."
+    ]
+  },
+  "overallVerdict": "uncertain",
+  "truthScore": 55,
+  "summary": "Truth Score v3 is 57 (Uncertain / Mixed, agreement=high). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, max risk impact is 46, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 57 to 55 (unreliable).",
+  "whyNotHigher": [
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Claim ambiguity remains: time_scope_is_not_explicit",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: 现有证据可能尚未包含原始或官方来源，需要确认该说法是否被权威来源直接支持。",
+    "Risk contribution: time_scope_is_not_explicit",
+    "V3 罪证室存在经双人陪审准入的质疑条目。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：mock 模式只能证明流程，不能作为真实核验结论。",
+    "可靠性限制：V3 存在模拟模型身份，三方独立性不足。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "SupportConfidence remains moderate based on V2 evidence and consensus signals.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。",
+    "终审三模型最终分数未出现方向性强冲突。"
+  ],
+  "warnings": [
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "V3 challenge loop for claim_001 stopped by hard cap before saturation."
+  ],
+  "audit": {
+    "claimHashes": [
+      "9c21c219f5b997f059f8db39c26c97e0a9435a5e11615f911f28d8f3843fd521"
+    ],
+    "eventEvidenceIndexHash": "94964ba75c250a0a07d380718a823aad7a195c1c58a53a606c751eed92f76183",
+    "contentHashes": [
+      "7297e2f86b96b2f70efc8244f7f8fbe45c338a0f59a8c8de38d256db6c440450",
+      "f9c18c863d7735918b55e1dbc7e8b27ff2cc8042385ab29190e4b111ff4bb51a",
+      "5cde33654ca35305a5caa84d1959afdca884bb4d685f28d4953cfa36ea7bede9",
+      "3dc21d60c704a5eab7632b5231bb4d99544c92413f025fb5e44381b1b77b9a09",
+      "f40cd8498a7eae4518c06e7f64f45477918823e82c69c3f2bf1e56489b77d3ad",
+      "4841dc34dbf85614bbb19064bce8e864eb26290d4d0ff92da632cd53ac470cdc",
+      "8dcc21fcf12599e5d65ec3ca4541ab541c1332f2c512ae4f182cc9ae3c6d8fa6",
+      "e09bb2401e82dd215eac0057b00d0a238fee9ee34e023f3f128b6c1c715ef277",
+      "8c02d2501d081a95d9b95a99d98b93f63d0b3b5cdc02d98a110e2a4d9c6f7481"
+    ],
+    "excerptHashes": [
+      "7297e2f86b96b2f70efc8244f7f8fbe45c338a0f59a8c8de38d256db6c440450",
+      "f9c18c863d7735918b55e1dbc7e8b27ff2cc8042385ab29190e4b111ff4bb51a",
+      "5cde33654ca35305a5caa84d1959afdca884bb4d685f28d4953cfa36ea7bede9",
+      "3dc21d60c704a5eab7632b5231bb4d99544c92413f025fb5e44381b1b77b9a09",
+      "f40cd8498a7eae4518c06e7f64f45477918823e82c69c3f2bf1e56489b77d3ad",
+      "4841dc34dbf85614bbb19064bce8e864eb26290d4d0ff92da632cd53ac470cdc",
+      "8dcc21fcf12599e5d65ec3ca4541ab541c1332f2c512ae4f182cc9ae3c6d8fa6",
+      "e09bb2401e82dd215eac0057b00d0a238fee9ee34e023f3f128b6c1c715ef277",
+      "8c02d2501d081a95d9b95a99d98b93f63d0b3b5cdc02d98a110e2a4d9c6f7481"
+    ],
+    "claimEvidenceViewHashes": [
+      "de98ccae95cb7b877ce2c04610ca5fb5209fd7087fefa013155842c13ff8ab76"
+    ],
+    "evidenceHashes": [
+      "6dd55a3aa5c9167b75599d83b12b51943f2a5f115ad4e4c92f7e1dd8d6fb3515",
+      "3be9a273788d45b915dba8e3337c6e382c227c91d27e90910dca13fb173748b0",
+      "7d214baca7c79ef3c025e1d3fa4fb727d5c514d5edecf6cee935b13dfcdf00ec",
+      "03f50d14071527d88b3e69c9dc857ad568f7b2246ca9573fa4be268c4ddf67ac",
+      "1cbba7d977ce3b3017a078f80febba868d22ed075c5d0e039d57c5b014f40d4d",
+      "140ed6ab00b0fa77737ecd45c2d9a5f4770ba012698a7dcedf824608ecb9072c",
+      "55337a017913928771baba276dd5bdc6224cb7268040c5a454522ffe3e52c40c",
+      "792b27a0670512e46f5b458d8a62f1fb20faddaa05b3765dfa0305e88d96a16b",
+      "2f94632e4d62a2f20641c3d149dba08d74c2d3e86c984617c044e3f1a8cef7e8"
+    ],
+    "evidenceRoomHashes": [
+      "eabcc3d544cc2c9bbf45a1aff41ddb89112a5c96838a52b0801c6b39d1313092"
+    ],
+    "challengeLedgerHashes": [
+      "086025bef8537bd18b1919e836e65f8065604678df6e40072a0fafc42ff99d4f"
+    ],
+    "indictmentRoomHashes": [
+      "31782ec9fcffdfb17941a6a0e795a5ede18ab83242b2b9986c10cfb24246bcca",
+      "ac7fd9b578b1c53630033ed382028e106a42d8048180757947636521678d8861"
+    ],
+    "reportHash": "4a997d52da6ec5fd859a54d10b0cfa0e6f80e845c402b6576497b4b883d9ed33",
+    "gonkaRequestIds": [
+      "mock_claim_extractor_mrbyxbcd",
+      "mock_verifier_a_mrbyxbct",
+      "mock_verifier_b_mrbyxbct",
+      "mock_challenger_mrbyxbct",
+      "mock_rebutter_mrbyxbcv",
+      "mock_rebutter_mrbyxbd2",
+      "mock_v3_challenger_mrbyxbd4",
+      "mock_v3_juror_mrbyxbd5",
+      "mock_v3_juror_mrbyxbd5",
+      "mock_v3_challenger_mrbyxbd6",
+      "mock_v3_juror_mrbyxbd6",
+      "mock_v3_juror_mrbyxbd6",
+      "mock_v3_challenger_mrbyxbd7",
+      "mock_v3_juror_mrbyxbd7",
+      "mock_v3_juror_mrbyxbd7",
+      "mock_v3_severity_assessor_mrbyxbdb",
+      "mock_v3_severity_assessor_mrbyxbdb",
+      "mock_v3_severity_assessor_mrbyxbdc",
+      "mock_v3_final_aggregator_mrbyxbdd",
+      "mock_v3_final_aggregator_mrbyxbdd",
+      "mock_v3_final_aggregator_mrbyxbde"
+    ],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_claim_extractor_mrbyxbcd",
+        "responseId": "mock-response-mrbyxbcd",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "458dbfce67c5ad9f2aa73a31ed75c9fd2b4233b37285e377e249d9616a35b1cc",
+        "outputHash": "3f5b69daafbac18963ebe9cd33dffba81da5aa6042ac09bc7c6487b3346af635",
+        "latencyMs": 6,
+        "createdAt": "2026-07-08T11:02:02.419Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_a_mrbyxbct",
+        "responseId": "mock-response-mrbyxbct",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "1a7ddc43c20d4cd660beb42dbf57f3915d81bb27bd84edda813a0ad171e9cdd7",
+        "outputHash": "6790555dbc075a91ba98e9839de21f77de65a26bb61c826a588839df8dd4e47e",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.429Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_verifier_b_mrbyxbct",
+        "responseId": "mock-response-mrbyxbct",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "571095dfe34494d38d6b2c627b39aff10bc08bab6f33440d9946eb3803fea4a3",
+        "outputHash": "d62e41ee39a22163adcc2ea0bd47671375cfd351c87e5defa452fe304f91e0ba",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.429Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_challenger_mrbyxbct",
+        "responseId": "mock-response-mrbyxbct",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "3491504ac91a6833750d290f3d830485aa5e4296890e9abb044df7bd22712a80",
+        "outputHash": "d3a07f8215c4975ad6ca0a4ad119376edca9dbf1c972ea453b20e4f541909b40",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.429Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_rebutter_mrbyxbcv",
+        "responseId": "mock-response-mrbyxbcv",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "f63cea924d6d34b3c37f416e634fb335f4d0999c8cc2992affb0af820f1a42a7",
+        "outputHash": "2f8584e8773bb5e6aa3bf9c5eafa824ed85cd71e8cd15a7d17be7f6fc61e11c5",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.431Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "mock",
+        "model": "mock-gonka-model",
+        "requestId": "mock_rebutter_mrbyxbd2",
+        "responseId": "mock-response-mrbyxbd2",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "5be6e324b29b630d65e5dae08700b4a3fdfe77f0d13f9a9196f61023143dcb4d",
+        "outputHash": "2f8584e8773bb5e6aa3bf9c5eafa824ed85cd71e8cd15a7d17be7f6fc61e11c5",
+        "latencyMs": 1,
+        "createdAt": "2026-07-08T11:02:02.439Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_challenger_mrbyxbd4",
+        "responseId": "mock-response-mrbyxbd4",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "e095d8e39fb9c0044daf40add44ba87f7f0cef6eb20a5ca119dd060fa7f84e91",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.440Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyxbd5",
+        "responseId": "mock-response-mrbyxbd5",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "de1a4751fa303b5e137740ae958ff3ae19f855085a66ce36b099dfa39e3ed96d",
+        "outputHash": "e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.441Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyxbd5",
+        "responseId": "mock-response-mrbyxbd5",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "98d773be867b4c4de05278c528f8b8b0c82a630060218dcf16f288b5ed56f357",
+        "outputHash": "e5460d6323dc122a4ba127a69e556c4e76100945630810c0a632083fe3b695d3",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.441Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_challenger_mrbyxbd6",
+        "responseId": "mock-response-mrbyxbd6",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "365e7e8c1fab67911cb7b15ba52db0c4fadfa621f0f555a560c2a632b3af44fe",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.442Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyxbd6",
+        "responseId": "mock-response-mrbyxbd6",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "471a20e7c5d62ea9e7c8e9746270703072b94f91a9bee8de2252e54b5001adaa",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.442Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyxbd6",
+        "responseId": "mock-response-mrbyxbd6",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "dacb2f8c7033e5a9b68ea31d26580a759eb193feb298b4162dad7def25948743",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.442Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_challenger_mrbyxbd7",
+        "responseId": "mock-response-mrbyxbd7",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "53f2c88ed7e9bff59a8e7de7ecc7440f3f651298de877c0a53cb1aa0cd6616a6",
+        "outputHash": "1a509716f833563b76a2f5d018f72aeb533a863c91f5ecd1d7d390654efc672f",
+        "latencyMs": 1,
+        "createdAt": "2026-07-08T11:02:02.443Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyxbd7",
+        "responseId": "mock-response-mrbyxbd7",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "471a20e7c5d62ea9e7c8e9746270703072b94f91a9bee8de2252e54b5001adaa",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.443Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_juror_mrbyxbd7",
+        "responseId": "mock-response-mrbyxbd7",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "e781c3fd2b3e66e49c0a582d23ad9d60b17d09ceee0e7d70de192d44b6df0fab",
+        "outputHash": "f55170f747dba0b9812fbf96f99758de7a566b4e9f416df349fd70f58437f3f2",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.443Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_severity_assessor_mrbyxbdb",
+        "responseId": "mock-response-mrbyxbdb",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "2220f0607ea029b746de211e08100fa9e32a84cda46985875bcd7bca72109d4c",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.447Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_severity_assessor_mrbyxbdb",
+        "responseId": "mock-response-mrbyxbdb",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "2220f0607ea029b746de211e08100fa9e32a84cda46985875bcd7bca72109d4c",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.447Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_severity_assessor_mrbyxbdc",
+        "responseId": "mock-response-mrbyxbdc",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "2220f0607ea029b746de211e08100fa9e32a84cda46985875bcd7bca72109d4c",
+        "outputHash": "a28e5c59a744bc1252deae38331799a40be76f96a20a0b2a564138cfd824fc67",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.448Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_final_aggregator_mrbyxbdd",
+        "responseId": "mock-response-mrbyxbdd",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "13b1ecefd874e3a585d1794f1860b6c8a455be71278b96a7c79558ec03304aee",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.449Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_final_aggregator_mrbyxbdd",
+        "responseId": "mock-response-mrbyxbdd",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "8bd62c95e5266467755cd1e0a25524af11459bece81e927da19c9b2ae28ed402",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 1,
+        "createdAt": "2026-07-08T11:02:02.450Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "mock",
+        "model": "deepseek/deepseek-v4-flash",
+        "requestId": "mock_v3_final_aggregator_mrbyxbde",
+        "responseId": "mock-response-mrbyxbde",
+        "shardId": "mock-shard",
+        "requestIdUnavailable": false,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "inputHash": "82ddc790fd32a81d2ecbc2e5780747c2c2f1832d745e05b1a457f72ed4625a63",
+        "outputHash": "922c2eb8e85aa5d506573ba362760e0048ee7f7befeb5f8cd5f87886cd753092",
+        "latencyMs": 0,
+        "createdAt": "2026-07-08T11:02:02.450Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:d79b8406b138fc0c96082161b6c04a7b3e3326dec391ea1676094959c71d5bd2",
+      "anchoredAt": "2026-07-08T11:02:02.456Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

@@ -1,0 +1,1107 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T125427Z_afsxea",
+  "createdAt": "2026-07-08T12:54:27.161Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "tavily_api",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "degraded",
+    "confidenceCap": 0.65,
+    "scoreCap": 70,
+    "scoreFloor": 30,
+    "verdictReliability": "low",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "2 次模型调用缺少可审计 request id。",
+      "运行阶段出现超时，流程完整性受限。",
+      "warnings 中存在失败、超时或 fallback 信号。"
+    ],
+    "model": {
+      "totalCalls": 2,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 2,
+      "nonGonkaCalls": 2
+    },
+    "retrieval": {
+      "totalQueries": 0,
+      "okQueries": 0,
+      "emptyQueries": 0,
+      "failedQueries": 0,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 2,
+    "totalTokens": 3134
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+    "normalizedText": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+    "fetchedAt": "2026-07-08T12:54:27.162Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 3,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 127397,
+      "timedOutStages": [
+        "claim_total",
+        "evidence_room"
+      ],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:54:27.162Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:54:27.162Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:54:27.162Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 2730,
+          "finishedAt": "2026-07-08T12:54:29.892Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:54:29.893Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 60004,
+          "finishedAt": "2026-07-08T12:55:29.897Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:54:29.894Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:54:29.894Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:54:29.894Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 60003,
+          "finishedAt": "2026-07-08T12:55:29.897Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:55:29.900Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:55:29.900Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:55:29.900Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 4660,
+          "finishedAt": "2026-07-08T12:55:34.560Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:55:34.564Z",
+          "metadata": {
+            "reportHash": "6d9c0aeaef1efe9ef63072ec2f52b706a66646b97b581207f39c9da2dc2e2517"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:55:34.564Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T12:55:34.564Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-smoke-20260708T125312Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+        "category": "other",
+        "importance": "medium",
+        "hash": "54dca5619b55bd14bd26983aec6e1995947762e0d19787f8152bfd5beb6e8052",
+        "atomicity": "atomic",
+        "checkability": 0.81,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified",
+          "claim_depends_on_unpublic_information"
+        ],
+        "entities": [
+          "Layer2",
+          "某匿名团队下周会发布一个能让所有",
+          "的秘密协议"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.81,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified",
+          "claim_depends_on_unpublic_information"
+        ],
+        "entities": [
+          "Layer2",
+          "某匿名团队下周会发布一个能让所有",
+          "的秘密协议"
+        ],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [],
+        "rationale": "Claim stage failed: Stage timed out after 60000ms: evidence_room",
+        "budget": {
+          "initial": 0,
+          "followUp": 0
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [],
+        "evidenceQualityProfile": {
+          "evidenceCount": 0,
+          "supportCount": 0,
+          "refuteCount": 0,
+          "contextCount": 0,
+          "unknownCount": 0,
+          "primarySourceCount": 0,
+          "independentDomainCount": 0,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0,
+          "averageRelevanceScore": 0,
+          "conflictLevel": 0,
+          "freshnessSummary": "no_evidence",
+          "sourceTypeDistribution": {}
+        },
+        "roomHash": "8b576b5469190d0043df73fdb148be3354ed95750326fa757880272ec72c9b1f"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 0,
+        "supportCount": 0,
+        "refuteCount": 0,
+        "contextCount": 0,
+        "unknownCount": 0,
+        "primarySourceCount": 0,
+        "independentDomainCount": 0,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0,
+        "averageRelevanceScore": 0,
+        "conflictLevel": 0,
+        "freshnessSummary": "no_evidence",
+        "sourceTypeDistribution": {}
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [],
+        "agreementLevel": "low",
+        "consensusScore": 50,
+        "consensusNote": "Claim stage failed: Stage timed out after 60000ms: evidence_room"
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [],
+        "rebuttals": [],
+        "suspiciousPoints": [],
+        "ledgerHash": "76e513937f13f9a4ef632c1463b7967a9c28e076a42f31c63644187a8535d3a9"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "stopReason": "claim_stage_failed",
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [],
+        "metaVerdicts": [],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [],
+          "degraded": true,
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        "roomHash": "459d4b10f776b5eb571d324ff3bde73d8289c58657a95d209e5b157cf0d93f37"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [],
+        "degraded": true,
+        "error": "Stage timed out after 60000ms: evidence_room"
+      },
+      "priorSupportScore": 45,
+      "priorSupportVerdict": "uncertain",
+      "priorSupportBand": {
+        "score": 45,
+        "bandId": "uncertain_mixed",
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      "supportConfidence": 0,
+      "falseRisk": 0.5,
+      "scoreBreakdown": {
+        "scoreType": "degraded_claim_fallback",
+        "priorSupportScore": 45,
+        "priorSupportVerdict": "uncertain",
+        "priorSupportBand": {
+          "score": 45,
+          "bandId": "uncertain_mixed",
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        "whyNotHigher": [
+          "Claim stage failed: Stage timed out after 60000ms: evidence_room"
+        ],
+        "whyNotLower": [
+          "The system preserved this claim instead of dropping it from the report."
+        ]
+      },
+      "components": {},
+      "riskContributions": [
+        {
+          "type": "claim_stage_failed",
+          "description": "Stage timed out after 60000ms: evidence_room",
+          "impact": 0.2
+        }
+      ],
+      "verdictModifiers": [
+        "claim_stage_failed",
+        "evidence_insufficient"
+      ],
+      "whyNotHigher": [
+        "Claim stage failed: Stage timed out after 60000ms: evidence_room"
+      ],
+      "whyNotLower": [
+        "The claim is retained for transparent uncertainty rather than silently omitted."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "b5c411677ad7757c3f8d714410a88292726e29dc8784d73f673e4d0b21cde92d",
+        "claimId": "claim_001",
+        "evidenceIds": [],
+        "originalEvidenceIds": [],
+        "queryLogRefs": [],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "viewHash": "9ded1de5c63ae51a80c4eec8adad158fec2a001fa2158a8c33066a058d9c3401"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+        "hash": "54dca5619b55bd14bd26983aec6e1995947762e0d19787f8152bfd5beb6e8052",
+        "evidenceViewHash": "8b576b5469190d0043df73fdb148be3354ed95750326fa757880272ec72c9b1f"
+      }
+    ],
+    "evidences": [],
+    "claimLinks": [],
+    "queryLog": [],
+    "sourcePolicySummary": {
+      "officialCount": 0,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 0
+    },
+    "qualityProfile": {
+      "evidenceCount": 0,
+      "supportCount": 0,
+      "refuteCount": 0,
+      "contextCount": 0,
+      "unknownCount": 0,
+      "primarySourceCount": 0,
+      "independentDomainCount": 0,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 0,
+      "averageQualityScore": 0,
+      "averageRelevanceScore": 0,
+      "conflictLevel": 0,
+      "freshnessSummary": "no_evidence",
+      "sourceTypeDistribution": {}
+    },
+    "indexHash": "b5c411677ad7757c3f8d714410a88292726e29dc8784d73f673e4d0b21cde92d"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [],
+    "metaVerdicts": [],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [],
+        "degraded": true,
+        "error": "Stage timed out after 60000ms: evidence_room"
+      }
+    ],
+    "roomHash": "302fbbc5519f10b0fc456e63b79ed50208f3dcd81ba1351b69285695d0bf45a4"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "low",
+          "priorSupportScore": 45,
+          "consensusScore": 50,
+          "claimEvidenceViewHash": "9ded1de5c63ae51a80c4eec8adad158fec2a001fa2158a8c33066a058d9c3401",
+          "citedEvidenceIds": [],
+          "localCitedEvidenceIds": []
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "b5c411677ad7757c3f8d714410a88292726e29dc8784d73f673e4d0b21cde92d",
+      "eventEvidenceCount": 0,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "b5c411677ad7757c3f8d714410a88292726e29dc8784d73f673e4d0b21cde92d",
+          "claimId": "claim_001",
+          "evidenceIds": [],
+          "originalEvidenceIds": [],
+          "queryLogRefs": [],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 0,
+          "viewHash": "9ded1de5c63ae51a80c4eec8adad158fec2a001fa2158a8c33066a058d9c3401"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 48,
+        "summaryReasonClaim": "No evidence found; prior support low; claim unverifiable.",
+        "metaVerdictId": "mv_mrc2zbmo_y12nj"
+      }
+    ],
+    "agreementLevel": "high",
+    "rawModelMedianScore": 48,
+    "truthScoreCalculation": {
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore",
+      "priorScores": [
+        45
+      ],
+      "priorAverage": 45,
+      "riskPenalty": 0,
+      "disagreementPenalty": 0,
+      "evidencePenalty": 0,
+      "hasFailedClaim": true,
+      "allClaimsAmbiguous": true,
+      "primarySourceCount": 0,
+      "deterministicScore": 45,
+      "modelMedianScore": 48,
+      "modelWeight": 0,
+      "blendedScore": 45
+    },
+    "finalTruthScore": 45,
+    "finalTruthBand": {
+      "score": 45,
+      "bandId": "uncertain_mixed",
+      "verdict": "uncertain",
+      "label": "Uncertain / Mixed",
+      "zhLabel": "证据混合或不足",
+      "description": "Evidence is insufficient, mixed, or materially disputed."
+    },
+    "finalVerdict": "uncertain",
+    "summary": "Truth Score v3 is 45 (Uncertain / Mixed, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+    "rawTruthScore": 45,
+    "reliabilityApplied": false,
+    "reliabilityCap": 70,
+    "reliabilityFloor": 30,
+    "verdictReliability": "low"
+  },
+  "inferenceReport": {
+    "timeId": "20260708T125427Z_afsxea",
+    "createdAt": "2026-07-08T12:54:27.161Z",
+    "subjectText": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 1,
+      "evidenceReviewTotal": 1,
+      "v3ChallengeJuryTotal": 0,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "某匿名团队下周会发布一个能让所有 Layer2 手续费降低 90% 的秘密协议。",
+          "evidenceReviewRounds": 1,
+          "v3ChallengeJuryRounds": 0,
+          "totalRounds": 1,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 0,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 0,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0,
+              "stopReason": "claim_stage_failed"
+            }
+          ],
+          "v3RoundDetails": []
+        }
+      ]
+    },
+    "evidenceRoom": [],
+    "challenges": [],
+    "truthScoreCalculation": {
+      "priorSupportScore": 45,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 48
+        }
+      ],
+      "modelMedianScore": 48,
+      "riskPenalty": 0,
+      "disagreementPenalty": 0,
+      "evidencePenalty": 0,
+      "deterministicScore": 45,
+      "blendedScore": 45,
+      "reliabilityApplied": false,
+      "reliabilityCap": 70,
+      "reliabilityFloor": 30,
+      "rawTruthScore": 45,
+      "finalTruthScore": 45,
+      "finalVerdict": "uncertain",
+      "indictmentCount": 0,
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore"
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 0,
+    "supportCount": 0,
+    "refuteCount": 0,
+    "contextCount": 0,
+    "unknownCount": 0,
+    "primarySourceCount": 0,
+    "independentDomainCount": 0,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0,
+    "averageRelevanceScore": 0,
+    "conflictLevel": 0,
+    "freshnessSummary": "no_evidence",
+    "sourceTypeDistribution": {}
+  },
+  "convergenceSummary": {
+    "totalRounds": 1,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 0,
+    "stopReasons": [
+      "claim_stage_failed"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 45,
+    "priorSupportVerdict": "uncertain",
+    "priorSupportBand": {
+      "score": 45,
+      "bandId": "uncertain_mixed",
+      "verdict": "uncertain",
+      "label": "Uncertain / Mixed",
+      "zhLabel": "证据混合或不足",
+      "description": "Evidence is insufficient, mixed, or materially disputed."
+    },
+    "summary": "Overall prior support score is 45. 1 claim(s) were reviewed, with 0 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "Claim stage failed: Stage timed out after 60000ms: evidence_room"
+    ],
+    "whyNotLower": [
+      "The claim is retained for transparent uncertainty rather than silently omitted."
+    ]
+  },
+  "overallVerdict": "uncertain",
+  "truthScore": 45,
+  "summary": "Truth Score v3 is 45 (Uncertain / Mixed, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+  "whyNotHigher": [
+    "Claim stage failed: Stage timed out after 60000ms: evidence_room",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：2 次模型调用缺少可审计 request id。",
+    "可靠性限制：运行阶段出现超时，流程完整性受限。",
+    "可靠性限制：warnings 中存在失败、超时或 fallback 信号。"
+  ],
+  "whyNotLower": [
+    "The claim is retained for transparent uncertainty rather than silently omitted.",
+    "终审三模型最终分数未出现方向性强冲突。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "No externally verifiable claim could be extracted; preserving the original input as an unverifiable claim for transparent scoring.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.",
+    "Tavily fetch failed (fetch failed); used curl fallback for real search.",
+    "evidence_room timeout: Stage timed out after 60000ms: evidence_room",
+    "claim_total timeout: Stage timed out after 60000ms: evidence_room",
+    "Claim claim_001 failed: Stage timed out after 60000ms: evidence_room"
+  ],
+  "audit": {
+    "claimHashes": [
+      "54dca5619b55bd14bd26983aec6e1995947762e0d19787f8152bfd5beb6e8052"
+    ],
+    "eventEvidenceIndexHash": "b5c411677ad7757c3f8d714410a88292726e29dc8784d73f673e4d0b21cde92d",
+    "contentHashes": [],
+    "excerptHashes": [],
+    "claimEvidenceViewHashes": [
+      "9ded1de5c63ae51a80c4eec8adad158fec2a001fa2158a8c33066a058d9c3401"
+    ],
+    "evidenceHashes": [],
+    "evidenceRoomHashes": [
+      "8b576b5469190d0043df73fdb148be3354ed95750326fa757880272ec72c9b1f"
+    ],
+    "challengeLedgerHashes": [
+      "76e513937f13f9a4ef632c1463b7967a9c28e076a42f31c63644187a8535d3a9"
+    ],
+    "indictmentRoomHashes": [
+      "459d4b10f776b5eb571d324ff3bde73d8289c58657a95d209e5b157cf0d93f37",
+      "302fbbc5519f10b0fc456e63b79ed50208f3dcd81ba1351b69285695d0bf45a4"
+    ],
+    "reportHash": "6d9c0aeaef1efe9ef63072ec2f52b706a66646b97b581207f39c9da2dc2e2517",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "f496785e-6241-4c79-b302-38d64d51816f",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 548,
+          "completionTokens": 79,
+          "totalTokens": 627
+        },
+        "inputHash": "9dffcb6d6f3279f650d8af1ec5ea97772e37c15cc9a194997af22d03aa481054",
+        "outputHash": "38d0e88f997102555557bac302dc6f6f685b26e05ca60f77330f0540652e27f1",
+        "latencyMs": 2725,
+        "createdAt": "2026-07-08T12:54:29.892Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "0d902f37-3774-4978-b197-5a940b904b58",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 2237,
+          "completionTokens": 270,
+          "totalTokens": 2507
+        },
+        "inputHash": "c531808bd380cb393896ac4f7b5caa9929fd908810962f0953ae9b653a71b6b2",
+        "outputHash": "4091a0fe48c2d7d251965ba3140d798574e6f0f2f38ae08179d4efd857301431",
+        "latencyMs": 4657,
+        "createdAt": "2026-07-08T12:55:34.559Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:9d7fcec14d011038f6445f78a2635e64c5da113d2be32568b4a7e2025fde6cac",
+      "anchoredAt": "2026-07-08T12:55:34.564Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

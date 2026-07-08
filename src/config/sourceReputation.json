@@ -1,0 +1,8 @@
+{
+  "official": ["gov.cn", "reuters.com", "apnews.com", "who.int", "un.org", "sec.gov", "europa.eu"],
+  "security": ["certik.com", "peckshield.com", "slowmist.com", "blocksec.com", "chainalysis.com", "elliptic.co", "immunefi.com"],
+  "onchain": ["etherscan.io", "arbiscan.io", "polygonscan.com", "bscscan.com", "solscan.io", "tronscan.org", "dune.com", "flipsidecrypto.xyz"],
+  "fact_check": ["snopes.com", "politifact.com", "factcheck.org", "fullfact.org", "factcheck.hkbu.edu.hk", "afp.com/fact-check"],
+  "low_quality": [],
+  "listing_page_patterns": ["/home", "/category/", "/tag/", "/topics/", "/fact-check$", "/factcheck$", "/news$", "/archive"]
+}

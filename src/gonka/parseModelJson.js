@@ -1,6 +1,6 @@
 export function parseModelJson(raw) {
   if (raw && typeof raw === 'object') return raw;
-  const text = String(raw || '').trim();
+  const text = stripThinking(String(raw || '')).trim();
   if (!text) throw new Error('Empty model output');
 
   const candidates = buildJsonCandidates(text);
@@ -18,8 +18,15 @@ export function parseModelJson(raw) {
   throw new Error(`Unable to parse model JSON: ${errors[0] || 'no JSON candidate found'}`);
 }
 
+export function stripThinking(raw) {
+  return String(raw || '')
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/^\s*(?:reasoning|analysis)\s*:\s*[\s\S]*?(?=\{)/i, '')
+    .trim();
+}
+
 export function repairJsonPrompt(raw) {
-  return `Repair the following model output into valid JSON only. Preserve the intended fields and values. Do not add markdown or explanation.\n\n${raw}`;
+  return `Repair the following model output into valid JSON only. Preserve the intended fields and values. Do not add markdown or explanation. Remove any <think> or reasoning prose before parsing.\n\n${raw}`;
 }
 
 function buildJsonCandidates(text) {
@@ -38,7 +45,7 @@ function buildJsonCandidates(text) {
 }
 
 function buildRepairCandidates(candidate) {
-  const trimmed = candidate.trim();
+  const trimmed = stripThinking(candidate).trim();
   const withoutComments = trimmed
     .replace(/\/\/.*$/gm, '')
     .replace(/\/\*[\s\S]*?\*\//g, '');

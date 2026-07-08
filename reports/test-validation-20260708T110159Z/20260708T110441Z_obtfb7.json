@@ -1,0 +1,2320 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T110441Z_obtfb7",
+  "createdAt": "2026-07-08T11:04:41.120Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "mixed",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_juror",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity",
+      "challenge_loop_hard_cap"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "unreliable",
+    "confidenceCap": 0.45,
+    "scoreCap": 55,
+    "scoreFloor": 45,
+    "verdictReliability": "unreliable",
+    "reasons": [
+      "使用本地 model-routing debug，需在报告中标注为调试路由。",
+      "V3 存在模拟模型身份，三方独立性不足。",
+      "16 次模型调用缺少可审计 request id。",
+      "16 次模型调用不是 gonka provider。",
+      "3 次检索失败，不能等同于“无证据”。",
+      "至少一个关键 claim 的全部检索失败。",
+      "warnings 中存在失败、超时或 fallback 信号。"
+    ],
+    "model": {
+      "totalCalls": 16,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 16,
+      "nonGonkaCalls": 16
+    },
+    "retrieval": {
+      "totalQueries": 3,
+      "okQueries": 0,
+      "emptyQueries": 0,
+      "failedQueries": 3,
+      "criticalClaimSearchFailed": true
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 16,
+    "totalTokens": 44547
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "normalizedText": "苹果公司总部位于美国加利福尼亚州库比蒂诺。",
+    "fetchedAt": "2026-07-08T11:04:41.120Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 1,
+      "initialQueryBudget": 2,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 236474,
+      "timedOutStages": [],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:04:41.120Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:04:41.120Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:04:41.121Z",
+          "metadata": {
+            "maxClaims": 1
+          },
+          "timeoutMs": 45000,
+          "durationMs": 4034,
+          "finishedAt": "2026-07-08T11:04:45.155Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:04:45.155Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 88055,
+          "finishedAt": "2026-07-08T11:06:13.210Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:04:45.156Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:04:45.156Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:04:45.156Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 2
+          },
+          "timeoutMs": 60000,
+          "durationMs": 10404,
+          "finishedAt": "2026-07-08T11:04:55.560Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:04:55.560Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 12374,
+          "finishedAt": "2026-07-08T11:05:07.934Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:05:07.934Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 4572,
+          "finishedAt": "2026-07-08T11:05:12.506Z"
+        },
+        {
+          "stage": "follow_up_search",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:05:12.507Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "planCount": 1
+          },
+          "timeoutMs": 45000,
+          "durationMs": 5196,
+          "finishedAt": "2026-07-08T11:05:17.703Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:05:17.703Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 3
+          },
+          "timeoutMs": 120000,
+          "durationMs": 55506,
+          "finishedAt": "2026-07-08T11:06:13.209Z"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:06:13.210Z",
+          "metadata": {
+            "indictmentEntryCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 18947,
+          "finishedAt": "2026-07-08T11:06:32.158Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:06:32.158Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 1
+          },
+          "timeoutMs": 90000,
+          "durationMs": 37386,
+          "finishedAt": "2026-07-08T11:07:09.544Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T11:07:09.546Z",
+          "metadata": {
+            "reportHash": "12492bd4f1cf987afa49b20df93043679f9a1459f5959a685ddb45fe827c2643"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T11:07:09.546Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T11:07:09.546Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/test-validation-20260708T110159Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "category": "identity",
+        "importance": "high",
+        "hash": "3a20e1ba872b820ceebbe071afab9dfd795051ced0ef30b6c251293090f9a95f",
+        "atomicity": "compound",
+        "checkability": 0.76,
+        "ambiguityWarnings": [],
+        "entities": [
+          "Apple",
+          "Inc",
+          "Cupertino",
+          "California",
+          "USA"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "compound",
+        "checkability": 0.76,
+        "ambiguityWarnings": [],
+        "entities": [
+          "Apple",
+          "Inc",
+          "Cupertino",
+          "California",
+          "USA"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 2 claim-aware queries for a identity claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 2,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [
+        {
+          "challengeId": "ch_001",
+          "claimId": "claim_001",
+          "queries": [
+            {
+              "id": "ch_001_fq_01",
+              "priority": 1,
+              "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源",
+              "type": "official",
+              "expectedEvidenceType": "primary",
+              "generatedFrom": "challenge"
+            }
+          ],
+          "rationale": "Generated targeted follow-up queries for unresolved source risk.",
+          "expectedResolution": "reduce_uncertainty"
+        }
+      ],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:04:45.156Z",
+            "provider": "auto",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "unknown",
+            "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. --json --max-results 3\n",
+            "latencyMs": 5200,
+            "attempts": [
+              {
+                "status": "failed",
+                "provider": "tavily_cli",
+                "resultCount": 0,
+                "errorType": "unknown",
+                "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. --json --max-results 3\n",
+                "latencyMs": 5200
+              }
+            ],
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T11:04:50.356Z",
+            "provider": "auto",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "unknown",
+            "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement --json --max-results 3\n",
+            "latencyMs": 5203,
+            "attempts": [
+              {
+                "status": "failed",
+                "provider": "tavily_cli",
+                "resultCount": 0,
+                "errorType": "unknown",
+                "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement --json --max-results 3\n",
+                "latencyMs": 5203
+              }
+            ],
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "ch_001_fq_01",
+            "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源",
+            "type": "official",
+            "generatedFrom": "challenge",
+            "challengeId": "ch_001",
+            "searchedAt": "2026-07-08T11:05:12.507Z",
+            "provider": "auto",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "unknown",
+            "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源 --json --max-results 2\n",
+            "latencyMs": 5196,
+            "attempts": [
+              {
+                "status": "failed",
+                "provider": "tavily_cli",
+                "resultCount": 0,
+                "errorType": "unknown",
+                "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源 --json --max-results 2\n",
+                "latencyMs": 5196
+              }
+            ],
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [],
+        "evidenceQualityProfile": {
+          "evidenceCount": 0,
+          "supportCount": 0,
+          "refuteCount": 0,
+          "contextCount": 0,
+          "unknownCount": 0,
+          "primarySourceCount": 0,
+          "independentDomainCount": 0,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0,
+          "averageRelevanceScore": 0,
+          "conflictLevel": 0,
+          "freshnessSummary": "no_evidence",
+          "sourceTypeDistribution": {}
+        },
+        "roomHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+        "newEvidenceCount": 0
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 0,
+        "supportCount": 0,
+        "refuteCount": 0,
+        "contextCount": 0,
+        "unknownCount": 0,
+        "primarySourceCount": 0,
+        "independentDomainCount": 0,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0,
+        "averageRelevanceScore": 0,
+        "conflictLevel": 0,
+        "freshnessSummary": "no_evidence",
+        "sourceTypeDistribution": {}
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 50,
+            "confidence": 0,
+            "reasoning": "No evidence retrieved; all queries failed, so prior support cannot be determined.",
+            "citedEvidenceIds": [],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 50,
+            "confidence": 0,
+            "reasoning": "No evidence available; all search queries for the claim and supporting information failed.",
+            "citedEvidenceIds": [],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 0,
+        "verdictDistance": 0,
+        "consensusScore": 50,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: uncertain/50 vs deepseek-v4-flash: uncertain/50)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"Apple Inc.'s headquarters is located in Cupertino, California, USA.\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "No evidence has been collected for this claim.",
+            "severity": 0.8,
+            "plausibility": 0.8,
+            "evidenceGap": 1,
+            "score": 0.867,
+            "impactOnScore": 0.156,
+            "requiredEvidence": [
+              "至少一个可访问的外部来源",
+              "原始公告、权威报道或可验证数据"
+            ],
+            "citedEvidenceIds": [],
+            "status": "unresolved",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "30f832c2e69ada0a574eb38ef07e597fd501bc7627743a04318ea4ad68f3ad53"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "uncertain",
+            "reasoning": "Evidence Room contains no evidence due to search failures, so the challenge cannot be resolved or dismissed.",
+            "citedEvidenceIds": [],
+            "confidence": 0,
+            "evidenceSufficiency": "insufficient",
+            "missingEvidence": [
+              "至少一个可访问的外部来源",
+              "原始公告、权威报道或可验证数据"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "Without any evidence, the claim's source cannot be verified or refuted.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "unresolved",
+            "hash": "80a1e544c03b12e76562abb75245b9d307b3e05b91ecf71a0bf390bb32cfe45b"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+            "reason": "The challenge remains unresolved after rebuttal review.",
+            "riskScore": 0.867,
+            "impactOnScore": 0.156,
+            "targetField": "source",
+            "citedEvidenceIds": []
+          }
+        ],
+        "ledgerHash": "aabea8677f02ac1df93bb3a250c225016c871d0ba0ea627c8c73439b9d87671a"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0
+          },
+          {
+            "round": 1,
+            "newEvidenceCount": 0,
+            "unresolvedChallengeCount": 1,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 1,
+            "stopReason": "follow_up_found_no_new_evidence"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [
+          {
+            "id": "ind_001",
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "The claim has no supporting evidence from any primary or authoritative source; all evidence retrieval attempts failed, making verification impossible based on submitted evidence.",
+            "challengerSelfScore": 80,
+            "jurorScores": [
+              90,
+              85
+            ],
+            "jurorAvgScore": 88,
+            "citedEvidenceIds": [],
+            "admittedAt": "2026-07-08T11:05:42.098Z",
+            "hash": "8ab4ce03e235b03fd12f7d5e5a0ed4f693798c7b3e077f9ec865f063d597da3e",
+            "challengeValidityScore": 84,
+            "challengeSeverityScore": 55,
+            "riskImpactScore": 46,
+            "severity": {
+              "scores": [
+                75,
+                25,
+                65
+              ],
+              "avgScore": 55,
+              "disagreement": "high",
+              "metaVerdictIds": [
+                "mv_mrbz2wea_56q0h",
+                "mv_mrbz2zkc_cbhx6",
+                "mv_mrbz33ha_p326k"
+              ]
+            }
+          }
+        ],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "challengeText": "The claim lacks geospatial evidence (e.g., satellite imagery with metadata, county property records, or official Apple campus maps) that specifically verifies the exact coordinates of Apple Inc.'s headquarters in Cupertino, California, USA.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 10 < 58"
+          },
+          {
+            "claimId": "claim_001",
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "challengeText": "The claim uses the vague phrase 'located in Cupertino, California, USA' without specifying the exact address or campus, potentially leading to ambiguity about which specific Apple facility is considered the headquarters (e.g., Apple Park vs. 1 Infinite Loop). However, both are within Cupertino, so this challenge is weak.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 20 < 58"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrbz1oct_76akj",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+            "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 80,
+            "reasonClaim": "No evidence was retrieved to confirm or refute the claim, but the claim is widely known and likely true; the challenge is about evidence insufficiency, not an assertion of falsehood.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:05:25.901Z",
+            "rawOutput": {
+              "confidenceScore": 80,
+              "challengeValidityScore": 20,
+              "challengeText": "The claim has no supporting evidence from any primary or authoritative source; all evidence retrieval attempts failed, making verification impossible based on submitted evidence.",
+              "reasonClaim": "No evidence was retrieved to confirm or refute the claim, but the claim is widely known and likely true; the challenge is about evidence insufficiency, not an assertion of falsehood.",
+              "failureMode": "source",
+              "requiredEvidence": [
+                "Primary source such as Apple official website or reliable reference confirming headquarters location"
+              ],
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple Inc. headquarters Cupertino California official",
+                "Apple headquarters location official website",
+                "Apple Inc. 1 Infinite Loop Cupertino"
+              ]
+            },
+            "traceId": "bfcd7da1-e200-43ac-a6c9-0e4522e830b0"
+          },
+          {
+            "id": "mv_mrbz1sey_paftu",
+            "role": "juror",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+            "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 90,
+            "reasonClaim": "No supporting evidence was retrieved; all search queries failed, leaving the claim unverifiable from submitted evidence.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:05:31.162Z",
+            "rawOutput": {
+              "confidenceScore": 90,
+              "challengeValidityScore": 85,
+              "isDuplicate": false,
+              "duplicateOfEntryId": null,
+              "reasonClaim": "No supporting evidence was retrieved; all search queries failed, leaving the claim unverifiable from submitted evidence.",
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple headquarters Cupertino California official site",
+                "Apple Inc. corporate headquarters location Wikipedia"
+              ]
+            },
+            "traceId": "c60eb834-8dad-4f6d-bad8-c848d199443f"
+          },
+          {
+            "id": "mv_mrbz20uq_fn3mv",
+            "role": "juror",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+            "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+            "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+            "prompt": {
+              "role": "juror",
+              "promptId": "juror_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 85,
+            "reasonClaim": "All evidence retrieval attempts for the claim failed, resulting in zero supporting evidence in the Evidence Room, which makes verification impossible based on submitted evidence.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:05:42.098Z",
+            "rawOutput": {
+              "confidenceScore": 85,
+              "challengeValidityScore": 90,
+              "isDuplicate": false,
+              "duplicateOfEntryId": null,
+              "reasonClaim": "All evidence retrieval attempts for the claim failed, resulting in zero supporting evidence in the Evidence Room, which makes verification impossible based on submitted evidence.",
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple Inc headquarters location Cupertino official website",
+                "Apple Park address"
+              ]
+            },
+            "traceId": "ca8532a3-bf9f-4b0d-917a-974a6d69d181"
+          },
+          {
+            "id": "mv_mrbz29o2_l544l",
+            "role": "challenger",
+            "modelIdentity": "judge_b_deepseek_flash",
+            "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+            "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 10,
+            "reasonClaim": "No geospatial or authoritative location records were provided in the evidence room to corroborate the exact physical address or geographic coordinates of Apple's headquarters.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:05:53.522Z",
+            "rawOutput": {
+              "confidenceScore": 10,
+              "challengeValidityScore": 20,
+              "challengeText": "The claim lacks geospatial evidence (e.g., satellite imagery with metadata, county property records, or official Apple campus maps) that specifically verifies the exact coordinates of Apple Inc.'s headquarters in Cupertino, California, USA.",
+              "reasonClaim": "No geospatial or authoritative location records were provided in the evidence room to corroborate the exact physical address or geographic coordinates of Apple's headquarters.",
+              "failureMode": "other",
+              "requiredEvidence": [],
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple Inc. headquarters Cupertino official property record Santa Clara County",
+                "Apple Park satellite image metadata coordinates",
+                "Apple Inc. corporate headquarters address official website"
+              ]
+            },
+            "traceId": "1116dddf-bce4-426a-a7c6-ea7af28d90a8"
+          },
+          {
+            "id": "mv_mrbz2oux_1962e",
+            "role": "challenger",
+            "modelIdentity": "judge_c_deepseek_flash",
+            "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+            "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 20,
+            "reasonClaim": "The lack of specificity about the exact headquarters location could cause confusion, but all known Apple headquarters campuses are within Cupertino.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T11:06:13.209Z",
+            "rawOutput": {
+              "confidenceScore": 20,
+              "challengeValidityScore": 10,
+              "challengeText": "The claim uses the vague phrase 'located in Cupertino, California, USA' without specifying the exact address or campus, potentially leading to ambiguity about which specific Apple facility is considered the headquarters (e.g., Apple Park vs. 1 Infinite Loop). However, both are within Cupertino, so this challenge is weak.",
+              "reasonClaim": "The lack of specificity about the exact headquarters location could cause confusion, but all known Apple headquarters campuses are within Cupertino.",
+              "failureMode": "semantic",
+              "requiredEvidence": [],
+              "citedEvidenceIds": [],
+              "suggestedSearchQueries": [
+                "Apple Inc. headquarters exact address Cupertino",
+                "Apple Park 1 Infinite Loop headquarters"
+              ]
+            },
+            "traceId": "77442061-8c2f-4452-a4c7-6c18aa291dc2"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "admitted",
+              "entryId": "ind_001"
+            },
+            {
+              "round": 1,
+              "challengerModel": "judge_b_deepseek_flash",
+              "outcome": "self_vetoed"
+            },
+            {
+              "round": 2,
+              "challengerModel": "judge_c_deepseek_flash",
+              "outcome": "self_vetoed"
+            }
+          ],
+          "saturationReached": false,
+          "stoppedByHardCap": true,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "ee2839cf77758cc71aeb3712d220cb42963ab7f1693264c78023dd6994c504d3"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 15,
+      "priorSupportVerdict": "refuted",
+      "priorSupportBand": {
+        "score": 15,
+        "bandId": "highly_doubtful",
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      },
+      "supportConfidence": 0.064,
+      "falseRisk": 0.699,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 15,
+        "priorSupportVerdict": "refuted",
+        "priorSupportBand": {
+          "score": 15,
+          "bandId": "highly_doubtful",
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        },
+        "components": {
+          "evidenceSupport": 0.42,
+          "evidenceQuality": 0.4,
+          "sourceDiversity": 0.45,
+          "consistency": 0.85,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.477,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.4
+        },
+        "riskContributions": [
+          {
+            "type": "unresolved_challenge",
+            "id": "ch_001",
+            "description": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+            "impact": 0.156
+          }
+        ],
+        "verdictModifiers": [
+          "evidence_insufficient",
+          "needs_primary_source",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "Evidence Room contains fewer than three evidence items.",
+          "No clearly primary source was identified.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Average evidence relevance is low after V2 relevance-gate adjustment.",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。"
+        ],
+        "whyNotLower": [
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.42,
+        "evidenceQuality": 0.4,
+        "sourceDiversity": 0.45,
+        "consistency": 0.85,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.477,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.4
+      },
+      "riskContributions": [
+        {
+          "type": "unresolved_challenge",
+          "id": "ch_001",
+          "description": "Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+          "impact": 0.156
+        }
+      ],
+      "verdictModifiers": [
+        "evidence_insufficient",
+        "needs_primary_source",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "Evidence Room contains fewer than three evidence items.",
+        "No clearly primary source was identified.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Average evidence relevance is low after V2 relevance-gate adjustment.",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。"
+      ],
+      "whyNotLower": [
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "eeaf35b6676e51a86e8ec2537f167713ff10a4d5e0ac7701b6e883a63a24caa5",
+        "claimId": "claim_001",
+        "evidenceIds": [],
+        "originalEvidenceIds": [],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:ch_001_fq_01"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "viewHash": "35720fbaf37561a382a2f0a16b248b0f7ef03226f309b808cbad46527d220df3"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "hash": "3a20e1ba872b820ceebbe071afab9dfd795051ced0ef30b6c251293090f9a95f",
+        "evidenceViewHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50"
+      }
+    ],
+    "evidences": [],
+    "claimLinks": [],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:04:45.156Z",
+        "provider": "auto",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "unknown",
+        "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. --json --max-results 3\n",
+        "latencyMs": 5200,
+        "attempts": [
+          {
+            "status": "failed",
+            "provider": "tavily_cli",
+            "resultCount": 0,
+            "errorType": "unknown",
+            "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. --json --max-results 3\n",
+            "latencyMs": 5200
+          }
+        ],
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T11:04:50.356Z",
+        "provider": "auto",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "unknown",
+        "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement --json --max-results 3\n",
+        "latencyMs": 5203,
+        "attempts": [
+          {
+            "status": "failed",
+            "provider": "tavily_cli",
+            "resultCount": 0,
+            "errorType": "unknown",
+            "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement --json --max-results 3\n",
+            "latencyMs": 5203
+          }
+        ],
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "ch_001_fq_01",
+        "query": "Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源",
+        "type": "official",
+        "generatedFrom": "challenge",
+        "challengeId": "ch_001",
+        "searchedAt": "2026-07-08T11:05:12.507Z",
+        "provider": "auto",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "unknown",
+        "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源 --json --max-results 2\n",
+        "latencyMs": 5196,
+        "attempts": [
+          {
+            "status": "failed",
+            "provider": "tavily_cli",
+            "resultCount": 0,
+            "errorType": "unknown",
+            "errorMessage": "Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源 --json --max-results 2\n",
+            "latencyMs": 5196
+          }
+        ],
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:ch_001_fq_01"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 0,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 0
+    },
+    "qualityProfile": {
+      "evidenceCount": 0,
+      "supportCount": 0,
+      "refuteCount": 0,
+      "contextCount": 0,
+      "unknownCount": 0,
+      "primarySourceCount": 0,
+      "independentDomainCount": 0,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 0,
+      "averageQualityScore": 0,
+      "averageRelevanceScore": 0,
+      "conflictLevel": 0,
+      "freshnessSummary": "no_evidence",
+      "sourceTypeDistribution": {}
+    },
+    "indexHash": "eeaf35b6676e51a86e8ec2537f167713ff10a4d5e0ac7701b6e883a63a24caa5"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [
+      {
+        "id": "ind_001",
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "The claim has no supporting evidence from any primary or authoritative source; all evidence retrieval attempts failed, making verification impossible based on submitted evidence.",
+        "challengerSelfScore": 80,
+        "jurorScores": [
+          90,
+          85
+        ],
+        "jurorAvgScore": 88,
+        "citedEvidenceIds": [],
+        "admittedAt": "2026-07-08T11:05:42.098Z",
+        "hash": "8ab4ce03e235b03fd12f7d5e5a0ed4f693798c7b3e077f9ec865f063d597da3e",
+        "challengeValidityScore": 84,
+        "challengeSeverityScore": 55,
+        "riskImpactScore": 46,
+        "severity": {
+          "scores": [
+            75,
+            25,
+            65
+          ],
+          "avgScore": 55,
+          "disagreement": "high",
+          "metaVerdictIds": [
+            "mv_mrbz2wea_56q0h",
+            "mv_mrbz2zkc_cbhx6",
+            "mv_mrbz33ha_p326k"
+          ]
+        }
+      }
+    ],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 1,
+        "challengerModel": "judge_b_deepseek_flash",
+        "challengeText": "The claim lacks geospatial evidence (e.g., satellite imagery with metadata, county property records, or official Apple campus maps) that specifically verifies the exact coordinates of Apple Inc.'s headquarters in Cupertino, California, USA.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 10 < 58"
+      },
+      {
+        "claimId": "claim_001",
+        "round": 2,
+        "challengerModel": "judge_c_deepseek_flash",
+        "challengeText": "The claim uses the vague phrase 'located in Cupertino, California, USA' without specifying the exact address or campus, potentially leading to ambiguity about which specific Apple facility is considered the headquarters (e.g., Apple Park vs. 1 Infinite Loop). However, both are within Cupertino, so this challenge is weak.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 20 < 58"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrbz1oct_76akj",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 80,
+        "reasonClaim": "No evidence was retrieved to confirm or refute the claim, but the claim is widely known and likely true; the challenge is about evidence insufficiency, not an assertion of falsehood.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:05:25.901Z",
+        "rawOutput": {
+          "confidenceScore": 80,
+          "challengeValidityScore": 20,
+          "challengeText": "The claim has no supporting evidence from any primary or authoritative source; all evidence retrieval attempts failed, making verification impossible based on submitted evidence.",
+          "reasonClaim": "No evidence was retrieved to confirm or refute the claim, but the claim is widely known and likely true; the challenge is about evidence insufficiency, not an assertion of falsehood.",
+          "failureMode": "source",
+          "requiredEvidence": [
+            "Primary source such as Apple official website or reliable reference confirming headquarters location"
+          ],
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple Inc. headquarters Cupertino California official",
+            "Apple headquarters location official website",
+            "Apple Inc. 1 Infinite Loop Cupertino"
+          ]
+        },
+        "traceId": "bfcd7da1-e200-43ac-a6c9-0e4522e830b0"
+      },
+      {
+        "id": "mv_mrbz1sey_paftu",
+        "role": "juror",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 90,
+        "reasonClaim": "No supporting evidence was retrieved; all search queries failed, leaving the claim unverifiable from submitted evidence.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:05:31.162Z",
+        "rawOutput": {
+          "confidenceScore": 90,
+          "challengeValidityScore": 85,
+          "isDuplicate": false,
+          "duplicateOfEntryId": null,
+          "reasonClaim": "No supporting evidence was retrieved; all search queries failed, leaving the claim unverifiable from submitted evidence.",
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple headquarters Cupertino California official site",
+            "Apple Inc. corporate headquarters location Wikipedia"
+          ]
+        },
+        "traceId": "c60eb834-8dad-4f6d-bad8-c848d199443f"
+      },
+      {
+        "id": "mv_mrbz20uq_fn3mv",
+        "role": "juror",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+        "pendingItemSummary": "challenge_jury: Judge whether the candidate challenge is valid and whether it duplicates existing indictment entries.",
+        "prompt": {
+          "role": "juror",
+          "promptId": "juror_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 85,
+        "reasonClaim": "All evidence retrieval attempts for the claim failed, resulting in zero supporting evidence in the Evidence Room, which makes verification impossible based on submitted evidence.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:05:42.098Z",
+        "rawOutput": {
+          "confidenceScore": 85,
+          "challengeValidityScore": 90,
+          "isDuplicate": false,
+          "duplicateOfEntryId": null,
+          "reasonClaim": "All evidence retrieval attempts for the claim failed, resulting in zero supporting evidence in the Evidence Room, which makes verification impossible based on submitted evidence.",
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple Inc headquarters location Cupertino official website",
+            "Apple Park address"
+          ]
+        },
+        "traceId": "ca8532a3-bf9f-4b0d-917a-974a6d69d181"
+      },
+      {
+        "id": "mv_mrbz29o2_l544l",
+        "role": "challenger",
+        "modelIdentity": "judge_b_deepseek_flash",
+        "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 10,
+        "reasonClaim": "No geospatial or authoritative location records were provided in the evidence room to corroborate the exact physical address or geographic coordinates of Apple's headquarters.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:05:53.522Z",
+        "rawOutput": {
+          "confidenceScore": 10,
+          "challengeValidityScore": 20,
+          "challengeText": "The claim lacks geospatial evidence (e.g., satellite imagery with metadata, county property records, or official Apple campus maps) that specifically verifies the exact coordinates of Apple Inc.'s headquarters in Cupertino, California, USA.",
+          "reasonClaim": "No geospatial or authoritative location records were provided in the evidence room to corroborate the exact physical address or geographic coordinates of Apple's headquarters.",
+          "failureMode": "other",
+          "requiredEvidence": [],
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple Inc. headquarters Cupertino official property record Santa Clara County",
+            "Apple Park satellite image metadata coordinates",
+            "Apple Inc. corporate headquarters address official website"
+          ]
+        },
+        "traceId": "1116dddf-bce4-426a-a7c6-ea7af28d90a8"
+      },
+      {
+        "id": "mv_mrbz2oux_1962e",
+        "role": "challenger",
+        "modelIdentity": "judge_c_deepseek_flash",
+        "claimAnchor": "Apple Inc.'s headquarters is located in Cupertino, California, USA.",
+        "evidenceRoomSnapshotHash": "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 20,
+        "reasonClaim": "The lack of specificity about the exact headquarters location could cause confusion, but all known Apple headquarters campuses are within Cupertino.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T11:06:13.209Z",
+        "rawOutput": {
+          "confidenceScore": 20,
+          "challengeValidityScore": 10,
+          "challengeText": "The claim uses the vague phrase 'located in Cupertino, California, USA' without specifying the exact address or campus, potentially leading to ambiguity about which specific Apple facility is considered the headquarters (e.g., Apple Park vs. 1 Infinite Loop). However, both are within Cupertino, so this challenge is weak.",
+          "reasonClaim": "The lack of specificity about the exact headquarters location could cause confusion, but all known Apple headquarters campuses are within Cupertino.",
+          "failureMode": "semantic",
+          "requiredEvidence": [],
+          "citedEvidenceIds": [],
+          "suggestedSearchQueries": [
+            "Apple Inc. headquarters exact address Cupertino",
+            "Apple Park 1 Infinite Loop headquarters"
+          ]
+        },
+        "traceId": "77442061-8c2f-4452-a4c7-6c18aa291dc2"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "admitted",
+            "entryId": "ind_001"
+          },
+          {
+            "round": 1,
+            "challengerModel": "judge_b_deepseek_flash",
+            "outcome": "self_vetoed"
+          },
+          {
+            "round": 2,
+            "challengerModel": "judge_c_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": false,
+        "stoppedByHardCap": true,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "0dc2fc694487a0c514fd1b71f7b2edf84d4d79cdb080ba08045faad753b64b54"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 15,
+          "consensusScore": 50,
+          "claimEvidenceViewHash": "35720fbaf37561a382a2f0a16b248b0f7ef03226f309b808cbad46527d220df3",
+          "citedEvidenceIds": [],
+          "localCitedEvidenceIds": []
+        }
+      ],
+      "indictmentEntryCount": 1,
+      "eventEvidenceIndexHash": "eeaf35b6676e51a86e8ec2537f167713ff10a4d5e0ac7701b6e883a63a24caa5",
+      "eventEvidenceCount": 0,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "eeaf35b6676e51a86e8ec2537f167713ff10a4d5e0ac7701b6e883a63a24caa5",
+          "claimId": "claim_001",
+          "evidenceIds": [],
+          "originalEvidenceIds": [],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:ch_001_fq_01"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 0,
+          "viewHash": "35720fbaf37561a382a2f0a16b248b0f7ef03226f309b808cbad46527d220df3"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 1,
+      "maxRiskImpactScore": 46,
+      "averageRiskImpactScore": 46,
+      "highRiskCount": 0,
+      "mediumRiskCount": 1
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 45,
+        "summaryReasonClaim": "No evidence could be retrieved; all searches failed, making verification impossible.",
+        "metaVerdictId": "mv_mrbz3d9z_adhzw"
+      },
+      {
+        "model": "judge_b_deepseek_flash",
+        "finalScore": 50,
+        "summaryReasonClaim": "No evidence retrieved to support the well-known fact; all search attempts failed and admitted challenge indicates verification impossible.",
+        "metaVerdictId": "mv_mrbz3n5f_0xuva"
+      },
+      {
+        "model": "judge_c_deepseek_flash",
+        "finalScore": 20,
+        "summaryReasonClaim": "No evidence found to verify claim; all searches failed.",
+        "metaVerdictId": "mv_mrbz3wbs_dd2vt"
+      }
+    ],
+    "agreementLevel": "disputed",
+    "finalTruthScore": 45,
+    "finalTruthBand": {
+      "score": 45,
+      "bandId": "uncertain_mixed",
+      "verdict": "uncertain",
+      "label": "Uncertain / Mixed",
+      "zhLabel": "证据混合或不足",
+      "description": "Evidence is insufficient, mixed, or materially disputed."
+    },
+    "finalVerdict": "uncertain",
+    "summary": "Truth Score v3 is 45 (Uncertain / Mixed, agreement=disputed). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, max risk impact is 46, 0 high-severity item(s) remain, and 1 prior/final conflict(s) were detected.",
+    "rawTruthScore": 45,
+    "reliabilityApplied": false,
+    "reliabilityCap": 55,
+    "reliabilityFloor": 45,
+    "verdictReliability": "unreliable"
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 0,
+    "supportCount": 0,
+    "refuteCount": 0,
+    "contextCount": 0,
+    "unknownCount": 0,
+    "primarySourceCount": 0,
+    "independentDomainCount": 0,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0,
+    "averageRelevanceScore": 0,
+    "conflictLevel": 0,
+    "freshnessSummary": "no_evidence",
+    "sourceTypeDistribution": {}
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 1,
+    "unresolvedHighRiskCount": 1,
+    "stopReasons": [
+      "follow_up_found_no_new_evidence"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 15,
+    "priorSupportVerdict": "refuted",
+    "priorSupportBand": {
+      "score": 15,
+      "bandId": "highly_doubtful",
+      "verdict": "refuted",
+      "label": "Highly Doubtful",
+      "zhLabel": "基本不可信",
+      "description": "Strong refutation or severe unresolved contradictions."
+    },
+    "summary": "Overall prior support score is 15. 1 claim(s) were reviewed, with 1 suspicious point(s), 1 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "Evidence Room contains fewer than three evidence items.",
+      "No clearly primary source was identified.",
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "Average evidence relevance is low after V2 relevance-gate adjustment.",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。"
+    ],
+    "whyNotLower": [
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "uncertain",
+  "truthScore": 45,
+  "summary": "Truth Score v3 is 45 (Uncertain / Mixed, agreement=disputed). 1 claim(s) were reviewed, 1 indictment item(s) were admitted, max risk impact is 46, 0 high-severity item(s) remain, and 1 prior/final conflict(s) were detected.",
+  "whyNotHigher": [
+    "Evidence Room contains fewer than three evidence items.",
+    "No clearly primary source was identified.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "Average evidence relevance is low after V2 relevance-gate adjustment.",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。",
+    "V3 罪证室存在经双人陪审准入的质疑条目。",
+    "终审三模型对最终分数存在显著分歧，报告保留原始意见而不强行抹平。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，需在报告中标注为调试路由。",
+    "可靠性限制：V3 存在模拟模型身份，三方独立性不足。",
+    "可靠性限制：16 次模型调用缺少可审计 request id。",
+    "可靠性限制：16 次模型调用不是 gonka provider。",
+    "可靠性限制：3 次检索失败，不能等同于“无证据”。",
+    "可靠性限制：至少一个关键 claim 的全部检索失败。",
+    "可靠性限制：warnings 中存在失败、超时或 fallback 信号。"
+  ],
+  "whyNotLower": [
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Search failed for q_001: unknown Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. --json --max-results 3",
+    "Search failed for q_002: unknown Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. official announcement statement --json --max-results 3",
+    "Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals.",
+    "Follow-up search failed for ch_001_fq_01: unknown Command failed: tavily search Apple Inc.'s headquarters is located in Cupertino, California, USA. 至少一个可访问的外部来源 --json --max-results 2",
+    "V3 challenge loop for claim_001 stopped by hard cap before saturation."
+  ],
+  "audit": {
+    "claimHashes": [
+      "3a20e1ba872b820ceebbe071afab9dfd795051ced0ef30b6c251293090f9a95f"
+    ],
+    "eventEvidenceIndexHash": "eeaf35b6676e51a86e8ec2537f167713ff10a4d5e0ac7701b6e883a63a24caa5",
+    "contentHashes": [],
+    "excerptHashes": [],
+    "claimEvidenceViewHashes": [
+      "35720fbaf37561a382a2f0a16b248b0f7ef03226f309b808cbad46527d220df3"
+    ],
+    "evidenceHashes": [],
+    "evidenceRoomHashes": [
+      "26f2c3a67c8af45beaca2128ca0f410f6b7f8ede083da68498c8b3f5ef2f0d50"
+    ],
+    "challengeLedgerHashes": [
+      "aabea8677f02ac1df93bb3a250c225016c871d0ba0ea627c8c73439b9d87671a"
+    ],
+    "indictmentRoomHashes": [
+      "ee2839cf77758cc71aeb3712d220cb42963ab7f1693264c78023dd6994c504d3",
+      "0dc2fc694487a0c514fd1b71f7b2edf84d4d79cdb080ba08045faad753b64b54"
+    ],
+    "reportHash": "12492bd4f1cf987afa49b20df93043679f9a1459f5959a685ddb45fe827c2643",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "9ad22981-dbaf-4719-8753-e90727749d08",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 541,
+          "completionTokens": 123,
+          "totalTokens": 664
+        },
+        "inputHash": "da613e048cccef1116c8486eebd0d13d30029828a942d4766f3de37a8f63888f",
+        "outputHash": "49c7d7d0eb2f4e0f11173787fcb9acc96d47b6f8db0ce5b8376ffffffd1c319d",
+        "latencyMs": 4029,
+        "createdAt": "2026-07-08T11:04:45.155Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "98157438-2736-435e-8c68-f2f49b820006",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1400,
+          "completionTokens": 174,
+          "totalTokens": 1574
+        },
+        "inputHash": "eef5424d45d43d67259a2d39722c48c0a1f0bfcd554b301ba037b9d615c779ea",
+        "outputHash": "b5f30871292912c0a6dc05698a255367c31bbcb0d3b8fb4d85c9429cd0c70bec",
+        "latencyMs": 3357,
+        "createdAt": "2026-07-08T11:04:58.917Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "4c7d4f47-c31e-4b70-bda9-a7fb8e0e5d2f",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1400,
+          "completionTokens": 326,
+          "totalTokens": 1726
+        },
+        "inputHash": "e487974f6f456e970ed53575f58fe4254fc5843da8ddea2a9b1ca51040d8859a",
+        "outputHash": "c489a8355508e81f118b3632b0812790db06d114e279db30b79427a3641a5fd7",
+        "latencyMs": 4548,
+        "createdAt": "2026-07-08T11:05:00.109Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "c5abde81-a40c-4a5a-b52f-1cb58cdcb734",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1464,
+          "completionTokens": 1035,
+          "totalTokens": 2499
+        },
+        "inputHash": "416ee93b6b5bb7422ea778e5cee31f655bf41b1e2466b91191922040a247e88a",
+        "outputHash": "7808d14b66968721e863d77a95c70f803f96f9546a03db727a56d631f50378e9",
+        "latencyMs": 12371,
+        "createdAt": "2026-07-08T11:05:07.933Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "1fdef4bf-66ad-4cd1-b640-7c0f756b2aa9",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1889,
+          "completionTokens": 338,
+          "totalTokens": 2227
+        },
+        "inputHash": "9db7af56c1439a2ebcc4c6fb2b4646031716a56add396b14f1863c968caa01f9",
+        "outputHash": "f1d63fb47b02ca85d478e28d7150baeddee3c0c30c223e358c24c5d9322c84c7",
+        "latencyMs": 4572,
+        "createdAt": "2026-07-08T11:05:12.506Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "bfcd7da1-e200-43ac-a6c9-0e4522e830b0",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 2252,
+          "completionTokens": 658,
+          "totalTokens": 2910
+        },
+        "inputHash": "d0a71f75df2c5ae84bb394b6b45949b07b8fe158f8804dc10b39efb34d224ec9",
+        "outputHash": "f4f6c41eb2032418484c984b841deb40392a96806c8af01bd0eb8181d3aa7a35",
+        "latencyMs": 8196,
+        "createdAt": "2026-07-08T11:05:25.900Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "c60eb834-8dad-4f6d-bad8-c848d199443f",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1956,
+          "completionTokens": 362,
+          "totalTokens": 2318
+        },
+        "inputHash": "52dc92a8dcb04b76c502e40cb392ddd3fce5629f367a305d59221c5be958177f",
+        "outputHash": "f808fbc39f9ec868ea620ccd0aac6dd362a1e628ab19c4e906bdd3979672ebcd",
+        "latencyMs": 5261,
+        "createdAt": "2026-07-08T11:05:31.162Z"
+      },
+      {
+        "role": "v3_juror",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "ca8532a3-bf9f-4b0d-917a-974a6d69d181",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1956,
+          "completionTokens": 982,
+          "totalTokens": 2938
+        },
+        "inputHash": "cdd4dee2f77489a4c7557ce5e0328ae7f624179bb9333eef38a5cd35af4cd5e8",
+        "outputHash": "b5d3c0cd35c8de80387a28f62ebe90cf38d48115ebf297e71f01498feb0639e7",
+        "latencyMs": 10935,
+        "createdAt": "2026-07-08T11:05:42.098Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "1116dddf-bce4-426a-a7c6-ea7af28d90a8",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 2389,
+          "completionTokens": 875,
+          "totalTokens": 3264
+        },
+        "inputHash": "c9005199bf2dd8b281a66b28144b7fb93516cc83a90b98e3dc555c08b547eb08",
+        "outputHash": "bf5eb3e871884e25badcedfd2e609e1e43daa475c45eac96dd0e09b3a5cc4ecf",
+        "latencyMs": 11423,
+        "createdAt": "2026-07-08T11:05:53.522Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "77442061-8c2f-4452-a4c7-6c18aa291dc2",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 2389,
+          "completionTokens": 1757,
+          "totalTokens": 4146
+        },
+        "inputHash": "30ed5b2ebf707423caf63d19945b5d460fd0969c40e383e9715ca2321bd7ceb6",
+        "outputHash": "52da2b3dc0cf23da0482e0b543dc28ce9932d7d45b8872ec1386187a085a6d11",
+        "latencyMs": 19686,
+        "createdAt": "2026-07-08T11:06:13.209Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "1e98e1c8-bace-45b5-a468-6069d86242ab",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1919,
+          "completionTokens": 908,
+          "totalTokens": 2827
+        },
+        "inputHash": "448b735f6e3a7e484b9a5c69c7c465ac3cafcab1721a4fbec726c103b7681669",
+        "outputHash": "355a2ae2c1a7c62f5bdffeb1b637dfc01ab403170fc2fcba8a40cdc0b27c10ff",
+        "latencyMs": 9767,
+        "createdAt": "2026-07-08T11:06:22.978Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "2b55ba9b-1b46-49c1-9a4e-aa4db898c0e6",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1919,
+          "completionTokens": 250,
+          "totalTokens": 2169
+        },
+        "inputHash": "448b735f6e3a7e484b9a5c69c7c465ac3cafcab1721a4fbec726c103b7681669",
+        "outputHash": "c922e6d009e2e589d606e77a0b086dee78c6bbe9ef19ac104aa56671869aa90c",
+        "latencyMs": 4105,
+        "createdAt": "2026-07-08T11:06:27.084Z"
+      },
+      {
+        "role": "v3_severity_assessor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "96059a90-cd8d-49a0-ab77-828272755f9f",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 1919,
+          "completionTokens": 386,
+          "totalTokens": 2305
+        },
+        "inputHash": "448b735f6e3a7e484b9a5c69c7c465ac3cafcab1721a4fbec726c103b7681669",
+        "outputHash": "95e196a124dc42581bd80aed2bbf8fc6500af6fed65e1b517f03e9b3eb3210e9",
+        "latencyMs": 5073,
+        "createdAt": "2026-07-08T11:06:32.158Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "28acf381-1b28-489c-88d1-068081291b83",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 3261,
+          "completionTokens": 1162,
+          "totalTokens": 4423
+        },
+        "inputHash": "3da55364ee03582712af36a08336eeaa2de7d22dc0a7d2f27abed87a654950d3",
+        "outputHash": "adf9e30b30c1b28a8a8c2f1f5963c6ba1d96fdf97ace5feb91af1518649e15e8",
+        "latencyMs": 12696,
+        "createdAt": "2026-07-08T11:06:44.855Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "9a3b4dfa-0308-4402-bcda-1ad7562bf5ce",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 3261,
+          "completionTokens": 1055,
+          "totalTokens": 4316
+        },
+        "inputHash": "fdce694692ac6673370254647f2afc58c041ab66919a354888da0a241188dd0c",
+        "outputHash": "0f0b1306ced59cdd66fb2bd40a88c6617e665bed2c002e6f6c4f0c6c9484f22d",
+        "latencyMs": 12795,
+        "createdAt": "2026-07-08T11:06:57.651Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "c202fb9d-1779-4bac-90df-4de91f20dff1",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 3261,
+          "completionTokens": 980,
+          "totalTokens": 4241
+        },
+        "inputHash": "5e40a443f4a4dc36e38340d3658d8c75d43b83af03392748c2791a717aae3b6c",
+        "outputHash": "1d62d4e48e235cb981d586264db29b25b534706c68e610c534c287342e97dab2",
+        "latencyMs": 11893,
+        "createdAt": "2026-07-08T11:07:09.544Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:8919d77ecf1584b240201432f1d8fb7eeb2e23169ae8d8b6d8b557d54b61a81c",
+      "anchoredAt": "2026-07-08T11:07:09.546Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

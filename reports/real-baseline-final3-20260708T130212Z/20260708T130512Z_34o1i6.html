@@ -1,0 +1,3194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gonka Truth Agent · 20260708T130512Z_34o1i6</title>
+  <style>
+    :root { color-scheme: dark; --bg: #08111f; --panel: #101c2e; --panel2: #14243a; --text: #edf6ff; --muted: #9db3ce; --accent: #64f4c6; --warn: #ffd166; --bad: #ff6b6b; --line: rgba(255,255,255,.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at top left, #17345c, var(--bg) 42rem); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
+    header, section, details { border: 1px solid var(--line); background: rgba(16,28,46,.88); border-radius: 18px; box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+    header { padding: 28px; margin-bottom: 18px; }
+    section, details { padding: 20px; margin: 16px 0; }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: clamp(28px, 5vw, 48px); }
+    h2 { color: var(--accent); }
+    h3 { color: #cfe7ff; }
+    p { margin: 8px 0; }
+    a { color: var(--accent); }
+    code { color: #b9ffdf; background: rgba(100,244,198,.1); padding: 2px 6px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .value { font-size: 22px; font-weight: 750; margin-top: 4px; }
+    .badge { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; margin: 3px 6px 3px 0; background: rgba(255,255,255,.06); color: var(--text); }
+    .badge.warn { color: var(--warn); border-color: rgba(255,209,102,.35); }
+    .badge.bad { color: var(--bad); border-color: rgba(255,107,107,.35); }
+    .muted { color: var(--muted); }
+    .score { font-size: 64px; font-weight: 850; color: var(--accent); }
+    .evidence { padding: 12px 0; border-top: 1px solid var(--line); }
+    .evidence:first-child { border-top: 0; }
+    summary { cursor: pointer; font-size: 20px; font-weight: 760; color: var(--accent); }
+    ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .json { white-space: pre-wrap; overflow-x: auto; max-height: 520px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="badge warn">model_routing_debug</p>
+      <h1>Gonka Truth Agent V3 Verification Report</h1>
+      <p class="muted">Report <code>20260708T130512Z_34o1i6</code> · 2026-07-08T13:05:12.824Z</p>
+      <div class="grid">
+        <div class="card"><div class="label">Truth Score</div><div class="score">45</div></div>
+        <div class="card"><div class="label">Verdict</div><div class="value">uncertain</div></div>
+        <div class="card"><div class="label">Schema</div><div class="value">v3</div></div>
+        <div class="card"><div class="label">Claims</div><div class="value">2</div></div>
+      </div>
+      <p>Truth Score v3 is 11 (Highly Doubtful, agreement=high). 2 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 11 to 45 (unreliable).</p>
+    </header>
+
+    <section>
+      <h2>Gonka Network</h2>
+      <div class="grid">
+        <div class="card"><div class="label">Router</div><div>model-routing.json -&gt; local SQLite secret DB</div></div>
+        <div class="card"><div class="label">Requests</div><div class="value">12</div></div>
+        <div class="card"><div class="label">Tokens</div><div class="value">43687</div></div>
+        <div class="card"><div class="label">Shards</div><div>n/a</div></div>
+      </div>
+      <p class="muted">Models: <code>deepseek-v4-flash</code></p>
+    </section>
+
+    <section>
+      <h2>Input</h2>
+      <p><strong>text:</strong> 苹果公司总部位于法国巴黎，并且由法国政府控股。</p>
+    </section>
+
+    <section><h2>Runtime Budget & Stage Timeline</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Budget</div><div class="value">fast</div></div>
+      <div class="card"><div class="label">Max claims</div><div class="value">4</div></div>
+      <div class="card"><div class="label">Initial queries</div><div class="value">2</div></div>
+      <div class="card"><div class="label">V3 cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Saturation cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Stage duration</div><div class="value">167150ms</div></div>
+    </div>
+    <p><span class="badge ">timeouts 0</span><span class="badge ">errors 0</span></p>
+    <table><thead><tr><th>Stage</th><th>Status</th><th>Duration</th><th>Timeout</th><th>Metadata</th><th>Error</th></tr></thead><tbody><tr><td>normalize_input</td><td>ok</td><td>0ms</td><td>10000</td><td>{&quot;inputType&quot;:&quot;text&quot;}</td><td></td></tr><tr><td>extract_claims</td><td>ok</td><td>3913ms</td><td>45000</td><td>{&quot;maxClaims&quot;:4}</td><td></td></tr><tr><td>claim_total</td><td>ok</td><td>37557ms</td><td>180000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td></td></tr><tr><td>query_plan</td><td>ok</td><td>1ms</td><td>5000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td></td></tr><tr><td>evidence_room</td><td>ok</td><td>11879ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;,&quot;queryCount&quot;:2}</td><td></td></tr><tr><td>verifier_and_challenge</td><td>ok</td><td>12254ms</td><td>90000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;}</td><td></td></tr><tr><td>rebuttals</td><td>ok</td><td>6238ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;,&quot;challengeCount&quot;:1}</td><td></td></tr><tr><td>v3_challenge_jury</td><td>ok</td><td>7183ms</td><td>120000</td><td>{&quot;claimId&quot;:&quot;claim_001&quot;,&quot;participants&quot;:1}</td><td></td></tr><tr><td>claim_total</td><td>ok</td><td>40318ms</td><td>180000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;}</td><td></td></tr><tr><td>query_plan</td><td>ok</td><td>0ms</td><td>5000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;}</td><td></td></tr><tr><td>evidence_room</td><td>ok</td><td>16016ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;,&quot;queryCount&quot;:2}</td><td></td></tr><tr><td>verifier_and_challenge</td><td>ok</td><td>7237ms</td><td>90000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;}</td><td></td></tr><tr><td>rebuttals</td><td>ok</td><td>7698ms</td><td>60000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;,&quot;challengeCount&quot;:1}</td><td></td></tr><tr><td>follow_up_search</td><td>ok</td><td>0ms</td><td>45000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;,&quot;planCount&quot;:0}</td><td></td></tr><tr><td>v3_challenge_jury</td><td>ok</td><td>9365ms</td><td>120000</td><td>{&quot;claimId&quot;:&quot;claim_002&quot;,&quot;participants&quot;:1}</td><td></td></tr><tr><td>severity</td><td>ok</td><td>0ms</td><td>60000</td><td>{&quot;indictmentEntryCount&quot;:0}</td><td></td></tr><tr><td>final_aggregation</td><td>ok</td><td>7491ms</td><td>90000</td><td>{&quot;claimCount&quot;:2,&quot;indictmentEntryCount&quot;:0}</td><td></td></tr><tr><td>anchor</td><td>ok</td><td>0ms</td><td>20000</td><td>{&quot;reportHash&quot;:&quot;2e7f5038f310a8e8aa66dc98abf72a48c0a8dcc6ad6b10c67594fe2a91aab70a&quot;}</td><td></td></tr><tr><td>report_write</td><td>running</td><td>0ms</td><td>30000</td><td>{&quot;reportsDir&quot;:&quot;/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-final3-20260708T130212Z&quot;}</td><td></td></tr></tbody></table>
+  </section>
+    <section><h2>Inference Report</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Time ID</div><div>20260708T130512Z_34o1i6</div></div>
+      <div class="card"><div class="label">Total Rounds</div><div class="value">5</div></div>
+      <div class="card"><div class="label">Evidence Items</div><div class="value">3</div></div>
+      <div class="card"><div class="label">Challenges</div><div class="value">4</div></div>
+    </div>
+    <p><strong>Object Text:</strong> 苹果公司总部位于法国巴黎，并且由法国政府控股。</p>
+    <h3>Evidence Room</h3>
+    <table><thead><tr><th>ID</th><th>Source</th><th>Quality</th><th>Excerpt</th></tr></thead><tbody><tr><td>evg_001</td><td><a href="https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf">[PDF] Apple statement</a><br><span class="muted">int.nyt.com · unknown</span></td><td>q=0.249<br>rel=0.209</td><td>We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user s</td></tr><tr><td>evg_002</td><td><a href="http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml">法国竞争管理局对苹果公司罚款1.5亿欧元</a><br><span class="muted">intl.ce.cn · unknown</span></td><td>q=0.289<br>rel=0.258</td><td>## 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 15:03 2025-07-07 13:39 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPh</td></tr><tr><td>evg_003</td><td><a href="http://www.news.cn/world/20250401/3bcaaccef6584b04a298ae6a112fa5f3/c.html">法国竞争管理局对苹果公司罚款1.5亿欧元 - 新华网</a><br><span class="muted">news.cn · media</span></td><td>q=0.45<br>rel=0.258</td><td># 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 13:08:32 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应</td></tr></tbody></table>
+    <h3>Challenge / Severity List</h3>
+    <table><thead><tr><th>Status</th><th>Challenge</th><th>Scores</th></tr></thead><tbody><tr><td>upheld</td><td>当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。</td><td>challenge=1<br>validity=1<br>severity=n/a<br>risk=0</td></tr><tr><td>upheld</td><td>Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。</td><td>challenge=1<br>validity=1<br>severity=n/a<br>risk=0</td></tr><tr><td>jury_rejected</td><td>The claim that Apple&#39;s headquarters is in Paris, France is directly contradicted by evidence ev_002 and ev_003, which consistently refer to Apple as &#39;美国苹果公司&#39; (American Apple Inc.). No evidence in the Evidence Room supports a Paris headquarters, and the evidence explicitly identifies Apple as an American company.</td><td>challenge=n/a<br>validity=n/a<br>severity=n/a<br>risk=n/a</td></tr><tr><td>jury_rejected</td><td>The claim that Apple Inc. is controlled by the French government is unsupported by any evidence and contradicts the well-established fact that Apple is a publicly traded US corporation with no French government ownership.</td><td>challenge=n/a<br>validity=n/a<br>severity=n/a<br>risk=n/a</td></tr></tbody></table>
+    <h3>TruthScore Calculation</h3>
+    <ul>
+      <li>Formula: deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore</li>
+      <li>Prior Support: 19</li>
+      <li>Model Median: 5</li>
+      <li>Risk / Disagreement / Evidence Penalty: 0 / 0 / 6</li>
+      <li>Deterministic / Raw / Final: 13 / 11 / 45</li>
+      <li>Final Verdict: uncertain</li>
+    </ul>
+  </section>
+    <section><h2>V3 Adversarial Protocol</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Self-veto</div><div class="value">58</div></div>
+      <div class="card"><div class="label">Jury admission</div><div class="value">62</div></div>
+      <div class="card"><div class="label">Max cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Degradations</div><div><span class="badge">simulated_third_identity</span></div></div>
+    </div>
+    <p><span class="badge warn">judge_a_deepseek_flash · deepseek/deepseek-v4-flash · simulated</span></p>
+  </section>
+    <section><h2>V3 Final Aggregation</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Final Score</div><div class="score">45</div></div>
+      <div class="card"><div class="label">Truth Band</div><div class="value">Uncertain / Mixed</div></div>
+      <div class="card"><div class="label">Agreement</div><div class="value">high</div></div>
+      <div class="card"><div class="label">Indictments</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Max Risk Impact</div><div class="value">0</div></div>
+    </div>
+    <table><thead><tr><th>Model</th><th>Score</th><th>Reason</th></tr></thead><tbody><tr><td>judge_a_deepseek_flash</td><td>5</td><td>Claim is false: Apple&#39;s headquarters are in Cupertino, California, and the French government does not own Apple.</td></tr></tbody></table>
+  </section>
+    <section><h2>V3 Event Indictment Room</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Entries</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Rejections</div><div class="value">2</div></div>
+      <div class="card"><div class="label">Meta-Verdicts</div><div class="value">2</div></div>
+    </div>
+    <p class="muted">Room Hash: <code>58f36f4f20243045285d06475ff39d0effbd8497b1cfac9375ebb75daeceebcd</code></p>
+    <p class="muted">No admitted indictment entries.</p>
+  </section>
+
+    <section>
+    <h2>Claim claim_001</h2>
+    <p>苹果公司总部位于法国巴黎</p>
+    <p><span class="badge">prior support 7</span><span class="badge">Highly Doubtful</span><span class="badge warn">duplicate_evidence_clustered</span><span class="badge warn">needs_primary_source</span><span class="badge warn">unresolved_challenge</span></p>
+    <div class="grid">
+      <div class="card"><div class="label">Consensus</div><div class="value">medium</div><p>Independent verifiers broadly agree, with limited score/verdict distance (deepseek-v4-flash: refuted/10 vs deepseek-v4-flash: likely_refuted/15).</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">3</div><p class="muted">independent clusters/domains: 2</p></div>
+      <div class="card"><div class="label">Relevance</div><div class="value">0.242</div><p class="muted">low relevance: 0, duplicates: 1</p></div>
+    </div>
+    <h3>Model Consensus</h3>
+    <table><thead><tr><th>Role</th><th>Model</th><th>Verdict</th><th>Request</th><th>Shard</th></tr></thead><tbody><tr><td>verifier_a</td><td>deepseek-v4-flash</td><td>refuted / 10</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr><tr><td>verifier_b</td><td>deepseek-v4-flash</td><td>likely_refuted / 15</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr></tbody></table>
+    <h3>Evidence Room</h3>
+    <div class="evidence"><p><strong>ev_001:</strong> <a href="https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf">[PDF] Apple statement</a></p><p class="muted">int.nyt.com · unknown / unknown · relevance 0.209 (pass) · cluster cluster_001</p><p>We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring secure, privacy-protecting technology to our users in China and around the world — technology that helps people share ideas, follow their curiosity, and harness their creativity.</p></div><div class="evidence"><p><strong>ev_002:</strong> <a href="http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml">法国竞争管理局对苹果公司罚款1.5亿欧元</a></p><p class="muted">intl.ce.cn · unknown / unknown · relevance 0.258 (pass) · cluster cluster_002</p><p>## 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 15:03 2025-07-07 13:39 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. 打开微信，点击底部的“发现”，使用 “扫一扫” 即可将网页分享到我的朋友圈。.</p></div><div class="evidence"><p><strong>ev_003:</strong> <a href="http://www.news.cn/world/20250401/3bcaaccef6584b04a298ae6a112fa5f3/c.html">法国竞争管理局对苹果公司罚款1.5亿欧元 - 新华网</a></p><p class="muted">news.cn · media / secondary · relevance 0.258 (pass) · cluster cluster_002 duplicateOf=ev_002</p><p># 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 13:08:32  来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. * 新华全媒+丨唱响千年！看“四季村歌”文化新活力. * 新华每日电讯丨“人工智能+”驱动社会“智”理新引擎.</p></div>
+    <h3>V3 Indictment Room / Jury Trace</h3>
+    <p><span class="badge">entries 0</span><span class="badge">rejections 1</span><span class="badge ">saturation true</span><span class="badge ">hard cap false</span></p>
+    <p class="muted">No admitted indictment entries.</p>
+    <ul><li>Round 0: judge_a_deepseek_flash → jury_rejected</li></ul>
+    <h3>Why Not Higher</h3>
+    <ul><li>No clearly primary source was identified.</li><li>At least one high-impact challenge remains unresolved or upheld.</li><li>Average evidence relevance is low after V2 relevance-gate adjustment.</li><li>FalseRisk remains elevated after evidence and challenge review.</li><li>Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。</li><li>Risk contribution: Average evidence quality is low after relevance adjustment.</li></ul>
+    <h3>Why Not Lower</h3>
+    <ul><li>Evidence Room contains external evidence related to the claim.</li><li>At least one evidence item appears to support the claim.</li><li>Evidence comes from multiple independent semantic clusters or domains.</li><li>Independent vendor models were broadly aligned.</li></ul>
+  </section>
+<section>
+    <h2>Claim claim_002</h2>
+    <p>苹果公司由法国政府控股</p>
+    <p><span class="badge">prior support 30</span><span class="badge">Likely False</span><span class="badge warn">evidence_insufficient</span><span class="badge warn">needs_primary_source</span><span class="badge warn">unresolved_challenge</span><span class="badge warn">model_disputed</span></p>
+    <div class="grid">
+      <div class="card"><div class="label">Consensus</div><div class="value">disputed</div><p>Different vendor models reached directionally conflicting conclusions (distance=0, gap=50; deepseek-v4-flash: uncertain/0 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">0</div><p class="muted">independent clusters/domains: 0</p></div>
+      <div class="card"><div class="label">Relevance</div><div class="value">0</div><p class="muted">low relevance: 0, duplicates: 0</p></div>
+    </div>
+    <h3>Model Consensus</h3>
+    <table><thead><tr><th>Role</th><th>Model</th><th>Verdict</th><th>Request</th><th>Shard</th></tr></thead><tbody><tr><td>verifier_a</td><td>deepseek-v4-flash</td><td>uncertain / 0</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr><tr><td>verifier_b</td><td>deepseek-v4-flash</td><td>uncertain / 50</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr></tbody></table>
+    <h3>Evidence Room</h3>
+    <p class="muted">No evidence collected.</p>
+    <h3>V3 Indictment Room / Jury Trace</h3>
+    <p><span class="badge">entries 0</span><span class="badge">rejections 1</span><span class="badge ">saturation true</span><span class="badge ">hard cap false</span></p>
+    <p class="muted">No admitted indictment entries.</p>
+    <ul><li>Round 0: judge_a_deepseek_flash → jury_rejected</li></ul>
+    <h3>Why Not Higher</h3>
+    <ul><li>不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。</li><li>Evidence Room contains fewer than three evidence items.</li><li>No clearly primary source was identified.</li><li>At least one high-impact challenge remains unresolved or upheld.</li><li>Average evidence relevance is low after V2 relevance-gate adjustment.</li><li>FalseRisk remains elevated after evidence and challenge review.</li><li>Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=0, gap=50; deepseek-v4-flash: uncertain/0 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.</li></ul>
+    <h3>Why Not Lower</h3>
+    <ul><li>The score is not lower because no direct refutation was established.</li></ul>
+  </section>
+
+    <section>
+      <h2>Audit</h2>
+      <p>Report Hash: <code>2e7f5038f310a8e8aa66dc98abf72a48c0a8dcc6ad6b10c67594fe2a91aab70a</code></p>
+      <div class="card"><p><span class="badge">opentimestamps</span><span class="badge warn">pending_local_proof</span></p><p>Anchored At: 2026-07-08T13:06:42.115Z</p><p>Timestamp Proof: <code>ots-pending:a7b0d56ca03d0da657b699204f59ba5887f735537be738da392e55a34972147c</code></p></div>
+      <h3>Model Request IDs</h3>
+      <table><thead><tr><th>Role</th><th>Provider/Model</th><th>Request</th><th>Shard</th><th>Latency</th><th>Fallback</th></tr></thead><tbody><tr><td>claim_extractor</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>3908ms</td><td>false</td></tr><tr><td>verifier_b</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>4433ms</td><td>false</td></tr><tr><td>verifier_a</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>7011ms</td><td>false</td></tr><tr><td>challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>12249ms</td><td>false</td></tr><tr><td>rebutter</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>6237ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>7182ms</td><td>false</td></tr><tr><td>verifier_a</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>4985ms</td><td>false</td></tr><tr><td>challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>7194ms</td><td>false</td></tr><tr><td>verifier_b</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>7236ms</td><td>false</td></tr><tr><td>rebutter</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>7697ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9365ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>7489ms</td><td>false</td></tr></tbody></table>
+    </section>
+
+    <details>
+      <summary>Raw JSON</summary>
+      <pre class="json">{
+  &quot;schemaVersion&quot;: &quot;v3&quot;,
+  &quot;id&quot;: &quot;20260708T130512Z_34o1i6&quot;,
+  &quot;createdAt&quot;: &quot;2026-07-08T13:05:12.824Z&quot;,
+  &quot;runMode&quot;: &quot;model_routing_debug&quot;,
+  &quot;searchMode&quot;: &quot;tavily_api&quot;,
+  &quot;degradationStatus&quot;: {
+    &quot;overallMode&quot;: &quot;model_routing_debug&quot;,
+    &quot;degradedCalls&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      }
+    ],
+    &quot;jsonRepairCount&quot;: 0,
+    &quot;v3ProtocolDegradations&quot;: [
+      &quot;simulated_third_identity&quot;
+    ]
+  },
+  &quot;reliabilityStatus&quot;: {
+    &quot;level&quot;: &quot;unreliable&quot;,
+    &quot;confidenceCap&quot;: 0.45,
+    &quot;scoreCap&quot;: 55,
+    &quot;scoreFloor&quot;: 45,
+    &quot;verdictReliability&quot;: &quot;unreliable&quot;,
+    &quot;reasons&quot;: [
+      &quot;使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。&quot;,
+      &quot;V3 存在同模型多身份，不能作为多模型独立性证明。&quot;,
+      &quot;12 次模型调用缺少可审计 request id。&quot;,
+      &quot;3 次检索失败，不能等同于“无证据”。&quot;,
+      &quot;至少一个关键 claim 的全部检索失败。&quot;,
+      &quot;warnings 中存在失败、超时或 fallback 信号。&quot;
+    ],
+    &quot;model&quot;: {
+      &quot;totalCalls&quot;: 12,
+      &quot;failedCalls&quot;: 0,
+      &quot;timeoutCalls&quot;: 0,
+      &quot;fallbackCalls&quot;: 0,
+      &quot;requestIdMissingCalls&quot;: 12,
+      &quot;nonGonkaCalls&quot;: 12
+    },
+    &quot;retrieval&quot;: {
+      &quot;totalQueries&quot;: 4,
+      &quot;okQueries&quot;: 1,
+      &quot;emptyQueries&quot;: 0,
+      &quot;failedQueries&quot;: 3,
+      &quot;criticalClaimSearchFailed&quot;: true
+    },
+    &quot;policyFlags&quot;: [
+      &quot;routing_debug&quot;,
+      &quot;simulated_model_identity&quot;
+    ]
+  },
+  &quot;gonkaNetwork&quot;: {
+    &quot;router&quot;: &quot;model-routing.json -&gt; local SQLite secret DB&quot;,
+    &quot;modelsUsed&quot;: [
+      &quot;deepseek-v4-flash&quot;
+    ],
+    &quot;shardsHit&quot;: [],
+    &quot;totalRequests&quot;: 12,
+    &quot;totalTokens&quot;: 43687
+  },
+  &quot;input&quot;: {
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;rawInput&quot;: &quot;苹果公司总部位于法国巴黎，并且由法国政府控股。&quot;,
+    &quot;normalizedText&quot;: &quot;苹果公司总部位于法国巴黎，并且由法国政府控股。&quot;,
+    &quot;fetchedAt&quot;: &quot;2026-07-08T13:05:12.825Z&quot;,
+    &quot;warnings&quot;: []
+  },
+  &quot;modelRouting&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;routingPath&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json&quot;,
+    &quot;secretDbPath&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite&quot;,
+    &quot;requestDefaults&quot;: {
+      &quot;maxTokens&quot;: 2000,
+      &quot;timeoutMs&quot;: 45000,
+      &quot;temperature&quot;: 0.1
+    },
+    &quot;providers&quot;: {
+      &quot;deepseek&quot;: {
+        &quot;baseUrl&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;models&quot;: [
+          {
+            &quot;id&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;name&quot;: &quot;DeepSeek V4 Flash&quot;,
+            &quot;api&quot;: &quot;openai-completions&quot;,
+            &quot;contextWindow&quot;: 1000000
+          }
+        ]
+      }
+    },
+    &quot;defaultRoute&quot;: {
+      &quot;source&quot;: &quot;local-db&quot;,
+      &quot;providerId&quot;: &quot;deepseek&quot;,
+      &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+      &quot;label&quot;: &quot;deepseek/deepseek-v4-flash&quot;
+    },
+    &quot;roles&quot;: {
+      &quot;claim_extractor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_a&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_b&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;rebutter&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_juror&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_severity_assessor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_final_aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      }
+    },
+    &quot;v3Participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ]
+  },
+  &quot;runtime&quot;: {
+    &quot;budget&quot;: {
+      &quot;mode&quot;: &quot;fast&quot;,
+      &quot;maxClaims&quot;: 4,
+      &quot;initialQueryBudget&quot;: 2,
+      &quot;followUpBudget&quot;: 1,
+      &quot;searchResultsPerQuery&quot;: 3,
+      &quot;followUpSearchResultsPerQuery&quot;: 2,
+      &quot;followUpMaxChallenges&quot;: 1,
+      &quot;followUpMaxQueriesPerChallenge&quot;: 1,
+      &quot;v3MaxChallengeCycles&quot;: 1,
+      &quot;v3RequiredSaturationCycles&quot;: 1,
+      &quot;v3MaxSearchCallsPerMetaVerdict&quot;: 0,
+      &quot;stageTimeoutMs&quot;: {
+        &quot;normalize_input&quot;: 10000,
+        &quot;extract_claims&quot;: 45000,
+        &quot;claim_total&quot;: 180000,
+        &quot;query_plan&quot;: 5000,
+        &quot;evidence_room&quot;: 60000,
+        &quot;verifier_and_challenge&quot;: 90000,
+        &quot;rebuttals&quot;: 60000,
+        &quot;follow_up_search&quot;: 45000,
+        &quot;v3_challenge_jury&quot;: 120000,
+        &quot;severity&quot;: 60000,
+        &quot;final_aggregation&quot;: 90000,
+        &quot;report_write&quot;: 30000,
+        &quot;anchor&quot;: 20000,
+        &quot;total&quot;: 360000
+      }
+    },
+    &quot;stageSummary&quot;: {
+      &quot;budgetMode&quot;: &quot;fast&quot;,
+      &quot;totalDurationMs&quot;: 167150,
+      &quot;timedOutStages&quot;: [],
+      &quot;erroredStages&quot;: [],
+      &quot;events&quot;: [
+        {
+          &quot;stage&quot;: &quot;normalize_input&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:12.825Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;inputType&quot;: &quot;text&quot;
+          },
+          &quot;timeoutMs&quot;: 10000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:12.825Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;extract_claims&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:12.825Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;maxClaims&quot;: 4
+          },
+          &quot;timeoutMs&quot;: 45000,
+          &quot;durationMs&quot;: 3913,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:16.738Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;claim_total&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:16.739Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 180000,
+          &quot;durationMs&quot;: 37557,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:54.296Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;query_plan&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:16.739Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 5000,
+          &quot;durationMs&quot;: 1,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:16.740Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;evidence_room&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:16.740Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryCount&quot;: 2
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 11879,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:28.620Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;verifier_and_challenge&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:28.620Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;
+          },
+          &quot;timeoutMs&quot;: 90000,
+          &quot;durationMs&quot;: 12254,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:40.874Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;rebuttals&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:40.874Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;challengeCount&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 6238,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:47.112Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;v3_challenge_jury&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:47.113Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;participants&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 120000,
+          &quot;durationMs&quot;: 7183,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:54.296Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;claim_total&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:54.297Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;
+          },
+          &quot;timeoutMs&quot;: 180000,
+          &quot;durationMs&quot;: 40318,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:34.615Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;query_plan&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:54.297Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;
+          },
+          &quot;timeoutMs&quot;: 5000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:05:54.297Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;evidence_room&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:05:54.297Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;,
+            &quot;queryCount&quot;: 2
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 16016,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:10.313Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;verifier_and_challenge&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:10.314Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;
+          },
+          &quot;timeoutMs&quot;: 90000,
+          &quot;durationMs&quot;: 7237,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:17.551Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;rebuttals&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:17.551Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;,
+            &quot;challengeCount&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 7698,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:25.249Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;follow_up_search&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:25.250Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;,
+            &quot;planCount&quot;: 0
+          },
+          &quot;timeoutMs&quot;: 45000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:25.250Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;v3_challenge_jury&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:25.250Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimId&quot;: &quot;claim_002&quot;,
+            &quot;participants&quot;: 1
+          },
+          &quot;timeoutMs&quot;: 120000,
+          &quot;durationMs&quot;: 9365,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:34.615Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;severity&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:34.618Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;indictmentEntryCount&quot;: 0
+          },
+          &quot;timeoutMs&quot;: 60000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:34.618Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;final_aggregation&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:34.618Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;claimCount&quot;: 2,
+            &quot;indictmentEntryCount&quot;: 0
+          },
+          &quot;timeoutMs&quot;: 90000,
+          &quot;durationMs&quot;: 7491,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:42.109Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;anchor&quot;,
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:42.115Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;reportHash&quot;: &quot;2e7f5038f310a8e8aa66dc98abf72a48c0a8dcc6ad6b10c67594fe2a91aab70a&quot;
+          },
+          &quot;timeoutMs&quot;: 20000,
+          &quot;durationMs&quot;: 0,
+          &quot;finishedAt&quot;: &quot;2026-07-08T13:06:42.115Z&quot;
+        },
+        {
+          &quot;stage&quot;: &quot;report_write&quot;,
+          &quot;status&quot;: &quot;running&quot;,
+          &quot;startedAt&quot;: &quot;2026-07-08T13:06:42.115Z&quot;,
+          &quot;metadata&quot;: {
+            &quot;reportsDir&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-final3-20260708T130212Z&quot;
+          },
+          &quot;timeoutMs&quot;: 30000
+        }
+      ]
+    }
+  },
+  &quot;v3Protocol&quot;: {
+    &quot;participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;model&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ],
+    &quot;selfVetoThreshold&quot;: 58,
+    &quot;juryAdmissionThreshold&quot;: 62,
+    &quot;maxChallengeCycles&quot;: 1
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;claim&quot;: {
+        &quot;id&quot;: &quot;claim_001&quot;,
+        &quot;text&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+        &quot;category&quot;: &quot;identity&quot;,
+        &quot;importance&quot;: &quot;high&quot;,
+        &quot;hash&quot;: &quot;ad784ec17cb6ef12ff2e36da3be42d6646c1f3698ec7787522ebe9e0bb2560aa&quot;,
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;苹果公司总部位于法国巴黎&quot;
+        ]
+      },
+      &quot;claimQuality&quot;: {
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;苹果公司总部位于法国巴黎&quot;
+        ]
+      },
+      &quot;queryPlan&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queries&quot;: [
+          {
+            &quot;id&quot;: &quot;q_001&quot;,
+            &quot;priority&quot;: 1,
+            &quot;query&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_002&quot;,
+            &quot;priority&quot;: 2,
+            &quot;query&quot;: &quot;苹果公司总部位于法国巴黎 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          }
+        ],
+        &quot;rationale&quot;: &quot;Generated 2 claim-aware queries for a identity claim using direct, source, contradiction, and context search strategies.&quot;,
+        &quot;budget&quot;: {
+          &quot;initial&quot;: 2,
+          &quot;followUp&quot;: 1
+        }
+      },
+      &quot;followUpSearchPlans&quot;: [],
+      &quot;evidenceRoom&quot;: {
+        &quot;id&quot;: &quot;room_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queryLog&quot;: [
+          {
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T13:05:16.740Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+            &quot;status&quot;: &quot;failed&quot;,
+            &quot;resultCount&quot;: 0,
+            &quot;errorType&quot;: &quot;unknown&quot;,
+            &quot;errorMessage&quot;: &quot;curl Tavily search failed or timed out&quot;,
+            &quot;latencyMs&quot;: 8012,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于法国巴黎 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T13:05:24.752Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+            &quot;status&quot;: &quot;ok&quot;,
+            &quot;resultCount&quot;: 3,
+            &quot;latencyMs&quot;: 3858,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          }
+        ],
+        &quot;rejectedEvidenceCount&quot;: 0,
+        &quot;lowRelevanceEvidenceCount&quot;: 0,
+        &quot;evidences&quot;: [
+          {
+            &quot;id&quot;: &quot;ev_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;[PDF] Apple statement&quot;,
+            &quot;url&quot;: &quot;https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf&quot;,
+            &quot;domain&quot;: &quot;int.nyt.com&quot;,
+            &quot;snippet&quot;: &quot;We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring secure, privacy-protecting technology to our users in China and around the world — technology that helps people share ideas, follow their curiosity, and harness their creativity.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+            &quot;searchScore&quot;: 0.2988089,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.209,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.299,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_001&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.06,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.249,
+            &quot;independenceKey&quot;: &quot;int.nyt.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+              &quot;normalizedTextLength&quot;: 1076,
+              &quot;contentHash&quot;: &quot;b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_001_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_001&quot;,
+                &quot;text&quot;: &quot;We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring se&quot;,
+                &quot;excerptHash&quot;: &quot;5dba817bffeb203e9ee89f287d80b53b5c67adf78f5a979a68456e79a95c7088&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1&quot;,
+            &quot;hash&quot;: &quot;2b8e961eb33a6c91f8e485a478c46c5e3a8cd5a5be994f6dc79af89bdabe8ea4&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_002&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;法国竞争管理局对苹果公司罚款1.5亿欧元&quot;,
+            &quot;url&quot;: &quot;http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml&quot;,
+            &quot;domain&quot;: &quot;intl.ce.cn&quot;,
+            &quot;snippet&quot;: &quot;## 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 15:03 2025-07-07 13:39 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. 打开微信，点击底部的“发现”，使用 “扫一扫” 即可将网页分享到我的朋友圈。.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+            &quot;searchScore&quot;: 0.26804176,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.258,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.258,
+              &quot;search&quot;: 0.268,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_002&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 0.312,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.258.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.289,
+            &quot;independenceKey&quot;: &quot;intl.ce.cn&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+              &quot;normalizedTextLength&quot;: 501,
+              &quot;contentHash&quot;: &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_002_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_002&quot;,
+                &quot;text&quot;: &quot;## 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 15:03 2025-07-07 13:39 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. 打开微信，点击底部的“发现”，使用 “扫一扫” 即可将网页分享到我的朋友圈。.&quot;,
+                &quot;excerptHash&quot;: &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;,
+            &quot;hash&quot;: &quot;05e31de46405cb79da394ca0e8362ed0133cf8b2bc8acf653c68fa6dda6ccdf6&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_003&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;法国竞争管理局对苹果公司罚款1.5亿欧元 - 新华网&quot;,
+            &quot;url&quot;: &quot;http://www.news.cn/world/20250401/3bcaaccef6584b04a298ae6a112fa5f3/c.html&quot;,
+            &quot;domain&quot;: &quot;news.cn&quot;,
+            &quot;snippet&quot;: &quot;# 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 13:08:32  来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. * 新华全媒+丨唱响千年！看“四季村歌”文化新活力. * 新华每日电讯丨“人工智能+”驱动社会“智”理新引擎.&quot;,
+            &quot;sourceType&quot;: &quot;media&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+            &quot;searchScore&quot;: 0.26373374,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.258,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.258,
+              &quot;search&quot;: 0.264,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_002&quot;,
+            &quot;duplicateOf&quot;: &quot;ev_002&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 0.431,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.258.&quot;,
+            &quot;sourceTier&quot;: &quot;secondary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.45,
+            &quot;independenceKey&quot;: &quot;news.cn&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;extraction&quot;: {
+              &quot;status&quot;: &quot;snippet_only&quot;,
+              &quot;extractor&quot;: &quot;search_snippet&quot;,
+              &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+              &quot;normalizedTextLength&quot;: 502,
+              &quot;contentHash&quot;: &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;,
+              &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+            },
+            &quot;excerpts&quot;: [
+              {
+                &quot;id&quot;: &quot;ev_003_ex_001&quot;,
+                &quot;evidenceId&quot;: &quot;ev_003&quot;,
+                &quot;text&quot;: &quot;# 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 13:08:32 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. * 新华全媒+丨唱响千年！看“四季村歌”文化新活力. * 新华每日电讯丨“人工智能+”驱动社会“智”理新引擎.&quot;,
+                &quot;excerptHash&quot;: &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;
+              }
+            ],
+            &quot;contentHash&quot;: &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;,
+            &quot;hash&quot;: &quot;3d626a3a9b87cc8d84688db388bd4189d31f0bb67b7ba4d071b5026cd4428d1b&quot;
+          }
+        ],
+        &quot;evidenceQualityProfile&quot;: {
+          &quot;evidenceCount&quot;: 3,
+          &quot;supportCount&quot;: 2,
+          &quot;refuteCount&quot;: 0,
+          &quot;contextCount&quot;: 0,
+          &quot;unknownCount&quot;: 1,
+          &quot;primarySourceCount&quot;: 0,
+          &quot;independentDomainCount&quot;: 2,
+          &quot;duplicateCount&quot;: 1,
+          &quot;lowRelevanceCount&quot;: 0,
+          &quot;averageQualityScore&quot;: 0.329,
+          &quot;averageRelevanceScore&quot;: 0.242,
+          &quot;conflictLevel&quot;: 0,
+          &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+          &quot;sourceTypeDistribution&quot;: {
+            &quot;unknown&quot;: 2,
+            &quot;media&quot;: 1
+          }
+        },
+        &quot;roomHash&quot;: &quot;ce921e53382ac9bf617b09c93732d55418536f0421ebe51bb7bb63672ce79719&quot;
+      },
+      &quot;evidenceQualityProfile&quot;: {
+        &quot;evidenceCount&quot;: 3,
+        &quot;supportCount&quot;: 2,
+        &quot;refuteCount&quot;: 0,
+        &quot;contextCount&quot;: 0,
+        &quot;unknownCount&quot;: 1,
+        &quot;primarySourceCount&quot;: 0,
+        &quot;independentDomainCount&quot;: 2,
+        &quot;duplicateCount&quot;: 1,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;averageQualityScore&quot;: 0.329,
+        &quot;averageRelevanceScore&quot;: 0.242,
+        &quot;conflictLevel&quot;: 0,
+        &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+        &quot;sourceTypeDistribution&quot;: {
+          &quot;unknown&quot;: 2,
+          &quot;media&quot;: 1
+        }
+      },
+      &quot;modelConsensus&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;verifierResults&quot;: [
+          {
+            &quot;role&quot;: &quot;verifier_a&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;refuted&quot;,
+            &quot;score&quot;: 10,
+            &quot;confidence&quot;: 0.9,
+            &quot;reasoning&quot;: &quot;Evidence shows Apple is referred to as &#39;美国苹果公司&#39; (American Apple Inc.) and no evidence supports headquarters in Paris, France.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          },
+          {
+            &quot;role&quot;: &quot;verifier_b&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;likely_refuted&quot;,
+            &quot;score&quot;: 15,
+            &quot;confidence&quot;: 0.7,
+            &quot;reasoning&quot;: &quot;Evidence ev_002 and ev_003 refer to Apple as an American company, contradicting the claim that its headquarters are in Paris, France.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          }
+        ],
+        &quot;agreementLevel&quot;: &quot;medium&quot;,
+        &quot;maxScoreGap&quot;: 5,
+        &quot;verdictDistance&quot;: 1,
+        &quot;consensusScore&quot;: 12,
+        &quot;consensusNote&quot;: &quot;Independent verifiers broadly agree, with limited score/verdict distance (deepseek-v4-flash: refuted/10 vs deepseek-v4-flash: likely_refuted/15).&quot;
+      },
+      &quot;challengeLedger&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;challenges&quot;: [
+          {
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;raisedBy&quot;: &quot;rule-based-challenger&quot;,
+            &quot;source&quot;: &quot;query_gap&quot;,
+            &quot;round&quot;: 0,
+            &quot;text&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+            &quot;failureMode&quot;: &quot;source&quot;,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;hypothesisIfFalse&quot;: &quot;If this challenge is valid, the source aspect of claim \&quot;苹果公司总部位于法国巴黎\&quot; may be unsupported, exaggerated, or contradicted by available evidence.&quot;,
+            &quot;evidenceAssessment&quot;: &quot;ev_001 is unknown with quality 0.249; ev_002 is supports with quality 0.289; ev_003 is supports with quality 0.45&quot;,
+            &quot;severity&quot;: 0.68,
+            &quot;plausibility&quot;: 0.66,
+            &quot;evidenceGap&quot;: 0.74,
+            &quot;score&quot;: 0.693,
+            &quot;impactOnScore&quot;: 0.125,
+            &quot;requiredEvidence&quot;: [
+              &quot;官方公告&quot;,
+              &quot;原始数据&quot;,
+              &quot;当事方声明或权威一手记录&quot;
+            ],
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;,
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ],
+            &quot;status&quot;: &quot;upheld&quot;,
+            &quot;followUpQueries&quot;: [
+              {
+                &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+                &quot;priority&quot;: 1,
+                &quot;query&quot;: &quot;苹果公司总部位于法国巴黎 官方公告&quot;,
+                &quot;type&quot;: &quot;official&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              },
+              {
+                &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+                &quot;priority&quot;: 2,
+                &quot;query&quot;: &quot;苹果公司总部位于法国巴黎 contradiction OR denied OR clarified&quot;,
+                &quot;type&quot;: &quot;contradiction&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              }
+            ],
+            &quot;hash&quot;: &quot;e0ef28f8b6a1b7ff54a891167692f464b9656dffa51c5f8e6d29e829babcc2cf&quot;
+          }
+        ],
+        &quot;rebuttals&quot;: [
+          {
+            &quot;id&quot;: &quot;reb_001&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;byModel&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;position&quot;: &quot;support&quot;,
+            &quot;reasoning&quot;: &quot;Available evidence (ev_002, ev_003) refers to Apple as a US company and does not support the claim of a Paris headquarters; no primary source places HQ in France.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ],
+            &quot;confidence&quot;: 0.9,
+            &quot;evidenceSufficiency&quot;: &quot;sufficient&quot;,
+            &quot;missingEvidence&quot;: [
+              &quot;Apple official statement on headquarters location&quot;
+            ],
+            &quot;resolvedFields&quot;: [
+              &quot;source&quot;
+            ],
+            &quot;remainingUncertainty&quot;: &quot;None; claim is contradicted by available evidence.&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;rebuttal_reviewer&quot;,
+              &quot;promptId&quot;: &quot;rebuttal_reviewer_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;recommendedStatus&quot;: &quot;upheld&quot;,
+            &quot;hash&quot;: &quot;698f6e421d5721ecd5a726881d5df2061832aa64ec9d68f498692ae94238f144&quot;
+          }
+        ],
+        &quot;suspiciousPoints&quot;: [
+          {
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;text&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+            &quot;reason&quot;: &quot;The rebuttal supported this challenge or evidence conflict remains strong.&quot;,
+            &quot;riskScore&quot;: 0.693,
+            &quot;impactOnScore&quot;: 0.125,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;,
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;
+            ]
+          }
+        ],
+        &quot;ledgerHash&quot;: &quot;d660f283f19f21ece0abd71cb3be12e5731bc5941171da668fbcd4698d157f13&quot;
+      },
+      &quot;convergenceTrace&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;newEvidenceCount&quot;: 3,
+            &quot;unresolvedChallengeCount&quot;: 0,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 1,
+            &quot;followUpSearchCount&quot;: 0,
+            &quot;stopReason&quot;: &quot;no_high_risk_unresolved_challenge&quot;
+          }
+        ]
+      },
+      &quot;indictmentRoom&quot;: {
+        &quot;id&quot;: &quot;indictment_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;entries&quot;: [],
+        &quot;rejections&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;challengeText&quot;: &quot;The claim that Apple&#39;s headquarters is in Paris, France is directly contradicted by evidence ev_002 and ev_003, which consistently refer to Apple as &#39;美国苹果公司&#39; (American Apple Inc.). No evidence in the Evidence Room supports a Paris headquarters, and the evidence explicitly identifies Apple as an American company.&quot;,
+            &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+            &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+          }
+        ],
+        &quot;metaVerdicts&quot;: [
+          {
+            &quot;id&quot;: &quot;mv_mrc3cltj_azllq&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;claimAnchor&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;ce921e53382ac9bf617b09c93732d55418536f0421ebe51bb7bb63672ce79719&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;challenger&quot;,
+              &quot;promptId&quot;: &quot;challenger_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;confidenceScore&quot;: 95,
+            &quot;reasonClaim&quot;: &quot;Apple&#39;s headquarters is not in Paris, France, but rather in Cupertino, California, USA, as confirmed by authoritative references in the evidence.&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-08T13:05:54.295Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 95,
+              &quot;challengeValidityScore&quot;: 98,
+              &quot;challengeText&quot;: &quot;The claim that Apple&#39;s headquarters is in Paris, France is directly contradicted by evidence ev_002 and ev_003, which consistently refer to Apple as &#39;美国苹果公司&#39; (American Apple Inc.). No evidence in the Evidence Room supports a Paris headquarters, and the evidence explicitly identifies Apple as an American company.&quot;,
+              &quot;reasonClaim&quot;: &quot;Apple&#39;s headquarters is not in Paris, France, but rather in Cupertino, California, USA, as confirmed by authoritative references in the evidence.&quot;,
+              &quot;failureMode&quot;: &quot;identity&quot;,
+              &quot;requiredEvidence&quot;: [
+                &quot;ev_002&quot;,
+                &quot;ev_003&quot;
+              ],
+              &quot;citedEvidenceIds&quot;: [
+                &quot;ev_002&quot;,
+                &quot;ev_003&quot;
+              ],
+              &quot;suggestedSearchQueries&quot;: [
+                &quot;Apple Inc. headquarters location official&quot;,
+                &quot;苹果公司总部地点&quot;
+              ]
+            },
+            &quot;traceId&quot;: &quot;0c8ca1a4-f9d9-4417-a099-3a67ba692558&quot;
+          }
+        ],
+        &quot;convergenceTraceV3&quot;: {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;rounds&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ],
+          &quot;saturationReached&quot;: true,
+          &quot;stoppedByHardCap&quot;: false,
+          &quot;requiredSaturationCycles&quot;: 1
+        },
+        &quot;roomHash&quot;: &quot;2a2ab465fd4728a11ca2a8bc2b7b31211c0d7ca40e9079ad917fb1e7316f8a76&quot;
+      },
+      &quot;convergenceTraceV3&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      },
+      &quot;priorSupportScore&quot;: 7,
+      &quot;priorSupportVerdict&quot;: &quot;refuted&quot;,
+      &quot;priorSupportBand&quot;: {
+        &quot;score&quot;: 7,
+        &quot;bandId&quot;: &quot;highly_doubtful&quot;,
+        &quot;verdict&quot;: &quot;refuted&quot;,
+        &quot;label&quot;: &quot;Highly Doubtful&quot;,
+        &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+        &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+      },
+      &quot;supportConfidence&quot;: 0.101,
+      &quot;falseRisk&quot;: 0.846,
+      &quot;scoreBreakdown&quot;: {
+        &quot;scoreType&quot;: &quot;prior_support&quot;,
+        &quot;priorSupportScore&quot;: 7,
+        &quot;priorSupportVerdict&quot;: &quot;refuted&quot;,
+        &quot;priorSupportBand&quot;: {
+          &quot;score&quot;: 7,
+          &quot;bandId&quot;: &quot;highly_doubtful&quot;,
+          &quot;verdict&quot;: &quot;refuted&quot;,
+          &quot;label&quot;: &quot;Highly Doubtful&quot;,
+          &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+          &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+        },
+        &quot;components&quot;: {
+          &quot;evidenceSupport&quot;: 0.7,
+          &quot;evidenceQuality&quot;: 0.329,
+          &quot;sourceDiversity&quot;: 0.66,
+          &quot;consistency&quot;: 0.666,
+          &quot;modelConsensusFactor&quot;: 0.9,
+          &quot;challengeRisk&quot;: 0.813,
+          &quot;refutationRisk&quot;: 0.04,
+          &quot;uncertaintyPenalty&quot;: 0.14
+        },
+        &quot;riskContributions&quot;: [
+          {
+            &quot;type&quot;: &quot;upheld_challenge&quot;,
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;description&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+            &quot;impact&quot;: 0.125
+          },
+          {
+            &quot;type&quot;: &quot;low_quality_evidence&quot;,
+            &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+            &quot;impact&quot;: 0.08
+          }
+        ],
+        &quot;verdictModifiers&quot;: [
+          &quot;duplicate_evidence_clustered&quot;,
+          &quot;needs_primary_source&quot;,
+          &quot;unresolved_challenge&quot;
+        ],
+        &quot;whyNotHigher&quot;: [
+          &quot;No clearly primary source was identified.&quot;,
+          &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+          &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+          &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+          &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+          &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;
+        ],
+        &quot;whyNotLower&quot;: [
+          &quot;Evidence Room contains external evidence related to the claim.&quot;,
+          &quot;At least one evidence item appears to support the claim.&quot;,
+          &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+          &quot;Independent vendor models were broadly aligned.&quot;
+        ]
+      },
+      &quot;components&quot;: {
+        &quot;evidenceSupport&quot;: 0.7,
+        &quot;evidenceQuality&quot;: 0.329,
+        &quot;sourceDiversity&quot;: 0.66,
+        &quot;consistency&quot;: 0.666,
+        &quot;modelConsensusFactor&quot;: 0.9,
+        &quot;challengeRisk&quot;: 0.813,
+        &quot;refutationRisk&quot;: 0.04,
+        &quot;uncertaintyPenalty&quot;: 0.14
+      },
+      &quot;riskContributions&quot;: [
+        {
+          &quot;type&quot;: &quot;upheld_challenge&quot;,
+          &quot;id&quot;: &quot;ch_001&quot;,
+          &quot;description&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+          &quot;impact&quot;: 0.125
+        },
+        {
+          &quot;type&quot;: &quot;low_quality_evidence&quot;,
+          &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+          &quot;impact&quot;: 0.08
+        }
+      ],
+      &quot;verdictModifiers&quot;: [
+        &quot;duplicate_evidence_clustered&quot;,
+        &quot;needs_primary_source&quot;,
+        &quot;unresolved_challenge&quot;
+      ],
+      &quot;whyNotHigher&quot;: [
+        &quot;No clearly primary source was identified.&quot;,
+        &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+        &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+        &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+        &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+        &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;
+      ],
+      &quot;whyNotLower&quot;: [
+        &quot;Evidence Room contains external evidence related to the claim.&quot;,
+        &quot;At least one evidence item appears to support the claim.&quot;,
+        &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+        &quot;Independent vendor models were broadly aligned.&quot;
+      ],
+      &quot;claimEvidenceView&quot;: {
+        &quot;id&quot;: &quot;view_claim_001&quot;,
+        &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_001_claim_002&quot;,
+        &quot;eventEvidenceIndexHash&quot;: &quot;8e0a2968fbaf5557099e5b90bfd13c2180130a86f1cafefb1e728a67eec80a86&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceIds&quot;: [
+          &quot;evg_001&quot;,
+          &quot;evg_002&quot;,
+          &quot;evg_003&quot;
+        ],
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_001&quot;,
+          &quot;ev_002&quot;,
+          &quot;ev_003&quot;
+        ],
+        &quot;queryLogRefs&quot;: [
+          &quot;claim_001:q_001&quot;,
+          &quot;claim_001:q_002&quot;
+        ],
+        &quot;rejectedEvidenceCount&quot;: 0,
+        &quot;lowRelevanceEvidenceCount&quot;: 0,
+        &quot;viewHash&quot;: &quot;c04de119514812805c3f0394ccb5f9e92e3167300ea74b0a74141eebe230da79&quot;
+      }
+    },
+    {
+      &quot;claim&quot;: {
+        &quot;id&quot;: &quot;claim_002&quot;,
+        &quot;text&quot;: &quot;苹果公司由法国政府控股&quot;,
+        &quot;category&quot;: &quot;identity&quot;,
+        &quot;importance&quot;: &quot;high&quot;,
+        &quot;hash&quot;: &quot;c44ae4b29d6fa6ed464ed5ddb083f708c73145b2c832367518249c179826c333&quot;,
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;苹果公司由法国政府控股&quot;
+        ]
+      },
+      &quot;claimQuality&quot;: {
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;苹果公司由法国政府控股&quot;
+        ]
+      },
+      &quot;queryPlan&quot;: {
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;queries&quot;: [
+          {
+            &quot;id&quot;: &quot;q_001&quot;,
+            &quot;priority&quot;: 1,
+            &quot;query&quot;: &quot;苹果公司由法国政府控股&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_002&quot;,
+            &quot;priority&quot;: 2,
+            &quot;query&quot;: &quot;苹果公司由法国政府控股 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          }
+        ],
+        &quot;rationale&quot;: &quot;Generated 2 claim-aware queries for a identity claim using direct, source, contradiction, and context search strategies.&quot;,
+        &quot;budget&quot;: {
+          &quot;initial&quot;: 2,
+          &quot;followUp&quot;: 1
+        }
+      },
+      &quot;followUpSearchPlans&quot;: [],
+      &quot;evidenceRoom&quot;: {
+        &quot;id&quot;: &quot;room_claim_002&quot;,
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;queryLog&quot;: [
+          {
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;query&quot;: &quot;苹果公司由法国政府控股&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T13:05:54.297Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+            &quot;status&quot;: &quot;failed&quot;,
+            &quot;resultCount&quot;: 0,
+            &quot;errorType&quot;: &quot;unknown&quot;,
+            &quot;errorMessage&quot;: &quot;curl Tavily search failed or timed out&quot;,
+            &quot;latencyMs&quot;: 8009,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;query&quot;: &quot;苹果公司由法国政府控股 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-08T13:06:02.306Z&quot;,
+            &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+            &quot;status&quot;: &quot;failed&quot;,
+            &quot;resultCount&quot;: 0,
+            &quot;errorType&quot;: &quot;unknown&quot;,
+            &quot;errorMessage&quot;: &quot;curl Tavily search failed or timed out&quot;,
+            &quot;latencyMs&quot;: 8007,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          }
+        ],
+        &quot;rejectedEvidenceCount&quot;: 0,
+        &quot;lowRelevanceEvidenceCount&quot;: 0,
+        &quot;evidences&quot;: [],
+        &quot;evidenceQualityProfile&quot;: {
+          &quot;evidenceCount&quot;: 0,
+          &quot;supportCount&quot;: 0,
+          &quot;refuteCount&quot;: 0,
+          &quot;contextCount&quot;: 0,
+          &quot;unknownCount&quot;: 0,
+          &quot;primarySourceCount&quot;: 0,
+          &quot;independentDomainCount&quot;: 0,
+          &quot;duplicateCount&quot;: 0,
+          &quot;lowRelevanceCount&quot;: 0,
+          &quot;averageQualityScore&quot;: 0,
+          &quot;averageRelevanceScore&quot;: 0,
+          &quot;conflictLevel&quot;: 0,
+          &quot;freshnessSummary&quot;: &quot;no_evidence&quot;,
+          &quot;sourceTypeDistribution&quot;: {}
+        },
+        &quot;roomHash&quot;: &quot;9ab5db476d6eca6ccc902fc0b21291942cd1520ea217a102cee030f6abd7afd0&quot;
+      },
+      &quot;evidenceQualityProfile&quot;: {
+        &quot;evidenceCount&quot;: 0,
+        &quot;supportCount&quot;: 0,
+        &quot;refuteCount&quot;: 0,
+        &quot;contextCount&quot;: 0,
+        &quot;unknownCount&quot;: 0,
+        &quot;primarySourceCount&quot;: 0,
+        &quot;independentDomainCount&quot;: 0,
+        &quot;duplicateCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;averageQualityScore&quot;: 0,
+        &quot;averageRelevanceScore&quot;: 0,
+        &quot;conflictLevel&quot;: 0,
+        &quot;freshnessSummary&quot;: &quot;no_evidence&quot;,
+        &quot;sourceTypeDistribution&quot;: {}
+      },
+      &quot;modelConsensus&quot;: {
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;verifierResults&quot;: [
+          {
+            &quot;role&quot;: &quot;verifier_a&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;uncertain&quot;,
+            &quot;score&quot;: 0,
+            &quot;confidence&quot;: 0,
+            &quot;reasoning&quot;: &quot;No evidence found in Evidence Room to support or refute the claim that Apple Inc. is controlled by the French government. Both search queries failed to return results.&quot;,
+            &quot;citedEvidenceIds&quot;: [],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          },
+          {
+            &quot;role&quot;: &quot;verifier_b&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;uncertain&quot;,
+            &quot;score&quot;: 50,
+            &quot;confidence&quot;: 0,
+            &quot;reasoning&quot;: &quot;无任何证据支持或反驳该主张&quot;,
+            &quot;citedEvidenceIds&quot;: [],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          }
+        ],
+        &quot;agreementLevel&quot;: &quot;disputed&quot;,
+        &quot;maxScoreGap&quot;: 50,
+        &quot;verdictDistance&quot;: 0,
+        &quot;consensusScore&quot;: 41,
+        &quot;consensusNote&quot;: &quot;Different vendor models reached directionally conflicting conclusions (distance=0, gap=50; deepseek-v4-flash: uncertain/0 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;
+      },
+      &quot;challengeLedger&quot;: {
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;challenges&quot;: [
+          {
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;claimId&quot;: &quot;claim_002&quot;,
+            &quot;raisedBy&quot;: &quot;rule-based-challenger&quot;,
+            &quot;source&quot;: &quot;query_gap&quot;,
+            &quot;round&quot;: 0,
+            &quot;text&quot;: &quot;Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。&quot;,
+            &quot;failureMode&quot;: &quot;source&quot;,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;hypothesisIfFalse&quot;: &quot;If this challenge is valid, the source aspect of claim \&quot;苹果公司由法国政府控股\&quot; may be unsupported, exaggerated, or contradicted by available evidence.&quot;,
+            &quot;evidenceAssessment&quot;: &quot;No evidence has been collected for this claim.&quot;,
+            &quot;severity&quot;: 0.8,
+            &quot;plausibility&quot;: 0.8,
+            &quot;evidenceGap&quot;: 1,
+            &quot;score&quot;: 0.867,
+            &quot;impactOnScore&quot;: 0.156,
+            &quot;requiredEvidence&quot;: [
+              &quot;至少一个可访问的外部来源&quot;,
+              &quot;原始公告、权威报道或可验证数据&quot;
+            ],
+            &quot;citedEvidenceIds&quot;: [],
+            &quot;status&quot;: &quot;upheld&quot;,
+            &quot;followUpQueries&quot;: [
+              {
+                &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+                &quot;priority&quot;: 1,
+                &quot;query&quot;: &quot;苹果公司由法国政府控股 至少一个可访问的外部来源&quot;,
+                &quot;type&quot;: &quot;official&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              },
+              {
+                &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+                &quot;priority&quot;: 2,
+                &quot;query&quot;: &quot;苹果公司由法国政府控股 contradiction OR denied OR clarified&quot;,
+                &quot;type&quot;: &quot;contradiction&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              }
+            ],
+            &quot;hash&quot;: &quot;9b1f5dad9877ef64d7a40b22573ef7c167512e0d170f2120192fad99cce67cf9&quot;
+          }
+        ],
+        &quot;rebuttals&quot;: [
+          {
+            &quot;id&quot;: &quot;reb_001&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;byModel&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;position&quot;: &quot;support&quot;,
+            &quot;reasoning&quot;: &quot;Evidence Room contains no evidence; all searches failed or returned no results. The claim lacks any external support, confirming the evidence gap.&quot;,
+            &quot;citedEvidenceIds&quot;: [],
+            &quot;confidence&quot;: 0.95,
+            &quot;evidenceSufficiency&quot;: &quot;insufficient&quot;,
+            &quot;missingEvidence&quot;: [
+              &quot;至少一个可访问的外部来源&quot;,
+              &quot;原始公告、权威报道或可验证数据&quot;
+            ],
+            &quot;resolvedFields&quot;: [
+              &quot;source&quot;
+            ],
+            &quot;remainingUncertainty&quot;: &quot;Searches failed due to API errors; there is a possibility that evidence exists but was not retrieved.&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;rebuttal_reviewer&quot;,
+              &quot;promptId&quot;: &quot;rebuttal_reviewer_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;recommendedStatus&quot;: &quot;upheld&quot;,
+            &quot;hash&quot;: &quot;e769b0b4001b92ef92ef2ce7d4b114c36173ea885d6541b2f8c7bd86865f9cc8&quot;
+          }
+        ],
+        &quot;suspiciousPoints&quot;: [
+          {
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;text&quot;: &quot;Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。&quot;,
+            &quot;reason&quot;: &quot;The rebuttal supported this challenge or evidence conflict remains strong.&quot;,
+            &quot;riskScore&quot;: 0.867,
+            &quot;impactOnScore&quot;: 0.156,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;citedEvidenceIds&quot;: []
+          }
+        ],
+        &quot;ledgerHash&quot;: &quot;b8ff50d44009dc03c49aefcf34d5d31ecd2bd1aa9f37e1f8c60ab347e3b84b7c&quot;
+      },
+      &quot;convergenceTrace&quot;: {
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;newEvidenceCount&quot;: 0,
+            &quot;unresolvedChallengeCount&quot;: 0,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 1,
+            &quot;followUpSearchCount&quot;: 0
+          },
+          {
+            &quot;round&quot;: 1,
+            &quot;newEvidenceCount&quot;: 0,
+            &quot;unresolvedChallengeCount&quot;: 0,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 1,
+            &quot;followUpSearchCount&quot;: 0,
+            &quot;stopReason&quot;: &quot;follow_up_found_no_new_evidence&quot;
+          }
+        ]
+      },
+      &quot;indictmentRoom&quot;: {
+        &quot;id&quot;: &quot;indictment_claim_002&quot;,
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;entries&quot;: [],
+        &quot;rejections&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_002&quot;,
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;challengeText&quot;: &quot;The claim that Apple Inc. is controlled by the French government is unsupported by any evidence and contradicts the well-established fact that Apple is a publicly traded US corporation with no French government ownership.&quot;,
+            &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+            &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+          }
+        ],
+        &quot;metaVerdicts&quot;: [
+          {
+            &quot;id&quot;: &quot;mv_mrc3dgxj_7yfkr&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;claimAnchor&quot;: &quot;苹果公司由法国政府控股&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;9ab5db476d6eca6ccc902fc0b21291942cd1520ea217a102cee030f6abd7afd0&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;prompt&quot;: {
+              &quot;role&quot;: &quot;challenger&quot;,
+              &quot;promptId&quot;: &quot;challenger_v1&quot;,
+              &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+              &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+            },
+            &quot;confidenceScore&quot;: 80,
+            &quot;reasonClaim&quot;: &quot;No evidence in Evidence Room supports the claim; all search queries failed. Apple&#39;s ownership is publicly documented and does not include French government control.&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-08T13:06:34.615Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;confidenceScore&quot;: 80,
+              &quot;challengeValidityScore&quot;: 90,
+              &quot;challengeText&quot;: &quot;The claim that Apple Inc. is controlled by the French government is unsupported by any evidence and contradicts the well-established fact that Apple is a publicly traded US corporation with no French government ownership.&quot;,
+              &quot;reasonClaim&quot;: &quot;No evidence in Evidence Room supports the claim; all search queries failed. Apple&#39;s ownership is publicly documented and does not include French government control.&quot;,
+              &quot;failureMode&quot;: &quot;source&quot;,
+              &quot;requiredEvidence&quot;: [],
+              &quot;citedEvidenceIds&quot;: [],
+              &quot;suggestedSearchQueries&quot;: [
+                &quot;Apple ownership structure French government&quot;,
+                &quot;Who owns Apple Inc. majority shareholder&quot;
+              ]
+            },
+            &quot;traceId&quot;: &quot;cfadeaa7-820d-487f-a299-a78b1bd193c1&quot;
+          }
+        ],
+        &quot;convergenceTraceV3&quot;: {
+          &quot;claimId&quot;: &quot;claim_002&quot;,
+          &quot;rounds&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ],
+          &quot;saturationReached&quot;: true,
+          &quot;stoppedByHardCap&quot;: false,
+          &quot;requiredSaturationCycles&quot;: 1
+        },
+        &quot;roomHash&quot;: &quot;3edec187975e64a29e347958d13bc24e25522118a844dca2782ebaf538cef5fb&quot;
+      },
+      &quot;convergenceTraceV3&quot;: {
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      },
+      &quot;priorSupportScore&quot;: 30,
+      &quot;priorSupportVerdict&quot;: &quot;likely_refuted&quot;,
+      &quot;priorSupportBand&quot;: {
+        &quot;score&quot;: 30,
+        &quot;bandId&quot;: &quot;likely_false&quot;,
+        &quot;verdict&quot;: &quot;likely_refuted&quot;,
+        &quot;label&quot;: &quot;Likely False&quot;,
+        &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+        &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+      },
+      &quot;supportConfidence&quot;: 0.031,
+      &quot;falseRisk&quot;: 0.937,
+      &quot;scoreBreakdown&quot;: {
+        &quot;scoreType&quot;: &quot;prior_support&quot;,
+        &quot;priorSupportScore&quot;: 30,
+        &quot;priorSupportVerdict&quot;: &quot;likely_refuted&quot;,
+        &quot;priorSupportBand&quot;: {
+          &quot;score&quot;: 30,
+          &quot;bandId&quot;: &quot;likely_false&quot;,
+          &quot;verdict&quot;: &quot;likely_refuted&quot;,
+          &quot;label&quot;: &quot;Likely False&quot;,
+          &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+          &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+        },
+        &quot;components&quot;: {
+          &quot;evidenceSupport&quot;: 0.42,
+          &quot;evidenceQuality&quot;: 0.4,
+          &quot;sourceDiversity&quot;: 0.45,
+          &quot;consistency&quot;: 0.407,
+          &quot;modelConsensusFactor&quot;: 0.55,
+          &quot;challengeRisk&quot;: 0.85,
+          &quot;refutationRisk&quot;: 0.04,
+          &quot;uncertaintyPenalty&quot;: 0.56
+        },
+        &quot;riskContributions&quot;: [
+          {
+            &quot;type&quot;: &quot;model_disagreement&quot;,
+            &quot;description&quot;: &quot;Different vendor models reached directionally conflicting conclusions (distance=0, gap=50; deepseek-v4-flash: uncertain/0 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+            &quot;impact&quot;: 0.16
+          },
+          {
+            &quot;type&quot;: &quot;upheld_challenge&quot;,
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;description&quot;: &quot;Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。&quot;,
+            &quot;impact&quot;: 0.156
+          }
+        ],
+        &quot;verdictModifiers&quot;: [
+          &quot;evidence_insufficient&quot;,
+          &quot;needs_primary_source&quot;,
+          &quot;unresolved_challenge&quot;,
+          &quot;model_disputed&quot;
+        ],
+        &quot;whyNotHigher&quot;: [
+          &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;,
+          &quot;Evidence Room contains fewer than three evidence items.&quot;,
+          &quot;No clearly primary source was identified.&quot;,
+          &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+          &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+          &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+          &quot;Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=0, gap=50; deepseek-v4-flash: uncertain/0 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;
+        ],
+        &quot;whyNotLower&quot;: [
+          &quot;The score is not lower because no direct refutation was established.&quot;
+        ]
+      },
+      &quot;components&quot;: {
+        &quot;evidenceSupport&quot;: 0.42,
+        &quot;evidenceQuality&quot;: 0.4,
+        &quot;sourceDiversity&quot;: 0.45,
+        &quot;consistency&quot;: 0.407,
+        &quot;modelConsensusFactor&quot;: 0.55,
+        &quot;challengeRisk&quot;: 0.85,
+        &quot;refutationRisk&quot;: 0.04,
+        &quot;uncertaintyPenalty&quot;: 0.56
+      },
+      &quot;riskContributions&quot;: [
+        {
+          &quot;type&quot;: &quot;model_disagreement&quot;,
+          &quot;description&quot;: &quot;Different vendor models reached directionally conflicting conclusions (distance=0, gap=50; deepseek-v4-flash: uncertain/0 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;,
+          &quot;impact&quot;: 0.16
+        },
+        {
+          &quot;type&quot;: &quot;upheld_challenge&quot;,
+          &quot;id&quot;: &quot;ch_001&quot;,
+          &quot;description&quot;: &quot;Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。&quot;,
+          &quot;impact&quot;: 0.156
+        }
+      ],
+      &quot;verdictModifiers&quot;: [
+        &quot;evidence_insufficient&quot;,
+        &quot;needs_primary_source&quot;,
+        &quot;unresolved_challenge&quot;,
+        &quot;model_disputed&quot;
+      ],
+      &quot;whyNotHigher&quot;: [
+        &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;,
+        &quot;Evidence Room contains fewer than three evidence items.&quot;,
+        &quot;No clearly primary source was identified.&quot;,
+        &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+        &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+        &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+        &quot;Risk contribution: Different vendor models reached directionally conflicting conclusions (distance=0, gap=50; deepseek-v4-flash: uncertain/0 vs deepseek-v4-flash: uncertain/50); the system treats this disagreement as evidence of uncertainty rather than forcing a binary verdict.&quot;
+      ],
+      &quot;whyNotLower&quot;: [
+        &quot;The score is not lower because no direct refutation was established.&quot;
+      ],
+      &quot;claimEvidenceView&quot;: {
+        &quot;id&quot;: &quot;view_claim_002&quot;,
+        &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_001_claim_002&quot;,
+        &quot;eventEvidenceIndexHash&quot;: &quot;8e0a2968fbaf5557099e5b90bfd13c2180130a86f1cafefb1e728a67eec80a86&quot;,
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;evidenceIds&quot;: [],
+        &quot;originalEvidenceIds&quot;: [],
+        &quot;queryLogRefs&quot;: [
+          &quot;claim_002:q_001&quot;,
+          &quot;claim_002:q_002&quot;
+        ],
+        &quot;rejectedEvidenceCount&quot;: 0,
+        &quot;lowRelevanceEvidenceCount&quot;: 0,
+        &quot;viewHash&quot;: &quot;f19760687fd4702bab6811ffeebbb8cbcb7ad05692184a542a04ec18766aef94&quot;
+      }
+    }
+  ],
+  &quot;eventEvidenceIndex&quot;: {
+    &quot;id&quot;: &quot;event_evidence_claim_001_claim_002&quot;,
+    &quot;schemaVersion&quot;: &quot;event_evidence_v1&quot;,
+    &quot;claims&quot;: [
+      {
+        &quot;id&quot;: &quot;claim_001&quot;,
+        &quot;text&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+        &quot;hash&quot;: &quot;ad784ec17cb6ef12ff2e36da3be42d6646c1f3698ec7787522ebe9e0bb2560aa&quot;,
+        &quot;evidenceViewHash&quot;: &quot;ce921e53382ac9bf617b09c93732d55418536f0421ebe51bb7bb63672ce79719&quot;
+      },
+      {
+        &quot;id&quot;: &quot;claim_002&quot;,
+        &quot;text&quot;: &quot;苹果公司由法国政府控股&quot;,
+        &quot;hash&quot;: &quot;c44ae4b29d6fa6ed464ed5ddb083f708c73145b2c832367518249c179826c333&quot;,
+        &quot;evidenceViewHash&quot;: &quot;9ab5db476d6eca6ccc902fc0b21291942cd1520ea217a102cee030f6abd7afd0&quot;
+      }
+    ],
+    &quot;evidences&quot;: [
+      {
+        &quot;id&quot;: &quot;evg_001&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_001&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf&quot;
+        ],
+        &quot;domain&quot;: &quot;int.nyt.com&quot;,
+        &quot;title&quot;: &quot;[PDF] Apple statement&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+            &quot;searchScore&quot;: 0.2988089
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+          &quot;normalizedTextLength&quot;: 1076,
+          &quot;contentHash&quot;: &quot;b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring secure, privacy-protecting technology to our users in China and around the world — technology that helps people share ideas, follow their curiosity, and harness their creativity.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_001_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_001&quot;,
+            &quot;text&quot;: &quot;We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring se&quot;,
+            &quot;excerptHash&quot;: &quot;5dba817bffeb203e9ee89f287d80b53b5c67adf78f5a979a68456e79a95c7088&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relationScore&quot;: 0.06,
+        &quot;relevanceScore&quot;: 0.209,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.249,
+        &quot;clusterId&quot;: &quot;cluster_001&quot;,
+        &quot;hash&quot;: &quot;3ee095dd73bba7d839747ad7c98d2a16797a354a9057cec42df238fd835bda52&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_002&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_002&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml&quot;
+        ],
+        &quot;domain&quot;: &quot;intl.ce.cn&quot;,
+        &quot;title&quot;: &quot;法国竞争管理局对苹果公司罚款1.5亿欧元&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+            &quot;searchScore&quot;: 0.26804176
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+          &quot;normalizedTextLength&quot;: 501,
+          &quot;contentHash&quot;: &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;## 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 15:03 2025-07-07 13:39 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. 打开微信，点击底部的“发现”，使用 “扫一扫” 即可将网页分享到我的朋友圈。.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_002_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_002&quot;,
+            &quot;text&quot;: &quot;## 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 15:03 2025-07-07 13:39 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. 打开微信，点击底部的“发现”，使用 “扫一扫” 即可将网页分享到我的朋友圈。.&quot;,
+            &quot;excerptHash&quot;: &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relationScore&quot;: 0.312,
+        &quot;relevanceScore&quot;: 0.258,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.289,
+        &quot;clusterId&quot;: &quot;cluster_002&quot;,
+        &quot;hash&quot;: &quot;f799ee5e02cb477b4dfcb9a95b3b509ed33d307d40c8d80a85db4536658759bb&quot;
+      },
+      {
+        &quot;id&quot;: &quot;evg_003&quot;,
+        &quot;originalEvidenceIds&quot;: [
+          &quot;ev_003&quot;
+        ],
+        &quot;canonicalUrl&quot;: &quot;http://www.news.cn/world/20250401/3bcaaccef6584b04a298ae6a112fa5f3/c.html&quot;,
+        &quot;originalUrls&quot;: [
+          &quot;http://www.news.cn/world/20250401/3bcaaccef6584b04a298ae6a112fa5f3/c.html&quot;
+        ],
+        &quot;domain&quot;: &quot;news.cn&quot;,
+        &quot;title&quot;: &quot;法国竞争管理局对苹果公司罚款1.5亿欧元 - 新华网&quot;,
+        &quot;sourceType&quot;: &quot;media&quot;,
+        &quot;sourceTier&quot;: &quot;secondary&quot;,
+        &quot;searchRefs&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;foundAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+            &quot;searchScore&quot;: 0.26373374
+          }
+        ],
+        &quot;extraction&quot;: {
+          &quot;status&quot;: &quot;snippet_only&quot;,
+          &quot;extractor&quot;: &quot;search_snippet&quot;,
+          &quot;retrievedAt&quot;: &quot;2026-07-08T13:05:28.610Z&quot;,
+          &quot;normalizedTextLength&quot;: 502,
+          &quot;contentHash&quot;: &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;,
+          &quot;note&quot;: &quot;Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.&quot;
+        },
+        &quot;snippets&quot;: [
+          &quot;# 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 13:08:32  来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. * 新华全媒+丨唱响千年！看“四季村歌”文化新活力. * 新华每日电讯丨“人工智能+”驱动社会“智”理新引擎.&quot;
+        ],
+        &quot;excerpts&quot;: [
+          {
+            &quot;id&quot;: &quot;evg_003_ex_001&quot;,
+            &quot;evidenceId&quot;: &quot;evg_003&quot;,
+            &quot;text&quot;: &quot;# 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 13:08:32 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. * 新华全媒+丨唱响千年！看“四季村歌”文化新活力. * 新华每日电讯丨“人工智能+”驱动社会“智”理新引擎.&quot;,
+            &quot;excerptHash&quot;: &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;
+          }
+        ],
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relationScore&quot;: 0.431,
+        &quot;relevanceScore&quot;: 0.258,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;qualityScore&quot;: 0.45,
+        &quot;clusterId&quot;: &quot;cluster_002&quot;,
+        &quot;duplicateOf&quot;: &quot;ev_002&quot;,
+        &quot;hash&quot;: &quot;4ba1535fbf5f877f1dfa14afc4bf17039e0197b84f3bd303bdab8a20da5f8caa&quot;
+      }
+    ],
+    &quot;claimLinks&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_001&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_001&quot;,
+        &quot;relation&quot;: &quot;unknown&quot;,
+        &quot;relevanceScore&quot;: 0.209,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_001_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_002&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_002&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relevanceScore&quot;: 0.258,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.258.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_002_ex_001&quot;
+        ]
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;evidenceId&quot;: &quot;evg_003&quot;,
+        &quot;originalEvidenceId&quot;: &quot;ev_003&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;relevanceScore&quot;: 0.258,
+        &quot;relevanceGate&quot;: &quot;pass&quot;,
+        &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.258.&quot;,
+        &quot;citedExcerptIds&quot;: [
+          &quot;evg_003_ex_001&quot;
+        ]
+      }
+    ],
+    &quot;queryLog&quot;: [
+      {
+        &quot;queryId&quot;: &quot;q_001&quot;,
+        &quot;query&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+        &quot;type&quot;: &quot;direct&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T13:05:16.740Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+        &quot;status&quot;: &quot;failed&quot;,
+        &quot;resultCount&quot;: 0,
+        &quot;errorType&quot;: &quot;unknown&quot;,
+        &quot;errorMessage&quot;: &quot;curl Tavily search failed or timed out&quot;,
+        &quot;latencyMs&quot;: 8012,
+        &quot;rejectedCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_001:q_001&quot;
+      },
+      {
+        &quot;queryId&quot;: &quot;q_002&quot;,
+        &quot;query&quot;: &quot;苹果公司总部位于法国巴黎 official announcement statement&quot;,
+        &quot;type&quot;: &quot;official&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T13:05:24.752Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;resultCount&quot;: 3,
+        &quot;latencyMs&quot;: 3858,
+        &quot;rejectedCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_001:q_002&quot;
+      },
+      {
+        &quot;queryId&quot;: &quot;q_001&quot;,
+        &quot;query&quot;: &quot;苹果公司由法国政府控股&quot;,
+        &quot;type&quot;: &quot;direct&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T13:05:54.297Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+        &quot;status&quot;: &quot;failed&quot;,
+        &quot;resultCount&quot;: 0,
+        &quot;errorType&quot;: &quot;unknown&quot;,
+        &quot;errorMessage&quot;: &quot;curl Tavily search failed or timed out&quot;,
+        &quot;latencyMs&quot;: 8009,
+        &quot;rejectedCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_002:q_001&quot;
+      },
+      {
+        &quot;queryId&quot;: &quot;q_002&quot;,
+        &quot;query&quot;: &quot;苹果公司由法国政府控股 official announcement statement&quot;,
+        &quot;type&quot;: &quot;official&quot;,
+        &quot;generatedFrom&quot;: &quot;claim&quot;,
+        &quot;searchedAt&quot;: &quot;2026-07-08T13:06:02.306Z&quot;,
+        &quot;provider&quot;: &quot;tavily_api_curl&quot;,
+        &quot;status&quot;: &quot;failed&quot;,
+        &quot;resultCount&quot;: 0,
+        &quot;errorType&quot;: &quot;unknown&quot;,
+        &quot;errorMessage&quot;: &quot;curl Tavily search failed or timed out&quot;,
+        &quot;latencyMs&quot;: 8007,
+        &quot;rejectedCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;eventQueryId&quot;: &quot;claim_002:q_002&quot;
+      }
+    ],
+    &quot;sourcePolicySummary&quot;: {
+      &quot;officialCount&quot;: 0,
+      &quot;factCheckCount&quot;: 0,
+      &quot;onchainCount&quot;: 0,
+      &quot;securityCount&quot;: 0,
+      &quot;extractionFailureCount&quot;: 0,
+      &quot;snippetOnlyCount&quot;: 3
+    },
+    &quot;qualityProfile&quot;: {
+      &quot;evidenceCount&quot;: 3,
+      &quot;supportCount&quot;: 2,
+      &quot;refuteCount&quot;: 0,
+      &quot;contextCount&quot;: 0,
+      &quot;unknownCount&quot;: 1,
+      &quot;primarySourceCount&quot;: 0,
+      &quot;independentDomainCount&quot;: 2,
+      &quot;duplicateCount&quot;: 1,
+      &quot;lowRelevanceCount&quot;: 0,
+      &quot;averageQualityScore&quot;: 0.329,
+      &quot;averageRelevanceScore&quot;: 0.242,
+      &quot;conflictLevel&quot;: 0,
+      &quot;freshnessSummary&quot;: &quot;mostly_old_or_unknown&quot;,
+      &quot;sourceTypeDistribution&quot;: {
+        &quot;unknown&quot;: 2,
+        &quot;media&quot;: 1
+      }
+    },
+    &quot;indexHash&quot;: &quot;8e0a2968fbaf5557099e5b90bfd13c2180130a86f1cafefb1e728a67eec80a86&quot;
+  },
+  &quot;eventIndictmentRoom&quot;: {
+    &quot;id&quot;: &quot;event_indictment_room&quot;,
+    &quot;entries&quot;: [],
+    &quot;rejections&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 0,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeText&quot;: &quot;The claim that Apple&#39;s headquarters is in Paris, France is directly contradicted by evidence ev_002 and ev_003, which consistently refer to Apple as &#39;美国苹果公司&#39; (American Apple Inc.). No evidence in the Evidence Room supports a Paris headquarters, and the evidence explicitly identifies Apple as an American company.&quot;,
+        &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;round&quot;: 0,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeText&quot;: &quot;The claim that Apple Inc. is controlled by the French government is unsupported by any evidence and contradicts the well-established fact that Apple is a publicly traded US corporation with no French government ownership.&quot;,
+        &quot;rejectionType&quot;: &quot;jury_rejected&quot;,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      }
+    ],
+    &quot;metaVerdicts&quot;: [
+      {
+        &quot;id&quot;: &quot;mv_mrc3cltj_azllq&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;claimAnchor&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;ce921e53382ac9bf617b09c93732d55418536f0421ebe51bb7bb63672ce79719&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;prompt&quot;: {
+          &quot;role&quot;: &quot;challenger&quot;,
+          &quot;promptId&quot;: &quot;challenger_v1&quot;,
+          &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+          &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+        },
+        &quot;confidenceScore&quot;: 95,
+        &quot;reasonClaim&quot;: &quot;Apple&#39;s headquarters is not in Paris, France, but rather in Cupertino, California, USA, as confirmed by authoritative references in the evidence.&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-08T13:05:54.295Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 95,
+          &quot;challengeValidityScore&quot;: 98,
+          &quot;challengeText&quot;: &quot;The claim that Apple&#39;s headquarters is in Paris, France is directly contradicted by evidence ev_002 and ev_003, which consistently refer to Apple as &#39;美国苹果公司&#39; (American Apple Inc.). No evidence in the Evidence Room supports a Paris headquarters, and the evidence explicitly identifies Apple as an American company.&quot;,
+          &quot;reasonClaim&quot;: &quot;Apple&#39;s headquarters is not in Paris, France, but rather in Cupertino, California, USA, as confirmed by authoritative references in the evidence.&quot;,
+          &quot;failureMode&quot;: &quot;identity&quot;,
+          &quot;requiredEvidence&quot;: [
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;
+          ],
+          &quot;citedEvidenceIds&quot;: [
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;
+          ],
+          &quot;suggestedSearchQueries&quot;: [
+            &quot;Apple Inc. headquarters location official&quot;,
+            &quot;苹果公司总部地点&quot;
+          ]
+        },
+        &quot;traceId&quot;: &quot;0c8ca1a4-f9d9-4417-a099-3a67ba692558&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mrc3dgxj_7yfkr&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;claimAnchor&quot;: &quot;苹果公司由法国政府控股&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;9ab5db476d6eca6ccc902fc0b21291942cd1520ea217a102cee030f6abd7afd0&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;prompt&quot;: {
+          &quot;role&quot;: &quot;challenger&quot;,
+          &quot;promptId&quot;: &quot;challenger_v1&quot;,
+          &quot;promptVersion&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+          &quot;schemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;
+        },
+        &quot;confidenceScore&quot;: 80,
+        &quot;reasonClaim&quot;: &quot;No evidence in Evidence Room supports the claim; all search queries failed. Apple&#39;s ownership is publicly documented and does not include French government control.&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-08T13:06:34.615Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;confidenceScore&quot;: 80,
+          &quot;challengeValidityScore&quot;: 90,
+          &quot;challengeText&quot;: &quot;The claim that Apple Inc. is controlled by the French government is unsupported by any evidence and contradicts the well-established fact that Apple is a publicly traded US corporation with no French government ownership.&quot;,
+          &quot;reasonClaim&quot;: &quot;No evidence in Evidence Room supports the claim; all search queries failed. Apple&#39;s ownership is publicly documented and does not include French government control.&quot;,
+          &quot;failureMode&quot;: &quot;source&quot;,
+          &quot;requiredEvidence&quot;: [],
+          &quot;citedEvidenceIds&quot;: [],
+          &quot;suggestedSearchQueries&quot;: [
+            &quot;Apple ownership structure French government&quot;,
+            &quot;Who owns Apple Inc. majority shareholder&quot;
+          ]
+        },
+        &quot;traceId&quot;: &quot;cfadeaa7-820d-487f-a299-a78b1bd193c1&quot;
+      }
+    ],
+    &quot;convergence&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;jury_rejected&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false,
+        &quot;requiredSaturationCycles&quot;: 1
+      }
+    ],
+    &quot;roomHash&quot;: &quot;58f36f4f20243045285d06475ff39d0effbd8497b1cfac9375ebb75daeceebcd&quot;
+  },
+  &quot;finalAggregation&quot;: {
+    &quot;eventId&quot;: &quot;event_claim_001_claim_002&quot;,
+    &quot;inputSummary&quot;: {
+      &quot;verifierPriors&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;agreementLevel&quot;: &quot;medium&quot;,
+          &quot;priorSupportScore&quot;: 7,
+          &quot;consensusScore&quot;: 12,
+          &quot;claimEvidenceViewHash&quot;: &quot;c04de119514812805c3f0394ccb5f9e92e3167300ea74b0a74141eebe230da79&quot;,
+          &quot;citedEvidenceIds&quot;: [
+            &quot;evg_001&quot;,
+            &quot;evg_002&quot;,
+            &quot;evg_003&quot;
+          ],
+          &quot;localCitedEvidenceIds&quot;: [
+            &quot;ev_001&quot;,
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;
+          ]
+        },
+        {
+          &quot;claimId&quot;: &quot;claim_002&quot;,
+          &quot;agreementLevel&quot;: &quot;disputed&quot;,
+          &quot;priorSupportScore&quot;: 30,
+          &quot;consensusScore&quot;: 41,
+          &quot;claimEvidenceViewHash&quot;: &quot;f19760687fd4702bab6811ffeebbb8cbcb7ad05692184a542a04ec18766aef94&quot;,
+          &quot;citedEvidenceIds&quot;: [],
+          &quot;localCitedEvidenceIds&quot;: []
+        }
+      ],
+      &quot;indictmentEntryCount&quot;: 0,
+      &quot;eventEvidenceIndexHash&quot;: &quot;8e0a2968fbaf5557099e5b90bfd13c2180130a86f1cafefb1e728a67eec80a86&quot;,
+      &quot;eventEvidenceCount&quot;: 3,
+      &quot;claimEvidenceViews&quot;: [
+        {
+          &quot;id&quot;: &quot;view_claim_001&quot;,
+          &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_001_claim_002&quot;,
+          &quot;eventEvidenceIndexHash&quot;: &quot;8e0a2968fbaf5557099e5b90bfd13c2180130a86f1cafefb1e728a67eec80a86&quot;,
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;evg_001&quot;,
+            &quot;evg_002&quot;,
+            &quot;evg_003&quot;
+          ],
+          &quot;originalEvidenceIds&quot;: [
+            &quot;ev_001&quot;,
+            &quot;ev_002&quot;,
+            &quot;ev_003&quot;
+          ],
+          &quot;queryLogRefs&quot;: [
+            &quot;claim_001:q_001&quot;,
+            &quot;claim_001:q_002&quot;
+          ],
+          &quot;rejectedEvidenceCount&quot;: 0,
+          &quot;lowRelevanceEvidenceCount&quot;: 0,
+          &quot;viewHash&quot;: &quot;c04de119514812805c3f0394ccb5f9e92e3167300ea74b0a74141eebe230da79&quot;
+        },
+        {
+          &quot;id&quot;: &quot;view_claim_002&quot;,
+          &quot;eventEvidenceIndexId&quot;: &quot;event_evidence_claim_001_claim_002&quot;,
+          &quot;eventEvidenceIndexHash&quot;: &quot;8e0a2968fbaf5557099e5b90bfd13c2180130a86f1cafefb1e728a67eec80a86&quot;,
+          &quot;claimId&quot;: &quot;claim_002&quot;,
+          &quot;evidenceIds&quot;: [],
+          &quot;originalEvidenceIds&quot;: [],
+          &quot;queryLogRefs&quot;: [
+            &quot;claim_002:q_001&quot;,
+            &quot;claim_002:q_002&quot;
+          ],
+          &quot;rejectedEvidenceCount&quot;: 0,
+          &quot;lowRelevanceEvidenceCount&quot;: 0,
+          &quot;viewHash&quot;: &quot;f19760687fd4702bab6811ffeebbb8cbcb7ad05692184a542a04ec18766aef94&quot;
+        }
+      ]
+    },
+    &quot;scoreSemantics&quot;: {
+      &quot;truthScoreBands&quot;: [
+        {
+          &quot;id&quot;: &quot;highly_credible&quot;,
+          &quot;min&quot;: 85,
+          &quot;max&quot;: 100,
+          &quot;verdict&quot;: &quot;supported&quot;,
+          &quot;label&quot;: &quot;Highly Credible&quot;,
+          &quot;zhLabel&quot;: &quot;基本可信&quot;,
+          &quot;description&quot;: &quot;Strong support from evidence and no material unresolved challenge.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;likely_true&quot;,
+          &quot;min&quot;: 70,
+          &quot;max&quot;: 84,
+          &quot;verdict&quot;: &quot;likely_supported&quot;,
+          &quot;label&quot;: &quot;Likely True&quot;,
+          &quot;zhLabel&quot;: &quot;大概率真实&quot;,
+          &quot;description&quot;: &quot;Broadly supported, but still has limitations or moderate uncertainty.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;uncertain_mixed&quot;,
+          &quot;min&quot;: 45,
+          &quot;max&quot;: 69,
+          &quot;verdict&quot;: &quot;uncertain&quot;,
+          &quot;label&quot;: &quot;Uncertain / Mixed&quot;,
+          &quot;zhLabel&quot;: &quot;证据混合或不足&quot;,
+          &quot;description&quot;: &quot;Evidence is insufficient, mixed, or materially disputed.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;likely_false&quot;,
+          &quot;min&quot;: 25,
+          &quot;max&quot;: 44,
+          &quot;verdict&quot;: &quot;likely_refuted&quot;,
+          &quot;label&quot;: &quot;Likely False&quot;,
+          &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+          &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;highly_doubtful&quot;,
+          &quot;min&quot;: 0,
+          &quot;max&quot;: 24,
+          &quot;verdict&quot;: &quot;refuted&quot;,
+          &quot;label&quot;: &quot;Highly Doubtful&quot;,
+          &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+          &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+        }
+      ],
+      &quot;dimensions&quot;: {
+        &quot;priorSupportScore&quot;: {
+          &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+          &quot;publicName&quot;: &quot;Prior Support Score&quot;,
+          &quot;zhName&quot;: &quot;先验支持分&quot;,
+          &quot;description&quot;: &quot;V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score.&quot;
+        },
+        &quot;challengeValidityScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_challenge_more_valid&quot;,
+          &quot;publicName&quot;: &quot;Challenge Validity&quot;,
+          &quot;zhName&quot;: &quot;质疑成立度&quot;,
+          &quot;description&quot;: &quot;How credible an admitted challenge is, based on challenger self-score and juror confidence.&quot;
+        },
+        &quot;challengeSeverityScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_more_damage_if_valid&quot;,
+          &quot;publicName&quot;: &quot;Challenge Severity&quot;,
+          &quot;zhName&quot;: &quot;质疑严重度&quot;,
+          &quot;description&quot;: &quot;How damaging the challenge would be to truthfulness if valid.&quot;
+        },
+        &quot;riskImpactScore&quot;: {
+          &quot;direction&quot;: &quot;higher_means_more_downside_risk&quot;,
+          &quot;publicName&quot;: &quot;Risk Impact&quot;,
+          &quot;zhName&quot;: &quot;风险杀伤力&quot;,
+          &quot;description&quot;: &quot;Combined downside risk from challenge validity and severity.&quot;
+        },
+        &quot;truthScore&quot;: {
+          &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+          &quot;publicName&quot;: &quot;Truth Score&quot;,
+          &quot;zhName&quot;: &quot;真相分&quot;,
+          &quot;description&quot;: &quot;Final event-level V3 truthfulness score. This is the only score exposed as Truth Score.&quot;
+        }
+      },
+      &quot;rule&quot;: &quot;Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact.&quot;
+    },
+    &quot;indictmentRiskSummary&quot;: {
+      &quot;entryCount&quot;: 0,
+      &quot;maxRiskImpactScore&quot;: 0,
+      &quot;averageRiskImpactScore&quot;: 0,
+      &quot;highRiskCount&quot;: 0,
+      &quot;mediumRiskCount&quot;: 0
+    },
+    &quot;modelVerdicts&quot;: [
+      {
+        &quot;model&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;finalScore&quot;: 5,
+        &quot;summaryReasonClaim&quot;: &quot;Claim is false: Apple&#39;s headquarters are in Cupertino, California, and the French government does not own Apple.&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mrc3dmpp_azaq2&quot;
+      }
+    ],
+    &quot;agreementLevel&quot;: &quot;high&quot;,
+    &quot;rawModelMedianScore&quot;: 5,
+    &quot;truthScoreCalculation&quot;: {
+      &quot;formula&quot;: &quot;deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore&quot;,
+      &quot;priorScores&quot;: [
+        7,
+        30
+      ],
+      &quot;priorAverage&quot;: 19,
+      &quot;riskPenalty&quot;: 0,
+      &quot;disagreementPenalty&quot;: 0,
+      &quot;evidencePenalty&quot;: 6,
+      &quot;hasFailedClaim&quot;: false,
+      &quot;allClaimsAmbiguous&quot;: false,
+      &quot;primarySourceCount&quot;: 0,
+      &quot;deterministicScore&quot;: 13,
+      &quot;modelMedianScore&quot;: 5,
+      &quot;modelWeight&quot;: 0.25,
+      &quot;blendedScore&quot;: 11
+    },
+    &quot;finalTruthScore&quot;: 45,
+    &quot;finalTruthBand&quot;: {
+      &quot;score&quot;: 45,
+      &quot;bandId&quot;: &quot;uncertain_mixed&quot;,
+      &quot;verdict&quot;: &quot;uncertain&quot;,
+      &quot;label&quot;: &quot;Uncertain / Mixed&quot;,
+      &quot;zhLabel&quot;: &quot;证据混合或不足&quot;,
+      &quot;description&quot;: &quot;Evidence is insufficient, mixed, or materially disputed.&quot;
+    },
+    &quot;finalVerdict&quot;: &quot;uncertain&quot;,
+    &quot;summary&quot;: &quot;Truth Score v3 is 11 (Highly Doubtful, agreement=high). 2 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 11 to 45 (unreliable).&quot;,
+    &quot;rawTruthScore&quot;: 11,
+    &quot;reliabilityApplied&quot;: true,
+    &quot;reliabilityCap&quot;: 55,
+    &quot;reliabilityFloor&quot;: 45,
+    &quot;verdictReliability&quot;: &quot;unreliable&quot;
+  },
+  &quot;inferenceReport&quot;: {
+    &quot;timeId&quot;: &quot;20260708T130512Z_34o1i6&quot;,
+    &quot;createdAt&quot;: &quot;2026-07-08T13:05:12.824Z&quot;,
+    &quot;subjectText&quot;: &quot;苹果公司总部位于法国巴黎，并且由法国政府控股。&quot;,
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;reasoningRounds&quot;: {
+      &quot;total&quot;: 5,
+      &quot;evidenceReviewTotal&quot;: 3,
+      &quot;v3ChallengeJuryTotal&quot;: 2,
+      &quot;byClaim&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;claimText&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+          &quot;evidenceReviewRounds&quot;: 1,
+          &quot;v3ChallengeJuryRounds&quot;: 1,
+          &quot;totalRounds&quot;: 2,
+          &quot;evidenceRoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;newEvidenceCount&quot;: 3,
+              &quot;unresolvedChallengeCount&quot;: 0,
+              &quot;upheldChallengeCount&quot;: 1,
+              &quot;dismissedChallengeCount&quot;: 0,
+              &quot;followUpSearchCount&quot;: 0,
+              &quot;stopReason&quot;: &quot;no_high_risk_unresolved_challenge&quot;
+            }
+          ],
+          &quot;v3RoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ]
+        },
+        {
+          &quot;claimId&quot;: &quot;claim_002&quot;,
+          &quot;claimText&quot;: &quot;苹果公司由法国政府控股&quot;,
+          &quot;evidenceReviewRounds&quot;: 2,
+          &quot;v3ChallengeJuryRounds&quot;: 1,
+          &quot;totalRounds&quot;: 3,
+          &quot;evidenceRoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;newEvidenceCount&quot;: 0,
+              &quot;unresolvedChallengeCount&quot;: 0,
+              &quot;upheldChallengeCount&quot;: 1,
+              &quot;dismissedChallengeCount&quot;: 0,
+              &quot;followUpSearchCount&quot;: 0
+            },
+            {
+              &quot;round&quot;: 1,
+              &quot;newEvidenceCount&quot;: 0,
+              &quot;unresolvedChallengeCount&quot;: 0,
+              &quot;upheldChallengeCount&quot;: 1,
+              &quot;dismissedChallengeCount&quot;: 0,
+              &quot;followUpSearchCount&quot;: 0,
+              &quot;stopReason&quot;: &quot;follow_up_found_no_new_evidence&quot;
+            }
+          ],
+          &quot;v3RoundDetails&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;jury_rejected&quot;
+            }
+          ]
+        }
+      ]
+    },
+    &quot;evidenceRoom&quot;: [
+      {
+        &quot;id&quot;: &quot;evg_001&quot;,
+        &quot;title&quot;: &quot;[PDF] Apple statement&quot;,
+        &quot;url&quot;: &quot;https://int.nyt.com/data/documenttools/apple-statement/61821a018e163070/full.pdf&quot;,
+        &quot;domain&quot;: &quot;int.nyt.com&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.249,
+        &quot;relevanceScore&quot;: 0.209,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1&quot;,
+        &quot;excerpt&quot;: &quot;We have never compromised the security of our users or their data in China or anywhere we operate. In China, the law stipulates that iCloud data belonging to its nationals must remain in the country. We comply with the law, but we make no compromises on user security. We retain control of the encryption keys for our users’ data, and every new data center we build affords us the opportunity to use Apple’s most cutting-edge hardware and security technologies to protect those keys. In addition, we handle law enforcement requests in China through the appropriate legal process, just like we do everywhere else, and we regularly and transparently report the instanceswhen we are compelled to provide user information. We abide by the laws in all of the countries where we operate, including China, and our teams must remove apps that fail to comply with them. Our teams work relentlessly to bring se&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_001&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_002&quot;,
+        &quot;title&quot;: &quot;法国竞争管理局对苹果公司罚款1.5亿欧元&quot;,
+        &quot;url&quot;: &quot;http://intl.ce.cn/sjjj/qy/202504/t20250401_1166755.shtml&quot;,
+        &quot;domain&quot;: &quot;intl.ce.cn&quot;,
+        &quot;sourceType&quot;: &quot;unknown&quot;,
+        &quot;sourceTier&quot;: &quot;unknown&quot;,
+        &quot;qualityScore&quot;: 0.289,
+        &quot;relevanceScore&quot;: 0.258,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;,
+        &quot;excerpt&quot;: &quot;## 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 15:03 2025-07-07 13:39 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. 打开微信，点击底部的“发现”，使用 “扫一扫” 即可将网页分享到我的朋友圈。.&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_002&quot;
+          }
+        ]
+      },
+      {
+        &quot;id&quot;: &quot;evg_003&quot;,
+        &quot;title&quot;: &quot;法国竞争管理局对苹果公司罚款1.5亿欧元 - 新华网&quot;,
+        &quot;url&quot;: &quot;http://www.news.cn/world/20250401/3bcaaccef6584b04a298ae6a112fa5f3/c.html&quot;,
+        &quot;domain&quot;: &quot;news.cn&quot;,
+        &quot;sourceType&quot;: &quot;media&quot;,
+        &quot;sourceTier&quot;: &quot;secondary&quot;,
+        &quot;qualityScore&quot;: 0.45,
+        &quot;relevanceScore&quot;: 0.258,
+        &quot;extractionStatus&quot;: &quot;snippet_only&quot;,
+        &quot;contentHash&quot;: &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;,
+        &quot;excerpt&quot;: &quot;# 法国竞争管理局对苹果公司罚款1.5亿欧元. 2025-04-01 13:08:32 来源：新华网. 新华社巴黎3月31日电（记者 李文昕）法国竞争管理局3月31日宣布对美国苹果公司处以1.5亿欧元罚款，原因是该公司滥用其在设备定向广告中的主导地位。. 法国竞争管理局在新闻稿中指出，苹果公司于2021年4月发布“应用程序跟踪透明度”机制，宣称以保护个人数据为目标，但其实施方式“既无必要，也不适当”。该机制有偏袒苹果自身服务之嫌，损害了第三方应用程序利益。. 新闻稿说，该机制使在iPhone和iPad上使用第三方应用程序流程变得过于复杂，显示了苹果对自身应用程序和第三方应用程序的“不对称”待遇，对小型应用程序发行商来说尤为有害。. 法国竞争管理局宣布对苹果公司的处罚决定后，代表在线广告各参与方的行业协会发表联合声明对此表示欢迎。声明说：“这一决定标志着在线媒体和广告生态系统中的9000家公司，以及其他所有收入、商业模式和战略受到苹果机制严重影响的移动生态系统参与者的重大胜利。”. * 新华全媒+丨唱响千年！看“四季村歌”文化新活力. * 新华每日电讯丨“人工智能+”驱动社会“智”理新引擎.&quot;,
+        &quot;claimLinks&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;originalEvidenceId&quot;: &quot;ev_003&quot;
+          }
+        ]
+      }
+    ],
+    &quot;challenges&quot;: [
+      {
+        &quot;source&quot;: &quot;challenge_ledger&quot;,
+        &quot;id&quot;: &quot;ch_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;claimText&quot;: &quot;苹果公司总部位于法国巴黎&quot;,
+        &quot;challengeText&quot;: &quot;当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+        &quot;status&quot;: &quot;upheld&quot;,
+        &quot;challengeScore&quot;: 1,
+        &quot;challengeValidityScore&quot;: 1,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: 0,
+        &quot;citedEvidenceIds&quot;: [
+          &quot;ev_001&quot;,
+          &quot;ev_002&quot;,
+          &quot;ev_003&quot;
+        ]
+      },
+      {
+        &quot;source&quot;: &quot;challenge_ledger&quot;,
+        &quot;id&quot;: &quot;ch_001&quot;,
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;claimText&quot;: &quot;苹果公司由法国政府控股&quot;,
+        &quot;challengeText&quot;: &quot;Evidence Room 没有收集到可引用证据，claim 目前无法被外部材料支持或反驳。&quot;,
+        &quot;status&quot;: &quot;upheld&quot;,
+        &quot;challengeScore&quot;: 1,
+        &quot;challengeValidityScore&quot;: 1,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: 0,
+        &quot;citedEvidenceIds&quot;: []
+      },
+      {
+        &quot;source&quot;: &quot;v3_rejection&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;challengeText&quot;: &quot;The claim that Apple&#39;s headquarters is in Paris, France is directly contradicted by evidence ev_002 and ev_003, which consistently refer to Apple as &#39;美国苹果公司&#39; (American Apple Inc.). No evidence in the Evidence Room supports a Paris headquarters, and the evidence explicitly identifies Apple as an American company.&quot;,
+        &quot;status&quot;: &quot;jury_rejected&quot;,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeScore&quot;: null,
+        &quot;challengeValidityScore&quot;: null,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: null,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      },
+      {
+        &quot;source&quot;: &quot;v3_rejection&quot;,
+        &quot;claimId&quot;: &quot;claim_002&quot;,
+        &quot;challengeText&quot;: &quot;The claim that Apple Inc. is controlled by the French government is unsupported by any evidence and contradicts the well-established fact that Apple is a publicly traded US corporation with no French government ownership.&quot;,
+        &quot;status&quot;: &quot;jury_rejected&quot;,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeScore&quot;: null,
+        &quot;challengeValidityScore&quot;: null,
+        &quot;challengeSeverityScore&quot;: null,
+        &quot;riskImpactScore&quot;: null,
+        &quot;reason&quot;: &quot;jury average score 0 &lt; 62&quot;
+      }
+    ],
+    &quot;truthScoreCalculation&quot;: {
+      &quot;priorSupportScore&quot;: 19,
+      &quot;modelFinalScores&quot;: [
+        {
+          &quot;model&quot;: &quot;judge_a_deepseek_flash&quot;,
+          &quot;finalScore&quot;: 5
+        }
+      ],
+      &quot;modelMedianScore&quot;: 5,
+      &quot;riskPenalty&quot;: 0,
+      &quot;disagreementPenalty&quot;: 0,
+      &quot;evidencePenalty&quot;: 6,
+      &quot;deterministicScore&quot;: 13,
+      &quot;blendedScore&quot;: 11,
+      &quot;reliabilityApplied&quot;: true,
+      &quot;reliabilityCap&quot;: 55,
+      &quot;reliabilityFloor&quot;: 45,
+      &quot;rawTruthScore&quot;: 11,
+      &quot;finalTruthScore&quot;: 45,
+      &quot;finalVerdict&quot;: &quot;uncertain&quot;,
+      &quot;indictmentCount&quot;: 0,
+      &quot;formula&quot;: &quot;deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore&quot;
+    }
+  },
+  &quot;scoreSemantics&quot;: {
+    &quot;truthScoreBands&quot;: [
+      {
+        &quot;id&quot;: &quot;highly_credible&quot;,
+        &quot;min&quot;: 85,
+        &quot;max&quot;: 100,
+        &quot;verdict&quot;: &quot;supported&quot;,
+        &quot;label&quot;: &quot;Highly Credible&quot;,
+        &quot;zhLabel&quot;: &quot;基本可信&quot;,
+        &quot;description&quot;: &quot;Strong support from evidence and no material unresolved challenge.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;likely_true&quot;,
+        &quot;min&quot;: 70,
+        &quot;max&quot;: 84,
+        &quot;verdict&quot;: &quot;likely_supported&quot;,
+        &quot;label&quot;: &quot;Likely True&quot;,
+        &quot;zhLabel&quot;: &quot;大概率真实&quot;,
+        &quot;description&quot;: &quot;Broadly supported, but still has limitations or moderate uncertainty.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;uncertain_mixed&quot;,
+        &quot;min&quot;: 45,
+        &quot;max&quot;: 69,
+        &quot;verdict&quot;: &quot;uncertain&quot;,
+        &quot;label&quot;: &quot;Uncertain / Mixed&quot;,
+        &quot;zhLabel&quot;: &quot;证据混合或不足&quot;,
+        &quot;description&quot;: &quot;Evidence is insufficient, mixed, or materially disputed.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;likely_false&quot;,
+        &quot;min&quot;: 25,
+        &quot;max&quot;: 44,
+        &quot;verdict&quot;: &quot;likely_refuted&quot;,
+        &quot;label&quot;: &quot;Likely False&quot;,
+        &quot;zhLabel&quot;: &quot;大概率不实&quot;,
+        &quot;description&quot;: &quot;Evidence and unresolved challenges lean against the claim.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;highly_doubtful&quot;,
+        &quot;min&quot;: 0,
+        &quot;max&quot;: 24,
+        &quot;verdict&quot;: &quot;refuted&quot;,
+        &quot;label&quot;: &quot;Highly Doubtful&quot;,
+        &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+        &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+      }
+    ],
+    &quot;dimensions&quot;: {
+      &quot;priorSupportScore&quot;: {
+        &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+        &quot;publicName&quot;: &quot;Prior Support Score&quot;,
+        &quot;zhName&quot;: &quot;先验支持分&quot;,
+        &quot;description&quot;: &quot;V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score.&quot;
+      },
+      &quot;challengeValidityScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_challenge_more_valid&quot;,
+        &quot;publicName&quot;: &quot;Challenge Validity&quot;,
+        &quot;zhName&quot;: &quot;质疑成立度&quot;,
+        &quot;description&quot;: &quot;How credible an admitted challenge is, based on challenger self-score and juror confidence.&quot;
+      },
+      &quot;challengeSeverityScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_more_damage_if_valid&quot;,
+        &quot;publicName&quot;: &quot;Challenge Severity&quot;,
+        &quot;zhName&quot;: &quot;质疑严重度&quot;,
+        &quot;description&quot;: &quot;How damaging the challenge would be to truthfulness if valid.&quot;
+      },
+      &quot;riskImpactScore&quot;: {
+        &quot;direction&quot;: &quot;higher_means_more_downside_risk&quot;,
+        &quot;publicName&quot;: &quot;Risk Impact&quot;,
+        &quot;zhName&quot;: &quot;风险杀伤力&quot;,
+        &quot;description&quot;: &quot;Combined downside risk from challenge validity and severity.&quot;
+      },
+      &quot;truthScore&quot;: {
+        &quot;direction&quot;: &quot;higher_supports_truth&quot;,
+        &quot;publicName&quot;: &quot;Truth Score&quot;,
+        &quot;zhName&quot;: &quot;真相分&quot;,
+        &quot;description&quot;: &quot;Final event-level V3 truthfulness score. This is the only score exposed as Truth Score.&quot;
+      }
+    },
+    &quot;rule&quot;: &quot;Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact.&quot;
+  },
+  &quot;promptRegistry&quot;: {
+    &quot;version&quot;: &quot;gta_prompt_registry_v1.0.0&quot;,
+    &quot;metaVerdictSchemaVersion&quot;: &quot;meta_verdict_schema_v1.0.0&quot;,
+    &quot;modelAgnostic&quot;: true,
+    &quot;roles&quot;: {
+      &quot;claim_extractor&quot;: {
+        &quot;promptId&quot;: &quot;claim_extractor_v1&quot;,
+        &quot;objective&quot;: &quot;Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;claims\&quot;:[{\&quot;text\&quot;:\&quot;...\&quot;,\&quot;category\&quot;:\&quot;event|number|quote|causal|identity|other\&quot;,\&quot;importance\&quot;:\&quot;high|medium|low\&quot;}]}&quot;
+      },
+      &quot;verifier&quot;: {
+        &quot;promptId&quot;: &quot;verifier_v1&quot;,
+        &quot;objective&quot;: &quot;Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;verdict\&quot;:\&quot;supported|likely_supported|uncertain|likely_refuted|refuted\&quot;,\&quot;score\&quot;:0-100,\&quot;reasoning\&quot;:\&quot;one concise evidence-grounded reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;confidence\&quot;:0.0}&quot;
+      },
+      &quot;challenger&quot;: {
+        &quot;promptId&quot;: &quot;challenger_v1&quot;,
+        &quot;objective&quot;: &quot;Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeValidityScore\&quot;:0-100,\&quot;challengeText\&quot;:\&quot;one atomic challenge\&quot;,\&quot;reasonClaim\&quot;:\&quot;one atomic reason\&quot;,\&quot;failureMode\&quot;:\&quot;time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\&quot;,\&quot;requiredEvidence\&quot;:[\&quot;...\&quot;],\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;suggestedSearchQueries\&quot;:[\&quot;...\&quot;]}&quot;
+      },
+      &quot;rebuttal_reviewer&quot;: {
+        &quot;promptId&quot;: &quot;rebuttal_reviewer_v1&quot;,
+        &quot;objective&quot;: &quot;Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;position\&quot;:\&quot;dismiss|support|uncertain\&quot;,\&quot;reasoning\&quot;:\&quot;one concise evidence-grounded reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;confidence\&quot;:0.0,\&quot;evidenceSufficiency\&quot;:\&quot;sufficient|partial|insufficient\&quot;,\&quot;recommendedStatus\&quot;:\&quot;dismissed|upheld|unresolved\&quot;,\&quot;missingEvidence\&quot;:[\&quot;...\&quot;],\&quot;remainingUncertainty\&quot;:\&quot;...\&quot;}&quot;
+      },
+      &quot;juror&quot;: {
+        &quot;promptId&quot;: &quot;juror_v1&quot;,
+        &quot;objective&quot;: &quot;Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeValidityScore\&quot;:0-100,\&quot;isDuplicate\&quot;:false,\&quot;duplicateOfEntryId\&quot;:\&quot;optional\&quot;,\&quot;reasonClaim\&quot;:\&quot;one atomic reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;],\&quot;suggestedSearchQueries\&quot;:[\&quot;...\&quot;]}&quot;
+      },
+      &quot;severity_assessor&quot;: {
+        &quot;promptId&quot;: &quot;severity_assessor_v1&quot;,
+        &quot;objective&quot;: &quot;Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;challengeSeverityScore\&quot;:0-100,\&quot;severityScore\&quot;:0-100,\&quot;reasonClaim\&quot;:\&quot;one atomic severity reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;]}&quot;
+      },
+      &quot;final_aggregator&quot;: {
+        &quot;promptId&quot;: &quot;final_aggregator_v1&quot;,
+        &quot;objective&quot;: &quot;Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.&quot;,
+        &quot;outputContract&quot;: &quot;{\&quot;confidenceScore\&quot;:0-100,\&quot;finalScore\&quot;:0-100,\&quot;summaryReasonClaim\&quot;:\&quot;one atomic event-level reason\&quot;,\&quot;reasonClaim\&quot;:\&quot;same or shorter reason\&quot;,\&quot;citedEvidenceIds\&quot;:[\&quot;ev_001\&quot;]}&quot;
+      }
+    },
+    &quot;qualityChecklist&quot;: [
+      &quot;Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.&quot;,
+      &quot;Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.&quot;,
+      &quot;Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.&quot;,
+      &quot;Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.&quot;,
+      &quot;Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.&quot;,
+      &quot;Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.&quot;,
+      &quot;Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.&quot;,
+      &quot;Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts.&quot;
+    ],
+    &quot;scoreSemantics&quot;: {
+      &quot;truthScore&quot;: &quot;0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.&quot;,
+      &quot;priorSupportScore&quot;: &quot;Initial evidence/verifier support before V3 adversarial review; not final Truth Score.&quot;,
+      &quot;challengeValidityScore&quot;: &quot;0-100: how likely the challenge is valid.&quot;,
+      &quot;challengeSeverityScore&quot;: &quot;0-100: how damaging the challenge would be if valid.&quot;,
+      &quot;riskImpactScore&quot;: &quot;0-100: combined downside risk from validity × severity.&quot;
+    }
+  },
+  &quot;globalEvidenceSummary&quot;: {
+    &quot;evidenceCount&quot;: 3,
+    &quot;supportCount&quot;: 2,
+    &quot;refuteCount&quot;: 0,
+    &quot;contextCount&quot;: 0,
+    &quot;unknownCount&quot;: 1,
+    &quot;primarySourceCount&quot;: 0,
+    &quot;independentDomainCount&quot;: 2,
+    &quot;duplicateCount&quot;: 1,
+    &quot;lowRelevanceCount&quot;: 0,
+    &quot;averageQualityScore&quot;: 0.329,
+    &quot;averageRelevanceScore&quot;: 0.242,
+    &quot;conflictLevel&quot;: 0,
+    &quot;freshnessSummary&quot;: &quot;mostly_old_or_unknown&quot;,
+    &quot;sourceTypeDistribution&quot;: {
+      &quot;unknown&quot;: 2,
+      &quot;media&quot;: 1
+    }
+  },
+  &quot;convergenceSummary&quot;: {
+    &quot;totalRounds&quot;: 3,
+    &quot;totalFollowUpSearches&quot;: 0,
+    &quot;unresolvedHighRiskCount&quot;: 2,
+    &quot;stopReasons&quot;: [
+      &quot;no_high_risk_unresolved_challenge&quot;,
+      &quot;follow_up_found_no_new_evidence&quot;
+    ]
+  },
+  &quot;overallPriorSupport&quot;: {
+    &quot;priorSupportScore&quot;: 19,
+    &quot;priorSupportVerdict&quot;: &quot;refuted&quot;,
+    &quot;priorSupportBand&quot;: {
+      &quot;score&quot;: 19,
+      &quot;bandId&quot;: &quot;highly_doubtful&quot;,
+      &quot;verdict&quot;: &quot;refuted&quot;,
+      &quot;label&quot;: &quot;Highly Doubtful&quot;,
+      &quot;zhLabel&quot;: &quot;基本不可信&quot;,
+      &quot;description&quot;: &quot;Strong refutation or severe unresolved contradictions.&quot;
+    },
+    &quot;summary&quot;: &quot;Overall prior support score is 19. 2 claim(s) were reviewed, with 2 suspicious point(s), 0 follow-up search(es), and 1 disputed model consensus result(s).&quot;,
+    &quot;whyNotHigher&quot;: [
+      &quot;No clearly primary source was identified.&quot;,
+      &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+      &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+      &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+      &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+      &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;,
+      &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;
+    ],
+    &quot;whyNotLower&quot;: [
+      &quot;Evidence Room contains external evidence related to the claim.&quot;,
+      &quot;At least one evidence item appears to support the claim.&quot;,
+      &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+      &quot;Independent vendor models were broadly aligned.&quot;,
+      &quot;The score is not lower because no direct refutation was established.&quot;
+    ]
+  },
+  &quot;overallVerdict&quot;: &quot;uncertain&quot;,
+  &quot;truthScore&quot;: 45,
+  &quot;summary&quot;: &quot;Truth Score v3 is 11 (Highly Doubtful, agreement=high). 2 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 11 to 45 (unreliable).&quot;,
+  &quot;whyNotHigher&quot;: [
+    &quot;No clearly primary source was identified.&quot;,
+    &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+    &quot;Average evidence relevance is low after V2 relevance-gate adjustment.&quot;,
+    &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+    &quot;Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。&quot;,
+    &quot;Risk contribution: Average evidence quality is low after relevance adjustment.&quot;,
+    &quot;不同厂商模型（Kimi / MiniMax）对该 claim 结论存在方向性分歧，系统按不确定处理。&quot;,
+    &quot;本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。&quot;,
+    &quot;可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。&quot;,
+    &quot;可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。&quot;,
+    &quot;可靠性限制：12 次模型调用缺少可审计 request id。&quot;,
+    &quot;可靠性限制：3 次检索失败，不能等同于“无证据”。&quot;,
+    &quot;可靠性限制：至少一个关键 claim 的全部检索失败。&quot;,
+    &quot;可靠性限制：warnings 中存在失败、超时或 fallback 信号。&quot;
+  ],
+  &quot;whyNotLower&quot;: [
+    &quot;Evidence Room contains external evidence related to the claim.&quot;,
+    &quot;At least one evidence item appears to support the claim.&quot;,
+    &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+    &quot;Independent vendor models were broadly aligned.&quot;,
+    &quot;The score is not lower because no direct refutation was established.&quot;,
+    &quot;V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。&quot;,
+    &quot;终审三模型最终分数未出现方向性强冲突。&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.&quot;,
+    &quot;V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.&quot;,
+    &quot;Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.&quot;,
+    &quot;Search failed for q_001: unknown curl Tavily search failed or timed out&quot;,
+    &quot;Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals.&quot;,
+    &quot;Search failed for q_002: unknown curl Tavily search failed or timed out&quot;,
+    &quot;Model returned no challenge for claim_002; generated 1 rule-based challenge(s) from Evidence Room signals.&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;claimHashes&quot;: [
+      &quot;ad784ec17cb6ef12ff2e36da3be42d6646c1f3698ec7787522ebe9e0bb2560aa&quot;,
+      &quot;c44ae4b29d6fa6ed464ed5ddb083f708c73145b2c832367518249c179826c333&quot;
+    ],
+    &quot;eventEvidenceIndexHash&quot;: &quot;8e0a2968fbaf5557099e5b90bfd13c2180130a86f1cafefb1e728a67eec80a86&quot;,
+    &quot;contentHashes&quot;: [
+      &quot;b8e51f4db781f287c8cf8383da1e15709acc64f763701adc7f530142c48ae2f1&quot;,
+      &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;,
+      &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;
+    ],
+    &quot;excerptHashes&quot;: [
+      &quot;5dba817bffeb203e9ee89f287d80b53b5c67adf78f5a979a68456e79a95c7088&quot;,
+      &quot;15756c3d2e7e7051a349ee0f0b32751c8a674fae84788338db30e7c357cdd80a&quot;,
+      &quot;38e6505085f604f8a824338d2e1ada115b601adcce54bca693201c527d8c059e&quot;
+    ],
+    &quot;claimEvidenceViewHashes&quot;: [
+      &quot;c04de119514812805c3f0394ccb5f9e92e3167300ea74b0a74141eebe230da79&quot;,
+      &quot;f19760687fd4702bab6811ffeebbb8cbcb7ad05692184a542a04ec18766aef94&quot;
+    ],
+    &quot;evidenceHashes&quot;: [
+      &quot;2b8e961eb33a6c91f8e485a478c46c5e3a8cd5a5be994f6dc79af89bdabe8ea4&quot;,
+      &quot;05e31de46405cb79da394ca0e8362ed0133cf8b2bc8acf653c68fa6dda6ccdf6&quot;,
+      &quot;3d626a3a9b87cc8d84688db388bd4189d31f0bb67b7ba4d071b5026cd4428d1b&quot;
+    ],
+    &quot;evidenceRoomHashes&quot;: [
+      &quot;ce921e53382ac9bf617b09c93732d55418536f0421ebe51bb7bb63672ce79719&quot;,
+      &quot;9ab5db476d6eca6ccc902fc0b21291942cd1520ea217a102cee030f6abd7afd0&quot;
+    ],
+    &quot;challengeLedgerHashes&quot;: [
+      &quot;d660f283f19f21ece0abd71cb3be12e5731bc5941171da668fbcd4698d157f13&quot;,
+      &quot;b8ff50d44009dc03c49aefcf34d5d31ecd2bd1aa9f37e1f8c60ab347e3b84b7c&quot;
+    ],
+    &quot;indictmentRoomHashes&quot;: [
+      &quot;2a2ab465fd4728a11ca2a8bc2b7b31211c0d7ca40e9079ad917fb1e7316f8a76&quot;,
+      &quot;3edec187975e64a29e347958d13bc24e25522118a844dca2782ebaf538cef5fb&quot;,
+      &quot;58f36f4f20243045285d06475ff39d0effbd8497b1cfac9375ebb75daeceebcd&quot;
+    ],
+    &quot;reportHash&quot;: &quot;2e7f5038f310a8e8aa66dc98abf72a48c0a8dcc6ad6b10c67594fe2a91aab70a&quot;,
+    &quot;gonkaRequestIds&quot;: [],
+    &quot;modelTraces&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;bf041f80-4801-41f7-af94-d9eec42664aa&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 540,
+          &quot;completionTokens&quot;: 190,
+          &quot;totalTokens&quot;: 730
+        },
+        &quot;inputHash&quot;: &quot;e3ed03800e7beb97dc5997b742819643e5e01239023c0078f178fc27dfbe12a4&quot;,
+        &quot;outputHash&quot;: &quot;7da54894a730753e4ce0f90ac2c49db2e953d3824b471c6620f2f87a5c2fa957&quot;,
+        &quot;latencyMs&quot;: 3908,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:05:16.738Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;58fe7f86-4cee-44da-84fa-5c65e4eac0aa&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 4563,
+          &quot;completionTokens&quot;: 266,
+          &quot;totalTokens&quot;: 4829
+        },
+        &quot;inputHash&quot;: &quot;f09801bd073c9651ab1fd0cc548dd42c73bedbd45290c8fe79a85ced6f7b912d&quot;,
+        &quot;outputHash&quot;: &quot;6f746b5e1b5e606214a198783ad5f6648a5287672a5b01b22522ad1633c92de6&quot;,
+        &quot;latencyMs&quot;: 4433,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:05:33.056Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;f48e4d91-1796-4fe4-abdc-dff1c2c94b06&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 4563,
+          &quot;completionTokens&quot;: 470,
+          &quot;totalTokens&quot;: 5033
+        },
+        &quot;inputHash&quot;: &quot;095f59bc4fc585ab2f2f4593d2154d05a7527c945fb45a1aef17e717a9787ee9&quot;,
+        &quot;outputHash&quot;: &quot;214d8b6aeb5a2197990f4b94c4009d2e7f7effcbaf12574536ed1b37152717d0&quot;,
+        &quot;latencyMs&quot;: 7011,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:05:35.632Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;528b0861-c0db-4e3e-923c-8bf23ebbba55&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 4627,
+          &quot;completionTokens&quot;: 1090,
+          &quot;totalTokens&quot;: 5717
+        },
+        &quot;inputHash&quot;: &quot;da88d075f1c22fe450d656963f14a9b0281f8197288cc07656ffd5b89dce6391&quot;,
+        &quot;outputHash&quot;: &quot;4b7eb9c4220af8d64b806296b5113581349721eb655ce2e8b7797675850841ec&quot;,
+        &quot;latencyMs&quot;: 12249,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:05:40.873Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;776b658b-9a62-4721-a837-406472c1d2ed&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 5070,
+          &quot;completionTokens&quot;: 504,
+          &quot;totalTokens&quot;: 5574
+        },
+        &quot;inputHash&quot;: &quot;78ecbce53cee195e7cc1e4a75b5944573912855ca63ab7c429f498494bc19ff0&quot;,
+        &quot;outputHash&quot;: &quot;75e1213bc20dd382441e10502074835db6882c4e4d89c7fa1ebe4c4a17496d01&quot;,
+        &quot;latencyMs&quot;: 6237,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:05:47.112Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;0c8ca1a4-f9d9-4417-a099-3a67ba692558&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 5168,
+          &quot;completionTokens&quot;: 654,
+          &quot;totalTokens&quot;: 5822
+        },
+        &quot;inputHash&quot;: &quot;92b57d418fd0525314cb96ae9ff0b79cc78a41f3ac883d0fc7ed7b310ea21e5a&quot;,
+        &quot;outputHash&quot;: &quot;bef13a1a59e1ae0b436b56d1b49f01990a6c62744abf7c624b77ae1bc7ea83df&quot;,
+        &quot;latencyMs&quot;: 7182,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:05:54.295Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;f4a2ac1b-074c-4d51-9f2c-2224f3777925&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 1139,
+          &quot;completionTokens&quot;: 413,
+          &quot;totalTokens&quot;: 1552
+        },
+        &quot;inputHash&quot;: &quot;4dcc4ca76a0d9bb56ab5d625a537fbee4fde0f4b46d37b7d1228be55385431c1&quot;,
+        &quot;outputHash&quot;: &quot;d2e6025a0aa0b37282d65811f9cc2c65262950eccea831172dd52396c5994ced&quot;,
+        &quot;latencyMs&quot;: 4985,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:06:15.299Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;c82de6fc-210e-4183-8204-aa7f3930d658&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 1203,
+          &quot;completionTokens&quot;: 557,
+          &quot;totalTokens&quot;: 1760
+        },
+        &quot;inputHash&quot;: &quot;e3a98d44dbc20cdc86b523fde4888d64f61e2e1c468ec9b3b2c327720d20a305&quot;,
+        &quot;outputHash&quot;: &quot;6972fb15cb1892d135e6e4e341303020da85a5f0acacbec40ea5bdd47a05a884&quot;,
+        &quot;latencyMs&quot;: 7194,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:06:17.509Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;35d30510-b031-4811-9f77-78c64b5de674&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 1139,
+          &quot;completionTokens&quot;: 617,
+          &quot;totalTokens&quot;: 1756
+        },
+        &quot;inputHash&quot;: &quot;3caca211b5953252913647c360821ff17fcd8e29f261354296790a34dbdcb4df&quot;,
+        &quot;outputHash&quot;: &quot;3641c1a2167856320a9438619bb72f35bcb340cfcacace915bb401ac056c693c&quot;,
+        &quot;latencyMs&quot;: 7236,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:06:17.551Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;00d65f65-191a-44a7-81f8-4c0ef96c5d10&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 1602,
+          &quot;completionTokens&quot;: 859,
+          &quot;totalTokens&quot;: 2461
+        },
+        &quot;inputHash&quot;: &quot;965b2a8a2fc52287bc4873f04baeea979a38059890f554750d550c46ef4e7485&quot;,
+        &quot;outputHash&quot;: &quot;f20c9d0b858edb4e8c467563acae7f6fb62498836ca019f62f31bd09b5145b77&quot;,
+        &quot;latencyMs&quot;: 7697,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:06:25.249Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;cfadeaa7-820d-487f-a299-a78b1bd193c1&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 1712,
+          &quot;completionTokens&quot;: 817,
+          &quot;totalTokens&quot;: 2529
+        },
+        &quot;inputHash&quot;: &quot;c6a5e6193e452b04844061f3576554dfc967f6848803c4a7fb6b6a6c922f7e7a&quot;,
+        &quot;outputHash&quot;: &quot;4d386bc2296536ac872bd29f38bf9881f2f83fad3bc0fb66175a50fdb8bd8254&quot;,
+        &quot;latencyMs&quot;: 9365,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:06:34.615Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;bdb0583e-7932-4acf-a8b2-18cf14a69c59&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 5269,
+          &quot;completionTokens&quot;: 655,
+          &quot;totalTokens&quot;: 5924
+        },
+        &quot;inputHash&quot;: &quot;d952d6b45f4d9cd2578e909d271739f45c4bfa75fcb3d35f2d630d889e61493d&quot;,
+        &quot;outputHash&quot;: &quot;8f4cb02a415bd0a3fa9c924bcf79287fceefcf35b16068db185f7a170930ada3&quot;,
+        &quot;latencyMs&quot;: 7489,
+        &quot;createdAt&quot;: &quot;2026-07-08T13:06:42.109Z&quot;
+      }
+    ],
+    &quot;onChainAnchor&quot;: {
+      &quot;method&quot;: &quot;opentimestamps&quot;,
+      &quot;timestampProof&quot;: &quot;ots-pending:a7b0d56ca03d0da657b699204f59ba5887f735537be738da392e55a34972147c&quot;,
+      &quot;anchoredAt&quot;: &quot;2026-07-08T13:06:42.115Z&quot;,
+      &quot;status&quot;: &quot;pending_local_proof&quot;,
+      &quot;note&quot;: &quot;No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast.&quot;
+    }
+  }
+}</pre>
+    </details>
+  </main>
+</body>
+</html>

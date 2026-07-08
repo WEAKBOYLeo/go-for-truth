@@ -1,0 +1,1984 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gonka Truth Agent · 20260707T055020Z_zdv1wn</title>
+  <style>
+    :root { color-scheme: dark; --bg: #08111f; --panel: #101c2e; --panel2: #14243a; --text: #edf6ff; --muted: #9db3ce; --accent: #64f4c6; --warn: #ffd166; --bad: #ff6b6b; --line: rgba(255,255,255,.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at top left, #17345c, var(--bg) 42rem); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
+    header, section, details { border: 1px solid var(--line); background: rgba(16,28,46,.88); border-radius: 18px; box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+    header { padding: 28px; margin-bottom: 18px; }
+    section, details { padding: 20px; margin: 16px 0; }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: clamp(28px, 5vw, 48px); }
+    h2 { color: var(--accent); }
+    h3 { color: #cfe7ff; }
+    p { margin: 8px 0; }
+    a { color: var(--accent); }
+    code { color: #b9ffdf; background: rgba(100,244,198,.1); padding: 2px 6px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .value { font-size: 22px; font-weight: 750; margin-top: 4px; }
+    .badge { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; margin: 3px 6px 3px 0; background: rgba(255,255,255,.06); color: var(--text); }
+    .badge.warn { color: var(--warn); border-color: rgba(255,209,102,.35); }
+    .badge.bad { color: var(--bad); border-color: rgba(255,107,107,.35); }
+    .muted { color: var(--muted); }
+    .score { font-size: 64px; font-weight: 850; color: var(--accent); }
+    .evidence { padding: 12px 0; border-top: 1px solid var(--line); }
+    .evidence:first-child { border-top: 0; }
+    summary { cursor: pointer; font-size: 20px; font-weight: 760; color: var(--accent); }
+    ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .json { white-space: pre-wrap; overflow-x: auto; max-height: 520px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="badge warn">model_routing_debug</p>
+      <h1>Gonka Truth Agent V3 Verification Report</h1>
+      <p class="muted">Report <code>20260707T055020Z_zdv1wn</code> · 2026-07-07T05:50:20.524Z</p>
+      <div class="grid">
+        <div class="card"><div class="label">Truth Score</div><div class="score">95</div></div>
+        <div class="card"><div class="label">Verdict</div><div class="value">supported</div></div>
+        <div class="card"><div class="label">Schema</div><div class="value">v3</div></div>
+        <div class="card"><div class="label">Claims</div><div class="value">1</div></div>
+      </div>
+      <p>Truth Score v3 is 95 (high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.</p>
+    </header>
+
+    <section>
+      <h2>Gonka Network</h2>
+      <div class="grid">
+        <div class="card"><div class="label">Router</div><div>model-routing.json -&gt; Pi model catalog</div></div>
+        <div class="card"><div class="label">Requests</div><div class="value">11</div></div>
+        <div class="card"><div class="label">Tokens</div><div class="value">80673</div></div>
+        <div class="card"><div class="label">Shards</div><div>n/a</div></div>
+      </div>
+      <p class="muted">Models: <code>deepseek-v4-flash</code></p>
+    </section>
+
+    <section>
+      <h2>Input</h2>
+      <p><strong>text:</strong> 苹果公司总部位于美国加利福尼亚州库比蒂诺。</p>
+    </section>
+
+    <section><h2>V3 Adversarial Protocol</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Self-veto</div><div class="value">58</div></div>
+      <div class="card"><div class="label">Jury admission</div><div class="value">62</div></div>
+      <div class="card"><div class="label">Max cycles</div><div class="value">1</div></div>
+      <div class="card"><div class="label">Degradations</div><div><span class="badge">simulated_third_identity</span></div></div>
+    </div>
+    <p><span class="badge warn">judge_a_deepseek_flash · deepseek/deepseek-v4-flash · simulated</span><span class="badge warn">judge_b_deepseek_flash · deepseek/deepseek-v4-flash · simulated</span><span class="badge warn">judge_c_deepseek_flash · deepseek/deepseek-v4-flash · simulated</span></p>
+  </section>
+    <section><h2>V3 Final Aggregation</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Final Score</div><div class="score">95</div></div>
+      <div class="card"><div class="label">Verdict</div><div class="value">supported</div></div>
+      <div class="card"><div class="label">Agreement</div><div class="value">high</div></div>
+      <div class="card"><div class="label">Indictments</div><div class="value">0</div></div>
+    </div>
+    <table><thead><tr><th>Model</th><th>Score</th><th>Reason</th></tr></thead><tbody><tr><td>judge_a_deepseek_flash</td><td>95</td><td>Apple&#39;s headquarters is located in Cupertino, California, USA, as confirmed by multiple reliable sources.</td></tr><tr><td>judge_b_deepseek_flash</td><td>95</td><td>Multiple authoritative sources confirm Apple&#39;s headquarters is in Cupertino, California.</td></tr><tr><td>judge_c_deepseek_flash</td><td>98</td><td>Apple Inc. headquarters is located at Apple Park in Cupertino, California.</td></tr></tbody></table>
+  </section>
+    <section><h2>V3 Event Indictment Room</h2>
+    <div class="grid">
+      <div class="card"><div class="label">Entries</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Rejections</div><div class="value">3</div></div>
+      <div class="card"><div class="label">Meta-Verdicts</div><div class="value">3</div></div>
+    </div>
+    <p class="muted">Room Hash: <code>6e70305606455940ce67851bf16a3f7a9f061286cd330969c6e984fa803c8c04</code></p>
+    <p class="muted">No admitted indictment entries.</p>
+  </section>
+
+    <section>
+    <h2>Claim claim_001</h2>
+    <p>苹果公司总部位于美国加利福尼亚州库比蒂诺</p>
+    <p><span class="badge">score 40</span><span class="badge">uncertain</span><span class="badge warn">conflicting_evidence</span><span class="badge warn">unresolved_challenge</span></p>
+    <div class="grid">
+      <div class="card"><div class="label">Consensus</div><div class="value">high</div><p>Independent verifiers strongly agree (deepseek-v4-flash: supported/95 vs deepseek-v4-flash: supported/95).</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">12</div><p class="muted">independent clusters/domains: 12</p></div>
+      <div class="card"><div class="label">Relevance</div><div class="value">0.495</div><p class="muted">low relevance: 0, duplicates: 0</p></div>
+    </div>
+    <h3>Model Consensus</h3>
+    <table><thead><tr><th>Role</th><th>Model</th><th>Verdict</th><th>Request</th><th>Shard</th></tr></thead><tbody><tr><td>verifier_a</td><td>deepseek-v4-flash</td><td>supported / 95</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr><tr><td>verifier_b</td><td>deepseek-v4-flash</td><td>supported / 95</td><td><code>requestIdUnavailable</code></td><td>n/a</td></tr></tbody></table>
+    <h3>Evidence Room</h3>
+    <div class="evidence"><p><strong>ev_001:</strong> <a href="https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?channel=touch&amp;sightId=576119&amp;cat=from_area%3Dspu_sightintroduce">苹果公司总部</a></p><p class="muted">m.flight.qunar.com · unknown / unknown · relevance 0.873 (pass) · cluster cluster_001</p><p>苹果公司总部，亦称“Apple Park”，位于美国加利福尼亚州库比蒂诺，是一座现代化的建筑奇迹。总部建筑呈环形，被称为“飞船”，占地约175英亩，由已故建筑师诺曼·福斯特设计。</p></div><div class="evidence"><p><strong>ev_002:</strong> <a href="https://zh.wikipedia.org/zh-hans/Apple_Park">Apple Park - 维基百科，自由的百科全书</a></p><p class="muted">zh.wikipedia.org · unknown / unknown · relevance 0.673 (pass) · cluster cluster_002</p><p>苹果园区（英语：Apple Park），原称为Apple Campus 2，是苹果公司的总部，位于美国加州库比蒂诺。 ... 加利福尼亚州旧金山湾区库比蒂诺苹果园区路1号. 坐标 · 37°20′8″N</p></div><div class="evidence"><p><strong>ev_003:</strong> <a href="https://baike.baidu.com/item/Apple%20Park/20445075">Apple Park，苹果飞船总部大楼 - 百度百科</a></p><p class="muted">baike.baidu.com · unknown / unknown · relevance 0.782 (pass) · cluster cluster_003</p><p>Apple Park，苹果飞船总部大楼，是美国苹果公司新总部大楼，乔布斯生前所设计，位于美国加利福尼亚州库比蒂诺市。占地面积280万平方英尺（约合26万平方米）。</p></div><div class="evidence"><p><strong>ev_004:</strong> <a href="https://www.facebook.com/jesmonlim41349/videos/apple-park%E8%8B%B9%E6%9E%9C%E5%9B%AD%E5%8C%BA%E6%98%AF-apple-%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BAcupertino%E7%9A%84%E5%85%A8%E7%90%83%E6%80%BB%E9%83%A8%E4%BA%A6%E6%98%AF%E5%85%A8%E7%90%83%E6%9C%80%E5%85%B7%E6%A0%87%E5%BF%97%E6%80%A7%E7%9A%84%E7%A7%91%E6%8A%80%E5%9B%AD%E5%8C%BA%E4%B9%8B%E4%B8%80%E4%BB%A5%E4%B8%8B%E6%98%AF%E7%AE%80%E8%A6%81%E6%A6%82%E5%86%B5-apple-/742080028971532">亦是全球最具标志性的科技园区之一。以下是简要概况： Apple Park ...</a></p><p class="muted">facebook.com · social / tertiary · relevance 0.691 (pass) · cluster cluster_004</p><p>Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比蒂诺（Cupertino）的全球总部，亦是全球最具标志性的科技园区之一。以下是简要概况： ⸻ Apple</p></div><div class="evidence"><p><strong>ev_005:</strong> <a href="https://www.expedia.com/cn/Apple-Campus-Cupertino.d6289447.Place-To-Visit">库珀蒂诺的苹果公司总部 - Expedia</a></p><p class="muted">expedia.com · unknown / unknown · relevance 0.584 (pass) · cluster cluster_005</p><p>加利福尼亚美国北美 · 库珀蒂诺; 苹果公司总部. 计划您的旅行. 苹果公司总部周边酒店飞 ... 在美国和/或其他国家/地区的商标或注册商标。 CST# 2029030-50. 9d2f4211</p></div><div class="evidence"><p><strong>ev_006:</strong> <a href="https://www.reuters.com/article/world/apple-says-new-california-headquarters-to-open-in-april-idUSKBN1612D7">Apple says new California headquarters to open in April</a></p><p class="muted">reuters.com · official / primary · relevance 0.429 (pass) · cluster cluster_006</p><p>Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. *   Ukraine and Russia at War. ## Browse Business. # Apple says new California headquarters to open in April. Image 2: The Apple Campus 2 is seen under construction in Cupertino. The Apple Campus 2 is seen under construction in Cupertino, California in this aerial photo taken January 13, 2017. (Reuters) - Apple&#39;s sprawling new campus, dubbed &quot;Apple Park,&quot; will open in April, the iPhone maker said on Wednesday. Although the first wave of employees will begin moving into the new Cupertino, California, headquarters this spring, it will take about six months for all of the 12,000-plus workers to make the transition, Apple said. Our Standards: The Thomson Reuters Trust Principles., opens new tab. *   #### World-Check, opens new tab. *   About Reuters, opens new tab. *   Media Center, opens new tab. *   Reuters News Agency, opens new tab. *   Reuters Leadership, opens new tab.</p></div><div class="evidence"><p><strong>ev_007:</strong> <a href="https://simple.wikipedia.org/wiki/Apple_Campus">Apple Campus - Simple English Wikipedia, the free encyclopedia</a></p><p class="muted">simple.wikipedia.org · unknown / unknown · relevance 0.417 (pass) · cluster cluster_007</p><p># Apple Campus. | Apple&#39;s Infinite Loop campus in 2023 | |. The **Apple Campus** was the main headquarters of Apple Inc. from 1993 to 2017. It was then replaced by Apple Park but is still used by Apple for offices and labs. The campus is in Cupertino, California, USA. Apple has another big campus in Silicon Valley called Apple Campus 3&quot;). Apple’s first headquarters was at Building 1 on Mariani Ave in Cupertino. The new campus was built on land that was used by Four-Phase Systems. The campus has an area of 850,000 square feet (79,000 m2). It was built in 1992 and finished in 1993. Before 1997, the campus was only used for research and development. More buildings were used and activities not related to research and development were moved to buildings on Infinite Loop. In August 2008, there was a fire in the building Valley Green 6. The Apple Campus is at the corner of Interstate 280?</p></div><div class="evidence"><p><strong>ev_008:</strong> <a href="https://www.archdaily.cn/cn/884273/ping-guo-xin-zong-bu-da-lou-de-fang-ke-zhong-xin-xiang-gong-zhong-kai-fang">苹果新总部大楼的访客中心向公众开放！ | ArchDaily</a></p><p class="muted">archdaily.cn · unknown / unknown · relevance 0.398 (pass) · cluster cluster_008</p><p># 苹果新总部大楼的访客中心向公众开放！. 作者 AD Editorial Team | 译者 **韩爽**. 苹果公司库比蒂诺新总部大楼的访客中心已经向公众开放。这栋由福斯特建筑事务所设计的独立建筑被称为苹果公司总部主楼的“一个建筑的延伸”。访客中心拥有与主楼相似的阶梯、石墙、和水磨石地板。其悬臂式的碳纤维屋顶仅由中心的石砌墙支撑，没有多余的承重柱子，从而赋予整个建筑独特的悬浮感。. 根据苹果公司的说法，新总部大楼的设计理念是让访客可以“沉浸在探索的乐趣中”。为了让人们更深刻地了解该建筑项目的功能和公司的理念，苹果公司用“增强现实技术”制造出了三维的建筑模型，使用者可以“随意掀开整个屋顶来观察建筑内部办公区域的空间布局“。. &gt; #### Apple Event Offers First Look into Apple Park&#39;s Steve Jobs Theater. &gt; On a day of big reveals for Apple - including a demonstration of the architect-friendly ARKit augmented reality technology - perhaps none was presented so glamorously as the debut of the spectacular venue in which the event was held: the brand new Steve Jobs Theater. &gt; #### The Spaceship Has Landed: Apple&#39;s New Campus Opens. &gt; &quot;It&#39;s a pretty amazing building. It&#39;s a little like a spaceship landed&quot; - Steve Jobs WIRED has published an in-depth article exclusively detailing Apple&#39;s new headquarters that has now opened in Cupertino, California. ## **# 标签**. &quot;苹果新总部大楼的访客中心向公众开放！&quot; [Foster + Partner&#39;s Apple Park Visitor&#39;s Center Opens to the Public] 03 12月 2017. ### 您已开始关注第一个帐户了! ### 你知道吗? 您现在将根据您所关注的内容收到更新！个性化您的 stream 并开始关注您最喜欢的作者，办公室和用户.</p></div><div class="evidence"><p><strong>ev_009:</strong> <a href="https://www.facebook.com/abc7news/posts/the-monday-morning-announcement-establishes-the-cupertino-based-companys-first-m/10160460786502079">The Monday morning announcement establishes ...</a></p><p class="muted">facebook.com · social / tertiary · relevance 0.396 (pass) · cluster cluster_009</p><p>The Monday morning announcement establishes the Cupertino-based company&#39;s first major east coast footprint. Apple unveils $1B investment to</p></div><div class="evidence"><p><strong>ev_010:</strong> <a href="https://www.youtube.com/watch?v=8FEwHk9Ap7I">City of Cupertino Apple Campus Press Conference</a></p><p class="muted">youtube.com · unknown / unknown · relevance 0.331 (pass) · cluster cluster_010</p><p>Cupertino Mayor Gilbert Wong responds to Steve Jobs&#39; proposal for a new Apple campus in Cupertino. Recorded June 8, 2011.</p></div><div class="evidence"><p><strong>ev_011:</strong> <a href="https://www.voachinese.com/a/apple-20160218/3196842.html">苹果对美国政府说NO 若此事发生在中国？</a></p><p class="muted">voachinese.com · unknown / unknown · relevance 0.212 (pass) · cluster cluster_011</p><p>苹果公司拒绝为美国联邦调查局（FBI）解锁加州恐怖袭击凶手的苹果手机密码，以协助调查一起造成多人死伤的恐怖枪击事件。苹果公司总裁库克发表公开声明说</p></div><div class="evidence"><p><strong>ev_012:</strong> <a href="https://www.reuters.com/article/markets/us/-idUSL4S16J1S0">美国政府称苹果有关手机解锁之争的言论是“错误”的 - Reuters</a></p><p class="muted">reuters.com · official / primary · relevance 0.153 (pass) · cluster cluster_012</p><p>路透3月10日- 美国司法部周四表示，苹果公司在与政府的手机解锁之争上的言论是“错误的”。 上月，美国一法院裁决要求苹果协助FBI，开发新软件并采取其它措施</p></div>
+    <h3>V3 Indictment Room / Jury Trace</h3>
+    <p><span class="badge">entries 0</span><span class="badge">rejections 3</span><span class="badge ">saturation true</span><span class="badge ">hard cap false</span></p>
+    <p class="muted">No admitted indictment entries.</p>
+    <ul><li>Round 0: judge_a_deepseek_flash → self_vetoed</li><li>Round 1: judge_b_deepseek_flash → self_vetoed</li><li>Round 2: judge_c_deepseek_flash → self_vetoed</li></ul>
+    <h3>Why Not Higher</h3>
+    <ul><li>At least one evidence item appears to refute or correct the claim.</li><li>At least one high-impact challenge remains unresolved or upheld.</li><li>FalseRisk remains elevated after evidence and challenge review.</li><li>Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.127.</li><li>Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。</li></ul>
+    <h3>Why Not Lower</h3>
+    <ul><li>Evidence Room contains external evidence related to the claim.</li><li>At least one evidence item appears to support the claim.</li><li>Evidence comes from multiple independent semantic clusters or domains.</li><li>Independent vendor models were broadly aligned.</li></ul>
+  </section>
+
+    <section>
+      <h2>Audit</h2>
+      <p>Report Hash: <code>5cfb91bf14763abcbb41cfe5359db39c24706867a3a664119ffccae3d0bd5a4c</code></p>
+      <div class="card"><p><span class="badge">opentimestamps</span><span class="badge warn">pending_local_proof</span></p><p>Anchored At: 2026-07-07T05:52:21.559Z</p><p>Timestamp Proof: <code>ots-pending:49f82e27cc8eb21a2a57e6f51678a593b09c9ed6162f6fcaa2c6c1a3314b6fbe</code></p></div>
+      <h3>Model Request IDs</h3>
+      <table><thead><tr><th>Role</th><th>Provider/Model</th><th>Request</th><th>Shard</th><th>Latency</th><th>Fallback</th></tr></thead><tbody><tr><td>claim_extractor</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>2946ms</td><td>false</td></tr><tr><td>verifier_a</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>4140ms</td><td>false</td></tr><tr><td>verifier_b</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>9765ms</td><td>false</td></tr><tr><td>challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>23019ms</td><td>false</td></tr><tr><td>rebutter</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>5348ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>13664ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>11672ms</td><td>false</td></tr><tr><td>v3_challenger</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>11366ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>5880ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>5288ms</td><td>false</td></tr><tr><td>v3_final_aggregator</td><td>routing:deepseek / deepseek-v4-flash</td><td><code>requestIdUnavailable</code></td><td>n/a</td><td>4592ms</td><td>false</td></tr></tbody></table>
+    </section>
+
+    <details>
+      <summary>Raw JSON</summary>
+      <pre class="json">{
+  &quot;schemaVersion&quot;: &quot;v3&quot;,
+  &quot;id&quot;: &quot;20260707T055020Z_zdv1wn&quot;,
+  &quot;createdAt&quot;: &quot;2026-07-07T05:50:20.524Z&quot;,
+  &quot;runMode&quot;: &quot;model_routing_debug&quot;,
+  &quot;searchMode&quot;: &quot;mixed&quot;,
+  &quot;degradationStatus&quot;: {
+    &quot;overallMode&quot;: &quot;model_routing_debug&quot;,
+    &quot;degradedCalls&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;reason&quot;: &quot;provider=routing:deepseek&quot;,
+        &quot;fallbackUsed&quot;: &quot;routing:deepseek&quot;
+      }
+    ],
+    &quot;jsonRepairCount&quot;: 1,
+    &quot;v3ProtocolDegradations&quot;: [
+      &quot;simulated_third_identity&quot;
+    ]
+  },
+  &quot;gonkaNetwork&quot;: {
+    &quot;router&quot;: &quot;model-routing.json -&gt; Pi model catalog&quot;,
+    &quot;modelsUsed&quot;: [
+      &quot;deepseek-v4-flash&quot;
+    ],
+    &quot;shardsHit&quot;: [],
+    &quot;totalRequests&quot;: 11,
+    &quot;totalTokens&quot;: 80673
+  },
+  &quot;input&quot;: {
+    &quot;inputType&quot;: &quot;text&quot;,
+    &quot;rawInput&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺。&quot;,
+    &quot;normalizedText&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺。&quot;,
+    &quot;fetchedAt&quot;: &quot;2026-07-07T05:50:20.525Z&quot;,
+    &quot;warnings&quot;: []
+  },
+  &quot;modelRouting&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;routingPath&quot;: &quot;/tmp/gta-real-routing-VZjv.json&quot;,
+    &quot;secretDbPath&quot;: &quot;/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite&quot;,
+    &quot;requestDefaults&quot;: {
+      &quot;maxTokens&quot;: 800,
+      &quot;timeoutMs&quot;: 20000,
+      &quot;temperature&quot;: 0.1
+    },
+    &quot;providers&quot;: {
+      &quot;deepseek&quot;: {
+        &quot;baseUrl&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;models&quot;: [
+          {
+            &quot;id&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;name&quot;: &quot;DeepSeek V4 Flash&quot;,
+            &quot;api&quot;: &quot;openai-completions&quot;,
+            &quot;contextWindow&quot;: 1000000
+          }
+        ]
+      }
+    },
+    &quot;defaultRoute&quot;: {
+      &quot;source&quot;: &quot;local-db&quot;,
+      &quot;providerId&quot;: &quot;deepseek&quot;,
+      &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+      &quot;label&quot;: &quot;deepseek/deepseek-v4-flash&quot;
+    },
+    &quot;roles&quot;: {
+      &quot;claim_extractor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_a&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;verifier_b&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;rebutter&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_challenger&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_juror&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_severity_assessor&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      },
+      &quot;v3_final_aggregator&quot;: {
+        &quot;source&quot;: &quot;local-db&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+      }
+    },
+    &quot;v3Participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;route&quot;: {
+          &quot;source&quot;: &quot;local-db&quot;,
+          &quot;providerId&quot;: &quot;deepseek&quot;,
+          &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;
+        },
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ]
+  },
+  &quot;v3Protocol&quot;: {
+    &quot;participants&quot;: [
+      {
+        &quot;label&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;model&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;model&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      },
+      {
+        &quot;label&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;model&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;providerId&quot;: &quot;deepseek&quot;,
+        &quot;modelId&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;realIdentity&quot;: false,
+        &quot;independence&quot;: &quot;debug_same_model&quot;
+      }
+    ],
+    &quot;selfVetoThreshold&quot;: 58,
+    &quot;juryAdmissionThreshold&quot;: 62,
+    &quot;maxChallengeCycles&quot;: 1
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;claim&quot;: {
+        &quot;id&quot;: &quot;claim_001&quot;,
+        &quot;text&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+        &quot;category&quot;: &quot;identity&quot;,
+        &quot;importance&quot;: &quot;high&quot;,
+        &quot;hash&quot;: &quot;d77da0bd4175f311f8ef6071b34ff8036681194dcf316291a92bca4457b580e5&quot;,
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;
+        ]
+      },
+      &quot;claimQuality&quot;: {
+        &quot;atomicity&quot;: &quot;atomic&quot;,
+        &quot;checkability&quot;: 0.84,
+        &quot;ambiguityWarnings&quot;: [],
+        &quot;entities&quot;: [
+          &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;
+        ]
+      },
+      &quot;queryPlan&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queries&quot;: [
+          {
+            &quot;id&quot;: &quot;q_001&quot;,
+            &quot;priority&quot;: 1,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_002&quot;,
+            &quot;priority&quot;: 2,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_003&quot;,
+            &quot;priority&quot;: 3,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile&quot;,
+            &quot;type&quot;: &quot;entity_context&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          },
+          {
+            &quot;id&quot;: &quot;q_004&quot;,
+            &quot;priority&quot;: 4,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 denied clarified debunked false no evidence&quot;,
+            &quot;type&quot;: &quot;contradiction&quot;,
+            &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;
+          }
+        ],
+        &quot;rationale&quot;: &quot;Generated 4 claim-aware queries for a identity claim using direct, source, contradiction, and context search strategies.&quot;,
+        &quot;budget&quot;: {
+          &quot;initial&quot;: 5,
+          &quot;followUp&quot;: 2
+        }
+      },
+      &quot;followUpSearchPlans&quot;: [
+        {
+          &quot;challengeId&quot;: &quot;ch_001&quot;,
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;queries&quot;: [
+            {
+              &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+              &quot;priority&quot;: 1,
+              &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 核对 refutes 证据的原文上下文&quot;,
+              &quot;type&quot;: &quot;official&quot;,
+              &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+              &quot;generatedFrom&quot;: &quot;challenge&quot;
+            },
+            {
+              &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+              &quot;priority&quot;: 2,
+              &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 contradiction OR denied OR clarified&quot;,
+              &quot;type&quot;: &quot;contradiction&quot;,
+              &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+              &quot;generatedFrom&quot;: &quot;challenge&quot;
+            }
+          ],
+          &quot;rationale&quot;: &quot;Generated targeted follow-up queries for unresolved source risk.&quot;,
+          &quot;expectedResolution&quot;: &quot;reduce_uncertainty&quot;
+        }
+      ],
+      &quot;evidenceRoom&quot;: {
+        &quot;id&quot;: &quot;room_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;queryLog&quot;: [
+          {
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+            &quot;type&quot;: &quot;direct&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T05:50:23.479Z&quot;,
+            &quot;resultCount&quot;: 5,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 official announcement statement&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T05:50:25.529Z&quot;,
+            &quot;resultCount&quot;: 5,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_003&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 background official profile&quot;,
+            &quot;type&quot;: &quot;entity_context&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T05:50:27.980Z&quot;,
+            &quot;resultCount&quot;: 0,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 denied clarified debunked false no evidence&quot;,
+            &quot;type&quot;: &quot;contradiction&quot;,
+            &quot;generatedFrom&quot;: &quot;claim&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T05:50:33.179Z&quot;,
+            &quot;resultCount&quot;: 5,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 2
+          },
+          {
+            &quot;queryId&quot;: &quot;ch_001_fq_01&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 核对 refutes 证据的原文上下文&quot;,
+            &quot;type&quot;: &quot;official&quot;,
+            &quot;generatedFrom&quot;: &quot;challenge&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T05:51:03.670Z&quot;,
+            &quot;resultCount&quot;: 0,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          },
+          {
+            &quot;queryId&quot;: &quot;ch_001_fq_02&quot;,
+            &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 contradiction OR denied OR clarified&quot;,
+            &quot;type&quot;: &quot;contradiction&quot;,
+            &quot;generatedFrom&quot;: &quot;challenge&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;searchedAt&quot;: &quot;2026-07-07T05:51:23.881Z&quot;,
+            &quot;resultCount&quot;: 0,
+            &quot;rejectedCount&quot;: 0,
+            &quot;lowRelevanceCount&quot;: 0
+          }
+        ],
+        &quot;rejectedEvidenceCount&quot;: 0,
+        &quot;lowRelevanceEvidenceCount&quot;: 0,
+        &quot;evidences&quot;: [
+          {
+            &quot;id&quot;: &quot;ev_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;苹果公司总部&quot;,
+            &quot;url&quot;: &quot;https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?channel=touch&amp;sightId=576119&amp;cat=from_area%3Dspu_sightintroduce&quot;,
+            &quot;domain&quot;: &quot;m.flight.qunar.com&quot;,
+            &quot;snippet&quot;: &quot;苹果公司总部，亦称“Apple Park”，位于美国加利福尼亚州库比蒂诺，是一座现代化的建筑奇迹。总部建筑呈环形，被称为“飞船”，占地约175英亩，由已故建筑师诺曼·福斯特设计。&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:25.529Z&quot;,
+            &quot;searchScore&quot;: 0.9501204,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.873,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.873,
+              &quot;search&quot;: 0.95,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_001&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 1,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.873.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.486,
+            &quot;independenceKey&quot;: &quot;flight.qunar.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;d3013a31b36066c0262f7bac0374bf82c3fab9d6a4e137624d9c6ff83681fad1&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_001&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_002&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Apple Park - 维基百科，自由的百科全书&quot;,
+            &quot;url&quot;: &quot;https://zh.wikipedia.org/zh-hans/Apple_Park&quot;,
+            &quot;domain&quot;: &quot;zh.wikipedia.org&quot;,
+            &quot;snippet&quot;: &quot;苹果园区（英语：Apple Park），原称为Apple Campus 2，是苹果公司的总部，位于美国加州库比蒂诺。 ... 加利福尼亚州旧金山湾区库比蒂诺苹果园区路1号. 坐标 · 37°20′8″N&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:25.529Z&quot;,
+            &quot;searchScore&quot;: 0.9195344,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.673,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.673,
+              &quot;search&quot;: 0.92,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_002&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 0.857,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.673.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.421,
+            &quot;independenceKey&quot;: &quot;zh.wikipedia.org&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;db954f139a677c76ab5170700f6f60b66c551e43e1b20390bc962f1c9bd99469&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_002&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_003&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Apple Park，苹果飞船总部大楼 - 百度百科&quot;,
+            &quot;url&quot;: &quot;https://baike.baidu.com/item/Apple%20Park/20445075&quot;,
+            &quot;domain&quot;: &quot;baike.baidu.com&quot;,
+            &quot;snippet&quot;: &quot;Apple Park，苹果飞船总部大楼，是美国苹果公司新总部大楼，乔布斯生前所设计，位于美国加利福尼亚州库比蒂诺市。占地面积280万平方英尺（约合26万平方米）。&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:25.529Z&quot;,
+            &quot;searchScore&quot;: 0.8993429,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.782,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.782,
+              &quot;search&quot;: 0.899,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_003&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 0.962,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.782.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.454,
+            &quot;independenceKey&quot;: &quot;baike.baidu.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;c53e08b000d78a89c4c3e7155df209446e862c080c3726fdb8571faf8539a5ed&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_003&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_004&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;亦是全球最具标志性的科技园区之一。以下是简要概况： Apple Park ...&quot;,
+            &quot;url&quot;: &quot;https://www.facebook.com/jesmonlim41349/videos/apple-park%E8%8B%B9%E6%9E%9C%E5%9B%AD%E5%8C%BA%E6%98%AF-apple-%E4%BD%8D%E4%BA%8E%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9A%E5%B7%9E%E5%BA%93%E6%AF%94%E8%92%82%E8%AF%BAcupertino%E7%9A%84%E5%85%A8%E7%90%83%E6%80%BB%E9%83%A8%E4%BA%A6%E6%98%AF%E5%85%A8%E7%90%83%E6%9C%80%E5%85%B7%E6%A0%87%E5%BF%97%E6%80%A7%E7%9A%84%E7%A7%91%E6%8A%80%E5%9B%AD%E5%8C%BA%E4%B9%8B%E4%B8%80%E4%BB%A5%E4%B8%8B%E6%98%AF%E7%AE%80%E8%A6%81%E6%A6%82%E5%86%B5-apple-/742080028971532&quot;,
+            &quot;domain&quot;: &quot;facebook.com&quot;,
+            &quot;snippet&quot;: &quot;Apple Park（苹果园区）**是Apple 位于美国加利福尼亚州库比蒂诺（Cupertino）的全球总部，亦是全球最具标志性的科技园区之一。以下是简要概况： ⸻ Apple&quot;,
+            &quot;sourceType&quot;: &quot;social&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:25.529Z&quot;,
+            &quot;searchScore&quot;: 0.8732259,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.691,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.691,
+              &quot;search&quot;: 0.873,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_004&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 0.866,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.691.&quot;,
+            &quot;sourceTier&quot;: &quot;tertiary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.391,
+            &quot;independenceKey&quot;: &quot;facebook.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;076e12d4e579a2614063bebd321d598af589d81244d053ce167e13922faa28bb&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_004&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_005&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;库珀蒂诺的苹果公司总部 - Expedia&quot;,
+            &quot;url&quot;: &quot;https://www.expedia.com/cn/Apple-Campus-Cupertino.d6289447.Place-To-Visit&quot;,
+            &quot;domain&quot;: &quot;expedia.com&quot;,
+            &quot;snippet&quot;: &quot;加利福尼亚美国北美 · 库珀蒂诺; 苹果公司总部. 计划您的旅行. 苹果公司总部周边酒店飞 ... 在美国和/或其他国家/地区的商标或注册商标。 CST# 2029030-50. 9d2f4211&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:25.529Z&quot;,
+            &quot;searchScore&quot;: 0.8342047,
+            &quot;queryId&quot;: &quot;q_001&quot;,
+            &quot;queryType&quot;: &quot;direct&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.584,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.418,
+              &quot;search&quot;: 0.834,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_005&quot;,
+            &quot;relation&quot;: &quot;context&quot;,
+            &quot;relationScore&quot;: 0.585,
+            &quot;relationRationale&quot;: &quot;Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.418.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.388,
+            &quot;independenceKey&quot;: &quot;expedia.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;402f858bb4ab7115d6d96ba9e451fbde72a921cf7a0d8a86ad52a03dbea810c4&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_005&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_006&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Apple says new California headquarters to open in April&quot;,
+            &quot;url&quot;: &quot;https://www.reuters.com/article/world/apple-says-new-california-headquarters-to-open-in-april-idUSKBN1612D7&quot;,
+            &quot;domain&quot;: &quot;reuters.com&quot;,
+            &quot;snippet&quot;: &quot;Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. *   Ukraine and Russia at War. ## Browse Business. # Apple says new California headquarters to open in April. Image 2: The Apple Campus 2 is seen under construction in Cupertino. The Apple Campus 2 is seen under construction in Cupertino, California in this aerial photo taken January 13, 2017. (Reuters) - Apple&#39;s sprawling new campus, dubbed \&quot;Apple Park,\&quot; will open in April, the iPhone maker said on Wednesday. Although the first wave of employees will begin moving into the new Cupertino, California, headquarters this spring, it will take about six months for all of the 12,000-plus workers to make the transition, Apple said. Our Standards: The Thomson Reuters Trust Principles., opens new tab. *   #### World-Check, opens new tab. *   About Reuters, opens new tab. *   Media Center, opens new tab. *   Reuters News Agency, opens new tab. *   Reuters Leadership, opens new tab.&quot;,
+            &quot;sourceType&quot;: &quot;official&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:27.980Z&quot;,
+            &quot;searchScore&quot;: 0.61279696,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.429,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.613,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_006&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.323,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;primary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.696,
+            &quot;independenceKey&quot;: &quot;reuters.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;89d24be7df866719ba3887de6818d704ca876dbd7b1fd9a875316b103ac55205&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_006&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_007&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;Apple Campus - Simple English Wikipedia, the free encyclopedia&quot;,
+            &quot;url&quot;: &quot;https://simple.wikipedia.org/wiki/Apple_Campus&quot;,
+            &quot;domain&quot;: &quot;simple.wikipedia.org&quot;,
+            &quot;snippet&quot;: &quot;# Apple Campus. | Apple&#39;s Infinite Loop campus in 2023 | |. The **Apple Campus** was the main headquarters of Apple Inc. from 1993 to 2017. It was then replaced by Apple Park but is still used by Apple for offices and labs. The campus is in Cupertino, California, USA. Apple has another big campus in Silicon Valley called Apple Campus 3\&quot;). Apple’s first headquarters was at Building 1 on Mariani Ave in Cupertino. The new campus was built on land that was used by Four-Phase Systems. The campus has an area of 850,000 square feet (79,000 m2). It was built in 1992 and finished in 1993. Before 1997, the campus was only used for research and development. More buildings were used and activities not related to research and development were moved to buildings on Infinite Loop. In August 2008, there was a fire in the building Valley Green 6. The Apple Campus is at the corner of Interstate 280?&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:35.267Z&quot;,
+            &quot;searchScore&quot;: 0.595987,
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;queryType&quot;: &quot;contradiction&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.417,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.596,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_007&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.119,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.324,
+            &quot;independenceKey&quot;: &quot;simple.wikipedia.org&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;08a0e6fec400745c935422033ff9c8bac9905f47136e49f728d259e51c3fc976&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_007&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_008&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;苹果新总部大楼的访客中心向公众开放！ | ArchDaily&quot;,
+            &quot;url&quot;: &quot;https://www.archdaily.cn/cn/884273/ping-guo-xin-zong-bu-da-lou-de-fang-ke-zhong-xin-xiang-gong-zhong-kai-fang&quot;,
+            &quot;domain&quot;: &quot;archdaily.cn&quot;,
+            &quot;snippet&quot;: &quot;# 苹果新总部大楼的访客中心向公众开放！. 作者 AD Editorial Team | 译者 **韩爽**. 苹果公司库比蒂诺新总部大楼的访客中心已经向公众开放。这栋由福斯特建筑事务所设计的独立建筑被称为苹果公司总部主楼的“一个建筑的延伸”。访客中心拥有与主楼相似的阶梯、石墙、和水磨石地板。其悬臂式的碳纤维屋顶仅由中心的石砌墙支撑，没有多余的承重柱子，从而赋予整个建筑独特的悬浮感。. 根据苹果公司的说法，新总部大楼的设计理念是让访客可以“沉浸在探索的乐趣中”。为了让人们更深刻地了解该建筑项目的功能和公司的理念，苹果公司用“增强现实技术”制造出了三维的建筑模型，使用者可以“随意掀开整个屋顶来观察建筑内部办公区域的空间布局“。. &gt; #### Apple Event Offers First Look into Apple Park&#39;s Steve Jobs Theater. &gt; On a day of big reveals for Apple - including a demonstration of the architect-friendly ARKit augmented reality technology - perhaps none was presented so glamorously as the debut of the spectacular venue in which the event was held: the brand new Steve Jobs Theater. &gt; #### The Spaceship Has Landed: Apple&#39;s New Campus Opens. &gt; \&quot;It&#39;s a pretty amazing building. It&#39;s a little like a spaceship landed\&quot; - Steve Jobs WIRED has published an in-depth article exclusively detailing Apple&#39;s new headquarters that has now opened in Cupertino, California. ## **# 标签**. \&quot;苹果新总部大楼的访客中心向公众开放！\&quot; [Foster + Partner&#39;s Apple Park Visitor&#39;s Center Opens to the Public] 03 12月 2017. ### 您已开始关注第一个帐户了! ### 你知道吗? 您现在将根据您所关注的内容收到更新！个性化您的 stream 并开始关注您最喜欢的作者，办公室和用户.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:27.980Z&quot;,
+            &quot;searchScore&quot;: 0.568057,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.398,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.327,
+              &quot;search&quot;: 0.568,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_008&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 0.441,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.327.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.348,
+            &quot;independenceKey&quot;: &quot;archdaily.cn&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;af31ddfa6d9b3355ec4c148c9d934cb8994172cdd938e8e58ab19e28a2822579&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_008&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_009&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;The Monday morning announcement establishes ...&quot;,
+            &quot;url&quot;: &quot;https://www.facebook.com/abc7news/posts/the-monday-morning-announcement-establishes-the-cupertino-based-companys-first-m/10160460786502079&quot;,
+            &quot;domain&quot;: &quot;facebook.com&quot;,
+            &quot;snippet&quot;: &quot;The Monday morning announcement establishes the Cupertino-based company&#39;s first major east coast footprint. Apple unveils $1B investment to&quot;,
+            &quot;sourceType&quot;: &quot;social&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:27.980Z&quot;,
+            &quot;searchScore&quot;: 0.5660431,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.396,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.566,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_009&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.113,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;tertiary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.29,
+            &quot;independenceKey&quot;: &quot;facebook.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;03801f123619151394d5f4ba3b1061f0cffbf099226c865b474cb05592728810&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_009&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_010&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;City of Cupertino Apple Campus Press Conference&quot;,
+            &quot;url&quot;: &quot;https://www.youtube.com/watch?v=8FEwHk9Ap7I&quot;,
+            &quot;domain&quot;: &quot;youtube.com&quot;,
+            &quot;snippet&quot;: &quot;Cupertino Mayor Gilbert Wong responds to Steve Jobs&#39; proposal for a new Apple campus in Cupertino. Recorded June 8, 2011.&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:27.980Z&quot;,
+            &quot;searchScore&quot;: 0.47227025,
+            &quot;queryId&quot;: &quot;q_002&quot;,
+            &quot;queryType&quot;: &quot;official&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.331,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0,
+              &quot;search&quot;: 0.472,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_010&quot;,
+            &quot;relation&quot;: &quot;unknown&quot;,
+            &quot;relationScore&quot;: 0.094,
+            &quot;relationRationale&quot;: &quot;Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.292,
+            &quot;independenceKey&quot;: &quot;youtube.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;5242cec1caf82eeec15b40c82fb41ae4c5cf8c840b8dc7d9a714e567a954f0e7&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_010&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_011&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;苹果对美国政府说NO 若此事发生在中国？&quot;,
+            &quot;url&quot;: &quot;https://www.voachinese.com/a/apple-20160218/3196842.html&quot;,
+            &quot;domain&quot;: &quot;voachinese.com&quot;,
+            &quot;snippet&quot;: &quot;苹果公司拒绝为美国联邦调查局（FBI）解锁加州恐怖袭击凶手的苹果手机密码，以协助调查一起造成多人死伤的恐怖枪击事件。苹果公司总裁库克发表公开声明说&quot;,
+            &quot;sourceType&quot;: &quot;unknown&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:35.267Z&quot;,
+            &quot;searchScore&quot;: 0.30290684,
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;queryType&quot;: &quot;contradiction&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.212,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.182,
+              &quot;search&quot;: 0.303,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_011&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;relationScore&quot;: 0.242,
+            &quot;relationRationale&quot;: &quot;Supportive factual language was detected and lexical overlap with the claim is 0.182.&quot;,
+            &quot;sourceTier&quot;: &quot;unknown&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.276,
+            &quot;independenceKey&quot;: &quot;voachinese.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;0ee13b93232220bcda2d2b9af24d3a9077c8b768545d02f2c11595a38b602047&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_011&quot;
+          },
+          {
+            &quot;id&quot;: &quot;ev_012&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;title&quot;: &quot;美国政府称苹果有关手机解锁之争的言论是“错误”的 - Reuters&quot;,
+            &quot;url&quot;: &quot;https://www.reuters.com/article/markets/us/-idUSL4S16J1S0&quot;,
+            &quot;domain&quot;: &quot;reuters.com&quot;,
+            &quot;snippet&quot;: &quot;路透3月10日- 美国司法部周四表示，苹果公司在与政府的手机解锁之争上的言论是“错误的”。 上月，美国一法院裁决要求苹果协助FBI，开发新软件并采取其它措施&quot;,
+            &quot;sourceType&quot;: &quot;official&quot;,
+            &quot;isListingPage&quot;: false,
+            &quot;retrievedAt&quot;: &quot;2026-07-07T05:50:35.267Z&quot;,
+            &quot;searchScore&quot;: 0.21895353,
+            &quot;queryId&quot;: &quot;q_004&quot;,
+            &quot;queryType&quot;: &quot;contradiction&quot;,
+            &quot;extractedClaims&quot;: [],
+            &quot;relevanceScore&quot;: 0.153,
+            &quot;relevanceGate&quot;: &quot;pass&quot;,
+            &quot;relevanceSignals&quot;: {
+              &quot;lexical&quot;: 0.127,
+              &quot;search&quot;: 0.219,
+              &quot;entity&quot;: 0,
+              &quot;listingPenalty&quot;: 1
+            },
+            &quot;clusterId&quot;: &quot;cluster_012&quot;,
+            &quot;relation&quot;: &quot;refutes&quot;,
+            &quot;relationScore&quot;: 0.371,
+            &quot;relationRationale&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 0.127.&quot;,
+            &quot;sourceTier&quot;: &quot;primary&quot;,
+            &quot;freshnessScore&quot;: 1,
+            &quot;qualityScore&quot;: 0.53,
+            &quot;independenceKey&quot;: &quot;reuters.com&quot;,
+            &quot;usedBy&quot;: [],
+            &quot;hash&quot;: &quot;6a8b29f9dbbf74cb4f3b5316d3c1b245b0382b83d867d7996dec1cf740065f90&quot;,
+            &quot;existing&quot;: true,
+            &quot;representativeKey&quot;: &quot;rep_012&quot;
+          }
+        ],
+        &quot;evidenceQualityProfile&quot;: {
+          &quot;evidenceCount&quot;: 12,
+          &quot;supportCount&quot;: 2,
+          &quot;refuteCount&quot;: 1,
+          &quot;contextCount&quot;: 5,
+          &quot;unknownCount&quot;: 4,
+          &quot;primarySourceCount&quot;: 2,
+          &quot;independentDomainCount&quot;: 12,
+          &quot;duplicateCount&quot;: 0,
+          &quot;lowRelevanceCount&quot;: 0,
+          &quot;averageQualityScore&quot;: 0.408,
+          &quot;averageRelevanceScore&quot;: 0.495,
+          &quot;conflictLevel&quot;: 0.333,
+          &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+          &quot;sourceTypeDistribution&quot;: {
+            &quot;unknown&quot;: 8,
+            &quot;social&quot;: 2,
+            &quot;official&quot;: 2
+          }
+        },
+        &quot;roomHash&quot;: &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;,
+        &quot;newEvidenceCount&quot;: 0
+      },
+      &quot;evidenceQualityProfile&quot;: {
+        &quot;evidenceCount&quot;: 12,
+        &quot;supportCount&quot;: 2,
+        &quot;refuteCount&quot;: 1,
+        &quot;contextCount&quot;: 5,
+        &quot;unknownCount&quot;: 4,
+        &quot;primarySourceCount&quot;: 2,
+        &quot;independentDomainCount&quot;: 12,
+        &quot;duplicateCount&quot;: 0,
+        &quot;lowRelevanceCount&quot;: 0,
+        &quot;averageQualityScore&quot;: 0.408,
+        &quot;averageRelevanceScore&quot;: 0.495,
+        &quot;conflictLevel&quot;: 0.333,
+        &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+        &quot;sourceTypeDistribution&quot;: {
+          &quot;unknown&quot;: 8,
+          &quot;social&quot;: 2,
+          &quot;official&quot;: 2
+        }
+      },
+      &quot;modelConsensus&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;verifierResults&quot;: [
+          {
+            &quot;role&quot;: &quot;verifier_a&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;supported&quot;,
+            &quot;score&quot;: 95,
+            &quot;confidence&quot;: 0.95,
+            &quot;reasoning&quot;: &quot;多项证据直接表明苹果公司总部位于美国加利福尼亚州库比蒂诺，包括旅游网站、维基百科、百度百科、路透社报道及建筑网站等。这些证据来源多样且一致，无有效反驳证据。&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;,
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;,
+              &quot;ev_006&quot;,
+              &quot;ev_008&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          },
+          {
+            &quot;role&quot;: &quot;verifier_b&quot;,
+            &quot;provider&quot;: &quot;routing:deepseek&quot;,
+            &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;verdict&quot;: &quot;supported&quot;,
+            &quot;score&quot;: 95,
+            &quot;confidence&quot;: 0.95,
+            &quot;reasoning&quot;: &quot;Multiple independent sources, including Wikipedia, Baidu Baike, Reuters, and other references, explicitly state that Apple Inc.&#39;s headquarters (Apple Park) is located in Cupertino, California, USA. These evidences provide consistent and direct support for the claim.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;,
+              &quot;ev_006&quot;,
+              &quot;ev_001&quot;,
+              &quot;ev_008&quot;
+            ],
+            &quot;gonkaRequestId&quot;: &quot;&quot;,
+            &quot;shardId&quot;: &quot;&quot;,
+            &quot;fallback&quot;: false
+          }
+        ],
+        &quot;agreementLevel&quot;: &quot;high&quot;,
+        &quot;maxScoreGap&quot;: 0,
+        &quot;verdictDistance&quot;: 0,
+        &quot;consensusScore&quot;: 95,
+        &quot;consensusNote&quot;: &quot;Independent verifiers strongly agree (deepseek-v4-flash: supported/95 vs deepseek-v4-flash: supported/95).&quot;
+      },
+      &quot;challengeLedger&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;challenges&quot;: [
+          {
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;raisedBy&quot;: &quot;rule-based-challenger&quot;,
+            &quot;source&quot;: &quot;evidence_conflict&quot;,
+            &quot;round&quot;: 0,
+            &quot;text&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+            &quot;failureMode&quot;: &quot;source&quot;,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;hypothesisIfFalse&quot;: &quot;If this challenge is valid, the source aspect of claim \&quot;苹果公司总部位于美国加利福尼亚州库比蒂诺\&quot; may be unsupported, exaggerated, or contradicted by available evidence.&quot;,
+            &quot;evidenceAssessment&quot;: &quot;ev_012 is refutes with quality 0.53&quot;,
+            &quot;severity&quot;: 0.82,
+            &quot;plausibility&quot;: 0.78,
+            &quot;evidenceGap&quot;: 0.42,
+            &quot;score&quot;: 0.673,
+            &quot;impactOnScore&quot;: 0.121,
+            &quot;requiredEvidence&quot;: [
+              &quot;核对 refutes 证据的原文上下文&quot;,
+              &quot;寻找原始来源确认冲突点&quot;
+            ],
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_012&quot;
+            ],
+            &quot;status&quot;: &quot;unresolved&quot;,
+            &quot;followUpQueries&quot;: [
+              {
+                &quot;id&quot;: &quot;ch_001_fq_01&quot;,
+                &quot;priority&quot;: 1,
+                &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 核对 refutes 证据的原文上下文&quot;,
+                &quot;type&quot;: &quot;official&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;primary&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              },
+              {
+                &quot;id&quot;: &quot;ch_001_fq_02&quot;,
+                &quot;priority&quot;: 2,
+                &quot;query&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺 contradiction OR denied OR clarified&quot;,
+                &quot;type&quot;: &quot;contradiction&quot;,
+                &quot;expectedEvidenceType&quot;: &quot;refutation&quot;,
+                &quot;generatedFrom&quot;: &quot;challenge&quot;
+              }
+            ],
+            &quot;hash&quot;: &quot;575741ede5b65f1d0737f4d791204d53fb1c7e892625c6b40cf45c810ef2ded8&quot;
+          }
+        ],
+        &quot;rebuttals&quot;: [
+          {
+            &quot;id&quot;: &quot;reb_001&quot;,
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;byModel&quot;: &quot;deepseek-v4-flash&quot;,
+            &quot;position&quot;: &quot;support&quot;,
+            &quot;reasoning&quot;: &quot;Multiple independent sources confirm that Apple Inc.&#39;s headquarters (Apple Park) is located in Cupertino, California, USA. Evidence includes Wikipedia, Baidu Baike, Reuters, and other travel and news sites. No contradictory evidence was found.&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_001&quot;,
+              &quot;ev_002&quot;,
+              &quot;ev_003&quot;,
+              &quot;ev_004&quot;,
+              &quot;ev_005&quot;
+            ],
+            &quot;confidence&quot;: 0.95,
+            &quot;evidenceSufficiency&quot;: &quot;insufficient&quot;,
+            &quot;missingEvidence&quot;: [
+              &quot;核对 refutes 证据的原文上下文&quot;,
+              &quot;寻找原始来源确认冲突点&quot;
+            ],
+            &quot;resolvedFields&quot;: [
+              &quot;source&quot;
+            ],
+            &quot;remainingUncertainty&quot;: &quot;The cited evidence is insufficient or missing; the challenge remains unresolved.&quot;,
+            &quot;recommendedStatus&quot;: &quot;unresolved&quot;,
+            &quot;hash&quot;: &quot;32d00fa5d6f917e180f8072c0356fddf489c868c1f2d4789cbfa19c6b284b98c&quot;
+          }
+        ],
+        &quot;suspiciousPoints&quot;: [
+          {
+            &quot;challengeId&quot;: &quot;ch_001&quot;,
+            &quot;text&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+            &quot;reason&quot;: &quot;The challenge remains unresolved after rebuttal review.&quot;,
+            &quot;riskScore&quot;: 0.673,
+            &quot;impactOnScore&quot;: 0.121,
+            &quot;targetField&quot;: &quot;source&quot;,
+            &quot;citedEvidenceIds&quot;: [
+              &quot;ev_012&quot;
+            ]
+          }
+        ],
+        &quot;ledgerHash&quot;: &quot;17ff021b878d97f45d01cccc2bf3db266d2adee4935f95c7b254ab8211b90ba0&quot;
+      },
+      &quot;convergenceTrace&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;newEvidenceCount&quot;: 12,
+            &quot;unresolvedChallengeCount&quot;: 1,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 0,
+            &quot;followUpSearchCount&quot;: 0
+          },
+          {
+            &quot;round&quot;: 1,
+            &quot;newEvidenceCount&quot;: 0,
+            &quot;unresolvedChallengeCount&quot;: 1,
+            &quot;dismissedChallengeCount&quot;: 0,
+            &quot;upheldChallengeCount&quot;: 0,
+            &quot;followUpSearchCount&quot;: 2,
+            &quot;stopReason&quot;: &quot;follow_up_found_no_new_evidence&quot;
+          }
+        ]
+      },
+      &quot;indictmentRoom&quot;: {
+        &quot;id&quot;: &quot;indictment_claim_001&quot;,
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;entries&quot;: [],
+        &quot;rejections&quot;: [
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;challengeText&quot;: &quot;No atomic reason was returned.&quot;,
+            &quot;rejectionType&quot;: &quot;self_vetoed&quot;,
+            &quot;reason&quot;: &quot;challenger self score 50 &lt; 58&quot;
+          },
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 1,
+            &quot;challengerModel&quot;: &quot;judge_b_deepseek_flash&quot;,
+            &quot;challengeText&quot;: &quot;No atomic reason was returned.&quot;,
+            &quot;rejectionType&quot;: &quot;self_vetoed&quot;,
+            &quot;reason&quot;: &quot;challenger self score 50 &lt; 58&quot;
+          },
+          {
+            &quot;claimId&quot;: &quot;claim_001&quot;,
+            &quot;round&quot;: 2,
+            &quot;challengerModel&quot;: &quot;judge_c_deepseek_flash&quot;,
+            &quot;challengeText&quot;: &quot;No atomic reason was returned.&quot;,
+            &quot;rejectionType&quot;: &quot;self_vetoed&quot;,
+            &quot;reason&quot;: &quot;challenger self score 50 &lt; 58&quot;
+          }
+        ],
+        &quot;metaVerdicts&quot;: [
+          {
+            &quot;id&quot;: &quot;mv_mra8ednm_k0df6&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;claimAnchor&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 50,
+            &quot;reasonClaim&quot;: &quot;No atomic reason was returned.&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T05:51:42.754Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;id&quot;: &quot;711ba4b3-25b4-41b5-bf1c-00ebd2ef49d0&quot;,
+              &quot;object&quot;: &quot;chat.completion&quot;,
+              &quot;created&quot;: 1783403490,
+              &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+              &quot;choices&quot;: [
+                {
+                  &quot;index&quot;: 0,
+                  &quot;message&quot;: {
+                    &quot;role&quot;: &quot;assistant&quot;,
+                    &quot;content&quot;: &quot;&quot;,
+                    &quot;reasoning_content&quot;: &quot;We are asked to generate a challenge as a challenger role. The claim is \&quot;苹果公司总部位于美国加利福尼亚州库比蒂诺\&quot; which means \&quot;Apple Inc. headquarters is located in Cupertino, California, USA.\&quot; The evidence room shows multiple supporting sources: Wikipedia, Baidu Baike, Reuters, etc. The verifiers have given high scores and supported verdicts.\n\nAs a challenger, we need to raise a new atomic challenge. Since the claim is well-supported and well-known, a plausible challenge could be about the ambiguity of \&quot;总部\&quot; (headquarters). Apple has multiple campuses: Apple Park (Cupertino) is the main headquarters, but they also have other offices like Infinite Loop. However, that might be too semantic. Another challenge could be about the date: the claim doesn&#39;t specify if it refers to current or past headquarters. However, the evidence shows current.\n\nGiven that the existing evidence is strong, a challenge might be that the claim lacks specification: \&quot;headquarters\&quot; could refer to the legal address vs. main operational campus. But that seems weak.\n\nWe need an atomic challenge. Possibly: \&quot;Apple&#39;s headquarters is legally in Reno, Nevada, for tax purposes?\&quot; But that is false and no evidence.\n\nLet&#39;s think of something plausible: The claim says \&quot;总部位于美国加利福尼亚州库比蒂诺\&quot; which is true for Apple Park. But there is also Apple&#39;s original headquarters at Infinite Loop, also in Cupertino. However, both are in Cupertino.\n\nPerhaps a challenge: \&quot;Apple Inc. has multiple headquarters; the claim oversimplifies.\&quot; But that is not really a refutation.\n\nGiven the instruction to avoid repeating existing indictments (none exist), we can propose a challenge based on potential ambiguity in the definition of \&quot;headquarters.\&quot; However, the evidence clearly states Apple Park is the headquarters.\n\nAnother idea: The claim might be outdated if Apple moves headquarters, but there is no evidence of that.\n\nPerhaps we can challenge the precision: \&quot;The claim says &#39;苹果公司总部&#39; but Apple&#39;s corporate headquarters is registered at 1 Infinite Loop, Cupertino, CA, while Apple Park is the main campus.\&quot; However, both are in Cupertino, so the location is still correct.\n\nGiven the constraints, I&#39;ll generate a challenge that questions whether the headquarters is exclusively in Cupertino, noting that Apple has significant offices elsewhere, but that doesn&#39;t refute the claim.\n\nI&#39;ll set confidenceScore lower because the evidence is strong. score for the challenge (0-100) indicates how strong the challenge is; I&#39;ll set it low, like 20.\n\nI must output JSON. The role-specific addition for challenger is \&quot;challengeText\&quot;, \&quot;score\&quot;. Also include other fields.\n\nI&#39;ll cite an evidence that might be used to support the challenge; perhaps ev_007 about Apple Campus (Infinite Loop) shows there were previous headquarters, but still in Cupertino.\n\nActually, ev_007 says Apple Campus (Infinite Loop) was the main headquarters from 1993 to 2017, replaced by Apple Park. So both are in Cupertino. That doesn&#39;t challenge the claim.\n\nMaybe challenge: \&quot;The claim might be misinterpreted as referring to the entire company, but Apple&#39;s registered legal address is in California, but the actual operational headquarters might be considered different.\&quot; That&#39;s too vague.\n\nGiven the difficulty, I&#39;ll propose a challenge that the evidence sources are not all primary/official (some are travel sites, social media). But that&#39;s not a direct refutation.\n\nI&#39;ll output a challenge with low confidence and low score.\n\nLet&#39;s craft a challengeText: \&quot;虽然苹果公司的主要园区Apple Park位于库比蒂诺，但苹果公司的注册办公地址可能与其他地点有关，且‘总部’一词可能指代多个地点，因此该表述可能过于简化。\&quot; That&#39;s a bit weak.\n\nAlternatively, I&#39;ll use a&quot;
+                  },
+                  &quot;logprobs&quot;: null,
+                  &quot;finish_reason&quot;: &quot;length&quot;
+                }
+              ],
+              &quot;usage&quot;: {
+                &quot;prompt_tokens&quot;: 8045,
+                &quot;completion_tokens&quot;: 800,
+                &quot;total_tokens&quot;: 8845,
+                &quot;prompt_tokens_details&quot;: {
+                  &quot;cached_tokens&quot;: 256
+                },
+                &quot;completion_tokens_details&quot;: {
+                  &quot;reasoning_tokens&quot;: 800
+                },
+                &quot;prompt_cache_hit_tokens&quot;: 256,
+                &quot;prompt_cache_miss_tokens&quot;: 7789
+              },
+              &quot;system_fingerprint&quot;: &quot;fp_8b330d02d0_prod0820_fp8_kvcache_20260402&quot;
+            },
+            &quot;traceId&quot;: &quot;711ba4b3-25b4-41b5-bf1c-00ebd2ef49d0&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra8emnu_nc0tg&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_b_deepseek_flash&quot;,
+            &quot;claimAnchor&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 50,
+            &quot;reasonClaim&quot;: &quot;No atomic reason was returned.&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T05:51:54.426Z&quot;,
+            &quot;rawOutput&quot;: {
+              &quot;id&quot;: &quot;56c899df-d33e-4dbc-8741-fb88eae7fa01&quot;,
+              &quot;object&quot;: &quot;chat.completion&quot;,
+              &quot;created&quot;: 1783403503,
+              &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+              &quot;choices&quot;: [
+                {
+                  &quot;index&quot;: 0,
+                  &quot;message&quot;: {
+                    &quot;role&quot;: &quot;assistant&quot;,
+                    &quot;content&quot;: &quot;&quot;,
+                    &quot;reasoning_content&quot;: &quot;We need to generate a challenge. The claim is \&quot;苹果公司总部位于美国加利福尼亚州库比蒂诺\&quot; (Apple Inc. headquarters is located in Cupertino, California, USA). The evidence room shows multiple sources supporting this, including Wikipedia, Baidu Baike, Reuters, etc. However, we need to raise a challenge. Since the evidence seems strong, a plausible challenge could be about the precise definition of \&quot;总部\&quot; (headquarters). For large companies, there might be multiple campuses or the official registered office might differ. For example, Apple&#39;s official headquarters is Apple Park in Cupertino, but there might be other administrative offices. But the claim is straightforward and well-supported. To generate an atomic challenge, we could question whether the claim is outdated or whether Apple has moved headquarters. However, no evidence suggests a move. Another angle: the claim says \&quot;苹果公司总部\&quot; which could be interpreted as the main headquarters, but Apple has multiple campuses. However, the common knowledge is that Apple Park is the headquarters. I think a reasonable challenge is to see if there is any ambiguity about the official address. Perhaps Apple&#39;s registered office is different? But I recall Apple Park is indeed the headquarters. To create a challenge, we could say that the claim might be oversimplified because Apple&#39;s headquarters is often referred to as \&quot;Apple Park\&quot; but the claim doesn&#39;t specify that. But that&#39;s weak. Alternatively, we could challenge the source reliability. The Evidence Room has some low-quality sources (Facebook, travel sites). However, there are also Wikipedia and Reuters. So it&#39;s solid. I&#39;ll generate a challenge that questions whether the evidence sufficiently confirms the claim due to potential misinterpretation of \&quot;总部\&quot; as the main corporate headquarters versus a specific campus. But given instructions, we need to avoid substantially repeating existing indictments. There are no existing indictments. So a simple challenge: \&quot;The claim may be correct but the provided evidence lacks direct official confirmation from Apple Inc. itself; sources like Wikipedia and travel sites are secondary.\&quot; But we have Reuters as official primary source. Actually ev_006 is Reuters and it says \&quot;Apple&#39;s new campus... in Cupertino\&quot;. That is official news. So that&#39;s strong. Hmm. Another challenge: The claim might be true but the evidence room contains refutation evidence? There is ev_012 that refutes something but that&#39;s about phone unlocking, not headquarters. The conflict level is 0.333, so there is some conflict. Actually ev_012 is marked as refutes but it&#39;s about a different topic. So not relevant. I&#39;ll propose a challenge that the claim is accurate but the evidence quality varies, and suggests that more direct official sources could be used. But as a challenger, we need to challenge the claim itself, not the evidence. So we need to find a reason to doubt the claim. Since the evidence is overwhelming, the challenge might be that the claim is too broad: \&quot;苹果公司总部\&quot; could be interpreted as the company&#39;s registered address, which might be different from the physical Apple Park. However, I know Apple&#39;s registered address is also in Cupertino. Let me think: Apple&#39;s corporate headquarters is 1 Apple Park Way, Cupertino, CA. So that matches. There is no real challenge. But the task requires generating a challenge. I&#39;ll create a plausible challenge: \&quot;The claim states &#39;苹果公司总部位于美国加利福尼亚州库比蒂诺&#39;, but Apple has multiple campuses in Cupertino (e.g., Infinite Loop, Apple Park) and also has offices elsewhere; the exact location of the &#39;总部&#39; might be ambiguous.\&quot; But that&#39;s weak because the claim is generally true. Another idea: the claim might be outdated if Apple has moved to another location, but there is no evidence. I&#39;ll go with: \&quot;The claim lacks specificity about which headquarters is referred to (e.g., Apple Park vs&quot;
+                  },
+                  &quot;logprobs&quot;: null,
+                  &quot;finish_reason&quot;: &quot;length&quot;
+                }
+              ],
+              &quot;usage&quot;: {
+                &quot;prompt_tokens&quot;: 8045,
+                &quot;completion_tokens&quot;: 800,
+                &quot;total_tokens&quot;: 8845,
+                &quot;prompt_tokens_details&quot;: {
+                  &quot;cached_tokens&quot;: 256
+                },
+                &quot;completion_tokens_details&quot;: {
+                  &quot;reasoning_tokens&quot;: 800
+                },
+                &quot;prompt_cache_hit_tokens&quot;: 256,
+                &quot;prompt_cache_miss_tokens&quot;: 7789
+              },
+              &quot;system_fingerprint&quot;: &quot;fp_8b330d02d0_prod0820_fp8_kvcache_20260402&quot;
+            },
+            &quot;traceId&quot;: &quot;56c899df-d33e-4dbc-8741-fb88eae7fa01&quot;
+          },
+          {
+            &quot;id&quot;: &quot;mv_mra8evfm_rtm3h&quot;,
+            &quot;role&quot;: &quot;challenger&quot;,
+            &quot;modelIdentity&quot;: &quot;judge_c_deepseek_flash&quot;,
+            &quot;claimAnchor&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+            &quot;evidenceRoomSnapshotHash&quot;: &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;,
+            &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+            &quot;confidenceScore&quot;: 50,
+            &quot;reasonClaim&quot;: &quot;No atomic reason was returned.&quot;,
+            &quot;searchTrace&quot;: [],
+            &quot;newEvidenceIds&quot;: [],
+            &quot;createdAt&quot;: &quot;2026-07-07T05:52:05.794Z&quot;,
+            &quot;rawOutput&quot;: [
+              &quot;ev_002&quot;,
+              &quot;ev_007&quot;
+            ],
+            &quot;traceId&quot;: &quot;885fc444-544e-49fe-8fae-598e4b7acc9e&quot;
+          }
+        ],
+        &quot;convergenceTraceV3&quot;: {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;rounds&quot;: [
+            {
+              &quot;round&quot;: 0,
+              &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;self_vetoed&quot;
+            },
+            {
+              &quot;round&quot;: 1,
+              &quot;challengerModel&quot;: &quot;judge_b_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;self_vetoed&quot;
+            },
+            {
+              &quot;round&quot;: 2,
+              &quot;challengerModel&quot;: &quot;judge_c_deepseek_flash&quot;,
+              &quot;outcome&quot;: &quot;self_vetoed&quot;
+            }
+          ],
+          &quot;saturationReached&quot;: true,
+          &quot;stoppedByHardCap&quot;: false
+        },
+        &quot;roomHash&quot;: &quot;d350d125c3d9e5a454941538c5874aca9d435dad7beefb8e6cabb3f3b2747279&quot;
+      },
+      &quot;convergenceTraceV3&quot;: {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;self_vetoed&quot;
+          },
+          {
+            &quot;round&quot;: 1,
+            &quot;challengerModel&quot;: &quot;judge_b_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;self_vetoed&quot;
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;challengerModel&quot;: &quot;judge_c_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;self_vetoed&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false
+      },
+      &quot;truthScoreV2&quot;: 40,
+      &quot;truthScore&quot;: 40,
+      &quot;verdictV2&quot;: &quot;uncertain&quot;,
+      &quot;verdict&quot;: &quot;uncertain&quot;,
+      &quot;supportConfidence&quot;: 0.18,
+      &quot;falseRisk&quot;: 0.674,
+      &quot;scoreBreakdown&quot;: {
+        &quot;truthScore&quot;: 40,
+        &quot;verdict&quot;: &quot;uncertain&quot;,
+        &quot;components&quot;: {
+          &quot;evidenceSupport&quot;: 0.62,
+          &quot;evidenceQuality&quot;: 0.408,
+          &quot;sourceDiversity&quot;: 0.94,
+          &quot;consistency&quot;: 0.757,
+          &quot;modelConsensusFactor&quot;: 1,
+          &quot;challengeRisk&quot;: 0.37,
+          &quot;refutationRisk&quot;: 0.449,
+          &quot;uncertaintyPenalty&quot;: 0.06
+        },
+        &quot;riskContributions&quot;: [
+          {
+            &quot;type&quot;: &quot;refuting_evidence&quot;,
+            &quot;id&quot;: &quot;ev_012&quot;,
+            &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 0.127.&quot;,
+            &quot;impact&quot;: 0.122
+          },
+          {
+            &quot;type&quot;: &quot;unresolved_challenge&quot;,
+            &quot;id&quot;: &quot;ch_001&quot;,
+            &quot;description&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+            &quot;impact&quot;: 0.121
+          },
+          {
+            &quot;type&quot;: &quot;low_quality_evidence&quot;,
+            &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+            &quot;impact&quot;: 0.08
+          }
+        ],
+        &quot;verdictModifiers&quot;: [
+          &quot;conflicting_evidence&quot;,
+          &quot;unresolved_challenge&quot;
+        ],
+        &quot;whyNotHigher&quot;: [
+          &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+          &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+          &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+          &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.127.&quot;,
+          &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;
+        ],
+        &quot;whyNotLower&quot;: [
+          &quot;Evidence Room contains external evidence related to the claim.&quot;,
+          &quot;At least one evidence item appears to support the claim.&quot;,
+          &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+          &quot;Independent vendor models were broadly aligned.&quot;
+        ]
+      },
+      &quot;components&quot;: {
+        &quot;evidenceSupport&quot;: 0.62,
+        &quot;evidenceQuality&quot;: 0.408,
+        &quot;sourceDiversity&quot;: 0.94,
+        &quot;consistency&quot;: 0.757,
+        &quot;modelConsensusFactor&quot;: 1,
+        &quot;challengeRisk&quot;: 0.37,
+        &quot;refutationRisk&quot;: 0.449,
+        &quot;uncertaintyPenalty&quot;: 0.06
+      },
+      &quot;riskContributions&quot;: [
+        {
+          &quot;type&quot;: &quot;refuting_evidence&quot;,
+          &quot;id&quot;: &quot;ev_012&quot;,
+          &quot;description&quot;: &quot;Refutation/correction language was detected and lexical overlap with the claim is 0.127.&quot;,
+          &quot;impact&quot;: 0.122
+        },
+        {
+          &quot;type&quot;: &quot;unresolved_challenge&quot;,
+          &quot;id&quot;: &quot;ch_001&quot;,
+          &quot;description&quot;: &quot;Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+          &quot;impact&quot;: 0.121
+        },
+        {
+          &quot;type&quot;: &quot;low_quality_evidence&quot;,
+          &quot;description&quot;: &quot;Average evidence quality is low after relevance adjustment.&quot;,
+          &quot;impact&quot;: 0.08
+        }
+      ],
+      &quot;verdictModifiers&quot;: [
+        &quot;conflicting_evidence&quot;,
+        &quot;unresolved_challenge&quot;
+      ],
+      &quot;whyNotHigher&quot;: [
+        &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+        &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+        &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+        &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.127.&quot;,
+        &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;
+      ],
+      &quot;whyNotLower&quot;: [
+        &quot;Evidence Room contains external evidence related to the claim.&quot;,
+        &quot;At least one evidence item appears to support the claim.&quot;,
+        &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+        &quot;Independent vendor models were broadly aligned.&quot;
+      ]
+    }
+  ],
+  &quot;eventIndictmentRoom&quot;: {
+    &quot;id&quot;: &quot;event_indictment_room&quot;,
+    &quot;entries&quot;: [],
+    &quot;rejections&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 0,
+        &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;challengeText&quot;: &quot;No atomic reason was returned.&quot;,
+        &quot;rejectionType&quot;: &quot;self_vetoed&quot;,
+        &quot;reason&quot;: &quot;challenger self score 50 &lt; 58&quot;
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 1,
+        &quot;challengerModel&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;challengeText&quot;: &quot;No atomic reason was returned.&quot;,
+        &quot;rejectionType&quot;: &quot;self_vetoed&quot;,
+        &quot;reason&quot;: &quot;challenger self score 50 &lt; 58&quot;
+      },
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;round&quot;: 2,
+        &quot;challengerModel&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;challengeText&quot;: &quot;No atomic reason was returned.&quot;,
+        &quot;rejectionType&quot;: &quot;self_vetoed&quot;,
+        &quot;reason&quot;: &quot;challenger self score 50 &lt; 58&quot;
+      }
+    ],
+    &quot;metaVerdicts&quot;: [
+      {
+        &quot;id&quot;: &quot;mv_mra8ednm_k0df6&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;claimAnchor&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 50,
+        &quot;reasonClaim&quot;: &quot;No atomic reason was returned.&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T05:51:42.754Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;id&quot;: &quot;711ba4b3-25b4-41b5-bf1c-00ebd2ef49d0&quot;,
+          &quot;object&quot;: &quot;chat.completion&quot;,
+          &quot;created&quot;: 1783403490,
+          &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+          &quot;choices&quot;: [
+            {
+              &quot;index&quot;: 0,
+              &quot;message&quot;: {
+                &quot;role&quot;: &quot;assistant&quot;,
+                &quot;content&quot;: &quot;&quot;,
+                &quot;reasoning_content&quot;: &quot;We are asked to generate a challenge as a challenger role. The claim is \&quot;苹果公司总部位于美国加利福尼亚州库比蒂诺\&quot; which means \&quot;Apple Inc. headquarters is located in Cupertino, California, USA.\&quot; The evidence room shows multiple supporting sources: Wikipedia, Baidu Baike, Reuters, etc. The verifiers have given high scores and supported verdicts.\n\nAs a challenger, we need to raise a new atomic challenge. Since the claim is well-supported and well-known, a plausible challenge could be about the ambiguity of \&quot;总部\&quot; (headquarters). Apple has multiple campuses: Apple Park (Cupertino) is the main headquarters, but they also have other offices like Infinite Loop. However, that might be too semantic. Another challenge could be about the date: the claim doesn&#39;t specify if it refers to current or past headquarters. However, the evidence shows current.\n\nGiven that the existing evidence is strong, a challenge might be that the claim lacks specification: \&quot;headquarters\&quot; could refer to the legal address vs. main operational campus. But that seems weak.\n\nWe need an atomic challenge. Possibly: \&quot;Apple&#39;s headquarters is legally in Reno, Nevada, for tax purposes?\&quot; But that is false and no evidence.\n\nLet&#39;s think of something plausible: The claim says \&quot;总部位于美国加利福尼亚州库比蒂诺\&quot; which is true for Apple Park. But there is also Apple&#39;s original headquarters at Infinite Loop, also in Cupertino. However, both are in Cupertino.\n\nPerhaps a challenge: \&quot;Apple Inc. has multiple headquarters; the claim oversimplifies.\&quot; But that is not really a refutation.\n\nGiven the instruction to avoid repeating existing indictments (none exist), we can propose a challenge based on potential ambiguity in the definition of \&quot;headquarters.\&quot; However, the evidence clearly states Apple Park is the headquarters.\n\nAnother idea: The claim might be outdated if Apple moves headquarters, but there is no evidence of that.\n\nPerhaps we can challenge the precision: \&quot;The claim says &#39;苹果公司总部&#39; but Apple&#39;s corporate headquarters is registered at 1 Infinite Loop, Cupertino, CA, while Apple Park is the main campus.\&quot; However, both are in Cupertino, so the location is still correct.\n\nGiven the constraints, I&#39;ll generate a challenge that questions whether the headquarters is exclusively in Cupertino, noting that Apple has significant offices elsewhere, but that doesn&#39;t refute the claim.\n\nI&#39;ll set confidenceScore lower because the evidence is strong. score for the challenge (0-100) indicates how strong the challenge is; I&#39;ll set it low, like 20.\n\nI must output JSON. The role-specific addition for challenger is \&quot;challengeText\&quot;, \&quot;score\&quot;. Also include other fields.\n\nI&#39;ll cite an evidence that might be used to support the challenge; perhaps ev_007 about Apple Campus (Infinite Loop) shows there were previous headquarters, but still in Cupertino.\n\nActually, ev_007 says Apple Campus (Infinite Loop) was the main headquarters from 1993 to 2017, replaced by Apple Park. So both are in Cupertino. That doesn&#39;t challenge the claim.\n\nMaybe challenge: \&quot;The claim might be misinterpreted as referring to the entire company, but Apple&#39;s registered legal address is in California, but the actual operational headquarters might be considered different.\&quot; That&#39;s too vague.\n\nGiven the difficulty, I&#39;ll propose a challenge that the evidence sources are not all primary/official (some are travel sites, social media). But that&#39;s not a direct refutation.\n\nI&#39;ll output a challenge with low confidence and low score.\n\nLet&#39;s craft a challengeText: \&quot;虽然苹果公司的主要园区Apple Park位于库比蒂诺，但苹果公司的注册办公地址可能与其他地点有关，且‘总部’一词可能指代多个地点，因此该表述可能过于简化。\&quot; That&#39;s a bit weak.\n\nAlternatively, I&#39;ll use a&quot;
+              },
+              &quot;logprobs&quot;: null,
+              &quot;finish_reason&quot;: &quot;length&quot;
+            }
+          ],
+          &quot;usage&quot;: {
+            &quot;prompt_tokens&quot;: 8045,
+            &quot;completion_tokens&quot;: 800,
+            &quot;total_tokens&quot;: 8845,
+            &quot;prompt_tokens_details&quot;: {
+              &quot;cached_tokens&quot;: 256
+            },
+            &quot;completion_tokens_details&quot;: {
+              &quot;reasoning_tokens&quot;: 800
+            },
+            &quot;prompt_cache_hit_tokens&quot;: 256,
+            &quot;prompt_cache_miss_tokens&quot;: 7789
+          },
+          &quot;system_fingerprint&quot;: &quot;fp_8b330d02d0_prod0820_fp8_kvcache_20260402&quot;
+        },
+        &quot;traceId&quot;: &quot;711ba4b3-25b4-41b5-bf1c-00ebd2ef49d0&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra8emnu_nc0tg&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;claimAnchor&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 50,
+        &quot;reasonClaim&quot;: &quot;No atomic reason was returned.&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T05:51:54.426Z&quot;,
+        &quot;rawOutput&quot;: {
+          &quot;id&quot;: &quot;56c899df-d33e-4dbc-8741-fb88eae7fa01&quot;,
+          &quot;object&quot;: &quot;chat.completion&quot;,
+          &quot;created&quot;: 1783403503,
+          &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+          &quot;choices&quot;: [
+            {
+              &quot;index&quot;: 0,
+              &quot;message&quot;: {
+                &quot;role&quot;: &quot;assistant&quot;,
+                &quot;content&quot;: &quot;&quot;,
+                &quot;reasoning_content&quot;: &quot;We need to generate a challenge. The claim is \&quot;苹果公司总部位于美国加利福尼亚州库比蒂诺\&quot; (Apple Inc. headquarters is located in Cupertino, California, USA). The evidence room shows multiple sources supporting this, including Wikipedia, Baidu Baike, Reuters, etc. However, we need to raise a challenge. Since the evidence seems strong, a plausible challenge could be about the precise definition of \&quot;总部\&quot; (headquarters). For large companies, there might be multiple campuses or the official registered office might differ. For example, Apple&#39;s official headquarters is Apple Park in Cupertino, but there might be other administrative offices. But the claim is straightforward and well-supported. To generate an atomic challenge, we could question whether the claim is outdated or whether Apple has moved headquarters. However, no evidence suggests a move. Another angle: the claim says \&quot;苹果公司总部\&quot; which could be interpreted as the main headquarters, but Apple has multiple campuses. However, the common knowledge is that Apple Park is the headquarters. I think a reasonable challenge is to see if there is any ambiguity about the official address. Perhaps Apple&#39;s registered office is different? But I recall Apple Park is indeed the headquarters. To create a challenge, we could say that the claim might be oversimplified because Apple&#39;s headquarters is often referred to as \&quot;Apple Park\&quot; but the claim doesn&#39;t specify that. But that&#39;s weak. Alternatively, we could challenge the source reliability. The Evidence Room has some low-quality sources (Facebook, travel sites). However, there are also Wikipedia and Reuters. So it&#39;s solid. I&#39;ll generate a challenge that questions whether the evidence sufficiently confirms the claim due to potential misinterpretation of \&quot;总部\&quot; as the main corporate headquarters versus a specific campus. But given instructions, we need to avoid substantially repeating existing indictments. There are no existing indictments. So a simple challenge: \&quot;The claim may be correct but the provided evidence lacks direct official confirmation from Apple Inc. itself; sources like Wikipedia and travel sites are secondary.\&quot; But we have Reuters as official primary source. Actually ev_006 is Reuters and it says \&quot;Apple&#39;s new campus... in Cupertino\&quot;. That is official news. So that&#39;s strong. Hmm. Another challenge: The claim might be true but the evidence room contains refutation evidence? There is ev_012 that refutes something but that&#39;s about phone unlocking, not headquarters. The conflict level is 0.333, so there is some conflict. Actually ev_012 is marked as refutes but it&#39;s about a different topic. So not relevant. I&#39;ll propose a challenge that the claim is accurate but the evidence quality varies, and suggests that more direct official sources could be used. But as a challenger, we need to challenge the claim itself, not the evidence. So we need to find a reason to doubt the claim. Since the evidence is overwhelming, the challenge might be that the claim is too broad: \&quot;苹果公司总部\&quot; could be interpreted as the company&#39;s registered address, which might be different from the physical Apple Park. However, I know Apple&#39;s registered address is also in Cupertino. Let me think: Apple&#39;s corporate headquarters is 1 Apple Park Way, Cupertino, CA. So that matches. There is no real challenge. But the task requires generating a challenge. I&#39;ll create a plausible challenge: \&quot;The claim states &#39;苹果公司总部位于美国加利福尼亚州库比蒂诺&#39;, but Apple has multiple campuses in Cupertino (e.g., Infinite Loop, Apple Park) and also has offices elsewhere; the exact location of the &#39;总部&#39; might be ambiguous.\&quot; But that&#39;s weak because the claim is generally true. Another idea: the claim might be outdated if Apple has moved to another location, but there is no evidence. I&#39;ll go with: \&quot;The claim lacks specificity about which headquarters is referred to (e.g., Apple Park vs&quot;
+              },
+              &quot;logprobs&quot;: null,
+              &quot;finish_reason&quot;: &quot;length&quot;
+            }
+          ],
+          &quot;usage&quot;: {
+            &quot;prompt_tokens&quot;: 8045,
+            &quot;completion_tokens&quot;: 800,
+            &quot;total_tokens&quot;: 8845,
+            &quot;prompt_tokens_details&quot;: {
+              &quot;cached_tokens&quot;: 256
+            },
+            &quot;completion_tokens_details&quot;: {
+              &quot;reasoning_tokens&quot;: 800
+            },
+            &quot;prompt_cache_hit_tokens&quot;: 256,
+            &quot;prompt_cache_miss_tokens&quot;: 7789
+          },
+          &quot;system_fingerprint&quot;: &quot;fp_8b330d02d0_prod0820_fp8_kvcache_20260402&quot;
+        },
+        &quot;traceId&quot;: &quot;56c899df-d33e-4dbc-8741-fb88eae7fa01&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mv_mra8evfm_rtm3h&quot;,
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;modelIdentity&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;claimAnchor&quot;: &quot;苹果公司总部位于美国加利福尼亚州库比蒂诺&quot;,
+        &quot;evidenceRoomSnapshotHash&quot;: &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;,
+        &quot;pendingItemSummary&quot;: &quot;challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.&quot;,
+        &quot;confidenceScore&quot;: 50,
+        &quot;reasonClaim&quot;: &quot;No atomic reason was returned.&quot;,
+        &quot;searchTrace&quot;: [],
+        &quot;newEvidenceIds&quot;: [],
+        &quot;createdAt&quot;: &quot;2026-07-07T05:52:05.794Z&quot;,
+        &quot;rawOutput&quot;: [
+          &quot;ev_002&quot;,
+          &quot;ev_007&quot;
+        ],
+        &quot;traceId&quot;: &quot;885fc444-544e-49fe-8fae-598e4b7acc9e&quot;
+      }
+    ],
+    &quot;convergence&quot;: [
+      {
+        &quot;claimId&quot;: &quot;claim_001&quot;,
+        &quot;rounds&quot;: [
+          {
+            &quot;round&quot;: 0,
+            &quot;challengerModel&quot;: &quot;judge_a_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;self_vetoed&quot;
+          },
+          {
+            &quot;round&quot;: 1,
+            &quot;challengerModel&quot;: &quot;judge_b_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;self_vetoed&quot;
+          },
+          {
+            &quot;round&quot;: 2,
+            &quot;challengerModel&quot;: &quot;judge_c_deepseek_flash&quot;,
+            &quot;outcome&quot;: &quot;self_vetoed&quot;
+          }
+        ],
+        &quot;saturationReached&quot;: true,
+        &quot;stoppedByHardCap&quot;: false
+      }
+    ],
+    &quot;roomHash&quot;: &quot;6e70305606455940ce67851bf16a3f7a9f061286cd330969c6e984fa803c8c04&quot;
+  },
+  &quot;finalAggregation&quot;: {
+    &quot;eventId&quot;: &quot;event_claim_001&quot;,
+    &quot;inputSummary&quot;: {
+      &quot;verifierPriors&quot;: [
+        {
+          &quot;claimId&quot;: &quot;claim_001&quot;,
+          &quot;agreementLevel&quot;: &quot;high&quot;,
+          &quot;consensusScore&quot;: 95
+        }
+      ],
+      &quot;indictmentEntryCount&quot;: 0
+    },
+    &quot;modelVerdicts&quot;: [
+      {
+        &quot;model&quot;: &quot;judge_a_deepseek_flash&quot;,
+        &quot;finalScore&quot;: 95,
+        &quot;summaryReasonClaim&quot;: &quot;Apple&#39;s headquarters is located in Cupertino, California, USA, as confirmed by multiple reliable sources.&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mra8ezz0_p7pn6&quot;
+      },
+      {
+        &quot;model&quot;: &quot;judge_b_deepseek_flash&quot;,
+        &quot;finalScore&quot;: 95,
+        &quot;summaryReasonClaim&quot;: &quot;Multiple authoritative sources confirm Apple&#39;s headquarters is in Cupertino, California.&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mra8f41w_wx5ww&quot;
+      },
+      {
+        &quot;model&quot;: &quot;judge_c_deepseek_flash&quot;,
+        &quot;finalScore&quot;: 98,
+        &quot;summaryReasonClaim&quot;: &quot;Apple Inc. headquarters is located at Apple Park in Cupertino, California.&quot;,
+        &quot;metaVerdictId&quot;: &quot;mv_mra8f7lh_6g36j&quot;
+      }
+    ],
+    &quot;agreementLevel&quot;: &quot;high&quot;,
+    &quot;finalTruthScore&quot;: 95,
+    &quot;finalVerdict&quot;: &quot;supported&quot;,
+    &quot;summary&quot;: &quot;Truth Score v3 is 95 (high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.&quot;
+  },
+  &quot;globalEvidenceSummary&quot;: {
+    &quot;evidenceCount&quot;: 12,
+    &quot;supportCount&quot;: 2,
+    &quot;refuteCount&quot;: 1,
+    &quot;contextCount&quot;: 5,
+    &quot;unknownCount&quot;: 4,
+    &quot;primarySourceCount&quot;: 2,
+    &quot;independentDomainCount&quot;: 12,
+    &quot;duplicateCount&quot;: 0,
+    &quot;lowRelevanceCount&quot;: 0,
+    &quot;averageQualityScore&quot;: 0.408,
+    &quot;averageRelevanceScore&quot;: 0.495,
+    &quot;conflictLevel&quot;: 0.333,
+    &quot;freshnessSummary&quot;: &quot;mostly_recent&quot;,
+    &quot;sourceTypeDistribution&quot;: {
+      &quot;unknown&quot;: 8,
+      &quot;social&quot;: 2,
+      &quot;official&quot;: 2
+    }
+  },
+  &quot;convergenceSummary&quot;: {
+    &quot;totalRounds&quot;: 2,
+    &quot;totalFollowUpSearches&quot;: 2,
+    &quot;unresolvedHighRiskCount&quot;: 1,
+    &quot;stopReasons&quot;: [
+      &quot;follow_up_found_no_new_evidence&quot;
+    ]
+  },
+  &quot;overallV2&quot;: {
+    &quot;truthScore&quot;: 40,
+    &quot;verdict&quot;: &quot;uncertain&quot;,
+    &quot;summary&quot;: &quot;Overall Truth Score is 40. 1 claim(s) were reviewed, with 1 suspicious point(s), 2 follow-up search(es), and 0 disputed model consensus result(s).&quot;,
+    &quot;whyNotHigher&quot;: [
+      &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+      &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+      &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+      &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.127.&quot;,
+      &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;
+    ],
+    &quot;whyNotLower&quot;: [
+      &quot;Evidence Room contains external evidence related to the claim.&quot;,
+      &quot;At least one evidence item appears to support the claim.&quot;,
+      &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+      &quot;Independent vendor models were broadly aligned.&quot;
+    ]
+  },
+  &quot;overallVerdict&quot;: &quot;supported&quot;,
+  &quot;truthScore&quot;: 95,
+  &quot;summary&quot;: &quot;Truth Score v3 is 95 (high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, 0 high-severity item(s) remain, and 0 verifier-prior/final-score conflict(s) were detected.&quot;,
+  &quot;whyNotHigher&quot;: [
+    &quot;At least one evidence item appears to refute or correct the claim.&quot;,
+    &quot;At least one high-impact challenge remains unresolved or upheld.&quot;,
+    &quot;FalseRisk remains elevated after evidence and challenge review.&quot;,
+    &quot;Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.127.&quot;,
+    &quot;Risk contribution: Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。&quot;,
+    &quot;本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。&quot;
+  ],
+  &quot;whyNotLower&quot;: [
+    &quot;Evidence Room contains external evidence related to the claim.&quot;,
+    &quot;At least one evidence item appears to support the claim.&quot;,
+    &quot;Evidence comes from multiple independent semantic clusters or domains.&quot;,
+    &quot;Independent vendor models were broadly aligned.&quot;,
+    &quot;V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。&quot;,
+    &quot;终审三模型最终分数未出现方向性强冲突。&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.&quot;,
+    &quot;V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.&quot;,
+    &quot;Routed model challenger output needed JSON repair (deepseek/deepseek-v4-flash).&quot;,
+    &quot;Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals.&quot;
+  ],
+  &quot;audit&quot;: {
+    &quot;claimHashes&quot;: [
+      &quot;d77da0bd4175f311f8ef6071b34ff8036681194dcf316291a92bca4457b580e5&quot;
+    ],
+    &quot;evidenceHashes&quot;: [
+      &quot;d3013a31b36066c0262f7bac0374bf82c3fab9d6a4e137624d9c6ff83681fad1&quot;,
+      &quot;db954f139a677c76ab5170700f6f60b66c551e43e1b20390bc962f1c9bd99469&quot;,
+      &quot;c53e08b000d78a89c4c3e7155df209446e862c080c3726fdb8571faf8539a5ed&quot;,
+      &quot;076e12d4e579a2614063bebd321d598af589d81244d053ce167e13922faa28bb&quot;,
+      &quot;402f858bb4ab7115d6d96ba9e451fbde72a921cf7a0d8a86ad52a03dbea810c4&quot;,
+      &quot;89d24be7df866719ba3887de6818d704ca876dbd7b1fd9a875316b103ac55205&quot;,
+      &quot;08a0e6fec400745c935422033ff9c8bac9905f47136e49f728d259e51c3fc976&quot;,
+      &quot;af31ddfa6d9b3355ec4c148c9d934cb8994172cdd938e8e58ab19e28a2822579&quot;,
+      &quot;03801f123619151394d5f4ba3b1061f0cffbf099226c865b474cb05592728810&quot;,
+      &quot;5242cec1caf82eeec15b40c82fb41ae4c5cf8c840b8dc7d9a714e567a954f0e7&quot;,
+      &quot;0ee13b93232220bcda2d2b9af24d3a9077c8b768545d02f2c11595a38b602047&quot;,
+      &quot;6a8b29f9dbbf74cb4f3b5316d3c1b245b0382b83d867d7996dec1cf740065f90&quot;
+    ],
+    &quot;evidenceRoomHashes&quot;: [
+      &quot;aa16473d593d8759cdade077b87c9008dc830d945df8620ceb47194a53a8e5fa&quot;
+    ],
+    &quot;challengeLedgerHashes&quot;: [
+      &quot;17ff021b878d97f45d01cccc2bf3db266d2adee4935f95c7b254ab8211b90ba0&quot;
+    ],
+    &quot;indictmentRoomHashes&quot;: [
+      &quot;d350d125c3d9e5a454941538c5874aca9d435dad7beefb8e6cabb3f3b2747279&quot;,
+      &quot;6e70305606455940ce67851bf16a3f7a9f061286cd330969c6e984fa803c8c04&quot;
+    ],
+    &quot;reportHash&quot;: &quot;5cfb91bf14763abcbb41cfe5359db39c24706867a3a664119ffccae3d0bd5a4c&quot;,
+    &quot;gonkaRequestIds&quot;: [],
+    &quot;modelTraces&quot;: [
+      {
+        &quot;role&quot;: &quot;claim_extractor&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;cbb10ef6-b6c3-4799-82f9-6022a0e1b8dc&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 134,
+          &quot;completionTokens&quot;: 79,
+          &quot;totalTokens&quot;: 213
+        },
+        &quot;inputHash&quot;: &quot;92dd9029b31337188bbed22b7e9d8f82e6e05f268722a27d511a9a6ccd09db05&quot;,
+        &quot;outputHash&quot;: &quot;8e7bbf107c05f542b42fb627d153dc41ceb39c4b6a71001ea364df850ddd4826&quot;,
+        &quot;latencyMs&quot;: 2946,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:50:23.477Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_a&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;addbcb03-1cf4-45b7-bd7f-8be310184841&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6898,
+          &quot;completionTokens&quot;: 253,
+          &quot;totalTokens&quot;: 7151
+        },
+        &quot;inputHash&quot;: &quot;3ac1cadde008426859c31e2b5d235d2e1bcbd169ab829ceb8f7045aeb15821ab&quot;,
+        &quot;outputHash&quot;: &quot;4746177d7e61c36826edb2ad9e3f5fb15329efcee67646aa1917335bd2e7b49e&quot;,
+        &quot;latencyMs&quot;: 4140,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:50:39.436Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;verifier_b&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;301401ee-f724-4646-872c-741871478d8d&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6898,
+          &quot;completionTokens&quot;: 771,
+          &quot;totalTokens&quot;: 7669
+        },
+        &quot;inputHash&quot;: &quot;070629e948fbc90add3980d1425a5b347966d7a1de5e2c98becd0994f1e8c1c8&quot;,
+        &quot;outputHash&quot;: &quot;af04931519728460d843e8aef74d632f3a335886cf404cc24c99886f25fd790a&quot;,
+        &quot;latencyMs&quot;: 9765,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:50:45.063Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;ec2034d4-6cbb-4859-917b-a65d3b644c54&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: true,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6908,
+          &quot;completionTokens&quot;: 800,
+          &quot;totalTokens&quot;: 7708
+        },
+        &quot;inputHash&quot;: &quot;311c3c37d07994dc1c441d9cf04df6cd847dd6b5fe6644a08754f991c7a32d36&quot;,
+        &quot;outputHash&quot;: &quot;36f3442d19fee864f92a44097ddb98edf66e35231d9dfe325166d2fe394ed393&quot;,
+        &quot;latencyMs&quot;: 23019,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:50:58.319Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;rebutter&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;69b04cab-c1f2-4174-82c8-e2ad229291f8&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 6889,
+          &quot;completionTokens&quot;: 392,
+          &quot;totalTokens&quot;: 7281
+        },
+        &quot;inputHash&quot;: &quot;9d7ecd82c5d347bb3e2b4ea5996331ef6daeebdb62b5ee123f7f004715d5971c&quot;,
+        &quot;outputHash&quot;: &quot;98e58b1d134bc0dc10d235139af010aeecf65a9884e922b3bbf1eb8945a0c9fc&quot;,
+        &quot;latencyMs&quot;: 5348,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:51:03.669Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;711ba4b3-25b4-41b5-bf1c-00ebd2ef49d0&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8045,
+          &quot;completionTokens&quot;: 800,
+          &quot;totalTokens&quot;: 8845
+        },
+        &quot;inputHash&quot;: &quot;a6b163fc57f51868fb2dd41256ce943f0f24ff99301e4f32a2b356714155b0ac&quot;,
+        &quot;outputHash&quot;: &quot;30a32cd044dd56e25d46cc53b298fc1434adc7468eb3dcedde9ea6b98217bef8&quot;,
+        &quot;latencyMs&quot;: 13664,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:51:42.754Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;56c899df-d33e-4dbc-8741-fb88eae7fa01&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8045,
+          &quot;completionTokens&quot;: 800,
+          &quot;totalTokens&quot;: 8845
+        },
+        &quot;inputHash&quot;: &quot;9f654f87844c8e07c90cfb96b0a83a378eb03f53f8f2d69ea0379cf0b4d9c2d1&quot;,
+        &quot;outputHash&quot;: &quot;7ee3248439f71270df302770585c80a0d9eea83fa73ca77d0ac4a79740adacd3&quot;,
+        &quot;latencyMs&quot;: 11672,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:51:54.426Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_challenger&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;885fc444-544e-49fe-8fae-598e4b7acc9e&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 8045,
+          &quot;completionTokens&quot;: 800,
+          &quot;totalTokens&quot;: 8845
+        },
+        &quot;inputHash&quot;: &quot;0c741cf6f65626c10b400903b4b62ac0a5939b9c519a89a828e843a4322a7d05&quot;,
+        &quot;outputHash&quot;: &quot;28c225eafefd5990484ea1a3e548a014a1c77e20832b6dc8cf7cf15834c2092a&quot;,
+        &quot;latencyMs&quot;: 11366,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:52:05.794Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;9ee3cfe4-3e46-42a9-b174-1942a3a07cbf&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 7636,
+          &quot;completionTokens&quot;: 433,
+          &quot;totalTokens&quot;: 8069
+        },
+        &quot;inputHash&quot;: &quot;8f96b4ff3db36312caccde8ca95d33dcba4b22650ee31f4bf2f9ee1a31f4d8e7&quot;,
+        &quot;outputHash&quot;: &quot;327b3af3786714fbc1e363555c5ca2ff1c914895c1b294047bb005d33a6ec5f0&quot;,
+        &quot;latencyMs&quot;: 5880,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:52:11.676Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;b936b817-bda8-4d34-af19-05bfaed06e47&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 7636,
+          &quot;completionTokens&quot;: 386,
+          &quot;totalTokens&quot;: 8022
+        },
+        &quot;inputHash&quot;: &quot;f471f69093d6737e521866890bd1f98cd515c61d9fefb6f8fca04875fa3e59bb&quot;,
+        &quot;outputHash&quot;: &quot;e21fed6a033dc491ac627976de8493bee4a699c496ffbdf3ed5395c8f64b80bf&quot;,
+        &quot;latencyMs&quot;: 5288,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:52:16.964Z&quot;
+      },
+      {
+        &quot;role&quot;: &quot;v3_final_aggregator&quot;,
+        &quot;provider&quot;: &quot;routing:deepseek&quot;,
+        &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+        &quot;routeLabel&quot;: &quot;deepseek/deepseek-v4-flash&quot;,
+        &quot;responseId&quot;: &quot;3b043e3a-d351-4792-8756-cf5e5b29e552&quot;,
+        &quot;requestIdUnavailable&quot;: true,
+        &quot;fallback&quot;: false,
+        &quot;repaired&quot;: false,
+        &quot;usage&quot;: {
+          &quot;promptTokens&quot;: 7636,
+          &quot;completionTokens&quot;: 389,
+          &quot;totalTokens&quot;: 8025
+        },
+        &quot;inputHash&quot;: &quot;5a89e1113784175edecf7261c67c0a8f5ecff7fd9e5e28027bdad0c71a2acde9&quot;,
+        &quot;outputHash&quot;: &quot;25fc1320deaa580579a8a95d17f1b4f580a628b8530f2b96a7b66a474eea3d45&quot;,
+        &quot;latencyMs&quot;: 4592,
+        &quot;createdAt&quot;: &quot;2026-07-07T05:52:21.557Z&quot;
+      }
+    ],
+    &quot;onChainAnchor&quot;: {
+      &quot;method&quot;: &quot;opentimestamps&quot;,
+      &quot;timestampProof&quot;: &quot;ots-pending:49f82e27cc8eb21a2a57e6f51678a593b09c9ed6162f6fcaa2c6c1a3314b6fbe&quot;,
+      &quot;anchoredAt&quot;: &quot;2026-07-07T05:52:21.559Z&quot;,
+      &quot;status&quot;: &quot;pending_local_proof&quot;,
+      &quot;note&quot;: &quot;No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast.&quot;
+    }
+  }
+}</pre>
+    </details>
+  </main>
+</body>
+</html>

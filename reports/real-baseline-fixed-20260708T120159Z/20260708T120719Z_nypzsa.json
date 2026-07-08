@@ -1,0 +1,4469 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260708T120719Z_nypzsa",
+  "createdAt": "2026-07-08T12:07:19.099Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "tavily_api",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "degraded",
+    "confidenceCap": 0.65,
+    "scoreCap": 70,
+    "scoreFloor": 30,
+    "verdictReliability": "low",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "12 次模型调用缺少可审计 request id。",
+      "1 次检索失败，不能等同于“无证据”。",
+      "运行阶段出现超时，流程完整性受限。",
+      "warnings 中存在失败、超时或 fallback 信号。"
+    ],
+    "model": {
+      "totalCalls": 12,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 12,
+      "nonGonkaCalls": 12
+    },
+    "retrieval": {
+      "totalQueries": 6,
+      "okQueries": 5,
+      "emptyQueries": 0,
+      "failedQueries": 1,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 12,
+    "totalTokens": 84875
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。",
+    "normalizedText": "某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。",
+    "fetchedAt": "2026-07-08T12:07:19.100Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 3,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 516495,
+      "timedOutStages": [
+        "claim_total",
+        "evidence_room",
+        "claim_total",
+        "evidence_room"
+      ],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:19.099Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:07:19.100Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:19.100Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 4038,
+          "finishedAt": "2026-07-08T12:07:23.138Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:23.139Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 55013,
+          "finishedAt": "2026-07-08T12:08:18.152Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:23.139Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-08T12:07:23.140Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:23.140Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 28437,
+          "finishedAt": "2026-07-08T12:07:51.577Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:07:51.577Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 9672,
+          "finishedAt": "2026-07-08T12:08:01.249Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:08:01.249Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 9521,
+          "finishedAt": "2026-07-08T12:08:10.770Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:08:10.770Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 1
+          },
+          "timeoutMs": 120000,
+          "durationMs": 7381,
+          "finishedAt": "2026-07-08T12:08:18.151Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:08:18.152Z",
+          "metadata": {
+            "claimId": "claim_002"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 60001,
+          "finishedAt": "2026-07-08T12:09:18.153Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:08:18.152Z",
+          "metadata": {
+            "claimId": "claim_002"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:08:18.152Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:08:18.153Z",
+          "metadata": {
+            "claimId": "claim_002",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 60000,
+          "finishedAt": "2026-07-08T12:09:18.153Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:09:18.153Z",
+          "metadata": {
+            "claimId": "claim_003"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 74801,
+          "finishedAt": "2026-07-08T12:10:32.954Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:09:18.153Z",
+          "metadata": {
+            "claimId": "claim_003"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:09:18.153Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:09:18.153Z",
+          "metadata": {
+            "claimId": "claim_003",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 56388,
+          "finishedAt": "2026-07-08T12:10:14.541Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:10:14.541Z",
+          "metadata": {
+            "claimId": "claim_003"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 7461,
+          "finishedAt": "2026-07-08T12:10:22.002Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:10:22.002Z",
+          "metadata": {
+            "claimId": "claim_003",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 5044,
+          "finishedAt": "2026-07-08T12:10:27.046Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:10:27.046Z",
+          "metadata": {
+            "claimId": "claim_003",
+            "participants": 1
+          },
+          "timeoutMs": 120000,
+          "durationMs": 5908,
+          "finishedAt": "2026-07-08T12:10:32.954Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:10:32.954Z",
+          "metadata": {
+            "claimId": "claim_004"
+          },
+          "timeoutMs": 166145,
+          "durationMs": 60001,
+          "finishedAt": "2026-07-08T12:11:32.955Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:10:32.954Z",
+          "metadata": {
+            "claimId": "claim_004"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:10:32.954Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "timeout",
+          "startedAt": "2026-07-08T12:10:32.954Z",
+          "metadata": {
+            "claimId": "claim_004",
+            "queryCount": 3
+          },
+          "timeoutMs": 60000,
+          "durationMs": 60001,
+          "finishedAt": "2026-07-08T12:11:32.955Z",
+          "error": "Stage timed out after 60000ms: evidence_room"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:11:32.957Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:11:32.957Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:11:32.957Z",
+          "metadata": {
+            "claimCount": 2,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 12827,
+          "finishedAt": "2026-07-08T12:11:45.784Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-08T12:11:45.791Z",
+          "metadata": {
+            "reportHash": "89dab88b8c11566dc25d76b3751918bbfeb9825e1cb73631105388bef290f4b6"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-08T12:11:45.791Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-08T12:11:45.791Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-baseline-fixed-20260708T120159Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "A DeFi protocol was hacked yesterday",
+        "category": "event",
+        "importance": "high",
+        "hash": "6af5fb9ad20c65b9fee9f81a79d9e97fa4423fd67c8b1420f57f962fefbed6fa",
+        "atomicity": "atomic",
+        "checkability": 0.93,
+        "ambiguityWarnings": [],
+        "entities": [
+          "DeFi"
+        ],
+        "timeScope": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.93,
+        "ambiguityWarnings": [],
+        "entities": [
+          "DeFi"
+        ],
+        "timeScope": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "A DeFi protocol was hacked yesterday",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "A DeFi protocol was hacked yesterday official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "A DeFi protocol was hacked yesterday fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 3 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 3,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "A DeFi protocol was hacked yesterday",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:07:23.140Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 12448,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "A DeFi protocol was hacked yesterday official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:07:35.588Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2758,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "A DeFi protocol was hacked yesterday fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:07:38.346Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 13223,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "Hackers target DeFi protocol Kelp DAO in massive $300m ...",
+            "url": "https://www.dlnews.com/articles/defi/kelp-dao-defi-protocol-hacked-for-300-million",
+            "domain": "dlnews.com",
+            "snippet": "Apr 18, 2026 — Security experts have flagged an apparent nearly $300 million exploit of Kelp DAO. The $293.7 million in rsETH was drained from the protocol",
+            "sourceType": "media",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:07:35.587Z",
+            "searchScore": 0.6543875,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.8,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.5,
+              "search": 0.654,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "context",
+            "relationScore": 0.751,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.5.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.697,
+            "independenceKey": "dlnews.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:07:35.587Z",
+              "normalizedTextLength": 155,
+              "contentHash": "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "Apr 18, 2026 — Security experts have flagged an apparent nearly $300 million exploit of Kelp DAO. The $293.7 million in rsETH was drained from the protocol",
+                "excerptHash": "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880"
+              }
+            ],
+            "contentHash": "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880",
+            "hash": "ebe61f4fe70381d8259bde9a1c5ce056d56bc03cf5e03a9fdf38e06943fdb96c"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "At least a dozen crypto entities attacked since Drift Protocol ...",
+            "url": "https://www.binance.com/en/square/post/313390725139218",
+            "domain": "binance.com",
+            "snippet": "Apr 16, 2026 — At least 12 DeFi protocols and crypto businesses have been attacked in just over two weeks since the $280 million Drift Protocol exploit on",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:07:35.587Z",
+            "searchScore": 0.59457535,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.8,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.5,
+              "search": 0.595,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "supports",
+            "relationScore": 0.619,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.5.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.482,
+            "independenceKey": "binance.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:07:35.587Z",
+              "normalizedTextLength": 154,
+              "contentHash": "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "Apr 16, 2026 — At least 12 DeFi protocols and crypto businesses have been attacked in just over two weeks since the $280 million Drift Protocol exploit on",
+                "excerptHash": "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026"
+              }
+            ],
+            "contentHash": "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026",
+            "hash": "2672bdd62cd9d9d62bb0fd11f4859702dbad6ade4002b6d2c4166fe8de2e098b"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "This Hack Just Broke DeFi… And Exposed Everything",
+            "url": "https://www.youtube.com/watch?v=hV7JuhA3_Y4",
+            "domain": "youtube.com",
+            "snippet": "In less than 24 hours, DeFi was rocked by its largest hack of 2026: the Kelp DAO exploit. Using a fatal flaw in a LayerZero bridge,",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:07:35.587Z",
+            "searchScore": 0.58948064,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.713,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.25,
+              "search": 0.589,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "context",
+            "relationScore": 0.368,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.25.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.412,
+            "independenceKey": "youtube.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:07:35.587Z",
+              "normalizedTextLength": 131,
+              "contentHash": "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "In less than 24 hours, DeFi was rocked by its largest hack of 2026: the Kelp DAO exploit. Using a fatal flaw in a LayerZero bridge,",
+                "excerptHash": "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b"
+              }
+            ],
+            "contentHash": "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b",
+            "hash": "c4dcfce286681cafb13075773c393438ea0da662860da4bb6a5d544d2d2034a7"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "TRM Investigates: BadgerDAO DeFi Protocol Hacked - TRM Labs",
+            "url": "https://www.trmlabs.com/resources/blog/trm-investigates-badgerdao-defi-protocol-hacked",
+            "domain": "trmlabs.com",
+            "snippet": "Through this exploit, the hacker[s] were able to intercept several large customer transactions. One transaction alone netted over 900 wrapped",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:07:38.346Z",
+            "searchScore": 0.5068117,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 1,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.75,
+              "search": 0.507,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "context",
+            "relationScore": 0.851,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.75.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.491,
+            "independenceKey": "trmlabs.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:07:38.346Z",
+              "normalizedTextLength": 141,
+              "contentHash": "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "Through this exploit, the hacker[s] were able to intercept several large customer transactions. One transaction alone netted over 900 wrapped",
+                "excerptHash": "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211"
+              }
+            ],
+            "contentHash": "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211",
+            "hash": "ab53e2d49b2637aee9d2a80207dfbbfab7eee5705da82f7080931104919b05e0"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "DeFi Protocol Balancer Loses Over $120m in Cyber Heist",
+            "url": "https://www.infosecurity-magazine.com/news/defi-protocol-balancer-loses-120m",
+            "domain": "infosecurity-magazine.com",
+            "snippet": "One of Ethereum's leading decentralized finance (DeFi) protocols has suffered a major cyber-attack, resulting in cryptocurrency losses",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:07:38.346Z",
+            "searchScore": 0.4098117,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.8,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.5,
+              "search": 0.41,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "supports",
+            "relationScore": 0.582,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.5.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.469,
+            "independenceKey": "infosecurity-magazine.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:07:38.346Z",
+              "normalizedTextLength": 134,
+              "contentHash": "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "One of Ethereum's leading decentralized finance (DeFi) protocols has suffered a major cyber-attack, resulting in cryptocurrency losses",
+                "excerptHash": "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089"
+              }
+            ],
+            "contentHash": "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089",
+            "hash": "61681c8a220bc00435d7f6ebcf7688a41a8641ca2f716fbddd0bfc7947b8ae1e"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_001",
+            "title": "One of the biggest DeFi hacks just happened… 🤯🚨 $285M ...",
+            "url": "https://www.facebook.com/cryptosrus/posts/one-of-the-biggest-defi-hacks-just-happened-285m-drained-from-drift-protocoldepo/1561438295988000",
+            "domain": "facebook.com",
+            "snippet": "One of the biggest DeFi hacks just happened… $285M drained from Drift Protocol. Deposits halted. Funds gone. Investigation ongoing.",
+            "sourceType": "social",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:07:51.569Z",
+            "searchScore": 0.2979196,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.8,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.5,
+              "search": 0.298,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_006",
+            "relation": "context",
+            "relationScore": 0.56,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.5.",
+            "sourceTier": "tertiary",
+            "freshnessScore": 1,
+            "qualityScore": 0.382,
+            "independenceKey": "facebook.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:07:51.569Z",
+              "normalizedTextLength": 131,
+              "contentHash": "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "One of the biggest DeFi hacks just happened… $285M drained from Drift Protocol. Deposits halted. Funds gone. Investigation ongoing.",
+                "excerptHash": "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2"
+              }
+            ],
+            "contentHash": "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2",
+            "hash": "8965401667aa55b8333de4908a0c6e8e0dd50ed4484cd06a603d73b41848ed74"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 6,
+          "supportCount": 2,
+          "refuteCount": 0,
+          "contextCount": 4,
+          "unknownCount": 0,
+          "primarySourceCount": 0,
+          "independentDomainCount": 6,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0.489,
+          "averageRelevanceScore": 0.819,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "media": 1,
+            "unknown": 4,
+            "social": 1
+          }
+        },
+        "roomHash": "a72fea051fa2a4e39bdaf0c5d50a18b38ce8b73162688bc762129e47085730bf"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 6,
+        "supportCount": 2,
+        "refuteCount": 0,
+        "contextCount": 4,
+        "unknownCount": 0,
+        "primarySourceCount": 0,
+        "independentDomainCount": 6,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0.489,
+        "averageRelevanceScore": 0.819,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "media": 1,
+          "unknown": 4,
+          "social": 1
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "refuted",
+            "score": 10,
+            "confidence": 0.95,
+            "reasoning": "All evidence refers to hacks in April 2026, not on the claimed date (yesterday relative to search date 2026-07-08). No evidence supports a hack occurring on 2026-07-07.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_005"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "refuted",
+            "score": 10,
+            "confidence": 0.8,
+            "reasoning": "All evidence references hacks from April 2026, not yesterday (2026-07-07). No evidence of a recent hack.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_005",
+              "ev_006"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 0,
+        "verdictDistance": 0,
+        "consensusScore": 10,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: refuted/10 vs deepseek-v4-flash: refuted/10)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "failureMode": "source",
+            "targetField": "source",
+            "hypothesisIfFalse": "If this challenge is valid, the source aspect of claim \"A DeFi protocol was hacked yesterday\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is context with quality 0.697; ev_002 is supports with quality 0.482; ev_003 is context with quality 0.412",
+            "severity": 0.68,
+            "plausibility": 0.66,
+            "evidenceGap": 0.74,
+            "score": 0.693,
+            "impactOnScore": 0.125,
+            "requiredEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "A DeFi protocol was hacked yesterday 官方公告",
+                "type": "official",
+                "expectedEvidenceType": "primary",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "A DeFi protocol was hacked yesterday contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "983a8ad5423fd959a501272765a362ef0b1a7d2fccb2f89fba5a65209167870e"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "All six evidence items are secondary (media, social, unknown) with zero primary sources, confirming the challenge's assertion that the claim lacks firsthand documentation.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "confidence": 0.9,
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [
+              "官方公告",
+              "原始数据",
+              "当事方声明或权威一手记录"
+            ],
+            "resolvedFields": [
+              "source"
+            ],
+            "remainingUncertainty": "Whether the hack actually occurred remains unverified by primary sources; current evidence is only indirect.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "upheld",
+            "hash": "a5cb902f9bde688d6710e3d76edf2a1411a1503a192fad79f761ff9c2109e37d"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.693,
+            "impactOnScore": 0.125,
+            "targetField": "source",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ]
+          }
+        ],
+        "ledgerHash": "8c72197378b8dfd1e0816efccfdf23d0c26471770f119f6e8e2cec99c5306e62"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 6,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 1,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "All evidence in the Evidence Room refers to hacks that occurred in April 2026, not on the claimed date of 'yesterday' (2026-07-07). No evidence supports a DeFi protocol hack on 2026-07-07.",
+            "rejectionType": "jury_rejected",
+            "reason": "jury average score 0 < 62"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrc1aj1i_5dsfe",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "A DeFi protocol was hacked yesterday",
+            "evidenceRoomSnapshotHash": "a72fea051fa2a4e39bdaf0c5d50a18b38ce8b73162688bc762129e47085730bf",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 90,
+            "reasonClaim": "The claim's temporal anchor ('yesterday') is not supported by any evidence; all cited hacks predate the claimed date by months.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T12:08:18.151Z",
+            "rawOutput": {
+              "confidenceScore": 90,
+              "challengeValidityScore": 95,
+              "challengeText": "All evidence in the Evidence Room refers to hacks that occurred in April 2026, not on the claimed date of 'yesterday' (2026-07-07). No evidence supports a DeFi protocol hack on 2026-07-07.",
+              "reasonClaim": "The claim's temporal anchor ('yesterday') is not supported by any evidence; all cited hacks predate the claimed date by months.",
+              "failureMode": "time",
+              "requiredEvidence": [
+                "ev_001",
+                "ev_002",
+                "ev_005",
+                "ev_006"
+              ],
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_005",
+                "ev_006"
+              ],
+              "suggestedSearchQueries": [
+                "DeFi protocol hacked July 7 2026",
+                "2026-07-07 DeFi exploit",
+                "crypto hack yesterday 2026-07-07"
+              ]
+            },
+            "traceId": "89239f0c-7d07-44da-b464-2fe73461c5e7"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "1621695cf9a9308fc2fb247382fcd2322b576f555a84f143f1a8fe5d2b5069eb"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 5,
+      "priorSupportVerdict": "refuted",
+      "priorSupportBand": {
+        "score": 5,
+        "bandId": "highly_doubtful",
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      },
+      "supportConfidence": 0.218,
+      "falseRisk": 0.846,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 5,
+        "priorSupportVerdict": "refuted",
+        "priorSupportBand": {
+          "score": 5,
+          "bandId": "highly_doubtful",
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        },
+        "components": {
+          "evidenceSupport": 0.64,
+          "evidenceQuality": 0.489,
+          "sourceDiversity": 0.94,
+          "consistency": 0.74,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.813,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.14
+        },
+        "riskContributions": [
+          {
+            "type": "upheld_challenge",
+            "id": "ch_001",
+            "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+            "impact": 0.125
+          },
+          {
+            "type": "low_quality_evidence",
+            "description": "Average evidence quality is low after relevance adjustment.",
+            "impact": 0.08
+          }
+        ],
+        "verdictModifiers": [
+          "needs_primary_source",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "No clearly primary source was identified.",
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+          "Risk contribution: Average evidence quality is low after relevance adjustment."
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.64,
+        "evidenceQuality": 0.489,
+        "sourceDiversity": 0.94,
+        "consistency": 0.74,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.813,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.14
+      },
+      "riskContributions": [
+        {
+          "type": "upheld_challenge",
+          "id": "ch_001",
+          "description": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+          "impact": 0.125
+        },
+        {
+          "type": "low_quality_evidence",
+          "description": "Average evidence quality is low after relevance adjustment.",
+          "impact": 0.08
+        }
+      ],
+      "verdictModifiers": [
+        "needs_primary_source",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "No clearly primary source was identified.",
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+        "Risk contribution: Average evidence quality is low after relevance adjustment."
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001_claim_003",
+        "eventEvidenceIndexHash": "ea3d5817d70d41fcde752df77130a2a36e6d781ab56f0a12db4e40959b476845",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005",
+          "evg_006"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_004",
+          "ev_005",
+          "ev_006"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002",
+          "claim_001:q_003"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "viewHash": "5f22f4c6e9dbde318eb8c26842c27fb9b4d259f6806439afb4a88d2c108466e1"
+      }
+    },
+    {
+      "claim": {
+        "id": "claim_003",
+        "text": "The team deleted the announcement",
+        "category": "event",
+        "importance": "medium",
+        "hash": "5baebcc58131afa83cef014be8f381de0f114a3a91d00aaad92950913d387e5f",
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "The"
+        ]
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.76,
+        "ambiguityWarnings": [
+          "time_scope_is_not_explicit"
+        ],
+        "entities": [
+          "The"
+        ]
+      },
+      "queryPlan": {
+        "claimId": "claim_003",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "The team deleted the announcement",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "The team deleted the announcement official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_003",
+            "priority": 3,
+            "query": "The team deleted the announcement fact check verified false rumor",
+            "type": "fact_check",
+            "expectedEvidenceType": "refutation",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 3 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 3,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_003",
+        "claimId": "claim_003",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "The team deleted the announcement",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:09:18.153Z",
+            "provider": "tavily_api_curl",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 12841,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "The team deleted the announcement official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:09:30.994Z",
+            "provider": "tavily_api",
+            "status": "failed",
+            "resultCount": 0,
+            "errorType": "network",
+            "errorMessage": "fetch failed",
+            "latencyMs": 40501,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_003",
+            "query": "The team deleted the announcement fact check verified false rumor",
+            "type": "fact_check",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-08T12:10:11.495Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 3043,
+            "rejectedCount": 0,
+            "lowRelevanceCount": 1
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_003",
+            "title": "When an announcement is deleted, for how long will it be able to be ...",
+            "url": "https://community.d2l.com/brightspace/discussion/3239/when-an-announcement-is-deleted-for-how-long-will-it-be-able-to-be-restored",
+            "domain": "community.d2l.com",
+            "snippet": "The Announcement is restorable forever since it is a soft delete. You can't restore it if it is permanently deleted from the database.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:09:30.994Z",
+            "searchScore": 0.43784812,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.967,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.667,
+              "search": 0.438,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "context",
+            "relationScore": 0.754,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.667.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.475,
+            "independenceKey": "community.d2l.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:09:30.994Z",
+              "normalizedTextLength": 134,
+              "contentHash": "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "The Announcement is restorable forever since it is a soft delete. You can't restore it if it is permanently deleted from the database.",
+                "excerptHash": "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866"
+              }
+            ],
+            "contentHash": "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866",
+            "hash": "1500b9c3f5a6efa04c6777e147ee383bc0d6d897a527d0eb165b2179c48fcd09"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_003",
+            "title": "Oops. I accidentally deleted an announcement. How do I restore the ...",
+            "url": "https://brightspaceresources.ccc.edu/kb/oops-i-accidentally-deleted-an-announcement-how-do-i-restore-the-announcement",
+            "domain": "brightspaceresources.ccc.edu",
+            "snippet": "In the Announcements Tool >Click more Actions > Click Restore > Check the message (you want to bring back) > Click Restore.",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:09:30.994Z",
+            "searchScore": 0.418341,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.967,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.667,
+              "search": 0.418,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "context",
+            "relationScore": 0.95,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.667.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 1,
+            "independenceKey": "brightspaceresources.ccc.edu",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:09:30.994Z",
+              "normalizedTextLength": 123,
+              "contentHash": "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "In the Announcements Tool >Click more Actions > Click Restore > Check the message (you want to bring back) > Click Restore.",
+                "excerptHash": "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c"
+              }
+            ],
+            "contentHash": "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c",
+            "hash": "da69932570a70b57d7c07df1376dfde10a0bc84ae0f20e31d480cba4fa08b259"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_003",
+            "title": "I deleted an announcement that I made. Does it ... - Google Help",
+            "url": "https://support.google.com/edu/classroom/thread/47610554/i-deleted-an-announcement-that-i-made-does-it-automatically-delete-from-everyones-stream-too?hl=en",
+            "domain": "support.google.com",
+            "snippet": "I accidentally sent an announcement to all of my students and it was meant for just one. I deleted the announcement, but I wanted to know if it",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:09:30.994Z",
+            "searchScore": 0.31491423,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.967,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.667,
+              "search": 0.315,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "context",
+            "relationScore": 0.73,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.667.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.466,
+            "independenceKey": "support.google.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:09:30.994Z",
+              "normalizedTextLength": 143,
+              "contentHash": "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "I accidentally sent an announcement to all of my students and it was meant for just one. I deleted the announcement, but I wanted to know if it",
+                "excerptHash": "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97"
+              }
+            ],
+            "contentHash": "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97",
+            "hash": "fcbed32f1ef3705762faa9e684f6f61936bc937997919bb9db5518364722c641"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_003",
+            "title": "Debunking Viral Claims Archives",
+            "url": "https://www.factcheck.org/fake-news",
+            "domain": "factcheck.org",
+            "snippet": "[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). *   [Articles](https://www.factcheck.org/fake-news# \"Articles\"). *   [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \"Debunking Viral Claims\"). *   [President Trump](https://www.factcheck.org/person/donald-trump/ \"President Trump\"). *   [About Us](https://www.factcheck.org/fake-news# \"About Us\"). *   [More](https://www.factcheck.org/fake-news# \"More\"). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/viral-claims-about-charlie-kirks-words/). [![Image 10: After Kirk’s Death, a False Social Media Post on Partisan Reaction to Violence](https://cdn.factcheck.org/UploadedFiles/getty-slider-kirk-shooting-200x200.jpg)](https://www.factcheck.org/2025/09/after-kirks-death-a-false-social-media-post-on-partisan-reaction-to-violence/). [![Image 11: Lee, Others Spread Baseless Claims About Political Affiliation of Minnesota Gunman](https://cdn.factcheck.org/UploadedFiles/Boelter-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/lee-others-spread-baseless-claims-about-political-affiliation-of-minnesota-gunman/). ### [Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 12: Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://cdn.factcheck.org/UploadedFiles/Fake-Craigslist-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 14: Legal Scholars Dispute Constitutional ‘Loophole’ for a Third Trump Term](https://cdn.factcheck.org/UploadedFiles/Constitution-720-x-307-200x200.png)](https://www.factcheck.org/2025/04/legal-scholars-dispute-constitutional-loophole-for-a-third-trump-term/). [![Image 15: Viral Posts Share Phony ‘Leaked’ Audio of Vance Criticizing Musk](https://cdn.factcheck.org/UploadedFiles/Fake-Audio-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/viral-posts-share-phony-leaked-audio-of-vance-criticizing-musk/). ### [Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). [![Image 16: Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://cdn.factcheck.org/UploadedFiles/Trump-Duterte-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). *   [1](https://www.factcheck.org/fake-news/). *   [2](https://www.factcheck.org/fake-news/page/2/). *   [3](https://www.factcheck.org/fake-news/page/3/). *   [118](https://www.factcheck.org/fake-news/page/118/). [Read the full question and answer](https://www.factcheck.org/2026/05/whos-paying-for-the-white-house-ballroom/). *   [Archives](https://www.factcheck.org/archives/).",
+            "sourceType": "fact_check",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:10:14.538Z",
+            "searchScore": 0.11300102,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.379,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.113,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "unknown",
+            "relationScore": 0.023,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.533,
+            "independenceKey": "factcheck.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:10:14.538Z",
+              "normalizedTextLength": 3289,
+              "contentHash": "22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). * [Articles](https://www.factcheck.org/fake-news# \"Articles\"). * [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \"Debunking Viral Claims\"). * [President Trump](https://www.factcheck.org/person/donald-trump/ \"President Trump\"). * [About Us](https://www.factcheck.org/fake-news# \"About Us\"). * [More](https://www.factcheck.org/fake-news# \"More\"). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/vira",
+                "excerptHash": "60fbc58b6fa6c790d9a4dcf3af3783bd35c7904b4917e22f197b934323653e92"
+              }
+            ],
+            "contentHash": "22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150",
+            "hash": "1c93f710345b617a8864b3b64727611fc2e9d9f50ebd719cf2cc2a062b4ad62b"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_003",
+            "title": "VERIFY: Fact-checking claims made by 'stop the steal' groups",
+            "url": "https://www.abc10.com/article/news/verify/fact-checking-stop-the-steal-claims/507-92e07790-96b8-4f71-9ba8-2730f0ac15e3",
+            "domain": "abc10.com",
+            "snippet": "Several claims by people using the slogan 'stop the steal' have been debunked by federal agencies assigned to protect the 2020 election.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-08T12:10:14.538Z",
+            "searchScore": 0.10647691,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.375,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.106,
+              "entity": 0.3,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "unknown",
+            "relationScore": 0.021,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.287,
+            "independenceKey": "abc10.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:10:14.538Z",
+              "normalizedTextLength": 136,
+              "contentHash": "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "Several claims by people using the slogan 'stop the steal' have been debunked by federal agencies assigned to protect the 2020 election.",
+                "excerptHash": "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f"
+              }
+            ],
+            "contentHash": "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f",
+            "hash": "fa4848e96ec93ccce93c10fb9335b15eff6a0c42c94d793866a37777473ead46"
+          },
+          {
+            "id": "ev_006",
+            "claimId": "claim_003",
+            "title": "Fact Checks Archive | Snopes.com",
+            "url": "https://www.snopes.com/fact-check",
+            "domain": "snopes.com",
+            "snippet": "[](https://www.snopes.com/fact-check). [Logout](https://www.snopes.com/fact-check). Read More](https://www.snopes.com/fact-check/tucson-church-worship-pride-flag/). Read More](https://www.snopes.com/fact-check/larry-cable-guy-trump-supporters/). [![Image 7: A man in a navy blue U.S. military uniform stands at a podium covered in microphones in front of a crowd holding \"IMPEACH / CONVICT / REMOVE\" signs and the U.S. Capitol.](https://mediaproxy.snopes.com/width/600/https://media.snopes.com/2026/07/jason_watson.png) ### US Air Force Maj. Jason Watson arrested after calling for Trump's impeachment on Capitol steps Written by: Rae Deng July 2, 2026 Watson is a decorated active-duty service member, according to an Air Force spokesperson. [![Image 9: Executive assistant to the president Natalie Harp attends a bill signing in the Oval Office of the White House on February 03, 2026 in Washington, DC.](https://mediaproxy.snopes.com/width/600/https://media.snopes.com/2026/07/harp.png) ### Baseless claim Natalie Harp is Trump's hospice nurse spreads online Written by: Joey Esposito July 2, 2026 President Donald Trump's executive assistant has been nicknamed \"the human printer.\" Read More](https://www.snopes.com/fact-check/trump-hospice-nurse-natalie-harp/). Read More](https://www.snopes.com/fact-check/trump-interstate-national-parks/). Read More](https://www.snopes.com/fact-check/trump-threesome-sons/). Read More](https://www.snopes.com/fact-check/woman-sell-husband-facebook/). Read More](https://www.snopes.com/fact-check/new-i95-rules/). Read More](https://www.snopes.com/fact-check/trump-toupee-macron-versailles/). Read More](https://www.snopes.com/fact-check/trump-golden-eagle-white-house/). Read More](https://www.snopes.com/fact-check/leavitt-unemployment-rate/). Read More](https://www.snopes.com/fact-check/sister-letty-catholic-nun-ice/). Read More](https://www.snopes.com/fact-check/trump-motorcade-drive-reflecting-pool/). Read More](https://www.snopes.com/fact-check/martina-navratilova-respect-trump/). Read More](https://www.snopes.com/fact-check/united-nations-ice-investigation/). Read More](https://www.snopes.com/fact-check/church-mock-execution-skit/). [Login](https://www.snopes.com/fact-check).",
+            "sourceType": "fact_check",
+            "isListingPage": true,
+            "retrievedAt": "2026-07-08T12:10:14.538Z",
+            "searchScore": 0.101456024,
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "extractedClaims": [],
+            "relevanceScore": 0.074,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0,
+              "search": 0.101,
+              "entity": 0.3,
+              "listingPenalty": 0.2
+            },
+            "clusterId": "cluster_006",
+            "relation": "unknown",
+            "relationScore": 0.02,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+            "sourceTier": "secondary",
+            "freshnessScore": 1,
+            "qualityScore": 0.309,
+            "independenceKey": "snopes.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-08T12:10:14.538Z",
+              "normalizedTextLength": 2231,
+              "contentHash": "f93d9ffea16e2e3edcd3be9981d9a67bd03fb0620cb3dd18a7d632f8ff3941f3",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_006_ex_001",
+                "evidenceId": "ev_006",
+                "text": "[](https://www.snopes.com/fact-check). [Logout](https://www.snopes.com/fact-check). Read More](https://www.snopes.com/fact-check/tucson-church-worship-pride-flag/). Read More](https://www.snopes.com/fact-check/larry-cable-guy-trump-supporters/). [![Image 7: A man in a navy blue U.S. military uniform stands at a podium covered in microphones in front of a crowd holding \"IMPEACH / CONVICT / REMOVE\" signs and the U.S. Capitol.](https://mediaproxy.snopes.com/width/600/https://media.snopes.com/2026/07/jason_watson.png) ### US Air Force Maj. Jason Watson arrested after calling for Trump's impeachment on Capitol steps Written by: Rae Deng July 2, 2026 Watson is a decorated active-duty service member, according to an Air Force spokesperson. [![Image 9: Executive assistant to the president Natalie Harp attends a bill signing in the Oval Office of the White House on February 03, 2026 in Washington",
+                "excerptHash": "73a7143a4a8daf528b659c779411192b9e9586e10f865bfbb140d404ada24a63"
+              }
+            ],
+            "contentHash": "f93d9ffea16e2e3edcd3be9981d9a67bd03fb0620cb3dd18a7d632f8ff3941f3",
+            "hash": "668863d929a9b2aaaddba3a81989861f815b18db182faef6f950eca233d74c50"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 6,
+          "supportCount": 0,
+          "refuteCount": 0,
+          "contextCount": 3,
+          "unknownCount": 3,
+          "primarySourceCount": 1,
+          "independentDomainCount": 6,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 1,
+          "averageQualityScore": 0.512,
+          "averageRelevanceScore": 0.621,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "unknown": 3,
+            "official": 1,
+            "fact_check": 2
+          }
+        },
+        "roomHash": "d366143123f803223a293c55db806ba7b60e23ace9e65c3e459fb86da09b37e6"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 6,
+        "supportCount": 0,
+        "refuteCount": 0,
+        "contextCount": 3,
+        "unknownCount": 3,
+        "primarySourceCount": 1,
+        "independentDomainCount": 6,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 1,
+        "averageQualityScore": 0.512,
+        "averageRelevanceScore": 0.621,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "unknown": 3,
+          "official": 1,
+          "fact_check": 2
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_003",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 20,
+            "confidence": 0.2,
+            "reasoning": "No evidence directly supports or refutes the claim; retrieved results discuss generic announcement deletion procedures, not a specific team or announcement.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "uncertain",
+            "score": 20,
+            "confidence": 0.2,
+            "reasoning": "No direct evidence that any team deleted any announcement; retrieved results discuss general announcement deletion in educational platforms, not this claim.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 0,
+        "verdictDistance": 0,
+        "consensusScore": 20,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: uncertain/20 vs deepseek-v4-flash: uncertain/20)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_003",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_003",
+            "raisedBy": "rule-based-challenger",
+            "source": "query_gap",
+            "round": 0,
+            "text": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "failureMode": "source",
+            "targetField": "overall",
+            "hypothesisIfFalse": "If this challenge is valid, the overall aspect of claim \"The team deleted the announcement\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_001 is context with quality 0.475; ev_002 is context with quality 1; ev_003 is context with quality 0.466",
+            "severity": 0.7,
+            "plausibility": 0.72,
+            "evidenceGap": 0.78,
+            "score": 0.733,
+            "impactOnScore": 0.132,
+            "requiredEvidence": [
+              "直接支持 claim 核心事实的来源",
+              "能对应时间、金额、主体的证据"
+            ],
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ],
+            "status": "upheld",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "The team deleted the announcement 直接支持 claim 核心事实的来源",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "The team deleted the announcement contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "a19ff855d0f5e0d96a0a1e1f169ad2c166285f1939efd884577c7e7280e2f844"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "support",
+            "reasoning": "No evidence in Evidence Room directly supports the claim that a team deleted an announcement; all retrieved items are generic context or irrelevant, resulting in an evidence gap.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "confidence": 0.95,
+            "evidenceSufficiency": "insufficient",
+            "missingEvidence": [
+              "Direct source confirming or denying that a specific team deleted a specific announcement"
+            ],
+            "resolvedFields": [
+              "overall"
+            ],
+            "remainingUncertainty": "Whether the team actually deleted the announcement is unaddressed by available evidence.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "upheld",
+            "hash": "0b05648f4864224076d2e81144b401e39106d9394a50645182fc3f54be825516"
+          }
+        ],
+        "suspiciousPoints": [
+          {
+            "challengeId": "ch_001",
+            "text": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "reason": "The rebuttal supported this challenge or evidence conflict remains strong.",
+            "riskScore": 0.733,
+            "impactOnScore": 0.132,
+            "targetField": "overall",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003"
+            ]
+          }
+        ],
+        "ledgerHash": "547bf650c4dba671dd08552e771706e0d0d7efdc556a6ddf6702a87f869ea5c6"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_003",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 6,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 1,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_003",
+        "claimId": "claim_003",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_003",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "No evidence in the Evidence Room directly corroborates the claim that any team deleted any announcement. The three relevant evidence items (ev_001, ev_002, ev_003) discuss generic announcement deletion features on educational platforms, not a specific event or team.",
+            "rejectionType": "jury_rejected",
+            "reason": "jury average score 0 < 62"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrc1df21_greo7",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "The team deleted the announcement",
+            "evidenceRoomSnapshotHash": "d366143123f803223a293c55db806ba7b60e23ace9e65c3e459fb86da09b37e6",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 80,
+            "reasonClaim": "The claim asserts a specific action by a specific team, but all retrieved evidence pertains to general announcement deletion procedures, not to this particular incident. Without direct evidence, the claim is unsubstantiated.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-08T12:10:32.953Z",
+            "rawOutput": {
+              "confidenceScore": 80,
+              "challengeValidityScore": 85,
+              "challengeText": "No evidence in the Evidence Room directly corroborates the claim that any team deleted any announcement. The three relevant evidence items (ev_001, ev_002, ev_003) discuss generic announcement deletion features on educational platforms, not a specific event or team.",
+              "reasonClaim": "The claim asserts a specific action by a specific team, but all retrieved evidence pertains to general announcement deletion procedures, not to this particular incident. Without direct evidence, the claim is unsubstantiated.",
+              "failureMode": "source",
+              "requiredEvidence": [
+                "ev_001",
+                "ev_002",
+                "ev_003"
+              ],
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003"
+              ],
+              "suggestedSearchQueries": [
+                "[team name] deleted announcement official statement",
+                "[project name] announcement deletion confirmation",
+                "specific announcement deleted by team news"
+              ]
+            },
+            "traceId": "17c082e5-b376-4e17-acba-e2ee897047a8"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_003",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "318d3ace28f6b969e4188420f41dd1a82a5278104e1c9bfa0be364961d8abcca"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_003",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 7,
+      "priorSupportVerdict": "refuted",
+      "priorSupportBand": {
+        "score": 7,
+        "bandId": "highly_doubtful",
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      },
+      "supportConfidence": 0.185,
+      "falseRisk": 0.872,
+      "scoreBreakdown": {
+        "scoreType": "prior_support",
+        "priorSupportScore": 7,
+        "priorSupportVerdict": "refuted",
+        "priorSupportBand": {
+          "score": 7,
+          "bandId": "highly_doubtful",
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        },
+        "components": {
+          "evidenceSupport": 0.52,
+          "evidenceQuality": 0.512,
+          "sourceDiversity": 0.94,
+          "consistency": 0.74,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.85,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.11
+        },
+        "riskContributions": [
+          {
+            "type": "upheld_challenge",
+            "id": "ch_001",
+            "description": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+            "impact": 0.132
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "time_scope_is_not_explicit",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "low_relevance_evidence_present",
+          "claim_ambiguous",
+          "unresolved_challenge"
+        ],
+        "whyNotHigher": [
+          "At least one high-impact challenge remains unresolved or upheld.",
+          "Claim ambiguity remains: time_scope_is_not_explicit",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+          "Risk contribution: time_scope_is_not_explicit"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "components": {
+        "evidenceSupport": 0.52,
+        "evidenceQuality": 0.512,
+        "sourceDiversity": 0.94,
+        "consistency": 0.74,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.85,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.11
+      },
+      "riskContributions": [
+        {
+          "type": "upheld_challenge",
+          "id": "ch_001",
+          "description": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+          "impact": 0.132
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "time_scope_is_not_explicit",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "low_relevance_evidence_present",
+        "claim_ambiguous",
+        "unresolved_challenge"
+      ],
+      "whyNotHigher": [
+        "At least one high-impact challenge remains unresolved or upheld.",
+        "Claim ambiguity remains: time_scope_is_not_explicit",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+        "Risk contribution: time_scope_is_not_explicit"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_003",
+        "eventEvidenceIndexId": "event_evidence_claim_001_claim_003",
+        "eventEvidenceIndexHash": "ea3d5817d70d41fcde752df77130a2a36e6d781ab56f0a12db4e40959b476845",
+        "claimId": "claim_003",
+        "evidenceIds": [
+          "evg_007",
+          "evg_008",
+          "evg_009",
+          "evg_010",
+          "evg_011",
+          "evg_012"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_004",
+          "ev_005",
+          "ev_006"
+        ],
+        "queryLogRefs": [
+          "claim_003:q_001",
+          "claim_003:q_002",
+          "claim_003:q_003"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "viewHash": "377baddae4a16ca32906bebc1945d4ad45ef363dadb253a7fe796f28c5ac1712"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001_claim_003",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "A DeFi protocol was hacked yesterday",
+        "hash": "6af5fb9ad20c65b9fee9f81a79d9e97fa4423fd67c8b1420f57f962fefbed6fa",
+        "evidenceViewHash": "a72fea051fa2a4e39bdaf0c5d50a18b38ce8b73162688bc762129e47085730bf"
+      },
+      {
+        "id": "claim_003",
+        "text": "The team deleted the announcement",
+        "hash": "5baebcc58131afa83cef014be8f381de0f114a3a91d00aaad92950913d387e5f",
+        "evidenceViewHash": "d366143123f803223a293c55db806ba7b60e23ace9e65c3e459fb86da09b37e6"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://www.dlnews.com/articles/defi/kelp-dao-defi-protocol-hacked-for-300-million",
+        "originalUrls": [
+          "https://www.dlnews.com/articles/defi/kelp-dao-defi-protocol-hacked-for-300-million"
+        ],
+        "domain": "dlnews.com",
+        "title": "Hackers target DeFi protocol Kelp DAO in massive $300m ...",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:07:35.587Z",
+            "searchScore": 0.6543875
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:07:35.587Z",
+          "normalizedTextLength": 155,
+          "contentHash": "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Apr 18, 2026 — Security experts have flagged an apparent nearly $300 million exploit of Kelp DAO. The $293.7 million in rsETH was drained from the protocol"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "Apr 18, 2026 — Security experts have flagged an apparent nearly $300 million exploit of Kelp DAO. The $293.7 million in rsETH was drained from the protocol",
+            "excerptHash": "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.751,
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "qualityScore": 0.697,
+        "clusterId": "cluster_001",
+        "hash": "4bf568b9028e22c082fa1259e147859195afc3cfbb37c4e7701c3a316ab8e77b"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://www.binance.com/en/square/post/313390725139218",
+        "originalUrls": [
+          "https://www.binance.com/en/square/post/313390725139218"
+        ],
+        "domain": "binance.com",
+        "title": "At least a dozen crypto entities attacked since Drift Protocol ...",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:07:35.587Z",
+            "searchScore": 0.59457535
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:07:35.587Z",
+          "normalizedTextLength": 154,
+          "contentHash": "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Apr 16, 2026 — At least 12 DeFi protocols and crypto businesses have been attacked in just over two weeks since the $280 million Drift Protocol exploit on"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "Apr 16, 2026 — At least 12 DeFi protocols and crypto businesses have been attacked in just over two weeks since the $280 million Drift Protocol exploit on",
+            "excerptHash": "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.619,
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "qualityScore": 0.482,
+        "clusterId": "cluster_002",
+        "hash": "c18a378520d07c3d9aebefcc615a7000ffbf3d1444a6b31f3557f117f1381ee4"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://www.youtube.com/watch?v=hV7JuhA3_Y4",
+        "originalUrls": [
+          "https://www.youtube.com/watch?v=hV7JuhA3_Y4"
+        ],
+        "domain": "youtube.com",
+        "title": "This Hack Just Broke DeFi… And Exposed Everything",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:07:35.587Z",
+            "searchScore": 0.58948064
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:07:35.587Z",
+          "normalizedTextLength": 131,
+          "contentHash": "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "In less than 24 hours, DeFi was rocked by its largest hack of 2026: the Kelp DAO exploit. Using a fatal flaw in a LayerZero bridge,"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "In less than 24 hours, DeFi was rocked by its largest hack of 2026: the Kelp DAO exploit. Using a fatal flaw in a LayerZero bridge,",
+            "excerptHash": "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.368,
+        "relevanceScore": 0.713,
+        "relevanceGate": "pass",
+        "qualityScore": 0.412,
+        "clusterId": "cluster_003",
+        "hash": "14072186079af68183192e8a7c95a32b5388f86fc1f756ce4b9edc66b55f2d93"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://www.trmlabs.com/resources/blog/trm-investigates-badgerdao-defi-protocol-hacked",
+        "originalUrls": [
+          "https://www.trmlabs.com/resources/blog/trm-investigates-badgerdao-defi-protocol-hacked"
+        ],
+        "domain": "trmlabs.com",
+        "title": "TRM Investigates: BadgerDAO DeFi Protocol Hacked - TRM Labs",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:07:38.346Z",
+            "searchScore": 0.5068117
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:07:38.346Z",
+          "normalizedTextLength": 141,
+          "contentHash": "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Through this exploit, the hacker[s] were able to intercept several large customer transactions. One transaction alone netted over 900 wrapped"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "Through this exploit, the hacker[s] were able to intercept several large customer transactions. One transaction alone netted over 900 wrapped",
+            "excerptHash": "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.851,
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "qualityScore": 0.491,
+        "clusterId": "cluster_004",
+        "hash": "2febbb0819d052fa09806b2adc71df5b7fb34241ae7a3c945c99bf7572a8193a"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://www.infosecurity-magazine.com/news/defi-protocol-balancer-loses-120m",
+        "originalUrls": [
+          "https://www.infosecurity-magazine.com/news/defi-protocol-balancer-loses-120m"
+        ],
+        "domain": "infosecurity-magazine.com",
+        "title": "DeFi Protocol Balancer Loses Over $120m in Cyber Heist",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-08T12:07:38.346Z",
+            "searchScore": 0.4098117
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:07:38.346Z",
+          "normalizedTextLength": 134,
+          "contentHash": "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "One of Ethereum's leading decentralized finance (DeFi) protocols has suffered a major cyber-attack, resulting in cryptocurrency losses"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "One of Ethereum's leading decentralized finance (DeFi) protocols has suffered a major cyber-attack, resulting in cryptocurrency losses",
+            "excerptHash": "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.582,
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "qualityScore": 0.469,
+        "clusterId": "cluster_005",
+        "hash": "997c66270f7e23dc21d06963dc7b4374822fa2f6e267a2883850c0aa53bdaa09"
+      },
+      {
+        "id": "evg_006",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://www.facebook.com/cryptosrus/posts/one-of-the-biggest-defi-hacks-just-happened-285m-drained-from-drift-protocoldepo/1561438295988000",
+        "originalUrls": [
+          "https://www.facebook.com/cryptosrus/posts/one-of-the-biggest-defi-hacks-just-happened-285m-drained-from-drift-protocoldepo/1561438295988000"
+        ],
+        "domain": "facebook.com",
+        "title": "One of the biggest DeFi hacks just happened… 🤯🚨 $285M ...",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:07:51.569Z",
+            "searchScore": 0.2979196
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:07:51.569Z",
+          "normalizedTextLength": 131,
+          "contentHash": "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "One of the biggest DeFi hacks just happened… $285M drained from Drift Protocol. Deposits halted. Funds gone. Investigation ongoing."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_006_ex_001",
+            "evidenceId": "evg_006",
+            "text": "One of the biggest DeFi hacks just happened… $285M drained from Drift Protocol. Deposits halted. Funds gone. Investigation ongoing.",
+            "excerptHash": "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.56,
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "qualityScore": 0.382,
+        "clusterId": "cluster_006",
+        "hash": "cb52ca22262c7d2ce10aa35f891449de3ce39c09841eaaa998b2e02f7ef15037"
+      },
+      {
+        "id": "evg_007",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://community.d2l.com/brightspace/discussion/3239/when-an-announcement-is-deleted-for-how-long-will-it-be-able-to-be-restored",
+        "originalUrls": [
+          "https://community.d2l.com/brightspace/discussion/3239/when-an-announcement-is-deleted-for-how-long-will-it-be-able-to-be-restored"
+        ],
+        "domain": "community.d2l.com",
+        "title": "When an announcement is deleted, for how long will it be able to be ...",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_003",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:09:30.994Z",
+            "searchScore": 0.43784812
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:09:30.994Z",
+          "normalizedTextLength": 134,
+          "contentHash": "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "The Announcement is restorable forever since it is a soft delete. You can't restore it if it is permanently deleted from the database."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_007_ex_001",
+            "evidenceId": "evg_007",
+            "text": "The Announcement is restorable forever since it is a soft delete. You can't restore it if it is permanently deleted from the database.",
+            "excerptHash": "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.754,
+        "relevanceScore": 0.967,
+        "relevanceGate": "pass",
+        "qualityScore": 0.475,
+        "clusterId": "cluster_001",
+        "hash": "e2f227ff972ae1847e637728d845b0b067ae54edbac523cf850d48b4e39cffbe"
+      },
+      {
+        "id": "evg_008",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://brightspaceresources.ccc.edu/kb/oops-i-accidentally-deleted-an-announcement-how-do-i-restore-the-announcement",
+        "originalUrls": [
+          "https://brightspaceresources.ccc.edu/kb/oops-i-accidentally-deleted-an-announcement-how-do-i-restore-the-announcement"
+        ],
+        "domain": "brightspaceresources.ccc.edu",
+        "title": "Oops. I accidentally deleted an announcement. How do I restore the ...",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_003",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:09:30.994Z",
+            "searchScore": 0.418341
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:09:30.994Z",
+          "normalizedTextLength": 123,
+          "contentHash": "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "In the Announcements Tool >Click more Actions > Click Restore > Check the message (you want to bring back) > Click Restore."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_008_ex_001",
+            "evidenceId": "evg_008",
+            "text": "In the Announcements Tool >Click more Actions > Click Restore > Check the message (you want to bring back) > Click Restore.",
+            "excerptHash": "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.95,
+        "relevanceScore": 0.967,
+        "relevanceGate": "pass",
+        "qualityScore": 1,
+        "clusterId": "cluster_002",
+        "hash": "5f565fefe84cff9bc03b5737779d6b4a9c0724657d1f9cd21bc9c9ca7b5b1cb0"
+      },
+      {
+        "id": "evg_009",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://support.google.com/edu/classroom/thread/47610554/i-deleted-an-announcement-that-i-made-does-it-automatically-delete-from-everyones-stream-too?hl=en",
+        "originalUrls": [
+          "https://support.google.com/edu/classroom/thread/47610554/i-deleted-an-announcement-that-i-made-does-it-automatically-delete-from-everyones-stream-too?hl=en"
+        ],
+        "domain": "support.google.com",
+        "title": "I deleted an announcement that I made. Does it ... - Google Help",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_003",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-08T12:09:30.994Z",
+            "searchScore": 0.31491423
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:09:30.994Z",
+          "normalizedTextLength": 143,
+          "contentHash": "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "I accidentally sent an announcement to all of my students and it was meant for just one. I deleted the announcement, but I wanted to know if it"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_009_ex_001",
+            "evidenceId": "evg_009",
+            "text": "I accidentally sent an announcement to all of my students and it was meant for just one. I deleted the announcement, but I wanted to know if it",
+            "excerptHash": "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.73,
+        "relevanceScore": 0.967,
+        "relevanceGate": "pass",
+        "qualityScore": 0.466,
+        "clusterId": "cluster_003",
+        "hash": "88beafdbc6308153c23cbbb134a6b6671500f205bc1446f8affdd0fa05a9082a"
+      },
+      {
+        "id": "evg_010",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://www.factcheck.org/fake-news",
+        "originalUrls": [
+          "https://www.factcheck.org/fake-news"
+        ],
+        "domain": "factcheck.org",
+        "title": "Debunking Viral Claims Archives",
+        "sourceType": "fact_check",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_003",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:10:14.538Z",
+            "searchScore": 0.11300102
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:10:14.538Z",
+          "normalizedTextLength": 3289,
+          "contentHash": "22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). *   [Articles](https://www.factcheck.org/fake-news# \"Articles\"). *   [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \"Debunking Viral Claims\"). *   [President Trump](https://www.factcheck.org/person/donald-trump/ \"President Trump\"). *   [About Us](https://www.factcheck.org/fake-news# \"About Us\"). *   [More](https://www.factcheck.org/fake-news# \"More\"). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/viral-claims-about-charlie-kirks-words/). [![Image 10: After Kirk’s Death, a False Social Media Post on Partisan Reaction to Violence](https://cdn.factcheck.org/UploadedFiles/getty-slider-kirk-shooting-200x200.jpg)](https://www.factcheck.org/2025/09/after-kirks-death-a-false-social-media-post-on-partisan-reaction-to-violence/). [![Image 11: Lee, Others Spread Baseless Claims About Political Affiliation of Minnesota Gunman](https://cdn.factcheck.org/UploadedFiles/Boelter-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/lee-others-spread-baseless-claims-about-political-affiliation-of-minnesota-gunman/). ### [Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 12: Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad](https://cdn.factcheck.org/UploadedFiles/Fake-Craigslist-720-x-307-200x200.png)](https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/). [![Image 14: Legal Scholars Dispute Constitutional ‘Loophole’ for a Third Trump Term](https://cdn.factcheck.org/UploadedFiles/Constitution-720-x-307-200x200.png)](https://www.factcheck.org/2025/04/legal-scholars-dispute-constitutional-loophole-for-a-third-trump-term/). [![Image 15: Viral Posts Share Phony ‘Leaked’ Audio of Vance Criticizing Musk](https://cdn.factcheck.org/UploadedFiles/Fake-Audio-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/viral-posts-share-phony-leaked-audio-of-vance-criticizing-musk/). ### [Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). [![Image 16: Posts Fabricate Claims About Trump’s Response to Duterte’s Arrest](https://cdn.factcheck.org/UploadedFiles/Trump-Duterte-720-x-307-200x200.png)](https://www.factcheck.org/2025/03/posts-fabricate-claims-about-trumps-response-to-dutertes-arrest/). *   [1](https://www.factcheck.org/fake-news/). *   [2](https://www.factcheck.org/fake-news/page/2/). *   [3](https://www.factcheck.org/fake-news/page/3/). *   [118](https://www.factcheck.org/fake-news/page/118/). [Read the full question and answer](https://www.factcheck.org/2026/05/whos-paying-for-the-white-house-ballroom/). *   [Archives](https://www.factcheck.org/archives/)."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_010_ex_001",
+            "evidenceId": "evg_010",
+            "text": "[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). * [Articles](https://www.factcheck.org/fake-news# \"Articles\"). * [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \"Debunking Viral Claims\"). * [President Trump](https://www.factcheck.org/person/donald-trump/ \"President Trump\"). * [About Us](https://www.factcheck.org/fake-news# \"About Us\"). * [More](https://www.factcheck.org/fake-news# \"More\"). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/vira",
+            "excerptHash": "60fbc58b6fa6c790d9a4dcf3af3783bd35c7904b4917e22f197b934323653e92"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.023,
+        "relevanceScore": 0.379,
+        "relevanceGate": "pass",
+        "qualityScore": 0.533,
+        "clusterId": "cluster_004",
+        "hash": "04e98d64ad69a9f9919b1f260b03d312303359179a6fdedef0748bf42e5b48b2"
+      },
+      {
+        "id": "evg_011",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://www.abc10.com/article/news/verify/fact-checking-stop-the-steal-claims/507-92e07790-96b8-4f71-9ba8-2730f0ac15e3",
+        "originalUrls": [
+          "https://www.abc10.com/article/news/verify/fact-checking-stop-the-steal-claims/507-92e07790-96b8-4f71-9ba8-2730f0ac15e3"
+        ],
+        "domain": "abc10.com",
+        "title": "VERIFY: Fact-checking claims made by 'stop the steal' groups",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_003",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:10:14.538Z",
+            "searchScore": 0.10647691
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:10:14.538Z",
+          "normalizedTextLength": 136,
+          "contentHash": "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Several claims by people using the slogan 'stop the steal' have been debunked by federal agencies assigned to protect the 2020 election."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_011_ex_001",
+            "evidenceId": "evg_011",
+            "text": "Several claims by people using the slogan 'stop the steal' have been debunked by federal agencies assigned to protect the 2020 election.",
+            "excerptHash": "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.021,
+        "relevanceScore": 0.375,
+        "relevanceGate": "pass",
+        "qualityScore": 0.287,
+        "clusterId": "cluster_005",
+        "hash": "e1c459ed61e95adc4acaca7dbb9fe45084b5525c197221b48406661a5a335b35"
+      },
+      {
+        "id": "evg_012",
+        "originalEvidenceIds": [
+          "ev_006"
+        ],
+        "canonicalUrl": "https://www.snopes.com/fact-check",
+        "originalUrls": [
+          "https://www.snopes.com/fact-check"
+        ],
+        "domain": "snopes.com",
+        "title": "Fact Checks Archive | Snopes.com",
+        "sourceType": "fact_check",
+        "sourceTier": "secondary",
+        "searchRefs": [
+          {
+            "claimId": "claim_003",
+            "queryId": "q_003",
+            "queryType": "fact_check",
+            "foundAt": "2026-07-08T12:10:14.538Z",
+            "searchScore": 0.101456024
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-08T12:10:14.538Z",
+          "normalizedTextLength": 2231,
+          "contentHash": "f93d9ffea16e2e3edcd3be9981d9a67bd03fb0620cb3dd18a7d632f8ff3941f3",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "[](https://www.snopes.com/fact-check). [Logout](https://www.snopes.com/fact-check). Read More](https://www.snopes.com/fact-check/tucson-church-worship-pride-flag/). Read More](https://www.snopes.com/fact-check/larry-cable-guy-trump-supporters/). [![Image 7: A man in a navy blue U.S. military uniform stands at a podium covered in microphones in front of a crowd holding \"IMPEACH / CONVICT / REMOVE\" signs and the U.S. Capitol.](https://mediaproxy.snopes.com/width/600/https://media.snopes.com/2026/07/jason_watson.png) ### US Air Force Maj. Jason Watson arrested after calling for Trump's impeachment on Capitol steps Written by: Rae Deng July 2, 2026 Watson is a decorated active-duty service member, according to an Air Force spokesperson. [![Image 9: Executive assistant to the president Natalie Harp attends a bill signing in the Oval Office of the White House on February 03, 2026 in Washington, DC.](https://mediaproxy.snopes.com/width/600/https://media.snopes.com/2026/07/harp.png) ### Baseless claim Natalie Harp is Trump's hospice nurse spreads online Written by: Joey Esposito July 2, 2026 President Donald Trump's executive assistant has been nicknamed \"the human printer.\" Read More](https://www.snopes.com/fact-check/trump-hospice-nurse-natalie-harp/). Read More](https://www.snopes.com/fact-check/trump-interstate-national-parks/). Read More](https://www.snopes.com/fact-check/trump-threesome-sons/). Read More](https://www.snopes.com/fact-check/woman-sell-husband-facebook/). Read More](https://www.snopes.com/fact-check/new-i95-rules/). Read More](https://www.snopes.com/fact-check/trump-toupee-macron-versailles/). Read More](https://www.snopes.com/fact-check/trump-golden-eagle-white-house/). Read More](https://www.snopes.com/fact-check/leavitt-unemployment-rate/). Read More](https://www.snopes.com/fact-check/sister-letty-catholic-nun-ice/). Read More](https://www.snopes.com/fact-check/trump-motorcade-drive-reflecting-pool/). Read More](https://www.snopes.com/fact-check/martina-navratilova-respect-trump/). Read More](https://www.snopes.com/fact-check/united-nations-ice-investigation/). Read More](https://www.snopes.com/fact-check/church-mock-execution-skit/). [Login](https://www.snopes.com/fact-check)."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_012_ex_001",
+            "evidenceId": "evg_012",
+            "text": "[](https://www.snopes.com/fact-check). [Logout](https://www.snopes.com/fact-check). Read More](https://www.snopes.com/fact-check/tucson-church-worship-pride-flag/). Read More](https://www.snopes.com/fact-check/larry-cable-guy-trump-supporters/). [![Image 7: A man in a navy blue U.S. military uniform stands at a podium covered in microphones in front of a crowd holding \"IMPEACH / CONVICT / REMOVE\" signs and the U.S. Capitol.](https://mediaproxy.snopes.com/width/600/https://media.snopes.com/2026/07/jason_watson.png) ### US Air Force Maj. Jason Watson arrested after calling for Trump's impeachment on Capitol steps Written by: Rae Deng July 2, 2026 Watson is a decorated active-duty service member, according to an Air Force spokesperson. [![Image 9: Executive assistant to the president Natalie Harp attends a bill signing in the Oval Office of the White House on February 03, 2026 in Washington",
+            "excerptHash": "73a7143a4a8daf528b659c779411192b9e9586e10f865bfbb140d404ada24a63"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.02,
+        "relevanceScore": 0.074,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.309,
+        "clusterId": "cluster_006",
+        "hash": "f6c299ad9532e7399f813913ca0115d282a9434eca6c97fd7dea4ffa925532c9"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "context",
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.5.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "supports",
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.5.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "context",
+        "relevanceScore": 0.713,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.25.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_004",
+        "relation": "context",
+        "relevanceScore": 1,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.75.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_005",
+        "relation": "supports",
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.5.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_006",
+        "originalEvidenceId": "ev_006",
+        "relation": "context",
+        "relevanceScore": 0.8,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.5.",
+        "citedExcerptIds": [
+          "evg_006_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_003",
+        "evidenceId": "evg_007",
+        "originalEvidenceId": "ev_001",
+        "relation": "context",
+        "relevanceScore": 0.967,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.667.",
+        "citedExcerptIds": [
+          "evg_007_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_003",
+        "evidenceId": "evg_008",
+        "originalEvidenceId": "ev_002",
+        "relation": "context",
+        "relevanceScore": 0.967,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.667.",
+        "citedExcerptIds": [
+          "evg_008_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_003",
+        "evidenceId": "evg_009",
+        "originalEvidenceId": "ev_003",
+        "relation": "context",
+        "relevanceScore": 0.967,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.667.",
+        "citedExcerptIds": [
+          "evg_009_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_003",
+        "evidenceId": "evg_010",
+        "originalEvidenceId": "ev_004",
+        "relation": "unknown",
+        "relevanceScore": 0.379,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_010_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_003",
+        "evidenceId": "evg_011",
+        "originalEvidenceId": "ev_005",
+        "relation": "unknown",
+        "relevanceScore": 0.375,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_011_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_003",
+        "evidenceId": "evg_012",
+        "originalEvidenceId": "ev_006",
+        "relation": "unknown",
+        "relevanceScore": 0.074,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_012_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "A DeFi protocol was hacked yesterday",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:07:23.140Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 12448,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "A DeFi protocol was hacked yesterday official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:07:35.588Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2758,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      },
+      {
+        "queryId": "q_003",
+        "query": "A DeFi protocol was hacked yesterday fact check verified false rumor",
+        "type": "fact_check",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:07:38.346Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 13223,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_003"
+      },
+      {
+        "queryId": "q_001",
+        "query": "The team deleted the announcement",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:09:18.153Z",
+        "provider": "tavily_api_curl",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 12841,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_003",
+        "eventQueryId": "claim_003:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "The team deleted the announcement official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:09:30.994Z",
+        "provider": "tavily_api",
+        "status": "failed",
+        "resultCount": 0,
+        "errorType": "network",
+        "errorMessage": "fetch failed",
+        "latencyMs": 40501,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_003",
+        "eventQueryId": "claim_003:q_002"
+      },
+      {
+        "queryId": "q_003",
+        "query": "The team deleted the announcement fact check verified false rumor",
+        "type": "fact_check",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-08T12:10:11.495Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 3043,
+        "rejectedCount": 0,
+        "lowRelevanceCount": 1,
+        "claimId": "claim_003",
+        "eventQueryId": "claim_003:q_003"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 1,
+      "factCheckCount": 2,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 12
+    },
+    "qualityProfile": {
+      "evidenceCount": 12,
+      "supportCount": 2,
+      "refuteCount": 0,
+      "contextCount": 7,
+      "unknownCount": 3,
+      "primarySourceCount": 1,
+      "independentDomainCount": 6,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 1,
+      "averageQualityScore": 0.5,
+      "averageRelevanceScore": 0.72,
+      "conflictLevel": 0,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "media": 1,
+        "unknown": 7,
+        "social": 1,
+        "official": 1,
+        "fact_check": 2
+      }
+    },
+    "indexHash": "ea3d5817d70d41fcde752df77130a2a36e6d781ab56f0a12db4e40959b476845"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "All evidence in the Evidence Room refers to hacks that occurred in April 2026, not on the claimed date of 'yesterday' (2026-07-07). No evidence supports a DeFi protocol hack on 2026-07-07.",
+        "rejectionType": "jury_rejected",
+        "reason": "jury average score 0 < 62"
+      },
+      {
+        "claimId": "claim_003",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "No evidence in the Evidence Room directly corroborates the claim that any team deleted any announcement. The three relevant evidence items (ev_001, ev_002, ev_003) discuss generic announcement deletion features on educational platforms, not a specific event or team.",
+        "rejectionType": "jury_rejected",
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrc1aj1i_5dsfe",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "A DeFi protocol was hacked yesterday",
+        "evidenceRoomSnapshotHash": "a72fea051fa2a4e39bdaf0c5d50a18b38ce8b73162688bc762129e47085730bf",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 90,
+        "reasonClaim": "The claim's temporal anchor ('yesterday') is not supported by any evidence; all cited hacks predate the claimed date by months.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T12:08:18.151Z",
+        "rawOutput": {
+          "confidenceScore": 90,
+          "challengeValidityScore": 95,
+          "challengeText": "All evidence in the Evidence Room refers to hacks that occurred in April 2026, not on the claimed date of 'yesterday' (2026-07-07). No evidence supports a DeFi protocol hack on 2026-07-07.",
+          "reasonClaim": "The claim's temporal anchor ('yesterday') is not supported by any evidence; all cited hacks predate the claimed date by months.",
+          "failureMode": "time",
+          "requiredEvidence": [
+            "ev_001",
+            "ev_002",
+            "ev_005",
+            "ev_006"
+          ],
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_005",
+            "ev_006"
+          ],
+          "suggestedSearchQueries": [
+            "DeFi protocol hacked July 7 2026",
+            "2026-07-07 DeFi exploit",
+            "crypto hack yesterday 2026-07-07"
+          ]
+        },
+        "traceId": "89239f0c-7d07-44da-b464-2fe73461c5e7"
+      },
+      {
+        "id": "mv_mrc1df21_greo7",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "The team deleted the announcement",
+        "evidenceRoomSnapshotHash": "d366143123f803223a293c55db806ba7b60e23ace9e65c3e459fb86da09b37e6",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 80,
+        "reasonClaim": "The claim asserts a specific action by a specific team, but all retrieved evidence pertains to general announcement deletion procedures, not to this particular incident. Without direct evidence, the claim is unsubstantiated.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-08T12:10:32.953Z",
+        "rawOutput": {
+          "confidenceScore": 80,
+          "challengeValidityScore": 85,
+          "challengeText": "No evidence in the Evidence Room directly corroborates the claim that any team deleted any announcement. The three relevant evidence items (ev_001, ev_002, ev_003) discuss generic announcement deletion features on educational platforms, not a specific event or team.",
+          "reasonClaim": "The claim asserts a specific action by a specific team, but all retrieved evidence pertains to general announcement deletion procedures, not to this particular incident. Without direct evidence, the claim is unsubstantiated.",
+          "failureMode": "source",
+          "requiredEvidence": [
+            "ev_001",
+            "ev_002",
+            "ev_003"
+          ],
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003"
+          ],
+          "suggestedSearchQueries": [
+            "[team name] deleted announcement official statement",
+            "[project name] announcement deletion confirmation",
+            "specific announcement deleted by team news"
+          ]
+        },
+        "traceId": "17c082e5-b376-4e17-acba-e2ee897047a8"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      {
+        "claimId": "claim_003",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "23bc8360fb7ed01d4e1a353db0108962c30c2ed02de7b623b5c7ffdc4f7da99d"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001_claim_003",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 5,
+          "consensusScore": 10,
+          "claimEvidenceViewHash": "5f22f4c6e9dbde318eb8c26842c27fb9b4d259f6806439afb4a88d2c108466e1",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006"
+          ]
+        },
+        {
+          "claimId": "claim_003",
+          "agreementLevel": "high",
+          "priorSupportScore": 7,
+          "consensusScore": 20,
+          "claimEvidenceViewHash": "377baddae4a16ca32906bebc1945d4ad45ef363dadb253a7fe796f28c5ac1712",
+          "citedEvidenceIds": [
+            "evg_007",
+            "evg_008",
+            "evg_009",
+            "evg_010",
+            "evg_011",
+            "evg_012"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "ea3d5817d70d41fcde752df77130a2a36e6d781ab56f0a12db4e40959b476845",
+      "eventEvidenceCount": 12,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001_claim_003",
+          "eventEvidenceIndexHash": "ea3d5817d70d41fcde752df77130a2a36e6d781ab56f0a12db4e40959b476845",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005",
+            "evg_006"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002",
+            "claim_001:q_003"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 0,
+          "viewHash": "5f22f4c6e9dbde318eb8c26842c27fb9b4d259f6806439afb4a88d2c108466e1"
+        },
+        {
+          "id": "view_claim_003",
+          "eventEvidenceIndexId": "event_evidence_claim_001_claim_003",
+          "eventEvidenceIndexHash": "ea3d5817d70d41fcde752df77130a2a36e6d781ab56f0a12db4e40959b476845",
+          "claimId": "claim_003",
+          "evidenceIds": [
+            "evg_007",
+            "evg_008",
+            "evg_009",
+            "evg_010",
+            "evg_011",
+            "evg_012"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005",
+            "ev_006"
+          ],
+          "queryLogRefs": [
+            "claim_003:q_001",
+            "claim_003:q_002",
+            "claim_003:q_003"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 1,
+          "viewHash": "377baddae4a16ca32906bebc1945d4ad45ef363dadb253a7fe796f28c5ac1712"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "likely_true",
+          "min": 70,
+          "max": 84,
+          "verdict": "likely_supported",
+          "label": "Likely True",
+          "zhLabel": "大概率真实",
+          "description": "Broadly supported, but still has limitations or moderate uncertainty."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 69,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 30,
+        "summaryReasonClaim": "Evidence insufficient and stale; no confirmation of hack yesterday or team deletion.",
+        "metaVerdictId": "mv_mrc1ez93_sfjpg"
+      }
+    ],
+    "agreementLevel": "low",
+    "rawModelMedianScore": 30,
+    "truthScoreCalculation": {
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore",
+      "priorScores": [
+        5,
+        7
+      ],
+      "priorAverage": 6,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 0,
+      "modelMedianScore": 30,
+      "modelWeight": 0.25,
+      "blendedScore": 8
+    },
+    "finalTruthScore": 30,
+    "finalTruthBand": {
+      "score": 30,
+      "bandId": "likely_false",
+      "verdict": "likely_refuted",
+      "label": "Likely False",
+      "zhLabel": "大概率不实",
+      "description": "Evidence and unresolved challenges lean against the claim."
+    },
+    "finalVerdict": "likely_refuted",
+    "summary": "Truth Score v3 is 8 (Highly Doubtful, agreement=low). 2 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 8 to 30 (degraded).",
+    "rawTruthScore": 8,
+    "reliabilityApplied": true,
+    "reliabilityCap": 70,
+    "reliabilityFloor": 30,
+    "verdictReliability": "low"
+  },
+  "inferenceReport": {
+    "timeId": "20260708T120719Z_nypzsa",
+    "createdAt": "2026-07-08T12:07:19.099Z",
+    "subjectText": "某 DeFi 协议昨天遭到黑客攻击，损失 5000 万美元，团队删除公告并试图隐瞒消息。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 4,
+      "evidenceReviewTotal": 2,
+      "v3ChallengeJuryTotal": 2,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "A DeFi protocol was hacked yesterday",
+          "evidenceReviewRounds": 1,
+          "v3ChallengeJuryRounds": 1,
+          "totalRounds": 2,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 6,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 1,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0,
+              "stopReason": "no_high_risk_unresolved_challenge"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ]
+        },
+        {
+          "claimId": "claim_003",
+          "claimText": "The team deleted the announcement",
+          "evidenceReviewRounds": 1,
+          "v3ChallengeJuryRounds": 1,
+          "totalRounds": 2,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 6,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 1,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0,
+              "stopReason": "no_high_risk_unresolved_challenge"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceRoom": [
+      {
+        "id": "evg_001",
+        "title": "Hackers target DeFi protocol Kelp DAO in massive $300m ...",
+        "url": "https://www.dlnews.com/articles/defi/kelp-dao-defi-protocol-hacked-for-300-million",
+        "domain": "dlnews.com",
+        "sourceType": "media",
+        "sourceTier": "secondary",
+        "qualityScore": 0.697,
+        "relevanceScore": 0.8,
+        "extractionStatus": "snippet_only",
+        "contentHash": "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880",
+        "excerpt": "Apr 18, 2026 — Security experts have flagged an apparent nearly $300 million exploit of Kelp DAO. The $293.7 million in rsETH was drained from the protocol",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_001"
+          }
+        ]
+      },
+      {
+        "id": "evg_002",
+        "title": "At least a dozen crypto entities attacked since Drift Protocol ...",
+        "url": "https://www.binance.com/en/square/post/313390725139218",
+        "domain": "binance.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.482,
+        "relevanceScore": 0.8,
+        "extractionStatus": "snippet_only",
+        "contentHash": "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026",
+        "excerpt": "Apr 16, 2026 — At least 12 DeFi protocols and crypto businesses have been attacked in just over two weeks since the $280 million Drift Protocol exploit on",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_003",
+        "title": "This Hack Just Broke DeFi… And Exposed Everything",
+        "url": "https://www.youtube.com/watch?v=hV7JuhA3_Y4",
+        "domain": "youtube.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.412,
+        "relevanceScore": 0.713,
+        "extractionStatus": "snippet_only",
+        "contentHash": "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b",
+        "excerpt": "In less than 24 hours, DeFi was rocked by its largest hack of 2026: the Kelp DAO exploit. Using a fatal flaw in a LayerZero bridge,",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_004",
+        "title": "TRM Investigates: BadgerDAO DeFi Protocol Hacked - TRM Labs",
+        "url": "https://www.trmlabs.com/resources/blog/trm-investigates-badgerdao-defi-protocol-hacked",
+        "domain": "trmlabs.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.491,
+        "relevanceScore": 1,
+        "extractionStatus": "snippet_only",
+        "contentHash": "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211",
+        "excerpt": "Through this exploit, the hacker[s] were able to intercept several large customer transactions. One transaction alone netted over 900 wrapped",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_004"
+          }
+        ]
+      },
+      {
+        "id": "evg_005",
+        "title": "DeFi Protocol Balancer Loses Over $120m in Cyber Heist",
+        "url": "https://www.infosecurity-magazine.com/news/defi-protocol-balancer-loses-120m",
+        "domain": "infosecurity-magazine.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.469,
+        "relevanceScore": 0.8,
+        "extractionStatus": "snippet_only",
+        "contentHash": "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089",
+        "excerpt": "One of Ethereum's leading decentralized finance (DeFi) protocols has suffered a major cyber-attack, resulting in cryptocurrency losses",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_005"
+          }
+        ]
+      },
+      {
+        "id": "evg_006",
+        "title": "One of the biggest DeFi hacks just happened… 🤯🚨 $285M ...",
+        "url": "https://www.facebook.com/cryptosrus/posts/one-of-the-biggest-defi-hacks-just-happened-285m-drained-from-drift-protocoldepo/1561438295988000",
+        "domain": "facebook.com",
+        "sourceType": "social",
+        "sourceTier": "tertiary",
+        "qualityScore": 0.382,
+        "relevanceScore": 0.8,
+        "extractionStatus": "snippet_only",
+        "contentHash": "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2",
+        "excerpt": "One of the biggest DeFi hacks just happened… $285M drained from Drift Protocol. Deposits halted. Funds gone. Investigation ongoing.",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_006"
+          }
+        ]
+      },
+      {
+        "id": "evg_007",
+        "title": "When an announcement is deleted, for how long will it be able to be ...",
+        "url": "https://community.d2l.com/brightspace/discussion/3239/when-an-announcement-is-deleted-for-how-long-will-it-be-able-to-be-restored",
+        "domain": "community.d2l.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.475,
+        "relevanceScore": 0.967,
+        "extractionStatus": "snippet_only",
+        "contentHash": "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866",
+        "excerpt": "The Announcement is restorable forever since it is a soft delete. You can't restore it if it is permanently deleted from the database.",
+        "claimLinks": [
+          {
+            "claimId": "claim_003",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_001"
+          }
+        ]
+      },
+      {
+        "id": "evg_008",
+        "title": "Oops. I accidentally deleted an announcement. How do I restore the ...",
+        "url": "https://brightspaceresources.ccc.edu/kb/oops-i-accidentally-deleted-an-announcement-how-do-i-restore-the-announcement",
+        "domain": "brightspaceresources.ccc.edu",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "qualityScore": 1,
+        "relevanceScore": 0.967,
+        "extractionStatus": "snippet_only",
+        "contentHash": "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c",
+        "excerpt": "In the Announcements Tool >Click more Actions > Click Restore > Check the message (you want to bring back) > Click Restore.",
+        "claimLinks": [
+          {
+            "claimId": "claim_003",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_009",
+        "title": "I deleted an announcement that I made. Does it ... - Google Help",
+        "url": "https://support.google.com/edu/classroom/thread/47610554/i-deleted-an-announcement-that-i-made-does-it-automatically-delete-from-everyones-stream-too?hl=en",
+        "domain": "support.google.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.466,
+        "relevanceScore": 0.967,
+        "extractionStatus": "snippet_only",
+        "contentHash": "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97",
+        "excerpt": "I accidentally sent an announcement to all of my students and it was meant for just one. I deleted the announcement, but I wanted to know if it",
+        "claimLinks": [
+          {
+            "claimId": "claim_003",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_010",
+        "title": "Debunking Viral Claims Archives",
+        "url": "https://www.factcheck.org/fake-news",
+        "domain": "factcheck.org",
+        "sourceType": "fact_check",
+        "sourceTier": "secondary",
+        "qualityScore": 0.533,
+        "relevanceScore": 0.379,
+        "extractionStatus": "snippet_only",
+        "contentHash": "22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150",
+        "excerpt": "[![Image 2: Follow us on Twitter](https://cdn.factcheck.org/UploadedFiles/x-icon-logo-black.png)](https://www.x.com/factcheckdotorg). * [Articles](https://www.factcheck.org/fake-news# \"Articles\"). * [Debunking Viral Claims](https://www.factcheck.org/fake-news/ \"Debunking Viral Claims\"). * [President Trump](https://www.factcheck.org/person/donald-trump/ \"President Trump\"). * [About Us](https://www.factcheck.org/fake-news# \"About Us\"). * [More](https://www.factcheck.org/fake-news# \"More\"). [![Image 7: The U.S. Treasury Didn’t Declare the Country ‘Insolvent’](https://cdn.factcheck.org/UploadedFiles/Money-Capitol-720-x-307-200x200.png)](https://www.factcheck.org/2026/04/the-u-s-treasury-didnt-declare-the-country-insolvent/). [![Image 9: Viral Claims About Charlie Kirk’s Words](https://cdn.factcheck.org/UploadedFiles/charlie_kirk_tampa_2025-200x200.jpg)](https://www.factcheck.org/2025/09/vira",
+        "claimLinks": [
+          {
+            "claimId": "claim_003",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_004"
+          }
+        ]
+      },
+      {
+        "id": "evg_011",
+        "title": "VERIFY: Fact-checking claims made by 'stop the steal' groups",
+        "url": "https://www.abc10.com/article/news/verify/fact-checking-stop-the-steal-claims/507-92e07790-96b8-4f71-9ba8-2730f0ac15e3",
+        "domain": "abc10.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.287,
+        "relevanceScore": 0.375,
+        "extractionStatus": "snippet_only",
+        "contentHash": "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f",
+        "excerpt": "Several claims by people using the slogan 'stop the steal' have been debunked by federal agencies assigned to protect the 2020 election.",
+        "claimLinks": [
+          {
+            "claimId": "claim_003",
+            "relation": "unknown",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_005"
+          }
+        ]
+      },
+      {
+        "id": "evg_012",
+        "title": "Fact Checks Archive | Snopes.com",
+        "url": "https://www.snopes.com/fact-check",
+        "domain": "snopes.com",
+        "sourceType": "fact_check",
+        "sourceTier": "secondary",
+        "qualityScore": 0.309,
+        "relevanceScore": 0.074,
+        "extractionStatus": "snippet_only",
+        "contentHash": "f93d9ffea16e2e3edcd3be9981d9a67bd03fb0620cb3dd18a7d632f8ff3941f3",
+        "excerpt": "[](https://www.snopes.com/fact-check). [Logout](https://www.snopes.com/fact-check). Read More](https://www.snopes.com/fact-check/tucson-church-worship-pride-flag/). Read More](https://www.snopes.com/fact-check/larry-cable-guy-trump-supporters/). [![Image 7: A man in a navy blue U.S. military uniform stands at a podium covered in microphones in front of a crowd holding \"IMPEACH / CONVICT / REMOVE\" signs and the U.S. Capitol.](https://mediaproxy.snopes.com/width/600/https://media.snopes.com/2026/07/jason_watson.png) ### US Air Force Maj. Jason Watson arrested after calling for Trump's impeachment on Capitol steps Written by: Rae Deng July 2, 2026 Watson is a decorated active-duty service member, according to an Air Force spokesperson. [![Image 9: Executive assistant to the president Natalie Harp attends a bill signing in the Oval Office of the White House on February 03, 2026 in Washington",
+        "claimLinks": [
+          {
+            "claimId": "claim_003",
+            "relation": "unknown",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_006"
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "source": "challenge_ledger",
+        "id": "ch_001",
+        "claimId": "claim_001",
+        "claimText": "A DeFi protocol was hacked yesterday",
+        "challengeText": "当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+        "status": "upheld",
+        "challengeScore": 1,
+        "challengeValidityScore": 1,
+        "challengeSeverityScore": null,
+        "riskImpactScore": 0,
+        "citedEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003"
+        ]
+      },
+      {
+        "source": "challenge_ledger",
+        "id": "ch_001",
+        "claimId": "claim_003",
+        "claimText": "The team deleted the announcement",
+        "challengeText": "当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+        "status": "upheld",
+        "challengeScore": 1,
+        "challengeValidityScore": 1,
+        "challengeSeverityScore": null,
+        "riskImpactScore": 0,
+        "citedEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003"
+        ]
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "All evidence in the Evidence Room refers to hacks that occurred in April 2026, not on the claimed date of 'yesterday' (2026-07-07). No evidence supports a DeFi protocol hack on 2026-07-07.",
+        "status": "jury_rejected",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "jury average score 0 < 62"
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_003",
+        "challengeText": "No evidence in the Evidence Room directly corroborates the claim that any team deleted any announcement. The three relevant evidence items (ev_001, ev_002, ev_003) discuss generic announcement deletion features on educational platforms, not a specific event or team.",
+        "status": "jury_rejected",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "truthScoreCalculation": {
+      "priorSupportScore": 6,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 30
+        }
+      ],
+      "modelMedianScore": 30,
+      "riskPenalty": 0,
+      "disagreementPenalty": 7,
+      "evidencePenalty": 0,
+      "deterministicScore": 0,
+      "blendedScore": 8,
+      "reliabilityApplied": true,
+      "reliabilityCap": 70,
+      "reliabilityFloor": 30,
+      "rawTruthScore": 8,
+      "finalTruthScore": 30,
+      "finalVerdict": "likely_refuted",
+      "indictmentCount": 0,
+      "formula": "deterministicScore = priorAverage - riskPenalty - disagreementPenalty - evidencePenalty; blendedScore = 75% deterministicScore + 25% modelMedianScore"
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "likely_true",
+        "min": 70,
+        "max": 84,
+        "verdict": "likely_supported",
+        "label": "Likely True",
+        "zhLabel": "大概率真实",
+        "description": "Broadly supported, but still has limitations or moderate uncertainty."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 69,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 12,
+    "supportCount": 2,
+    "refuteCount": 0,
+    "contextCount": 7,
+    "unknownCount": 3,
+    "primarySourceCount": 1,
+    "independentDomainCount": 6,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 1,
+    "averageQualityScore": 0.5,
+    "averageRelevanceScore": 0.72,
+    "conflictLevel": 0,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "media": 1,
+      "unknown": 7,
+      "social": 1,
+      "official": 1,
+      "fact_check": 2
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 2,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 2,
+    "stopReasons": [
+      "no_high_risk_unresolved_challenge"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 6,
+    "priorSupportVerdict": "refuted",
+    "priorSupportBand": {
+      "score": 6,
+      "bandId": "highly_doubtful",
+      "verdict": "refuted",
+      "label": "Highly Doubtful",
+      "zhLabel": "基本不可信",
+      "description": "Strong refutation or severe unresolved contradictions."
+    },
+    "summary": "Overall prior support score is 6. 2 claim(s) were reviewed, with 2 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "No clearly primary source was identified.",
+      "At least one high-impact challenge remains unresolved or upheld.",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+      "Risk contribution: Average evidence quality is low after relevance adjustment.",
+      "Claim ambiguity remains: time_scope_is_not_explicit",
+      "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。"
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "likely_refuted",
+  "truthScore": 30,
+  "summary": "Truth Score v3 is 8 (Highly Doubtful, agreement=low). 2 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate capped raw Truth Score 8 to 30 (degraded).",
+  "whyNotHigher": [
+    "No clearly primary source was identified.",
+    "At least one high-impact challenge remains unresolved or upheld.",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: 当前证据缺少明确一手来源，claim 的关键事实仍可能依赖二手转述。",
+    "Risk contribution: Average evidence quality is low after relevance adjustment.",
+    "Claim ambiguity remains: time_scope_is_not_explicit",
+    "Risk contribution: 当前 Evidence Room 没有明确支持 claim 的证据，已有材料更多是上下文或未知关系。",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：12 次模型调用缺少可审计 request id。",
+    "可靠性限制：1 次检索失败，不能等同于“无证据”。",
+    "可靠性限制：运行阶段出现超时，流程完整性受限。",
+    "可靠性限制：warnings 中存在失败、超时或 fallback 信号。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.",
+    "Tavily fetch failed (fetch failed); used curl fallback for real search.",
+    "Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals.",
+    "Search failed for q_002: network fetch failed",
+    "evidence_room timeout: Stage timed out after 60000ms: evidence_room",
+    "claim_total timeout: Stage timed out after 60000ms: evidence_room",
+    "Claim claim_002 failed: Stage timed out after 60000ms: evidence_room",
+    "Search failed for q_003: network fetch failed",
+    "Model returned no challenge for claim_003; generated 1 rule-based challenge(s) from Evidence Room signals.",
+    "evidence_room timeout: Stage timed out after 60000ms: evidence_room",
+    "claim_total timeout: Stage timed out after 60000ms: evidence_room",
+    "Claim claim_004 failed: Stage timed out after 60000ms: evidence_room"
+  ],
+  "audit": {
+    "claimHashes": [
+      "6af5fb9ad20c65b9fee9f81a79d9e97fa4423fd67c8b1420f57f962fefbed6fa",
+      "5baebcc58131afa83cef014be8f381de0f114a3a91d00aaad92950913d387e5f"
+    ],
+    "eventEvidenceIndexHash": "ea3d5817d70d41fcde752df77130a2a36e6d781ab56f0a12db4e40959b476845",
+    "contentHashes": [
+      "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880",
+      "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026",
+      "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b",
+      "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211",
+      "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089",
+      "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2",
+      "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866",
+      "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c",
+      "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97",
+      "22678ca869fbd88aa37c2bcbbd40669c80918854572d5e61da2f29f535199150",
+      "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f",
+      "f93d9ffea16e2e3edcd3be9981d9a67bd03fb0620cb3dd18a7d632f8ff3941f3"
+    ],
+    "excerptHashes": [
+      "b4f29b2613593df2ea897c0ff98881c3a7819f1d8ffef1ed04bea0b47488b880",
+      "7d9e05c8e1d039366df8bead52d15501c26be7c3a26223a6aada2c938d08e026",
+      "15c7a0be135c76b1877490cb91422390ef2f38e2328a7a1bc38428b772fc502b",
+      "520f3995faa7f2b60eaf021d771255ab503f4e61c97066eefb549dbb479e5211",
+      "7aa616a07760b76ce8d1af8e742cc70e021b2a47519063595333f3c65bf8d089",
+      "18b76456589a52bd362032d2141da99655664560d25b3c0231db06ddc14bbee2",
+      "77dfb62e6b507d65d20806009768a733194c2cabe0c0c1a0be58fe210ed4b866",
+      "7571aec9cd02e1a95ee502dcdb968dc4c70f1e5d69e85efc3e7810b166d77f6c",
+      "35647abf31e9d83b404fb45d97b747101f98314589a95c29a1f04dc7b6696e97",
+      "60fbc58b6fa6c790d9a4dcf3af3783bd35c7904b4917e22f197b934323653e92",
+      "998afff267e6ac028912109a75d9f0e63c32a80be8a07ee00360499d17ec750f",
+      "73a7143a4a8daf528b659c779411192b9e9586e10f865bfbb140d404ada24a63"
+    ],
+    "claimEvidenceViewHashes": [
+      "5f22f4c6e9dbde318eb8c26842c27fb9b4d259f6806439afb4a88d2c108466e1",
+      "377baddae4a16ca32906bebc1945d4ad45ef363dadb253a7fe796f28c5ac1712"
+    ],
+    "evidenceHashes": [
+      "ebe61f4fe70381d8259bde9a1c5ce056d56bc03cf5e03a9fdf38e06943fdb96c",
+      "2672bdd62cd9d9d62bb0fd11f4859702dbad6ade4002b6d2c4166fe8de2e098b",
+      "c4dcfce286681cafb13075773c393438ea0da662860da4bb6a5d544d2d2034a7",
+      "ab53e2d49b2637aee9d2a80207dfbbfab7eee5705da82f7080931104919b05e0",
+      "61681c8a220bc00435d7f6ebcf7688a41a8641ca2f716fbddd0bfc7947b8ae1e",
+      "8965401667aa55b8333de4908a0c6e8e0dd50ed4484cd06a603d73b41848ed74",
+      "1500b9c3f5a6efa04c6777e147ee383bc0d6d897a527d0eb165b2179c48fcd09",
+      "da69932570a70b57d7c07df1376dfde10a0bc84ae0f20e31d480cba4fa08b259",
+      "fcbed32f1ef3705762faa9e684f6f61936bc937997919bb9db5518364722c641",
+      "1c93f710345b617a8864b3b64727611fc2e9d9f50ebd719cf2cc2a062b4ad62b",
+      "fa4848e96ec93ccce93c10fb9335b15eff6a0c42c94d793866a37777473ead46",
+      "668863d929a9b2aaaddba3a81989861f815b18db182faef6f950eca233d74c50"
+    ],
+    "evidenceRoomHashes": [
+      "a72fea051fa2a4e39bdaf0c5d50a18b38ce8b73162688bc762129e47085730bf",
+      "d366143123f803223a293c55db806ba7b60e23ace9e65c3e459fb86da09b37e6"
+    ],
+    "challengeLedgerHashes": [
+      "8c72197378b8dfd1e0816efccfdf23d0c26471770f119f6e8e2cec99c5306e62",
+      "547bf650c4dba671dd08552e771706e0d0d7efdc556a6ddf6702a87f869ea5c6"
+    ],
+    "indictmentRoomHashes": [
+      "1621695cf9a9308fc2fb247382fcd2322b576f555a84f143f1a8fe5d2b5069eb",
+      "318d3ace28f6b969e4188420f41dd1a82a5278104e1c9bfa0be364961d8abcca",
+      "23bc8360fb7ed01d4e1a353db0108962c30c2ed02de7b623b5c7ffdc4f7da99d"
+    ],
+    "reportHash": "89dab88b8c11566dc25d76b3751918bbfeb9825e1cb73631105388bef290f4b6",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "5e5045e7-833f-4c3e-b94f-84fbdf32300d",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 552,
+          "completionTokens": 313,
+          "totalTokens": 865
+        },
+        "inputHash": "d02a2ac5e3d21053f88db93b768750b0d23f5baacc155c0d854f3a3bf2008d82",
+        "outputHash": "36818c8ad0c7043d71e6a3aaabb95994ac872ec4642f328fd52a0489eabdee6e",
+        "latencyMs": 4033,
+        "createdAt": "2026-07-08T12:07:23.138Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "a0e66e0f-2b7b-4caf-b9e3-248336db8992",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5464,
+          "completionTokens": 340,
+          "totalTokens": 5804
+        },
+        "inputHash": "5e7355dbcf0089a63a246e51715f94448e70016224f6fb5351fd9b08254a8d83",
+        "outputHash": "ba4047497dce9aebcb8d583b8dad876d6bdc62c484bfe897322acd3e27b0a668",
+        "latencyMs": 4423,
+        "createdAt": "2026-07-08T12:07:56.001Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "fd4616d9-8c4c-494f-8439-3f7c609f6b2a",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5464,
+          "completionTokens": 415,
+          "totalTokens": 5879
+        },
+        "inputHash": "ca0c83203409ae7551a5f3774571f1b7d2e67f9586abf124f2065a08da5c3314",
+        "outputHash": "da668fb65c65eb140128d4d6bc6e6608c4468c262c2626dcf412c146e0a41fd3",
+        "latencyMs": 4930,
+        "createdAt": "2026-07-08T12:07:56.510Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "3ccc5968-b741-4204-aaf7-ee7bb0001772",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5528,
+          "completionTokens": 797,
+          "totalTokens": 6325
+        },
+        "inputHash": "5427592533b3a16b8c085471e1850a8ac6af71259f65218848437965a3d25e69",
+        "outputHash": "7e20fda14d01687bd1e495690bc4df10b82b00912337c7d0a6b4ab69a48c568a",
+        "latencyMs": 9667,
+        "createdAt": "2026-07-08T12:08:01.248Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "18669e94-820e-477b-a63e-93243e0edaea",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 5970,
+          "completionTokens": 714,
+          "totalTokens": 6684
+        },
+        "inputHash": "9f5abcab3f30eb8d36774918016f51f5254b519c57ce1c3e9d43d182453345c7",
+        "outputHash": "52aa1fdfc5d0bc5e4492def3a7433c7c64748e06516e2e2b4e8a070675e2fe1d",
+        "latencyMs": 9519,
+        "createdAt": "2026-07-08T12:08:10.769Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "89239f0c-7d07-44da-b464-2fe73461c5e7",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6108,
+          "completionTokens": 592,
+          "totalTokens": 6700
+        },
+        "inputHash": "1f8b662bc07bb0639e3c83b59b8d8defac21d32fcf00b51f2f794021ed0aa050",
+        "outputHash": "780a4ba894752f9312a1374c3bcfad6e8524dae49c0b13335ca876582451ba54",
+        "latencyMs": 7379,
+        "createdAt": "2026-07-08T12:08:18.150Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "aace0d7d-e26a-4997-ab72-fbd084580219",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 7581,
+          "completionTokens": 368,
+          "totalTokens": 7949
+        },
+        "inputHash": "92f9ff8c17bb3ec7883bbeb4ee1dba52b85ca0941b0ae9dbda49889291693748",
+        "outputHash": "690b981145fb341a60403e99b685551781888e5afe8d7d590c4c96db502b4901",
+        "latencyMs": 5248,
+        "createdAt": "2026-07-08T12:10:19.789Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "2893aa07-1299-4aa8-a22f-f2364bb51dee",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 7581,
+          "completionTokens": 486,
+          "totalTokens": 8067
+        },
+        "inputHash": "5d0bea77705bb39dc2c30f193bd9f909817d587c14fac5f9889e7dee2285e1d8",
+        "outputHash": "ca3f941107cc7956573fdc44cd5f96d0aaba8cfbcbd07e598bb17c1e9f96aae9",
+        "latencyMs": 6863,
+        "createdAt": "2026-07-08T12:10:21.405Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "e70a5ae6-c300-440b-9fe6-d8cb0c1e65b3",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 7645,
+          "completionTokens": 358,
+          "totalTokens": 8003
+        },
+        "inputHash": "bd79e9e2ace2d80912602fed851a429d82f0f786bcca8a455b15cf7171d1b8c1",
+        "outputHash": "fd5b9c22b0ca5ced5f6365bb7553b2092daeb388aef9929d0b60dacae2f48dfa",
+        "latencyMs": 7460,
+        "createdAt": "2026-07-08T12:10:22.002Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "c184e4c3-5563-4c10-8364-bb4351300fc9",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 8095,
+          "completionTokens": 502,
+          "totalTokens": 8597
+        },
+        "inputHash": "25f2d96fab695616230881d20a0d83480b398a0beada687f33189e57ddde7d3d",
+        "outputHash": "d525e4eacbeffb8cabb1d2a49ea266b43f53b19cae64cd30b3c4c68b14b6f262",
+        "latencyMs": 5043,
+        "createdAt": "2026-07-08T12:10:27.046Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "17c082e5-b376-4e17-acba-e2ee897047a8",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 8179,
+          "completionTokens": 419,
+          "totalTokens": 8598
+        },
+        "inputHash": "4cde52bdd66469bb9dd8a4c77ba06e11321b75f1e3e4720822725b0558804b3f",
+        "outputHash": "372b49dc4aa230229d141e78e6c43400cc2044d852e56f14b5a154a97820ddce",
+        "latencyMs": 5906,
+        "createdAt": "2026-07-08T12:10:32.953Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "49714a09-c3ed-4bc3-816d-0c8c2ef6034c",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 10221,
+          "completionTokens": 1183,
+          "totalTokens": 11404
+        },
+        "inputHash": "1adaa028f2d2fc80c8f2d1fed46ae6bc52dc991eeecd859469577964326ab37d",
+        "outputHash": "7901793604b79af11c69a199d239e5dd6528463090ff81c21391793711c65151",
+        "latencyMs": 12825,
+        "createdAt": "2026-07-08T12:11:45.783Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:85cdd39821bc1f88e059403b4c6c6d50d034d601211f44fe49a4c472dffdb4fc",
+      "anchoredAt": "2026-07-08T12:11:45.791Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}
