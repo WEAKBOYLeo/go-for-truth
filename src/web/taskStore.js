@@ -17,7 +17,7 @@ export function createTaskStore(options = {}) {
       snapshot: createTaskSnapshot(), events: [], nextEventSequence: 1, subscribers: new Set(),
     };
     tasks.set(id, task);
-    appendEvent(id, { type: 'task.created', payload: { status: 'queued', inputLength: input.text?.length || 0 } });
+    appendEvent(id, { type: 'task.created', payload: { status: 'queued', inputType: input.inputType || 'text', inputLength: input.text?.length || input.url?.length || 0 } });
     return task;
   }
 
@@ -62,10 +62,12 @@ export function createTaskStore(options = {}) {
     const task = requireTask(id);
     task.status = 'completed'; task.completedAt = new Date().toISOString(); task.updatedAt = task.completedAt;
     task.report = result.report; task.reportId = result.report?.id; task.reportPaths = result.paths;
+    task.snapshot.inferenceSteps = Object.fromEntries((result.report?.inferenceSteps || []).map((step) => [step.stepId, step]));
+    task.snapshot.compliance = result.report?.compliance || null;
     appendEvent(id, { type: 'task.completed', reportId: task.reportId, payload: {
       status: 'completed', reportId: task.reportId, truthScore: result.report?.truthScore,
       verdict: result.report?.overallVerdict, degradationStatus: result.report?.degradationStatus,
-      reliabilityStatus: result.report?.reliabilityStatus,
+      reliabilityStatus: result.report?.reliabilityStatus, compliance: result.report?.compliance,
     } });
   }
 

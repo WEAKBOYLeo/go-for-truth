@@ -17,6 +17,9 @@ export function createModelProvider(config, warnings = []) {
   if (config.modelProvider === 'pi' && canUsePiModels(config)) return new PiModelProvider(config, warnings);
 
   if (config.modelProvider === 'pi') warnings.push('Pi model provider was requested but local models.json is unavailable; falling back to mock model provider.');
+  if (config.modelProvider === 'gonka' && config.competitionMode) {
+    throw createGonkaError('competition_config_invalid', 'Gonka competition provider configuration is incomplete.', { stage: 'provider_initialization' });
+  }
   if (config.modelProvider === 'gonka') warnings.push('Gonka model provider was requested but configuration is incomplete; falling back to mock model provider.');
   return new MockModelProvider(config);
 }
@@ -27,85 +30,61 @@ class GonkaModelProvider {
     this.warnings = warnings;
   }
 
-  async completeJson({ role, messages, model }) {
+  async completeJson({ role, messages, model, stage, claimId, stepId }) {
     const selectedModel = model || this.selectModel(role);
-    const inputHash = hashObject({ role, messages, model: selectedModel, provider: 'gonka' });
-    const endpoint = this.resolveEndpoint();
-    const startedAt = Date.now();
-    let raw = '';
-    let requestId;
-    let responseId;
-    let shardId;
-    let usage;
-
+    const primaryStepId = stepId || createStepId();
+    const metadata = { role, stage: stage || stageForRole(role), claimId: claimId || null, model: selectedModel };
     try {
-      const response = await fetchWithTimeout(endpoint, {
-        method: 'POST',
-        timeoutMs: this.config.modelRequestTimeoutMs,
-        headers: {
-          'content-type': 'application/json',
-          authorization: `Bearer ${this.config.gonka.apiKey}`,
-        },
-        body: JSON.stringify({
-          model: selectedModel,
-          messages,
-          temperature: 0.1,
-          response_format: { type: 'json_object' },
-        }),
-      });
-
-      requestId = response.headers.get('x-request-id') || response.headers.get('request-id') || undefined;
-      shardId = response.headers.get('x-devshard-id') || undefined;
-      const payload = await response.json();
-      responseId = payload.id;
-      usage = normalizeUsage(payload.usage);
-      raw = stripThinking(payload.choices?.[0]?.message?.content || JSON.stringify(payload));
-      if (!response.ok) throw new Error(payload.error?.message || `Gonka request failed: ${response.status}`);
-
-      const { json, repaired } = await this.parseOrRepairJson({ role, messages, model: selectedModel, raw });
-      return {
-        json,
-        raw,
-        trace: this.trace({ role, model: selectedModel, requestId, responseId, shardId, usage, inputHash, raw, fallback: false, repaired, startedAt }),
-      };
+      const primary = await this.requestJson({ ...metadata, messages, temperature: 0.1, stepId: primaryStepId });
+      try {
+        return { json: parseModelJson(primary.raw), raw: primary.raw, trace: primary.trace, traces: [primary.trace] };
+      } catch (parseError) {
+        const repair = await this.requestJson({
+          role: 'json_repair', stage: metadata.stage, claimId: metadata.claimId, model: selectedModel,
+          messages: [...messages.slice(0, 1), { role: 'user', content: repairJsonPrompt(primary.raw) }],
+          temperature: 0, stepId: createStepId(), parentStepId: primaryStepId,
+        });
+        this.warnings.push(`Gonka ${role} output needed JSON repair.`);
+        primary.trace.repaired = true;
+        return { json: parseModelJson(repair.raw), raw: primary.raw, trace: primary.trace, traces: [primary.trace, repair.trace] };
+      }
     } catch (error) {
       this.warnings.push(`Gonka ${role} call failed: ${error.message}`);
+      if (this.config.competitionMode) {
+        if (!error.code) error.code = 'gonka_model_call_failed';
+        error.stage = metadata.stage;
+        error.role = role;
+        error.model = selectedModel;
+        throw error;
+      }
       const fallback = mockJsonForRole(role, messages);
-      raw = JSON.stringify(fallback);
-      return {
-        json: fallback,
-        raw,
-        trace: this.trace({ role, model: selectedModel, requestId, responseId, shardId, usage, inputHash, raw, fallback: true, repaired: false, startedAt, fallbackReason: error.name === 'AbortError' ? `timeout after ${error.timeoutMs || this.config.modelRequestTimeoutMs}ms` : error.message, callStatus: error.name === 'AbortError' ? 'timeout' : 'failed', errorType: classifyFetchError(error), timeoutMs: this.config.modelRequestTimeoutMs }),
-      };
+      const raw = JSON.stringify(fallback);
+      const trace = this.trace({ ...metadata, stepId: primaryStepId, inputHash: hashObject({ role, messages, model: selectedModel, provider: 'gonka' }), raw, fallback: true, startedAt: Date.now(), fallbackReason: error.message, callStatus: error.name === 'AbortError' ? 'timeout' : 'failed', errorType: classifyFetchError(error), timeoutMs: this.config.modelRequestTimeoutMs });
+      return { json: fallback, raw, trace, traces: [trace] };
     }
   }
 
-  async parseOrRepairJson({ role, messages, model, raw }) {
+  async requestJson({ role, stage, claimId, model, messages, temperature, stepId, parentStepId }) {
+    const startedAt = Date.now();
+    const inputHash = hashObject({ role, messages, model, provider: 'gonka' });
+    let response;
     try {
-      return { json: parseModelJson(raw), repaired: false };
-    } catch (parseError) {
-      const response = await fetchWithTimeout(this.resolveEndpoint(), {
-        method: 'POST',
-        timeoutMs: this.config.modelRequestTimeoutMs,
-        headers: {
-          'content-type': 'application/json',
-          authorization: `Bearer ${this.config.gonka.apiKey}`,
-        },
-        body: JSON.stringify({
-          model,
-          messages: [
-            ...messages.slice(0, 1),
-            { role: 'user', content: repairJsonPrompt(raw) },
-          ],
-          temperature: 0,
-          response_format: { type: 'json_object' },
-        }),
+      response = await fetchWithTimeout(this.resolveEndpoint(), {
+        method: 'POST', timeoutMs: this.config.modelRequestTimeoutMs,
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${this.config.gonka.apiKey}` },
+        body: JSON.stringify({ model, messages, temperature, response_format: { type: 'json_object' } }),
       });
       const payload = await response.json();
-      const repairedRaw = stripThinking(payload.choices?.[0]?.message?.content || JSON.stringify(payload));
-      if (!response.ok) throw parseError;
-      this.warnings.push(`Gonka ${role} output needed JSON repair.`);
-      return { json: parseModelJson(repairedRaw), repaired: true };
+      const raw = stripThinking(payload.choices?.[0]?.message?.content || JSON.stringify(payload));
+      if (!response.ok) throw createGonkaError('gonka_model_call_failed', payload.error?.message || `Gonka request failed: ${response.status}`, { stage, role, model });
+      const requestIdentity = extractRequestId(response, payload);
+      return {
+        raw,
+        trace: this.trace({ role, stage, claimId, model, stepId, parentStepId, requestId: requestIdentity.requestId, requestIdSource: requestIdentity.source, responseId: payload.id, shardId: response.headers.get('x-devshard-id') || undefined, usage: normalizeUsage(payload.usage), inputHash, raw, startedAt }),
+      };
+    } catch (error) {
+      if (!error.code) Object.assign(error, { code: 'gonka_model_call_failed', stage, role, model });
+      throw error;
     }
   }
 
@@ -128,26 +107,14 @@ class GonkaModelProvider {
     return base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
   }
 
-  trace({ role, model, requestId, responseId, shardId, usage, inputHash, raw, fallback = false, repaired = false, startedAt, fallbackReason, callStatus, errorType, timeoutMs }) {
+  trace({ role, stage, claimId, model, stepId, parentStepId, requestId, requestIdSource, responseId, shardId, usage, inputHash, raw, fallback = false, repaired = false, startedAt, fallbackReason, callStatus, errorType, timeoutMs }) {
     return {
-      role,
-      provider: 'gonka',
-      model,
-      requestId,
-      responseId,
-      shardId,
-      requestIdUnavailable: !requestId,
-      fallback,
-      fallbackReason,
-      callStatus: callStatus || (fallback ? 'fallback' : 'ok'),
-      errorType,
-      timeoutMs,
-      repaired,
+      stepId: stepId || createStepId(), parentStepId, stage: stage || stageForRole(role), claimId: claimId || null,
+      role, provider: 'gonka', model, requestId, requestIdSource, responseId, shardId,
+      requestIdUnavailable: !requestId, fallback, fallbackReason,
+      callStatus: callStatus || (fallback ? 'failed' : 'ok'), errorType, timeoutMs, repaired,
       usage: usage || { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
-      inputHash,
-      outputHash: hashObject(raw),
-      latencyMs: Math.max(0, Date.now() - startedAt),
-      createdAt: new Date().toISOString(),
+      inputHash, outputHash: hashObject(raw), latencyMs: Math.max(0, Date.now() - startedAt), createdAt: new Date().toISOString(),
     };
   }
 }
@@ -277,6 +244,44 @@ function mockJsonForRole(role, messages = []) {
     whyNotHigher: ['仍存在未解决的来源或上下文质疑。'],
     whyNotLower: ['Evidence Room 中存在与 claim 相关的外部材料。'],
   };
+}
+
+function extractRequestId(response, payload = {}) {
+  const headerCandidates = [
+    ['x-request-id', response.headers.get('x-request-id')],
+    ['request-id', response.headers.get('request-id')],
+    ['x-gonka-request-id', response.headers.get('x-gonka-request-id')],
+  ];
+  const header = headerCandidates.find(([, value]) => value);
+  if (header) return { requestId: header[1], source: `response_header:${header[0]}` };
+  const bodyCandidates = [
+    ['request_id', payload.request_id],
+    ['requestId', payload.requestId],
+    ['gonka_request_id', payload.gonka_request_id],
+  ];
+  const body = bodyCandidates.find(([, value]) => typeof value === 'string' && value);
+  return body ? { requestId: body[1], source: `response_body:${body[0]}` } : { requestId: undefined, source: undefined };
+}
+
+function createStepId() {
+  return `step_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function stageForRole(role) {
+  if (role === 'claim_extractor') return 'extract_claims';
+  if (role === 'verifier_a' || role === 'verifier_b' || role === 'challenger') return 'verifier_and_challenge';
+  if (role === 'rebutter') return 'rebuttals';
+  if (role.startsWith('v3_severity')) return 'severity';
+  if (role.startsWith('v3_final_aggregator')) return 'final_aggregation';
+  if (role.startsWith('v3_')) return 'v3_challenge_jury';
+  return 'model_reasoning';
+}
+
+function createGonkaError(code, message, details = {}) {
+  const error = new Error(message);
+  error.code = code;
+  Object.assign(error, details);
+  return error;
 }
 
 function normalizeUsage(usage = {}) {

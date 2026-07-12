@@ -4,7 +4,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { loadConfig } from './config/env.js';
+import { loadConfig, validateCompetitionConfig } from './config/env.js';
 import { verify } from './core/orchestrator.js';
 import { createTaskStore, serializeTask } from './web/taskStore.js';
 import { createTaskManager } from './web/taskManager.js';
@@ -37,9 +37,11 @@ async function routeRequest(request, response, cwd, services) {
 
   if (request.method === 'GET' && url.pathname === '/health') {
     const config = loadConfig({ cwd });
+    const competition = validateCompetitionConfig(config);
     return sendJson(response, 200, {
-      status: 'ok', service: 'gonka-truth-agent-v3', schemaVersion: 'v3',
+      status: 'ok', service: 'gonka-truth-agent-v4', schemaVersion: 'v4', runtimeProfile: config.runtimeProfile,
       runMode: config.useMocks ? 'mock' : config.modelProvider === 'routing' ? 'model_routing_debug' : config.modelProvider,
+      competitionReady: competition.competitionReady, checks: competition.checks, readinessReasons: competition.reasons,
       budgetMode: config.budgetMode, outputLanguage: config.outputLanguage, stageLogLevel: config.stageLogLevel,
       web: { enabled: true, ...services.taskManager.stats() },
     });
@@ -47,12 +49,17 @@ async function routeRequest(request, response, cwd, services) {
 
   if (request.method === 'POST' && url.pathname === '/api/verifications') {
     const body = await readJsonBody(request);
-    const text = validateVerificationText(body.text);
+    const config = loadConfig({ cwd });
+    const input = validateVerificationInput(body);
+    if (config.competitionMode) {
+      const readiness = validateCompetitionConfig(config);
+      if (!readiness.competitionReady) return sendJson(response, 503, { error: 'competition_config_invalid', message: 'Competition runtime is not ready.', details: readiness });
+    }
     const budgetMode = body.budgetMode || 'normal';
     if (!['fast', 'normal', 'strict'].includes(budgetMode)) return sendJson(response, 400, { error: 'invalid_request', message: 'budgetMode must be fast, normal, or strict.' });
     const language = body.language || 'zh';
     if (!['zh', 'en'].includes(language)) return sendJson(response, 400, { error: 'invalid_request', message: 'language must be zh or en.' });
-    const task = services.taskManager.create({ text, budgetMode, language });
+    const task = services.taskManager.create({ ...input, budgetMode, language });
     return sendJson(response, 202, {
       taskId: task.id, status: task.status, createdAt: task.createdAt, language,
       eventsUrl: `/api/verifications/${task.id}/events`, snapshotUrl: `/api/verifications/${task.id}`,
@@ -113,6 +120,18 @@ async function routeRequest(request, response, cwd, services) {
 
   if (request.method === 'GET' && await serveStatic(response, resolve(cwd, 'public'), url.pathname)) return;
   return sendJson(response, 404, { error: 'not_found' });
+}
+
+function validateVerificationInput(body = {}) {
+  const inputType = body.inputType || (body.url ? 'url' : 'text');
+  if (!['text', 'url'].includes(inputType)) { const error = new Error('inputType must be text or url.'); error.statusCode = 400; error.code = 'invalid_request'; throw error; }
+  if (inputType === 'text') return { inputType, text: validateVerificationText(body.text) };
+  if (body.text) { const error = new Error('text and url are mutually exclusive.'); error.statusCode = 400; error.code = 'invalid_request'; throw error; }
+  if (typeof body.url !== 'string') { const error = new Error('url must be a string.'); error.statusCode = 400; error.code = 'invalid_request'; throw error; }
+  const url = body.url.trim();
+  try { const parsed = new URL(url); if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error(); } catch { const error = new Error('url must be a valid HTTP/HTTPS URL.'); error.statusCode = 400; error.code = 'invalid_request'; throw error; }
+  if (url.length > 2048) { const error = new Error('url must not exceed 2048 characters.'); error.statusCode = 400; error.code = 'invalid_request'; throw error; }
+  return { inputType, url };
 }
 
 function validateVerificationText(value) {
@@ -181,5 +200,5 @@ function sendEmpty(response, statusCode) { response.writeHead(statusCode); respo
 function setCorsHeaders(response) { response.setHeader('access-control-allow-origin', '*'); response.setHeader('access-control-allow-methods', 'GET,POST,OPTIONS'); response.setHeader('access-control-allow-headers', 'content-type,last-event-id'); }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  createApp({ cwd: CWD }).listen(PORT, HOST, () => console.log(`Gonka Truth Agent V3 server listening on http://${HOST}:${PORT}`));
+  createApp({ cwd: CWD }).listen(PORT, HOST, () => console.log(`Gonka Truth Agent V4 server listening on http://${HOST}:${PORT}`));
 }

@@ -48,7 +48,7 @@ export function generateHtmlReport(report) {
   <main>
     <header>
       <p class="badge ${report.degradationStatus?.overallMode === 'gonka_live' ? '' : 'warn'}">${escapeHtml(report.degradationStatus?.overallMode || report.runMode || 'unknown')}</p>
-      <h1>Gonka Truth Agent V3 Verification Report</h1>
+      <h1>Gonka Truth Agent V4 Verification Report</h1>
       <p class="muted">Report <code>${escapeHtml(report.id)}</code> · ${escapeHtml(report.createdAt)}</p>
       <div class="grid">
         <div class="card"><div class="label">Truth Score</div><div class="score">${escapeHtml(report.truthScore)}</div></div>
@@ -58,6 +58,9 @@ export function generateHtmlReport(report) {
       </div>
       <p>${escapeHtml(report.summary || '')}</p>
     </header>
+
+    ${renderCompliance(report.compliance)}
+    ${renderInferenceSteps(report.inferenceSteps || [])}
 
     <section>
       <h2>Gonka Network</h2>
@@ -108,6 +111,16 @@ export async function writeHtmlReport(report, reportsDir) {
 }
 
 
+
+function renderCompliance(compliance) {
+  if (!compliance) return '';
+  return `<section><h2>Competition Compliance</h2><p><span class="badge ${compliance.status === 'compliant' ? '' : 'warn'}">${escapeHtml(compliance.status)}</span></p><ul><li>All AI calls via Gonka: ${escapeHtml(compliance.allAiCallsViaGonka)}</li><li>All successful calls have Request ID: ${escapeHtml(compliance.allSuccessfulCallsHaveRequestId)}</li><li>Real-time search executed: ${escapeHtml(compliance.realTimeSearchExecuted)}</li>${(compliance.reasons || []).map((reason) => `<li>${escapeHtml(reason)}</li>`).join('')}</ul></section>`;
+}
+
+function renderInferenceSteps(steps) {
+  if (!steps.length) return '';
+  return `<section><h2>Gonka Inference Steps</h2><table><thead><tr><th>Step</th><th>Stage / Role</th><th>Model</th><th>Status</th><th>Request ID</th><th>Latency</th></tr></thead><tbody>${steps.map((step) => `<tr><td>${escapeHtml(step.stepId)}</td><td>${escapeHtml(step.stageLabel || step.stage)}<br><span class="muted">${escapeHtml(step.role)}${step.claimId ? ` · ${escapeHtml(step.claimId)}` : ''}</span></td><td>${escapeHtml(step.model)}</td><td>${escapeHtml(step.status)}</td><td><code>${escapeHtml(step.requestId || 'unavailable')}</code></td><td>${escapeHtml(step.latencyMs ?? 'n/a')}ms</td></tr>`).join('')}</tbody></table></section>`;
+}
 
 function renderInferenceReport(inferenceReport) {
   if (!inferenceReport) return '';

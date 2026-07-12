@@ -1,7 +1,7 @@
 export function createTaskSnapshot() {
   return {
-    claims: {}, models: {}, evidences: {}, challengeRounds: {}, indictments: {}, rejections: [],
-    finalAggregation: null, truthScore: null, verdict: null, verificationConfidence: null,
+    claims: {}, models: {}, evidences: {}, challengeRounds: {}, indictments: {}, rejections: [], inferenceSteps: {},
+    finalAggregation: null, truthScore: null, verdict: null, verificationConfidence: null, compliance: null,
     warnings: [], activities: [], degradationStatus: null, reliabilityStatus: null,
   };
 }
@@ -44,6 +44,7 @@ export function reduceTaskSnapshot(snapshot = createTaskSnapshot(), event) {
       const model = event.model || {};
       const key = model.label || model.modelId || payload.model || 'unknown';
       next.models[key] = { ...(next.models[key] || {}), ...model, ...payload, status: modelStatus(event.type) };
+      if (payload.stepId) next.inferenceSteps[payload.stepId] = { ...(next.inferenceSteps[payload.stepId] || {}), ...payload, stepId: payload.stepId, stage: payload.stage || event.stage, claimId: payload.claimId || event.claimId || null, model: payload.model || model.modelId, role: payload.role || model.role, status: payload.status || (event.type.endsWith('started') ? 'started' : event.type.endsWith('failed') ? 'failed' : 'ok'), createdAt: payload.createdAt || event.timestamp };
       break;
     }
     case 'challenge.started':
@@ -95,6 +96,7 @@ export function reduceTaskSnapshot(snapshot = createTaskSnapshot(), event) {
     case 'task.completed':
       next.degradationStatus = payload.degradationStatus || next.degradationStatus;
       next.reliabilityStatus = payload.reliabilityStatus || next.reliabilityStatus;
+      next.compliance = payload.compliance || next.compliance;
       break;
     case 'task.snapshot':
       return { ...next, ...(payload.snapshot || {}) };

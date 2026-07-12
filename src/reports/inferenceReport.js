@@ -1,4 +1,4 @@
-export function buildInferenceReport({ id, createdAt, input, claimReports = [], eventEvidenceIndex, eventIndictmentRoom, finalAggregation, overallPriorSupport }) {
+export function buildInferenceReport({ id, createdAt, input, claimReports = [], eventEvidenceIndex, eventIndictmentRoom, finalAggregation, overallPriorSupport, inferenceSteps = [] }) {
   const challengeItems = buildChallengeItems(claimReports, eventIndictmentRoom);
   const evidenceItems = buildEvidenceItems(eventEvidenceIndex, claimReports);
   const reasoningRounds = buildReasoningRounds(claimReports);
@@ -9,6 +9,7 @@ export function buildInferenceReport({ id, createdAt, input, claimReports = [], 
     createdAt,
     subjectText: input?.rawInput || input?.normalizedText || '',
     inputType: input?.inputType || 'text',
+    inferenceSteps,
     reasoningRounds,
     evidenceRoom: evidenceItems,
     challenges: challengeItems,

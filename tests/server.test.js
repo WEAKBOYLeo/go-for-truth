@@ -23,7 +23,7 @@ test('server exposes health, verify, report detail, and report list endpoints', 
   await withServer(cwd, async (baseUrl) => {
     const health = await fetch(`${baseUrl}/health`);
     assert.equal(health.status, 200);
-    assert.equal((await health.json()).schemaVersion, 'v3');
+    assert.equal((await health.json()).schemaVersion, 'v4');
 
     const verifyResponse = await fetch(`${baseUrl}/verify`, {
       method: 'POST',
@@ -33,7 +33,7 @@ test('server exposes health, verify, report detail, and report list endpoints', 
     assert.equal(verifyResponse.status, 200);
     const verified = await verifyResponse.json();
     assert.equal(verified.status, 'done');
-    assert.equal(verified.schemaVersion, 'v3');
+    assert.equal(verified.schemaVersion, 'v4');
     assert.ok(verified.reportId);
     assert.ok(verified.paths.html);
 
@@ -45,7 +45,7 @@ test('server exposes health, verify, report detail, and report list endpoints', 
 
     const htmlResponse = await fetch(`${baseUrl}/reports/${verified.reportId}?format=html`);
     assert.equal(htmlResponse.status, 200);
-    assert.match(await htmlResponse.text(), /Gonka Truth Agent V3 Verification Report/);
+    assert.match(await htmlResponse.text(), /Gonka Truth Agent V4 Verification Report/);
 
     const listResponse = await fetch(`${baseUrl}/reports`);
     assert.equal(listResponse.status, 200);

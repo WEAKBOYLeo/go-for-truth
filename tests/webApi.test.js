@@ -16,10 +16,10 @@ const fakeVerify = async (_input, options) => {
   await options.onEvent({ type: 'claim.extracted', claimId: 'claim_001', payload: { claim: { id: 'claim_001', text: '测试事实声明' }, total: 1 } });
   await options.onEvent({ type: 'evidence.added', claimId: 'claim_001', payload: { evidence: { id: 'ev_001', claimId: 'claim_001', title: '来源', url: 'https://example.com', relation: 'supports' } } });
   const report = {
-    id: '20260712T000000Z_webtest', schemaVersion: 'v3', createdAt: new Date().toISOString(), runMode: 'model_routing_debug', outputLanguage: _input.language,
+    id: '20260712T000000Z_webtest', schemaVersion: 'v4', createdAt: new Date().toISOString(), runMode: 'model_routing_debug', outputLanguage: _input.language,
     truthScore: 72, overallVerdict: 'mostly_supported', degradationStatus: { overallMode: 'model_routing_debug' },
     reliabilityStatus: { level: 'limited', reasons: ['debug'] }, finalAggregation: { verificationConfidence: 0.8, agreementLevel: 'high', modelVerdicts: [] },
-    claims: [], eventEvidenceIndex: { evidences: [] }, eventIndictmentRoom: { entries: [], rejections: [] }, audit: {},
+    input: _input, claims: [], eventEvidenceIndex: { evidences: [] }, eventIndictmentRoom: { entries: [], rejections: [] }, audit: {},
   };
   return { report, paths: { json: 'x.json', markdown: 'x.md', html: 'x.html' } };
 };
@@ -58,6 +58,19 @@ test('web API creates async tasks, serves snapshot/SSE/report, and static assets
     const report = await reportResponse.json();
     assert.equal(report.truthScore, 72);
     assert.equal(report.outputLanguage, 'en');
+
+    const urlCreatedResponse = await fetch(`${baseUrl}/api/verifications`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inputType: 'url', url: 'https://example.com/article', language: 'zh' }) });
+    assert.equal(urlCreatedResponse.status, 202);
+    const urlCreated = await urlCreatedResponse.json();
+    let urlSnapshot;
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      urlSnapshot = await (await fetch(`${baseUrl}${urlCreated.snapshotUrl}`)).json();
+      if (urlSnapshot.status === 'completed') break;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    const urlReport = await (await fetch(`${baseUrl}${urlCreated.reportUrl}`)).json();
+    assert.equal(urlReport.input.inputType, 'url');
+    assert.equal(urlReport.input.url, 'https://example.com/article');
 
     const eventsResponse = await fetch(`${baseUrl}${created.eventsUrl}?after=evt_000001`);
     assert.equal(eventsResponse.status, 200);

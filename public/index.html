@@ -14,8 +14,10 @@
   </header>
   <main>
     <section id="input-panel" class="panel">
-      <div class="section-heading"><div><h1 id="input-title">提交待核验文本</h1><p id="input-description">系统将提取 Claim、检索证据，并由三个模型轮流质疑、陪审和终审。</p></div><span id="char-count">0 / 10000</span></div>
+      <div class="section-heading"><div><h1 id="input-title">提交待核验内容</h1><p id="input-description">支持文本片段或普通网页链接。系统提取 Claim、实时检索并通过 Gonka 完成推理。</p></div><span id="char-count">0 / 10000</span></div>
+      <div class="input-type-switch" role="tablist"><button id="input-type-text" type="button" class="active" data-input-type="text">文本</button><button id="input-type-url" type="button" data-input-type="url">网页链接</button></div>
       <textarea id="verification-text" rows="6" maxlength="10000" placeholder="粘贴新闻、社交媒体言论或公共声明（10–10000 字符）"></textarea>
+      <input id="verification-url" type="url" maxlength="2048" placeholder="https://example.com/article" hidden>
       <div class="actions"><button id="verify-button" class="primary" disabled>开始核验</button><button id="clear-button">清空</button><button id="new-button" hidden>核验新文本</button></div>
       <p id="form-error" class="error" role="alert"></p>
     </section>
@@ -34,6 +36,7 @@
     </div>
 
     <section id="evidence-section" class="panel" hidden><div class="section-heading"><h2 id="evidence-title">证据室</h2><div class="filters"><select id="evidence-relation"><option value="all">全部关系</option><option value="supports">支持</option><option value="refutes">反驳</option><option value="context">背景</option><option value="unknown">未知</option></select><input id="evidence-search" type="search" placeholder="搜索来源"></div></div><div id="evidence-room" class="evidence-mini-grid"></div></section>
+    <section id="inference-section" class="panel" hidden><h2 id="inference-title">Gonka 推理轨迹</h2><div id="inference-steps" class="inference-timeline"></div></section>
     <section id="final-result" class="panel" hidden></section>
     <section id="recent-reports" class="panel"><h2 id="reports-title">最近报告</h2><div id="report-list"><p class="muted">加载中…</p></div></section>
   </main>

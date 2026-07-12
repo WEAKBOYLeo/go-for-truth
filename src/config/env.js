@@ -19,6 +19,7 @@ export function loadDotEnv(cwd = process.cwd()) {
 
 export function loadConfig(options = {}) {
   loadDotEnv(options.cwd);
+  const runtimeProfile = options.runtimeProfile || process.env.GTA_RUNTIME_PROFILE || 'development';
   const explicitProvider = process.env.GTA_MODEL_PROVIDER;
   const modelProvider = options.modelRouting || explicitProvider === 'routing'
     ? 'routing'
@@ -32,6 +33,8 @@ export function loadConfig(options = {}) {
   const defaultVerifierB = 'MiniMaxAI/MiniMax-M2.7';
 
   return {
+    runtimeProfile,
+    competitionMode: runtimeProfile === 'competition',
     useMocks,
     modelProvider,
     piModelsPath: process.env.PI_MODELS_PATH || '',
@@ -47,7 +50,7 @@ export function loadConfig(options = {}) {
     tavilyApiKey,
     searchTimeoutMs: numberEnv('GTA_SEARCH_TIMEOUT_MS', 8_000),
     modelRequestTimeoutMs: numberEnv('GTA_MODEL_REQUEST_TIMEOUT_MS', 90_000),
-    enableUrlFetch: process.env.GTA_ENABLE_URL_FETCH === '1' || process.env.GTA_ENABLE_URL_FETCH === 'true',
+    enableUrlFetch: runtimeProfile === 'competition' || process.env.GTA_ENABLE_URL_FETCH === '1' || process.env.GTA_ENABLE_URL_FETCH === 'true',
     urlFetchTimeoutMs: numberEnv('GTA_URL_FETCH_TIMEOUT_MS', 8_000),
     urlFetchMaxBytes: numberEnv('GTA_URL_FETCH_MAX_BYTES', 1_500_000),
     urlFetchMaxRedirects: numberEnv('GTA_URL_FETCH_MAX_REDIRECTS', 2),
@@ -102,11 +105,60 @@ function numberEnv(name, fallback) {
   return Number.isFinite(value) ? value : fallback;
 }
 
+export function validateCompetitionConfig(config) {
+  const reasons = [];
+  if (config.runtimeProfile !== 'competition') return { competitionReady: false, reasons: ['GTA_RUNTIME_PROFILE is not competition.'], checks: buildCompetitionChecks(config) };
+  if (config.useMocks) reasons.push('GTA_USE_MOCKS must be false.');
+  if (config.modelProvider !== 'gonka') reasons.push('GTA_MODEL_PROVIDER must be gonka.');
+  if (!config.gonka.baseUrl) reasons.push('GONKA_BROKER_URL is missing.');
+  else {
+    try {
+      const hostname = new URL(config.gonka.baseUrl).hostname.toLowerCase();
+      if (hostname !== 'gonkarouter.io' && !hostname.endsWith('.gonkarouter.io')) reasons.push('GONKA_BROKER_URL must use an official gonkarouter.io endpoint.');
+    } catch {
+      reasons.push('GONKA_BROKER_URL is invalid.');
+    }
+  }
+  if (!config.gonka.apiKey) reasons.push('GONKA_BROKER_API_KEY is missing.');
+  if (!config.gonka.defaultModel) reasons.push('At least one Gonka model must be configured.');
+  if (config.searchProvider !== 'api') reasons.push('GTA_SEARCH_PROVIDER must be api in competition mode.');
+  if (!config.tavilyApiKey) reasons.push('TAVILY_API_KEY is missing.');
+  if (!config.enableUrlFetch) reasons.push('GTA_ENABLE_URL_FETCH must be enabled.');
+  return { competitionReady: reasons.length === 0, reasons, checks: buildCompetitionChecks(config) };
+}
+
+function buildCompetitionChecks(config) {
+  let officialEndpoint = false;
+  try {
+    const hostname = new URL(config.gonka.baseUrl).hostname.toLowerCase();
+    officialEndpoint = hostname === 'gonkarouter.io' || hostname.endsWith('.gonkarouter.io');
+  } catch { /* invalid URL */ }
+  return {
+    gonkaProviderConfigured: config.modelProvider === 'gonka' && !config.useMocks,
+    gonkaEndpointConfigured: Boolean(config.gonka.baseUrl) && officialEndpoint,
+    gonkaApiKeyConfigured: Boolean(config.gonka.apiKey),
+    gonkaModelConfigured: Boolean(config.gonka.defaultModel),
+    searchConfigured: config.searchProvider === 'api' && Boolean(config.tavilyApiKey),
+    urlFetchEnabled: Boolean(config.enableUrlFetch),
+  };
+}
+
+export function assertCompetitionConfig(config) {
+  if (!config.competitionMode) return;
+  const validation = validateCompetitionConfig(config);
+  if (validation.competitionReady) return;
+  const error = new Error(`Competition configuration invalid: ${validation.reasons.join(' ')}`);
+  error.code = 'competition_config_invalid';
+  error.statusCode = 503;
+  error.details = { reasons: validation.reasons, checks: validation.checks };
+  throw error;
+}
+
 export function validateRuntimeConfig(config) {
   const warnings = [];
   if (!config.useMocks && config.searchProvider === 'api' && !config.tavilyApiKey) warnings.push('TAVILY_API_KEY is missing for API search provider.');
   if (!config.useMocks && config.modelProvider === 'gonka' && (!config.gonka.baseUrl || !config.gonka.apiKey || !config.gonka.defaultModel)) {
-    warnings.push('Gonka configuration is incomplete; falling back to mock model provider.');
+    warnings.push(config.competitionMode ? 'Gonka competition configuration is incomplete.' : 'Gonka configuration is incomplete; falling back to mock model provider.');
   }
   if (!config.useMocks && config.modelProvider === 'pi') {
     warnings.push('Using Pi models from local models.json for model reasoning; report will be marked pi_dev_fallback.');

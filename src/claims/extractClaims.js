@@ -6,14 +6,15 @@ const CATEGORIES = new Set(['event', 'number', 'quote', 'causal', 'identity', 'o
 const IMPORTANCE = new Set(['high', 'medium', 'low']);
 
 export async function extractClaims(verificationInput, modelProvider, traces, warnings, options = {}) {
-  const { json, trace } = await modelProvider.completeJson({
-    role: 'claim_extractor',
+  const result = await modelProvider.completeJson({
+    role: 'claim_extractor', stage: 'extract_claims',
     messages: [
       { role: 'system', content: systemPrompt('claim_extractor') },
       { role: 'user', content: claimExtractionPrompt(verificationInput.normalizedText) },
     ],
   });
-  traces.push(trace);
+  const { json, trace } = result;
+  traces.push(...(result.traces || [trace]));
 
   const rawClaims = Array.isArray(json.claims) ? json.claims : [];
   const claims = expandAtomicClaims(rawClaims, options.maxClaims || 3)

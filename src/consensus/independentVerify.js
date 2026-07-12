@@ -6,14 +6,15 @@ const VALID_VERDICTS = new Set(['supported', 'likely_supported', 'uncertain', 'l
 export async function runIndependentVerifiers(claim, evidenceRoom, modelProvider, traces, warnings = []) {
   const roles = ['verifier_a', 'verifier_b'];
   const results = await Promise.all(roles.map(async (role) => {
-    const { json, trace } = await modelProvider.completeJson({
-      role,
+    const result = await modelProvider.completeJson({
+      role, stage: 'verifier_and_challenge', claimId: claim.id,
       messages: [
         { role: 'system', content: systemPrompt(role) },
         { role: 'user', content: verifyPrompt(claim, evidenceRoom) },
       ],
     });
-    traces.push(trace);
+    const { json, trace } = result;
+    traces.push(...(result.traces || [trace]));
     return normalizeVerifierResult({ role, json, trace, evidenceRoom, warnings, prompt: promptMetadata(role) });
   }));
 

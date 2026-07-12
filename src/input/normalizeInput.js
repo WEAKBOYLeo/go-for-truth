@@ -16,26 +16,27 @@ export async function normalizeInput(commandInput, config = {}) {
     const sourceUrl = commandInput.url.trim();
     const sourceDomain = getDomain(sourceUrl);
     let normalizedText = sourceUrl;
+    let extraction = null;
 
     try {
       if (!isLikelyUrl(sourceUrl)) throw new Error('Invalid URL');
       if (!config.enableUrlFetch) throw new Error('URL fetch disabled by default for local demo stability; set GTA_ENABLE_URL_FETCH=1 to enable guarded fetching.');
       const extracted = await extractUrlText(sourceUrl, config, warnings);
-      normalizedText = [extracted.title, extracted.content, sourceUrl]
-        .filter(Boolean)
-        .join('\n')
-        .slice(0, 24_000);
+      if (!extracted.content?.trim()) throw new Error('Extracted page content is empty.');
+      normalizedText = [extracted.title, extracted.content].filter(Boolean).join('\n').slice(0, 24_000);
+      extraction = { method: extracted.method, title: extracted.title || '', fetchedAt, contentLength: normalizedText.length };
     } catch (error) {
+      if (config.competitionMode) {
+        error.code = 'url_content_extraction_failed';
+        error.stage = 'normalize_input';
+        throw error;
+      }
       warnings.push(`URL content fetch skipped; continuing with URL metadata only: ${error.message}`);
     }
 
     return {
-      inputType: 'url',
-      rawInput: sourceUrl,
-      normalizedText,
-      sourceUrl,
-      sourceDomain,
-      fetchedAt,
+      inputType: 'url', rawInput: sourceUrl, normalizedText, sourceUrl, sourceDomain, fetchedAt,
+      pageTitle: extraction?.title || '', extractionMethod: extraction?.method || 'metadata_only', extraction,
       warnings,
     };
   }
@@ -52,11 +53,33 @@ export async function normalizeInput(commandInput, config = {}) {
 
 async function extractUrlText(sourceUrl, config, warnings) {
   await assertPublicHttpUrl(sourceUrl);
+  if (!config.useMocks && config.tavilyApiKey) {
+    const apiResult = await extractWithTavilyApi(sourceUrl, config, warnings);
+    if (apiResult.content) return apiResult;
+  }
   if (!config.useMocks && config.searchProvider !== 'api') {
     const cliResult = await extractWithTavilyCli(sourceUrl, config.tavilyCommand || 'tavily', warnings);
     if (cliResult.content) return cliResult;
   }
   return extractWithFetch(sourceUrl, config);
+}
+
+async function extractWithTavilyApi(sourceUrl, config, warnings) {
+  try {
+    const response = await fetchWithTimeout('https://api.tavily.com/extract', {
+      method: 'POST', timeoutMs: Math.max(10_000, config.urlFetchTimeoutMs || 8_000),
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ api_key: config.tavilyApiKey, urls: [sourceUrl], extract_depth: 'advanced', format: 'markdown' }),
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.detail || payload.error || `HTTP ${response.status}`);
+    const result = payload.results?.[0];
+    if (!result) return {};
+    return { title: result.title || '', content: stripMarkdownNoise(result.raw_content || result.content || '').slice(0, 24_000), method: 'tavily_api' };
+  } catch (error) {
+    pushWarningOnce(warnings, `Tavily API extract failed for URL input: ${String(error.message || error).slice(0, 300)}`);
+    return {};
+  }
 }
 
 async function extractWithTavilyCli(sourceUrl, command, warnings) {
@@ -72,6 +95,7 @@ async function extractWithTavilyCli(sourceUrl, command, warnings) {
     return {
       title: result.title || '',
       content: stripMarkdownNoise(result.content || result.raw_content || '').slice(0, 24_000),
+      method: 'tavily_cli',
     };
   } catch (error) {
     const message = error.stderr || error.message || String(error);
@@ -115,6 +139,7 @@ async function extractWithFetch(sourceUrl, config) {
     return {
       title,
       content: [description, articleText].filter(Boolean).join('\n'),
+      method: 'guarded_http_fetch',
     };
   }
   throw new Error('URL fetch failed after redirects');

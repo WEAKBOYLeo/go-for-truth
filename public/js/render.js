@@ -13,15 +13,16 @@ export function renderAll(state) {
   const toggle=byId('language-toggle'); const running=Boolean(state.task.id&&['queued','running'].includes(state.task.status));
   toggle.disabled=running; toggle.title=running?(state.language==='zh'?'任务运行时锁定输出语言':'Output language is locked while a task is running'):'';
   renderHealth(state); renderWarnings(state); renderSummary(state); renderClaims(state); renderModels(state);
-  renderChallenge(state); renderIndictments(state); renderEvidence(state); renderActivities(state); renderFinal(state);
+  renderChallenge(state); renderIndictments(state); renderEvidence(state); renderActivities(state); renderInferenceSteps(state); renderFinal(state);
 }
 
 export function renderHealth(state) {
   const health = byId('health-status'); const mode = byId('run-mode');
   health.textContent = state.health ? t(state.language,'online') : state.error?.health ? t(state.language,'offline') : t(state.language,'checking');
   health.className = `badge ${state.health ? 'success' : state.error?.health ? 'danger' : 'neutral'}`;
-  mode.textContent = state.health?.runMode || '--';
-  mode.className = `badge ${/mock|debug|partial|routing/.test(mode.textContent) ? 'warning' : 'success'}`;
+  const reportMode=state.report?.runMode; const compliance=state.report?.compliance?.status;
+  mode.textContent = reportMode==='gonka_live'&&compliance==='compliant' ? 'Gonka Live' : reportMode==='gonka_partial' ? 'Gonka Partial' : state.health?.runtimeProfile==='competition'&&state.health?.competitionReady ? 'Competition Ready' : state.health?.runMode || '--';
+  mode.className = `badge ${/mock|debug|partial|routing|not ready/i.test(mode.textContent) || state.health?.competitionReady===false&&state.health?.runtimeProfile==='competition' ? 'warning' : 'success'}`;
 }
 
 export function renderWarnings(state) {
@@ -112,6 +113,17 @@ export function renderActivities(state) {
   const container=byId('activity-log'); const items=state.activities.filter(item=>state.activeClaimId==='all'||!item.claimId||item.claimId===state.activeClaimId).slice(-300);
   replace(container,items.map(event=>el('div',{class:'activity'},[el('time',{text:formatTime(event.timestamp)}),badge(EVENT_LABELS[state.language]?.[event.type]||event.type,event.type.includes('failed')?'danger':event.type.includes('admitted')?'warning':'neutral'),el('span',{text:` ${activityText(event,state.language)}`})])));
   container.scrollTop=container.scrollHeight;
+}
+
+export function renderInferenceSteps(state) {
+  const section=byId('inference-section'); const container=byId('inference-steps'); const steps=Object.values(state.inferenceSteps||{}).sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
+  section.hidden=!steps.length; if(!steps.length)return; const zh=state.language==='zh';
+  replace(container,steps.map(step=>el('article',{class:`card inference-step ${step.status==='failed'||step.status==='timeout'?'failed':''}`},[
+    el('div',{class:'section-heading'},[el('strong',{text:step.stageLabel||STAGES[state.language]?.[step.stage]||step.stage||'AI'}),badge(step.status||'--',step.status==='ok'?'success':step.status==='failed'||step.status==='timeout'?'danger':'neutral')]),
+    el('p',{text:`${step.role||'--'} · ${step.model||'--'}${step.claimId?` · ${step.claimId}`:''}`}),
+    el('p',{class:'meta',text:`Request ID: ${step.requestId||(zh?'Gonka Request ID 不可用':'Gonka Request ID unavailable')}`}),
+    el('p',{class:'meta',text:`${step.createdAt?new Date(step.createdAt).toLocaleString():'--'} · ${step.durationMs??step.latencyMs??'--'} ms${step.parentStepId?` · parent=${step.parentStepId}`:''}`}),
+  ])));
 }
 
 export function renderFinal(state) {

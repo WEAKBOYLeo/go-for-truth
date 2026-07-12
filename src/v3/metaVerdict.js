@@ -19,15 +19,18 @@ export async function runMetaVerdict({
   const snapshotHash = evidenceRoom.roomHash || hashObject(evidenceRoom);
   const selectedModel = modelIdentity?.model || undefined;
   const metadata = promptMetadata(role);
-  const { json, trace } = await modelProvider.completeJson({
+  const result = await modelProvider.completeJson({
     role: `v3_${role}`,
+    stage: role === 'severity_assessor' ? 'severity' : role === 'final_aggregator' ? 'final_aggregation' : 'v3_challenge_jury',
+    claimId: claim.id,
     model: selectedModel,
     messages: [
       { role: 'system', content: systemPrompt(role) },
       { role: 'user', content: metaVerdictPrompt({ claim, evidenceRoom, pendingItem, role, budget, modelIdentity }) },
     ],
   });
-  traces.push(trace);
+  const { json, trace } = result;
+  traces.push(...(result.traces || [trace]));
 
   let nextEvidenceRoom = evidenceRoom;
   const searchTrace = [];
@@ -73,6 +76,8 @@ export async function runMetaVerdict({
     createdAt: new Date().toISOString(),
     rawOutput: normalized.rawOutput,
     traceId: trace.requestId || trace.responseId || '',
+    requestId: trace.requestId || '',
+    stepId: trace.stepId,
   };
 
   return { json: normalized.rawOutput, record, evidenceRoom: nextEvidenceRoom };

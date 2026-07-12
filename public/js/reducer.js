@@ -30,6 +30,7 @@ export function reduceEvent(state, event) {
     const model = event.model || {};
     const key = model.label || model.modelId || 'unknown';
     state.models[key] = { ...(state.models[key] || {}), ...model, ...payload, status: event.type.endsWith('failed') ? 'failed' : event.type.endsWith('started') ? 'running' : 'completed' };
+    if (payload.stepId) state.inferenceSteps[payload.stepId] = { ...(state.inferenceSteps[payload.stepId] || {}), ...payload, stepId: payload.stepId, stage: payload.stage || event.stage, claimId: payload.claimId || event.claimId || null, role: payload.role || model.role, model: payload.model || model.modelId, status: payload.status || (event.type.endsWith('started') ? 'started' : event.type.endsWith('failed') ? 'failed' : 'ok'), createdAt: payload.createdAt || event.timestamp };
   }
   if (['challenge.started','challenge.proposed','jury.started','jury.verdict'].includes(event.type)) updateRound(state, event);
   if (event.type === 'challenge.admitted') {
@@ -63,13 +64,14 @@ export function reduceEvent(state, event) {
 export function hydrateSnapshot(state, data) {
   state.task = { ...state.task, id: data.taskId, status: data.status, currentStage: data.currentStage, createdAt: data.createdAt, startedAt: data.startedAt, completedAt: data.completedAt, progress: data.progress || {} };
   const snapshot = data.snapshot || {};
-  for (const key of ['claims','models','evidences','challengeRounds','indictments']) state[key] = { ...state[key], ...(snapshot[key] || {}) };
+  for (const key of ['claims','models','evidences','challengeRounds','indictments','inferenceSteps']) state[key] = { ...state[key], ...(snapshot[key] || {}) };
   state.rejections = snapshot.rejections || state.rejections;
   state.activities = snapshot.activities || state.activities;
   state.finalResult = snapshot.finalAggregation || state.finalResult;
   state.warnings = snapshot.warnings || state.warnings;
   state.degradationStatus = snapshot.degradationStatus || state.degradationStatus;
   state.reliabilityStatus = snapshot.reliabilityStatus || state.reliabilityStatus;
+  state.compliance = snapshot.compliance || state.compliance;
   state.lastEventId = data.lastEventId || state.lastEventId;
   return state;
 }
@@ -79,6 +81,8 @@ export function reconcileReport(state, report) {
   state.task.status = 'completed';
   state.degradationStatus = report.degradationStatus;
   state.reliabilityStatus = report.reliabilityStatus;
+  state.compliance = report.compliance;
+  state.inferenceSteps = Object.fromEntries((report.inferenceSteps || []).map((step) => [step.stepId, step]));
   state.finalResult = {
     truthScore: report.truthScore, verdict: report.overallVerdict,
     verificationConfidence: report.finalAggregation?.verificationConfidence ?? report.finalAggregation?.truthScoreCalculation?.verificationConfidence,

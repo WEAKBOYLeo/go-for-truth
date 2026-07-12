@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 export function generateMarkdownReport(report) {
   const lines = [];
-  lines.push('# Gonka Truth Agent V3 Verification Report');
+  lines.push('# Gonka Truth Agent V4 Verification Report');
   lines.push('');
   lines.push('## Degradation Status');
   lines.push(`- Overall Mode: ${report.degradationStatus?.overallMode || 'unknown'}`);
@@ -39,6 +39,22 @@ export function generateMarkdownReport(report) {
   lines.push(`- Verdict: ${report.overallVerdict}`);
   lines.push(`- Summary: ${report.summary}`);
   lines.push('');
+
+  if (report.compliance) {
+    lines.push('## Competition Compliance');
+    lines.push(`- Status: ${report.compliance.status}`);
+    lines.push(`- All AI Calls Via Gonka: ${report.compliance.allAiCallsViaGonka}`);
+    lines.push(`- All Successful Calls Have Request ID: ${report.compliance.allSuccessfulCallsHaveRequestId}`);
+    lines.push(`- Real-time Search Executed: ${report.compliance.realTimeSearchExecuted}`);
+    for (const reason of report.compliance.reasons || []) lines.push(`- Reason: ${reason}`);
+    lines.push('');
+  }
+
+  if (report.inferenceSteps?.length) {
+    lines.push('## Gonka Inference Steps');
+    for (const step of report.inferenceSteps) lines.push(`- ${step.stepId}: ${step.stageLabel || step.stage} / ${step.role} / ${step.model} / ${step.status} / Request ID=${step.requestId || 'unavailable'} / ${step.latencyMs ?? 'n/a'}ms`);
+    lines.push('');
+  }
 
   if (report.gonkaNetwork) {
     lines.push('## Gonka Network');

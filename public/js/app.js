@@ -8,6 +8,7 @@ const state = createInitialState();
 let eventSource = null;
 let reconnectTimer = null;
 const textArea = document.getElementById('verification-text');
+const urlInput = document.getElementById('verification-url');
 const verifyButton = document.getElementById('verify-button');
 const clearButton = document.getElementById('clear-button');
 const newButton = document.getElementById('new-button');
@@ -28,8 +29,10 @@ async function boot() {
 
 function bindEvents() {
   textArea.addEventListener('input', () => { document.getElementById('char-count').textContent = `${textArea.value.length} / 10000`; updateSubmit(); });
+  urlInput.addEventListener('input', updateSubmit);
+  for (const button of document.querySelectorAll('[data-input-type]')) button.addEventListener('click', () => setInputType(button.dataset.inputType));
   verifyButton.addEventListener('click', createTask);
-  clearButton.addEventListener('click', () => { textArea.value=''; textArea.dispatchEvent(new Event('input')); formError.textContent=''; });
+  clearButton.addEventListener('click', () => { textArea.value=''; urlInput.value=''; textArea.dispatchEvent(new Event('input')); formError.textContent=''; });
   newButton.addEventListener('click', () => { closeEvents(); location.href='/'; });
   document.getElementById('claim-tabs').addEventListener('click', (event) => { const id=event.target.closest('button')?.dataset.claimId;if(id){state.activeClaimId=id;renderAll(state);} });
   document.getElementById('evidence-relation').addEventListener('change',()=>renderAll(state));
@@ -50,15 +53,21 @@ async function loadReports() {
   try { const data=await api.reports(); renderReports(data.reports||[]); } catch { renderReports([]); }
 }
 
-function updateSubmit() { const length=textArea.value.trim().length; verifyButton.disabled=!state.health||Boolean(state.task.id&&['queued','running'].includes(state.task.status))||length<10||length>10000; }
+function setInputType(inputType) {
+  state.inputType=inputType; const isUrl=inputType==='url'; textArea.hidden=isUrl; urlInput.hidden=!isUrl; document.getElementById('char-count').hidden=isUrl;
+  document.getElementById('input-type-text').classList.toggle('active',!isUrl); document.getElementById('input-type-url').classList.toggle('active',isUrl); formError.textContent=''; updateSubmit();
+}
+function updateSubmit() { const textLength=textArea.value.trim().length; let valid=textLength>=10&&textLength<=10000; if(state.inputType==='url'){try{const u=new URL(urlInput.value.trim());valid=['http:','https:'].includes(u.protocol)}catch{valid=false}} verifyButton.disabled=!state.health||(state.health.runtimeProfile==='competition'&&state.health.competitionReady===false)||Boolean(state.task.id&&['queued','running'].includes(state.task.status))||!valid; }
 
 async function createTask() {
-  const text=textArea.value.trim(); formError.textContent='';
-  if(text.length<10||text.length>10000){formError.textContent=t(state.language,'inputError');return;}
+  const text=textArea.value.trim(); const url=urlInput.value.trim(); formError.textContent='';
+  if(state.inputType==='text'&&(text.length<10||text.length>10000)){formError.textContent=t(state.language,'inputError');return;}
+  if(state.inputType==='url'){try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error()}catch{formError.textContent=t(state.language,'urlError');return;}}
   verifyButton.disabled=true;
   try {
-    const created=await api.createTask(text,'normal',state.language); state.inputText=text; state.task={...state.task,id:created.taskId,status:created.status,createdAt:created.createdAt};
-    textArea.disabled=true; clearButton.hidden=true; newButton.hidden=false;
+    const input=state.inputType==='url'?{inputType:'url',url}:{inputType:'text',text};
+    const created=await api.createTask(input,'normal',state.language); state.inputText=text; state.inputUrl=url; state.task={...state.task,id:created.taskId,status:created.status,createdAt:created.createdAt};
+    textArea.disabled=true; urlInput.disabled=true; clearButton.hidden=true; newButton.hidden=false;
     history.replaceState({},'',`/?task=${encodeURIComponent(created.taskId)}`);
     await restoreTask(created.taskId);
   } catch(error) { formError.textContent=error.message; updateSubmit(); }
@@ -67,7 +76,7 @@ async function createTask() {
 async function restoreTask(taskId) {
   try {
     const snapshot=await api.snapshot(taskId); state.language=snapshot.language||state.language; localStorage.setItem('gta-language',state.language); applyStaticLanguage(state.language); hydrateSnapshot(state,snapshot); state.task.id=taskId;
-    textArea.disabled=true; clearButton.hidden=true; newButton.hidden=false;
+    textArea.disabled=true; urlInput.disabled=true; clearButton.hidden=true; newButton.hidden=false;
     if(snapshot.status==='completed'){await loadFinalReport(taskId);state.connectionStatus='closed';}
     else if(snapshot.status==='failed'){state.connectionStatus='closed';}
     else connectEvents(taskId,snapshot.lastEventId);

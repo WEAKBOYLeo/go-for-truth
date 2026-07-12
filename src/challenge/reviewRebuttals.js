@@ -10,14 +10,15 @@ export async function reviewRebuttals(claim, challenges, evidenceRoom, modelProv
   const rebuttals = [];
 
   for (const challenge of challenges) {
-    const { json, trace } = await modelProvider.completeJson({
-      role: 'rebutter',
+    const result = await modelProvider.completeJson({
+      role: 'rebutter', stage: 'rebuttals', claimId: claim.id,
       messages: [
         { role: 'system', content: systemPrompt('rebuttal_reviewer') },
         { role: 'user', content: rebuttalPrompt(claim, challenge, evidenceRoom) },
       ],
     });
-    traces.push(trace);
+    const { json, trace } = result;
+    traces.push(...(result.traces || [trace]));
 
     const citedEvidenceIds = normalizeEvidenceIds(json.citedEvidenceIds, evidenceRoom);
     const evidenceSufficiency = inferEvidenceSufficiency({ json, challenge, evidenceRoom, citedEvidenceIds });

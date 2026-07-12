@@ -30,7 +30,10 @@ export function createTaskManager({ taskStore, cwd, verifyRunner = defaultVerify
     if (!task) return;
     taskStore.markRunning(taskId);
     try {
-      const result = await verifyRunner({ text: task.input.text, budgetMode: task.input.budgetMode, language: task.input.language }, {
+      const verificationInput = task.input.inputType === 'url'
+        ? { inputType: 'url', url: task.input.url }
+        : { inputType: 'text', text: task.input.text };
+      const result = await verifyRunner({ ...verificationInput, budgetMode: task.input.budgetMode, language: task.input.language }, {
         cwd, budgetMode: task.input.budgetMode, outputLanguage: task.input.language, taskId,
         onEvent: async (event) => taskStore.appendEvent(taskId, event),
       });

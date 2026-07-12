@@ -13,7 +13,7 @@ import {
   shouldRunFollowUp,
   summarizeConvergence,
 } from '../convergence/convergenceController.js';
-import { loadConfig, validateRuntimeConfig } from '../config/env.js';
+import { assertCompetitionConfig, loadConfig, validateRuntimeConfig } from '../config/env.js';
 import { runIndependentVerifiers } from '../consensus/independentVerify.js';
 import { buildEvidenceRoom, appendEvidenceFromQueries } from '../evidence/evidenceRoom.js';
 import { buildClaimEvidenceViewFromRoom, buildEventEvidenceIndexFromClaimReports } from '../evidence/eventEvidenceIndex.js';
@@ -49,6 +49,7 @@ export async function verify(commandInput, options = {}) {
     outputLanguage: commandInput.language ?? commandInput.outputLanguage ?? options.outputLanguage,
     stageLogLevel: commandInput.stageLogLevel ?? options.stageLogLevel,
   });
+  assertCompetitionConfig(config);
   const runtimeBudget = buildRuntimeBudget(config);
   applyRuntimeBudget(config, runtimeBudget);
   const warnings = validateRuntimeConfig(config);
@@ -153,6 +154,7 @@ export async function verify(commandInput, options = {}) {
         }));
         evidenceRoom = v3Loop.evidenceRoom;
       } catch (error) {
+        if (config.competitionMode) throw error;
         warnings.push(`V3 challenge/jury loop degraded for ${claim.id}: ${error.message}`);
         v3Loop = buildFallbackV3Loop(claimForPlanning, evidenceRoom, error);
       }
@@ -188,9 +190,10 @@ export async function verify(commandInput, options = {}) {
       claimReports.push(claimReport);
       await eventSink.emit({ type: 'claim.completed', claimId: claim.id, payload: { claimId: claim.id, priorSupportScore: claimReport.priorSupportScore, evidenceCount: claimReport.evidenceRoom?.evidences?.length || 0, indictmentCount: claimReport.indictmentRoom?.entries?.length || 0 } });
     } catch (error) {
+      await eventSink.emit({ type: 'claim.failed', claimId: claim.id, payload: { claimId: claim.id, error: { message: error.message, code: error.code } } });
+      if (config.competitionMode) throw error;
       warnings.push(`Claim ${claim.id} failed: ${error.message}`);
       claimReports.push(buildFailedClaimReport(claim, error));
-      await eventSink.emit({ type: 'claim.failed', claimId: claim.id, payload: { claimId: claim.id, error: { message: error.message } } });
     }
   }
 
@@ -233,19 +236,16 @@ export async function verify(commandInput, options = {}) {
     agreementLevel: finalAggregation.agreementLevel,
     modelVerdicts: finalAggregation.modelVerdicts,
   } });
+  const inferenceSteps = buildInferenceSteps(traces);
   const inferenceReport = buildInferenceReport({
-    id,
-    createdAt,
-    input,
-    claimReports,
-    eventEvidenceIndex,
-    eventIndictmentRoom,
-    finalAggregation,
-    overallPriorSupport: overallV2,
+    id, createdAt, input, claimReports, eventEvidenceIndex, eventIndictmentRoom,
+    finalAggregation, overallPriorSupport: overallV2, inferenceSteps,
   });
   const gonkaNetwork = buildGonkaNetwork(config, traces);
+  const gonkaSteps = inferenceSteps.filter((step) => step.provider === 'gonka');
+  const compliance = buildCompliance({ config, traces, claimReports, finalAggregation, monitorSummary: monitor.summary() });
   const reportWithoutAudit = {
-    schemaVersion: 'v3',
+    schemaVersion: 'v4',
     id,
     createdAt,
     runMode: inferRunMode(config, degradationStatus),
@@ -254,6 +254,15 @@ export async function verify(commandInput, options = {}) {
     degradationStatus,
     reliabilityStatus,
     gonkaNetwork,
+    gonka: {
+      router: gonkaNetwork.router,
+      modelsUsed: gonkaNetwork.modelsUsed,
+      requestIds: gonkaSteps.map((step) => step.requestId).filter(Boolean),
+      totalRequests: gonkaSteps.length,
+      missingRequestIdCount: gonkaSteps.filter((step) => step.status === 'ok' && !step.requestId).length,
+    },
+    compliance,
+    inferenceSteps,
     input,
     modelRouting: describeLoadedRouting(modelRouting),
     runtime: {
@@ -308,6 +317,48 @@ export async function verify(commandInput, options = {}) {
 }
 
 
+function buildInferenceSteps(traces = []) {
+  return traces.map((trace, index) => ({
+    stepId: trace.stepId || `step_${String(index + 1).padStart(4, '0')}`,
+    parentStepId: trace.parentStepId || null,
+    stage: trace.stage || 'model_reasoning',
+    stageLabel: inferenceStageLabel(trace.stage),
+    claimId: trace.claimId || null,
+    role: trace.role,
+    provider: trace.provider,
+    model: trace.model,
+    requestId: trace.requestId || null,
+    requestIdSource: trace.requestIdSource || null,
+    responseId: trace.responseId || null,
+    status: trace.callStatus === 'timeout' ? 'timeout' : trace.callStatus === 'failed' || trace.fallback ? 'failed' : 'ok',
+    requestIdUnavailable: Boolean(trace.requestIdUnavailable),
+    latencyMs: trace.latencyMs ?? null,
+    createdAt: trace.createdAt,
+  })).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)) || a.stepId.localeCompare(b.stepId));
+}
+
+function inferenceStageLabel(stage) {
+  return ({ extract_claims: '提取事实声明', verifier_and_challenge: '独立验证与质疑', rebuttals: '证据辩护', v3_challenge_jury: '质疑与陪审', severity: '严重性评估', final_aggregation: '最终聚合' })[stage] || stage || '模型推理';
+}
+
+function buildCompliance({ config, traces, claimReports, finalAggregation, monitorSummary }) {
+  const reasons = [];
+  const allAiCallsViaGonka = traces.length > 0 && traces.every((trace) => trace.provider === 'gonka' && !trace.fallback);
+  const allSuccessfulCallsHaveRequestId = allAiCallsViaGonka && traces.filter((trace) => !trace.fallback && !['failed', 'timeout'].includes(trace.callStatus)).every((trace) => Boolean(trace.requestId));
+  const queryLog = claimReports.flatMap((claimReport) => claimReport.evidenceRoom?.queryLog || []);
+  const realTimeSearchExecuted = queryLog.length > 0 && queryLog.some((entry) => ['ok', 'empty'].includes(entry.status || 'ok'));
+  const claimExtractionSucceeded = !monitorSummary.erroredStages?.includes('extract_claims') && claimReports.length > 0;
+  const finalAggregationSucceeded = Boolean(finalAggregation?.finalTruthScore !== undefined) && !monitorSummary.erroredStages?.includes('final_aggregation');
+  if (!config.competitionMode) reasons.push('Runtime profile is not competition.');
+  if (!allAiCallsViaGonka) reasons.push('Not all AI calls were successful Gonka calls.');
+  if (!allSuccessfulCallsHaveRequestId) reasons.push('At least one successful Gonka call has no Request ID.');
+  if (!claimExtractionSucceeded) reasons.push('Claim extraction did not complete.');
+  if (!realTimeSearchExecuted) reasons.push('Real-time search was not successfully executed.');
+  if (!finalAggregationSucceeded) reasons.push('Final aggregation did not complete.');
+  const status = config.competitionMode && reasons.length === 0 ? 'compliant' : 'non_compliant';
+  return { allAiCallsViaGonka, allSuccessfulCallsHaveRequestId, realTimeSearchExecuted, hasTraceableExplanation: traces.length > 0 && claimReports.length > 0, claimExtractionSucceeded, finalAggregationSucceeded, status, reasons };
+}
+
 function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh') {
   if (!eventSink || !provider?.completeJson) return provider;
   return new Proxy(provider, {
@@ -315,34 +366,37 @@ function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh') {
       if (property !== 'completeJson') return Reflect.get(target, property, receiver);
       return async (request) => {
         const startedAt = Date.now();
+        const stepId = request.stepId || `step_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
         const model = { label: request.role, modelId: request.model, role: request.role };
-        await eventSink.emit({ type: 'model.call_started', model, payload: { role: request.role, modelId: request.model } });
+        await eventSink.emit({ type: 'model.call_started', stage: request.stage, claimId: request.claimId, model, payload: { stepId, stage: request.stage, claimId: request.claimId || null, role: request.role, provider: 'gonka', modelId: request.model, status: 'started' } });
         try {
           const localizedRequest = {
             ...request,
+            stepId,
             messages: (request.messages || []).map((message, index) => index === 0 && message.role === 'system'
               ? { ...message, content: `${message.content}\n\n${languageInstruction(outputLanguage)}` }
               : message),
           };
           const result = await target.completeJson(localizedRequest);
-          const trace = result?.trace || {};
-          await eventSink.emit({
-            type: trace.callStatus === 'failed' || trace.callStatus === 'timeout' ? 'model.call_failed' : 'model.call_completed',
-            model: { ...model, modelId: trace.model || request.model, providerId: trace.provider },
-            payload: {
-              durationMs: trace.latencyMs ?? Date.now() - startedAt,
-              requestId: trace.requestId,
-              responseId: trace.responseId,
-              shardId: trace.shardId,
-              fallback: Boolean(trace.fallback),
-              fallbackReason: trace.fallbackReason,
-              repaired: Boolean(trace.repaired),
-              callStatus: trace.callStatus || 'ok',
-            },
-          });
+          for (const trace of result?.traces || [result?.trace || {}]) {
+            await eventSink.emit({
+              type: trace.callStatus === 'failed' || trace.callStatus === 'timeout' ? 'model.call_failed' : 'model.call_completed',
+              stage: trace.stage || request.stage, claimId: trace.claimId || request.claimId,
+              model: { ...model, label: trace.role || model.label, modelId: trace.model || request.model, providerId: trace.provider },
+              payload: {
+                stepId: trace.stepId, parentStepId: trace.parentStepId || null, stage: trace.stage || request.stage,
+                claimId: trace.claimId || request.claimId || null, role: trace.role || request.role, provider: trace.provider,
+                model: trace.model || request.model, requestId: trace.requestId, requestIdSource: trace.requestIdSource,
+                responseId: trace.responseId, shardId: trace.shardId, status: trace.callStatus || 'ok',
+                requestIdUnavailable: Boolean(trace.requestIdUnavailable), durationMs: trace.latencyMs ?? Date.now() - startedAt,
+                fallback: Boolean(trace.fallback), fallbackReason: trace.fallbackReason, repaired: Boolean(trace.repaired), callStatus: trace.callStatus || 'ok',
+                createdAt: trace.createdAt,
+              },
+            });
+          }
           return result;
         } catch (error) {
-          await eventSink.emit({ type: 'model.call_failed', model, payload: { durationMs: Date.now() - startedAt, error: { message: error.message, code: error.code } } });
+          await eventSink.emit({ type: 'model.call_failed', stage: request.stage, claimId: request.claimId, model, payload: { stepId, stage: request.stage, claimId: request.claimId || null, role: request.role, provider: 'gonka', status: error.name === 'AbortError' ? 'timeout' : 'failed', durationMs: Date.now() - startedAt, error: { message: error.message, code: error.code } } });
           throw error;
         }
       };

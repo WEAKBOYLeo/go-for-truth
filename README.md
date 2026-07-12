@@ -1,162 +1,124 @@
-# Gonka Truth Agent V3
+# Gonka Truth Agent V4
 
-Gonka Truth Agent V3 is a fact-verification demo for news, public claims, social posts, and Web3 incident statements. It keeps the V2 Gonka Router / cross-vendor consensus / evidence room / report anchoring stack, then implements the V3 adversarial protocol from `../V3-设计书.md`: clean-context meta-verdicts, rotating challenger roles, two-juror admission, an auditable indictment room, severity scoring, and three-model final aggregation.
+Gonka Truth Agent V4 是面向新闻、公共声明和普通网页的事实核验工作台。系统执行 Claim 提取、实时互联网检索、多模型质疑/陪审/聚合，输出 0–100 Truth Score、证据链、推理说明和每次 Gonka 调用的 Request ID。
 
-## Quick Start
+V4 对应 `../design-V4.md` 与 `../赛题.md`。当前范围支持文本和普通网页链接；暂不实现图片、OCR、深伪检测和推文专用解析。
+
+## 快速开始
 
 ```bash
 cd demo
 npm test
-node src/cli.js --text "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。" --mock
+cp .env.example .env
 npm run serve
 ```
 
-`--mock` runs the full V3 pipeline without external API keys. Reports are written to `reports/` as JSON, Markdown, and HTML.
+打开 `http://127.0.0.1:8787/`。
 
-## V3 Pipeline
-
-1. Extract externally verifiable claims.
-2. Build an Evidence Room with relevance gating, clustering, source quality, and hashes.
-3. Run independent verifier priors (`verifier_a` / `verifier_b`) as reference signals.
-4. For each claim, run the V3 challenge-jury loop:
-   - one model raises an atomic challenge;
-   - weak challenges are self-vetoed but kept in the audit trail;
-   - two jurors independently judge validity and duplication;
-   - admitted challenges enter the claim-level indictment room;
-   - a full challenger cycle with no new admission marks saturation.
-5. Score severity for every admitted indictment entry using three independent meta-verdicts.
-6. Run final three-model aggregation to produce the event-level Truth Score v3.
-7. Write JSON / Markdown / HTML reports and local or testnet anchor metadata.
-
-## Run Modes
-
-- `gonka_live`: Gonka Router is configured and all model calls return auditable request metadata.
-- `gonka_partial`: Gonka is configured but one or more calls degrade, fallback, or need repair.
-- `model_routing_debug`: project `model-routing.json` selects models, while API keys are read from a local SQLite secret DB.
-- `pi_models`: local Pi model credentials are used for development fallback.
-- `mock`: deterministic offline model/search providers are used for tests and demos.
-
-Every report includes `degradationStatus`, V3 protocol degradation flags, model traces, request IDs, shard IDs, JSON repair counts, fallback markers, and indictment-room hashes.
-
-## CLI
+开发态 Mock 验证：
 
 ```bash
-node src/cli.js --text "claim text"
-node src/cli.js --url "https://example.com/news"
-node src/cli.js --text "claim text" --mock
-node src/cli.js --text "claim text" --pi-models
-node src/cli.js --text "claim text" --model-routing
-node src/cli.js --text "claim text" --model-routing --model-routing-path model-routing.json
+node src/cli.js --text "某项目昨天被黑客攻击，损失 5000 万美元。" --mock
 ```
 
-Real Gonka verification requires `.env` values:
+Mock 只验证流程，报告固定为 `non_compliant`，不能作为比赛真实链路证明。
 
-```bash
-GONKA_BROKER_URL=https://api.gonkascan.com/v1
-GONKA_BROKER_API_KEY=...
+## Competition 正式模式
+
+```env
+GTA_RUNTIME_PROFILE=competition
 GTA_MODEL_PROVIDER=gonka
-node src/cli.js --text "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。"
+GONKA_BROKER_URL=<gonkarouter.io 官方控制台提供的 OpenAI-compatible endpoint>
+GONKA_BROKER_API_KEY=<token>
+GONKA_MODEL_CLAIM=moonshotai/Kimi-K2.6
+GONKA_MODEL_VERIFIER_A=moonshotai/Kimi-K2.6
+GONKA_MODEL_VERIFIER_B=MiniMaxAI/MiniMax-M2.7
+GONKA_MODEL_CHALLENGER=MiniMaxAI/MiniMax-M2.7
+GONKA_MODEL_REBUTTER=moonshotai/Kimi-K2.6
+GONKA_MODEL_AGGREGATOR=moonshotai/Kimi-K2.6
+GTA_SEARCH_PROVIDER=api
+TAVILY_API_KEY=<token>
+GTA_ENABLE_URL_FETCH=true
 ```
 
-## Web Workbench and HTTP API
+Competition 模式强制：
 
-Start the server, then open `http://127.0.0.1:8787/`:
+- 所有 AI 调用使用 `gonka` provider；
+- Router Endpoint 域名属于 `gonkarouter.io`；
+- Gonka 或检索配置缺失时禁止创建任务；
+- Gonka 调用失败时直接失败，禁止 Mock/Pi/routing fallback；
+- URL 正文提取失败时停止任务，不使用 URL 字符串伪装正文；
+- 每次成功 AI 调用独立记录 Request ID；
+- JSON 修复调用生成独立 trace，并通过 `parentStepId` 关联原请求；
+- 只有完整满足要求的报告标记 `runMode=gonka_live`、`compliance.status=compliant`。
 
-```bash
-npm run serve
+`GET /health` 返回不含密钥的 `competitionReady`、`checks` 和 `readinessReasons`。
+
+## 输入与 API
+
+异步文本任务：
+
+```http
+POST /api/verifications
+Content-Type: application/json
+
+{"inputType":"text","text":"待核验完整陈述","budgetMode":"normal","language":"zh"}
 ```
 
-The Web V1 workbench submits text as a background task, restores state after refresh, consumes domain events over SSE, and reconciles the live view with the final JSON report. It exposes Claim navigation, model roles, Evidence Room, challenge/jury rounds, Indictment Room, severity scores, final model scores, Truth Score, reliability limits, and report links.
+异步网页任务：
 
-Endpoints:
+```http
+POST /api/verifications
+Content-Type: application/json
+
+{"inputType":"url","url":"https://example.com/article","budgetMode":"normal","language":"zh"}
+```
+
+接口：
 
 ```text
-POST /api/verifications                    body: {"text":"...","budgetMode":"normal"}
-GET  /api/verifications/:taskId            task snapshot for refresh recovery
-GET  /api/verifications/:taskId/events     SSE stream; supports Last-Event-ID or ?after=
-GET  /api/verifications/:taskId/report     final report; 409 while still running
-
-POST /verify                               compatible synchronous API
-GET  /reports/:id                          full JSON; add ?format=html or ?format=md
-GET  /reports                              recent report index
-GET  /health                               service, runtime, and Web queue status
+POST /api/verifications
+GET  /api/verifications/:taskId
+GET  /api/verifications/:taskId/events
+GET  /api/verifications/:taskId/report
+POST /verify
+GET  /reports
+GET  /reports/:id?format=json|md|html
+GET  /health
 ```
 
-The public async API does not accept `mock`, model-routing, provider, or secret controls from browser input. Runtime mode is selected by server configuration and disclosed in the UI.
+网页提取优先使用 Tavily Extract API；不可用时使用受限 HTTP Fetch。HTTP Fetch 禁止 localhost、私网地址和危险重定向，并限制超时、Content-Type、响应大小及重定向次数。
 
-## V3 Report Contents
+## V4 报告
 
-- **V3 Adversarial Protocol**: participants, thresholds, simulated-identity degradation flags.
-- **Verifier Priors**: independent `verifier_a` / `verifier_b` verdicts and consensus score.
-- **Evidence Room**: relevance score, listing-page penalty, semantic clustering, source tier, quality profile, hashes.
-- **Indictment Room**: admitted challenges, rejected/self-vetoed/duplicate candidates, jury scores, convergence trace.
-- **Severity Scoring**: three scores per indictment entry plus disagreement level.
-- **Final Aggregation**: three final model scores and atomic reasons; median score is exposed as Truth Score v3.
-- **Audit Anchor**: report hash, evidence hashes, challenge-ledger hashes, indictment-room hashes, and timestamp/testnet metadata.
+JSON、Markdown、HTML 报告包含：
 
-## Runtime Budgets and Stage Logs
+- `schemaVersion: "v4"`；
+- `runMode` 与 `compliance`；
+- 原始输入、网页标题、域名、提取时间和提取方式；
+- Claim、Evidence Room、检索状态和内容哈希；
+- verifier、challenger、juror、severity、aggregator 结果；
+- `inferenceSteps`：阶段、角色、模型、Claim、状态、耗时、Request ID；
+- `gonka`：Router、模型、Request ID 集合、请求总数和缺失数；
+- Truth Score、Verdict、Verification Confidence、`whyNotHigher`、`whyNotLower`；
+- 审计哈希与可选时间戳/测试网锚定信息。
 
-Real API runs can be expensive because runtime depends on claim count, search fanout, and V3 saturation. Use a budget mode to tune this:
+## 运行模式
 
-```bash
-node src/cli.js --text "claim text" --model-routing --budget fast
-node src/cli.js --text "claim text" --model-routing --budget normal
-node src/cli.js --text "claim text" --model-routing --budget strict
-```
+- `gonka_live`：Competition 要求完整满足；
+- `gonka_partial`：Gonka 调用成功但 Request ID 或流程完整性不足；
+- `model_routing_debug`：本地 routing 调试；
+- `pi_models`：Pi 模型开发模式；
+- `mock`：确定性离线测试。
 
-- `fast`: fewer claims, fewer searches, one saturation cycle; best for quick API smoke tests.
-- `normal`: balanced default.
-- `strict`: more claims, more search results, more V3 cycles and stricter saturation.
+除 `gonka_live + compliant` 外，均不能作为赛题正式验收结果。
 
-Stage logs are emitted to stderr and also written into `report.runtime.stageSummary`:
-
-```bash
-node src/cli.js --text "claim text" --model-routing --budget fast --stage-log verbose
-```
-
-Useful env overrides include `GTA_MAX_CLAIMS`, `GTA_INITIAL_QUERY_BUDGET`, `GTA_SEARCH_RESULTS_PER_QUERY`, `GTA_V3_REQUIRED_SATURATION_CYCLES`, `GTA_STAGE_TIMEOUT_MS`, and per-stage values like `GTA_TIMEOUT_V3_CHALLENGE_JURY_MS`.
-
-## Model Routing Debug Layer
-
-`model-routing.json` is the debugging model access layer. It does not store API keys. It maps roles to provider/model IDs and non-secret provider metadata. API keys are resolved from `.local/model-secrets.sqlite`.
-
-The default routing config currently maps all roles and all three V3 judge identities to:
-
-```text
-deepseek/deepseek-v4-flash
-```
-
-This is intentionally marked as `debug_same_model`, not as three independent vendors. Reports expose this under `modelRouting`, `v3Protocol.participants`, and `degradationStatus.v3ProtocolDegradations`.
-
-To migrate existing Pi provider keys once into the local DB:
-
-```bash
-node scripts/importModelSecrets.js --source ~/.pi/agent/models.json --db .local/model-secrets.sqlite
-```
-
-After migration, runtime model routing does not read `models.json`; it reads only `model-routing.json` and the local SQLite DB.
-
-## Environment
-
-Copy `.env.example` to `.env` and fill only the services you need.
-
-Important variables:
-
-- `GONKA_BROKER_URL`, `GONKA_BROKER_API_KEY`
-- `GONKA_MODEL_CLAIM`, `GONKA_MODEL_VERIFIER_A`, `GONKA_MODEL_VERIFIER_B`
-- `GONKA_MODEL_CHALLENGER`, `GONKA_MODEL_REBUTTER`, `GONKA_MODEL_AGGREGATOR`, `GONKA_MODEL_A/B/C`
-- `GTA_MODEL_ROUTING_PATH` for debug model routing
-- `GTA_MODEL_SECRET_DB` for local SQLite provider API keys
-- `GTA_V3_SELF_VETO_THRESHOLD`, `GTA_V3_JURY_ADMISSION_THRESHOLD`, `GTA_V3_MAX_CHALLENGE_CYCLES`
-- `GTA_SEARCH_PROVIDER`, `TAVILY_COMMAND`, `TAVILY_API_KEY`
-- `GTA_ANCHOR_MODE`, `GTA_ANCHOR_TX_HASH`, `GTA_ANCHOR_EXPLORER_URL`
-- `GTA_REPORTS_DIR`, `HOST`, `PORT`
-
-Search defaults to `GTA_SEARCH_PROVIDER=auto`, which tries the local `tavily search --json` command first, then the Tavily API key, then an empty search fallback. Mock mode uses deterministic in-memory search results.
-
-## Validation
+## 验证
 
 ```bash
 npm test
-node src/cli.js --text "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。" --mock
+node --check src/gonka/gonkaClient.js
+node --check src/core/orchestrator.js
 ```
+
+真实验收必须配置真实 Gonka Token 和 Tavily Key，分别跑文本、普通网页链接、Gonka 失败三类用例；禁止使用 `--mock`、`model_routing_debug`、Pi provider 或手写 fixture 冒充真实链路结果。

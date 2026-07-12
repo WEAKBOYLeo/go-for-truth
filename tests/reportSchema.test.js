@@ -6,12 +6,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { verify } from '../src/index.js';
 
-test('verification report exposes v3 schema fields', async () => {
+test('verification report exposes v4 schema fields', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'gta-v3-'));
   process.env.GTA_REPORTS_DIR = 'reports';
   const { report, paths } = await verify({ text: '某项目损失 5000 万美元。', mock: true }, { cwd, mock: true });
 
-  assert.equal(report.schemaVersion, 'v3');
+  assert.equal(report.schemaVersion, 'v4');
+  assert.equal(Array.isArray(report.inferenceSteps), true);
+  assert.ok(report.gonka);
+  assert.ok(report.compliance);
+  assert.equal(report.compliance.status, 'non_compliant');
   assert.ok(report.degradationStatus);
   assert.equal(report.degradationStatus.overallMode, 'mock');
   assert.ok(report.gonkaNetwork);

@@ -7,14 +7,15 @@ const FAILURE_MODES = new Set(['time', 'number', 'source', 'quote', 'causal', 's
 const TARGET_FIELDS = new Set(['subject', 'time', 'location', 'quantity', 'quote', 'causal_link', 'source', 'overall']);
 
 export async function generateChallenges(claim, evidenceRoom, modelProvider, traces, warnings) {
-  const { json, trace } = await modelProvider.completeJson({
-    role: 'challenger',
+  const result = await modelProvider.completeJson({
+    role: 'challenger', stage: 'verifier_and_challenge', claimId: claim.id,
     messages: [
       { role: 'system', content: systemPrompt('challenger') },
       { role: 'user', content: challengePrompt(claim, evidenceRoom) },
     ],
   });
-  traces.push(trace);
+  const { json, trace } = result;
+  traces.push(...(result.traces || [trace]));
 
   const rawChallenges = Array.isArray(json.challenges) ? json.challenges : [];
   const modelChallenges = rawChallenges.slice(0, 3).map((challenge, index) => normalizeChallenge({
