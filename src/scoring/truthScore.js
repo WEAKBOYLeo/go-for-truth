@@ -1,6 +1,7 @@
 import { verdictFromScore } from '../core/types.js';
 import { buildEvidenceQualityProfile } from '../evidence/evidenceQuality.js';
 import { scoreBandSummary } from './scoreSemantics.js';
+import { buildSemanticTruthScoreLedger } from './semanticTruthScore.js';
 
 const CONSENSUS_FACTORS = {
   high: 1,
@@ -53,10 +54,24 @@ export function scoreClaim(claim, evidenceRoom, challengeLedger, claimQuality = 
   const whyNotHigher = buildWhyNotHigher(evidenceRoom, challengeLedger, falseRisk, riskContributions, evidenceProfile, claimQuality, modelConsensus);
   const whyNotLower = buildWhyNotLower(evidenceRoom, challengeLedger, supportConfidence, evidenceProfile, modelConsensus);
 
+  const semanticTruthScore = buildSemanticTruthScoreLedger({
+    claim,
+    evidenceRoom,
+    challengeLedger,
+    claimQuality,
+    modelConsensus,
+    fallbackScore: priorSupportScore,
+  });
+
+  if (semanticTruthScore.semanticAvailable) {
+    priorSupportScore = semanticTruthScore.claimScore;
+  }
+
+  const finalVerdict = semanticTruthScore.semanticAvailable ? semanticTruthScore.verdict : verdict;
   const priorBand = scoreBandSummary(priorSupportScore);
   return {
     priorSupportScore,
-    priorSupportVerdict: verdict,
+    priorSupportVerdict: finalVerdict,
     priorSupportBand: priorBand,
     supportConfidence,
     falseRisk,
@@ -65,11 +80,15 @@ export function scoreClaim(claim, evidenceRoom, challengeLedger, claimQuality = 
     verdictModifiers,
     whyNotHigher,
     whyNotLower,
+    semanticTruthScore,
+    slotBreakdown: semanticTruthScore.slots,
     scoreBreakdown: {
-      scoreType: 'prior_support',
+      scoreType: semanticTruthScore.semanticAvailable ? 'semantic_fact_accuracy_ledger' : 'prior_support',
       priorSupportScore,
-      priorSupportVerdict: verdict,
+      priorSupportVerdict: finalVerdict,
       priorSupportBand: priorBand,
+      semanticTruthScore,
+      slotBreakdown: semanticTruthScore.slots,
       components,
       riskContributions,
       verdictModifiers,

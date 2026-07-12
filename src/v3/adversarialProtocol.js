@@ -28,6 +28,7 @@ export async function runV3ChallengeJuryLoop({
   traces,
   warnings = [],
   config,
+  eventSink,
 }) {
   const params = config.v3 || {};
   const selfThreshold = params.selfVetoThreshold ?? 58;
@@ -56,6 +57,9 @@ export async function runV3ChallengeJuryLoop({
     const challenger = participants[attempt % participants.length];
     const jurors = participants.filter((participant) => participant.label !== challenger.label).slice(0, 2);
     const existingForPrompt = [...existingIndictments, ...entries];
+    await eventSink?.emit({ type: 'model.role_assigned', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(challenger, 'challenger'), payload: { round: attempt, status: 'active' } });
+    for (const juror of jurors) await eventSink?.emit({ type: 'model.role_assigned', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(juror, 'juror'), payload: { round: attempt, status: 'waiting' } });
+    await eventSink?.emit({ type: 'challenge.started', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(challenger, 'challenger'), payload: { round: attempt } });
     const challengeVerdict = await runMetaVerdict({
       role: 'challenger',
       modelIdentity: challenger,
@@ -72,18 +76,23 @@ export async function runV3ChallengeJuryLoop({
       searchProvider,
       budget: { maxSearchCalls: params.maxSearchCallsPerMetaVerdict ?? 1 },
       warnings,
+      eventSink,
     });
     room = challengeVerdict.evidenceRoom;
     metaVerdicts.push(challengeVerdict.record);
 
     const candidate = normalizeChallengeCandidate(challengeVerdict, claim, room);
+    await eventSink?.emit({ type: 'challenge.proposed', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(challenger, 'challenger'), payload: { round: attempt, ...candidate } });
     let outcome = 'self_vetoed';
     let entryId;
 
     if (candidate.challengerSelfScore < selfThreshold) {
-      rejections.push(buildRejection({ claim, attempt, challenger, candidate, rejectionType: 'self_vetoed', reason: `challenger self score ${candidate.challengerSelfScore} < ${selfThreshold}` }));
+      const rejection = buildRejection({ claim, attempt, challenger, candidate, rejectionType: 'self_vetoed', reason: `challenger self score ${candidate.challengerSelfScore} < ${selfThreshold}` });
+      rejections.push(rejection);
+      await eventSink?.emit({ type: 'challenge.self_vetoed', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(challenger, 'challenger'), payload: rejection });
     } else {
       const juryResults = [];
+      await eventSink?.emit({ type: 'jury.started', stage: 'v3_challenge_jury', claimId: claim.id, payload: { round: attempt, jurors: jurors.map((juror) => publicModel(juror, 'juror')) } });
       for (const juror of jurors) {
         const juryVerdict = await runMetaVerdict({
           role: 'juror',
@@ -101,16 +110,21 @@ export async function runV3ChallengeJuryLoop({
           searchProvider,
           budget: { maxSearchCalls: params.maxSearchCallsPerMetaVerdict ?? 1 },
           warnings,
+          eventSink,
         });
         room = juryVerdict.evidenceRoom;
         metaVerdicts.push(juryVerdict.record);
-        juryResults.push(normalizeJuryResult(juryVerdict, room));
+        const juryResult = normalizeJuryResult(juryVerdict, room);
+        juryResults.push(juryResult);
+        await eventSink?.emit({ type: 'jury.verdict', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(juror, 'juror'), payload: { round: attempt, jurorIndex: juryResults.length - 1, ...juryResult, requestId: juryVerdict.record?.requestId } });
       }
 
       const duplicate = juryResults.find((result) => result.isDuplicate);
       if (duplicate) {
         outcome = 'duplicate_rejected';
-        rejections.push(buildRejection({ claim, attempt, challenger, candidate, rejectionType: 'duplicate_rejected', reason: duplicate.reasonClaim, duplicateOfEntryId: duplicate.duplicateOfEntryId }));
+        const rejection = buildRejection({ claim, attempt, challenger, candidate, rejectionType: 'duplicate_rejected', reason: duplicate.reasonClaim, duplicateOfEntryId: duplicate.duplicateOfEntryId });
+        rejections.push(rejection);
+        await eventSink?.emit({ type: 'challenge.duplicate_rejected', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(challenger, 'challenger'), payload: rejection });
       } else {
         const jurorAvgScore = Math.round(juryResults.reduce((sum, result) => sum + result.confidenceScore, 0) / Math.max(1, juryResults.length));
         if (jurorAvgScore >= juryThreshold) {
@@ -131,9 +145,12 @@ export async function runV3ChallengeJuryLoop({
           entry.hash = hashObject(entry);
           entries.push(entry);
           admissionsInCycle += 1;
+          await eventSink?.emit({ type: 'challenge.admitted', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(challenger, 'challenger'), payload: { entry: { ...entry, challengeValidityScore: Math.round((entry.challengerSelfScore + entry.jurorAvgScore) / 2) } } });
         } else {
           outcome = 'jury_rejected';
-          rejections.push(buildRejection({ claim, attempt, challenger, candidate, rejectionType: 'jury_rejected', reason: `jury average score ${jurorAvgScore} < ${juryThreshold}` }));
+          const rejection = buildRejection({ claim, attempt, challenger, candidate, rejectionType: 'jury_rejected', reason: `jury average score ${jurorAvgScore} < ${juryThreshold}` });
+          rejections.push(rejection);
+          await eventSink?.emit({ type: 'challenge.jury_rejected', stage: 'v3_challenge_jury', claimId: claim.id, model: publicModel(challenger, 'challenger'), payload: rejection });
         }
       }
     }
@@ -147,6 +164,7 @@ export async function runV3ChallengeJuryLoop({
         consecutiveSaturatedCycles += 1;
         if (consecutiveSaturatedCycles >= requiredSaturationCycles) {
           convergenceTraceV3.saturationReached = true;
+          await eventSink?.emit({ type: 'claim.converged', stage: 'v3_challenge_jury', claimId: claim.id, payload: { rounds: attempt + 1, saturationReached: true } });
           break;
         }
       } else {
@@ -160,6 +178,7 @@ export async function runV3ChallengeJuryLoop({
   if (!convergenceTraceV3.saturationReached && attempt >= maxAttempts) {
     convergenceTraceV3.stoppedByHardCap = true;
     warnings.push(`V3 challenge loop for ${claim.id} stopped by hard cap before saturation.`);
+    await eventSink?.emit({ type: 'claim.hard_cap_reached', stage: 'v3_challenge_jury', claimId: claim.id, payload: { rounds: attempt, stoppedByHardCap: true } });
   }
 
   const indictmentRoom = buildIndictmentRoom({ claim, entries, rejections, metaVerdicts, convergenceTraceV3 });
@@ -209,6 +228,16 @@ function buildIndictmentRoom({ claim, entries, rejections, metaVerdicts, converg
     convergenceTraceV3,
   };
   return { ...withoutHash, roomHash: hashObject(withoutHash) };
+}
+
+function publicModel(participant, role) {
+  return {
+    label: participant.label,
+    providerId: participant.providerId,
+    modelId: participant.modelId || participant.model,
+    role,
+    realIdentity: participant.realIdentity !== false,
+  };
 }
 
 function summarizeIndictments(entries) {

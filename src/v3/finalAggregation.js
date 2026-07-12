@@ -3,7 +3,7 @@ import { runMetaVerdict, clampScore } from './metaVerdict.js';
 import { buildScoreSemanticsSummary, scoreBandSummary } from '../scoring/scoreSemantics.js';
 import { buildFinalAggregationEvidenceRoom } from '../evidence/eventEvidenceIndex.js';
 
-export async function runFinalAggregationV3({ claimReports, indictmentEntries, participants, modelProvider, traces, warnings = [], config, eventEvidenceIndex }) {
+export async function runFinalAggregationV3({ claimReports, indictmentEntries, participants, modelProvider, traces, warnings = [], config, eventEvidenceIndex, eventSink }) {
   if (claimReports.length === 0) {
     return {
       eventId: 'empty_event',
@@ -12,7 +12,7 @@ export async function runFinalAggregationV3({ claimReports, indictmentEntries, p
       agreementLevel: 'low',
       finalTruthScore: 50,
       finalVerdict: 'uncertain',
-      summary: 'No externally verifiable claim was extracted from the input.',
+      summary: config?.outputLanguage === 'en' ? 'No externally verifiable claim was extracted from the input.' : '未能从输入中提取出可由外部证据核验的事实声明。',
     };
   }
 
@@ -38,7 +38,10 @@ export async function runFinalAggregationV3({ claimReports, indictmentEntries, p
     : claimReports[0].evidenceRoom;
 
   const modelVerdicts = [];
+  await eventSink?.emit({ type: 'final_aggregation.started', stage: 'final_aggregation', payload: { eventId, participantCount: participants.length, claimCount: claimReports.length, indictmentEntryCount: indictmentEntries.length } });
   for (const participant of participants) {
+    const eventModel = { label: participant.label, providerId: participant.providerId, modelId: participant.modelId || participant.model, role: 'final_aggregator', realIdentity: participant.realIdentity !== false };
+    await eventSink?.emit({ type: 'model.role_assigned', stage: 'final_aggregation', model: eventModel, payload: { eventId, status: 'active' } });
     const evidenceRoom = finalEvidenceRoom;
     const verdict = await runMetaVerdict({
       role: 'final_aggregator',
@@ -75,13 +78,17 @@ export async function runFinalAggregationV3({ claimReports, indictmentEntries, p
       searchProvider: null,
       budget: { maxSearchCalls: 0 },
       warnings,
+      eventSink,
     });
-    modelVerdicts.push({
+    const modelVerdict = {
       model: participant.label,
       finalScore: clampScore(verdict.json.finalScore ?? verdict.json.confidenceScore ?? verdict.record.confidenceScore, 50),
       summaryReasonClaim: String(verdict.json.summaryReasonClaim || verdict.json.reasonClaim || verdict.record.reasonClaim).trim(),
       metaVerdictId: verdict.record.id,
-    });
+      requestId: verdict.record.requestId,
+    };
+    modelVerdicts.push(modelVerdict);
+    await eventSink?.emit({ type: 'final_aggregation.model_scored', stage: 'final_aggregation', model: eventModel, payload: modelVerdict });
   }
 
   const scores = modelVerdicts.map((item) => item.finalScore);
@@ -95,8 +102,9 @@ export async function runFinalAggregationV3({ claimReports, indictmentEntries, p
     agreementLevel,
     eventEvidenceIndex,
   });
-  const finalTruthScore = truthScoreCalculation.blendedScore;
+  const finalTruthScore = truthScoreCalculation.finalTruthScore ?? truthScoreCalculation.blendedScore;
   const truthBand = scoreBandSummary(finalTruthScore);
+  await eventSink?.emit({ type: 'final_aggregation.completed', stage: 'final_aggregation', payload: { eventId, agreementLevel, finalTruthScore, modelVerdicts, truthScoreCalculation } });
   return {
     eventId,
     inputSummary,
@@ -109,7 +117,7 @@ export async function runFinalAggregationV3({ claimReports, indictmentEntries, p
     finalTruthScore,
     finalTruthBand: truthBand,
     finalVerdict: verdictFromScore(finalTruthScore),
-    summary: buildSummary(finalTruthScore, agreementLevel, indictmentEntries, claimReports, truthBand, indictmentRiskSummary),
+    summary: buildSummary(finalTruthScore, agreementLevel, indictmentEntries, claimReports, truthBand, indictmentRiskSummary, config?.outputLanguage),
   };
 }
 
@@ -137,6 +145,63 @@ function median(scores) {
 }
 
 function calculateTransparentTruthScore({ claimReports, indictmentRiskSummary, modelMedianScore, agreementLevel, eventEvidenceIndex }) {
+  const semanticLedgers = claimReports.map((claimReport) => claimReport.semanticTruthScore).filter(Boolean);
+  const semanticAvailable = semanticLedgers.length > 0 && semanticLedgers.every((ledger) => ledger.semanticAvailable);
+  if (semanticAvailable) {
+    const weighted = weightedAverage(semanticLedgers.map((ledger) => ({
+      score: ledger.claimScore,
+      weight: ledger.claimImportance || 1,
+    })));
+    const finalTruthScore = clampScore(weighted, 50);
+    const verificationConfidence = round3(Math.min(...semanticLedgers.map((ledger) => ledger.verificationConfidence ?? 0.5)));
+    const slots = semanticLedgers.flatMap((ledger) => ledger.slots || []);
+    return {
+      version: 'truth_score_v4_semantic_fact_accuracy_ledger',
+      formula: 'finalTruthScore = weightedAverage(claim.semanticTruthScore.claimScore); verification confidence is tracked separately from semantic truth.',
+      finalTruthScore,
+      rawTruthScore: finalTruthScore,
+      verdict: verdictFromScore(finalTruthScore),
+      verificationConfidence,
+      reliabilityLevel: 'pending_gate',
+      reliabilityAdjusted: false,
+      claims: semanticLedgers.map((ledger) => ({
+        claimId: ledger.claimId,
+        claimText: ledger.claimText,
+        claimImportance: ledger.claimImportance,
+        claimScore: ledger.claimScore,
+        verdict: ledger.verdict,
+        ledgerStatus: ledger.ledgerStatus,
+        canonicalSource: ledger.canonicalSource,
+        canonicalFact: ledger.canonicalFact,
+        claimedSlots: ledger.claimedSlots,
+        canonicalSlots: ledger.canonicalSlots,
+        alignedSlots: ledger.alignedSlots,
+        atomicFacts: ledger.atomicFacts,
+        capsApplied: ledger.capsApplied,
+        uncertaintyReasons: ledger.uncertaintyReasons,
+      })),
+      reportAggregation: {
+        method: 'importance_weighted_average',
+        claimCount: semanticLedgers.length,
+        semanticClaimScores: semanticLedgers.map((ledger) => ledger.claimScore),
+        modelMedianScore,
+        agreementLevel,
+        indictmentRiskSummary,
+        note: 'Model and indictment signals remain audit/verification-confidence inputs; they do not overwrite deterministic semantic slot accuracy for calibrated canonical facts.',
+      },
+      topCorrectSlots: slots.filter((slot) => ['exact_match', 'equivalent', 'compatible_generalization'].includes(slot.relation)).slice(0, 12),
+      topIncorrectSlots: slots.filter((slot) => ['wrong_value', 'contradiction', 'overclaim'].includes(slot.relation)).slice(0, 12),
+      topIncompleteSlots: slots.filter((slot) => ['partial_subset', 'partial_overlap', 'incomplete_scope'].includes(slot.relation)).slice(0, 12),
+      topUnverifiedSlots: slots.filter((slot) => ['unsupported', 'unverifiable'].includes(slot.relation)).slice(0, 12),
+      scoreLedger: semanticLedgers.flatMap((ledger) => ledger.scoreLedger || []),
+      calibrationWarnings: semanticLedgers.flatMap((ledger) => ledger.calibrationWarnings || []),
+      deterministicScore: finalTruthScore,
+      modelMedianScore,
+      modelWeight: 0,
+      blendedScore: finalTruthScore,
+    };
+  }
+
   const priorScores = claimReports.map((claimReport) => Number(claimReport.priorSupportScore ?? claimReport.modelConsensus?.consensusScore ?? 50));
   const priorAverage = priorScores.length
     ? Math.round(priorScores.reduce((sum, score) => sum + score, 0) / priorScores.length)
@@ -174,20 +239,33 @@ function calculateTransparentTruthScore({ claimReports, indictmentRiskSummary, m
     modelMedianScore,
     modelWeight,
     blendedScore,
+    verificationConfidence: 0.5,
   };
+}
+
+function weightedAverage(items) {
+  const valid = items.filter((item) => Number.isFinite(Number(item.score)) && Number.isFinite(Number(item.weight)) && Number(item.weight) > 0);
+  if (!valid.length) return 50;
+  const totalWeight = valid.reduce((sum, item) => sum + Number(item.weight), 0);
+  return Math.round(valid.reduce((sum, item) => sum + Number(item.score) * Number(item.weight), 0) / totalWeight);
 }
 
 function scoresAreUsable(score) {
   return Number.isFinite(Number(score));
 }
 
-function buildSummary(score, agreementLevel, indictmentEntries, claimReports, truthBand, riskSummary) {
+function round3(value) {
+  return Number(Number(value || 0).toFixed(3));
+}
+
+function buildSummary(score, agreementLevel, indictmentEntries, claimReports, truthBand, riskSummary, language = 'zh') {
   const highSeverity = indictmentEntries.filter((entry) => ((entry.challengeSeverityScore ?? entry.severity?.avgScore ?? 0) >= 70)).length;
   const priorConflicts = claimReports.filter((claimReport) => {
     const prior = claimReport.priorSupportScore ?? claimReport.modelConsensus?.consensusScore ?? 50;
     return Math.abs(prior - score) >= 30;
   }).length;
-  return `Truth Score v3 is ${score} (${truthBand.label}, agreement=${agreementLevel}). ${claimReports.length} claim(s) were reviewed, ${indictmentEntries.length} indictment item(s) were admitted, max risk impact is ${riskSummary.maxRiskImpactScore}, ${highSeverity} high-severity item(s) remain, and ${priorConflicts} prior/final conflict(s) were detected.`;
+  if (language === 'en') return `Truth Score is ${score} (${truthBand.label}, agreement=${agreementLevel}). ${claimReports.length} claim(s) were reviewed, ${indictmentEntries.length} indictment item(s) were admitted, max risk impact is ${riskSummary.maxRiskImpactScore}, ${highSeverity} high-severity item(s) remain, and ${priorConflicts} prior/final conflict(s) were detected.`;
+  return `Truth Score 为 ${score}（${truthBand.label}，一致性=${agreementLevel}）。共核验 ${claimReports.length} 条 Claim，准入 ${indictmentEntries.length} 条罪证，最高风险影响为 ${riskSummary.maxRiskImpactScore}；仍有 ${highSeverity} 条高严重性罪证，并检测到 ${priorConflicts} 处先验与终审冲突。`;
 }
 
 function buildIndictmentRiskSummary(indictmentEntries) {

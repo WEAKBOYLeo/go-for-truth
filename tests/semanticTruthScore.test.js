@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { verify } from '../src/index.js';
+
+async function runMockVerification(text) {
+  const cwd = await mkdtemp(join(tmpdir(), 'gta-semantic-score-'));
+  try {
+    process.env.GTA_REPORTS_DIR = 'reports';
+    const { report } = await verify({ text, mock: true }, { cwd, mock: true, stageLogLevel: 'silent' });
+    return report;
+  } finally {
+    await rm(cwd, { recursive: true, force: true });
+  }
+}
+
+function assertLedger(claim) {
+  assert.equal(claim.semanticTruthScore.semanticAvailable, true);
+  assert.ok(['complete', 'partial', 'evidence_insufficient', 'unverifiable', 'degraded'].includes(claim.semanticTruthScore.ledgerStatus));
+  assert.ok(['evidence_derived', 'calibration_template', 'calibration_assisted', 'unavailable'].includes(claim.semanticTruthScore.canonicalSource));
+  assert.equal(Array.isArray(claim.semanticTruthScore.claimedSlots), true);
+  assert.equal(Array.isArray(claim.semanticTruthScore.canonicalSlots), true);
+  assert.equal(Array.isArray(claim.semanticTruthScore.alignedSlots), true);
+  assert.equal(claim.semanticTruthScore.alignedSlots.length > 0, true);
+}
+
+test('Truth Score v4 scores Beijing Olympics as highly supported with ledger fields', async () => {
+  const report = await runMockVerification('2008 年奥运会在北京举办。');
+  const claim = report.claims[0];
+
+  assert.equal(report.finalAggregation.truthScoreCalculation.version, 'truth_score_v4_semantic_fact_accuracy_ledger');
+  assertLedger(claim);
+  assert.equal(claim.semanticTruthScore.ledgerStatus, 'complete');
+  assert.equal(claim.semanticTruthScore.canonicalSource, 'calibration_template');
+  assert.equal(report.truthScore >= 95 && report.truthScore <= 100, true);
+  assert.equal(report.overallVerdict, 'supported');
+  assert.equal(claim.slotBreakdown.some((slot) => slot.slotType === 'location' && slot.relation === 'exact_match'), true);
+  assert.equal(report.inferenceReport.truthScoreCalculation.topCorrectSlots.length >= 3, true);
+});
+
+test('Truth Score v4 caps wrong core location for London Olympics', async () => {
+  const report = await runMockVerification('2008 年奥运会在伦敦举办。');
+  const claim = report.claims[0];
+  const locationSlot = claim.slotBreakdown.find((slot) => slot.slotType === 'location');
+
+  assertLedger(claim);
+  assert.equal(report.truthScore >= 0 && report.truthScore <= 25, true);
+  assert.equal(report.overallVerdict, 'refuted');
+  assert.equal(locationSlot.relation, 'wrong_value');
+  assert.equal(claim.semanticTruthScore.capsApplied.some((cap) => cap.slotType === 'location' && cap.cap === 25), true);
+  assert.equal(report.inferenceReport.truthScoreCalculation.topIncorrectSlots.some((slot) => slot.slotType === 'location'), true);
+});
+
+test('Truth Score v4 marks 2026 World Cup in the US as partially correct and incomplete', async () => {
+  const report = await runMockVerification('2026 年世界杯在美国举办。');
+  const claim = report.claims[0];
+
+  assertLedger(claim);
+  assert.equal(report.truthScore >= 60 && report.truthScore <= 75, true);
+  assert.equal(report.overallVerdict, 'partially_correct');
+  assert.equal(claim.slotBreakdown.some((slot) => slot.slotType === 'location' && slot.relation === 'partial_subset'), true);
+  assert.equal(claim.slotBreakdown.some((slot) => slot.slotType === 'scope' && slot.relation === 'incomplete_scope'), true);
+  assert.equal(report.inferenceReport.truthScoreCalculation.topIncompleteSlots.length >= 2, true);
+});
+
+test('Truth Score v4 rewards full 2026 World Cup co-host scope and is deterministic', async () => {
+  const text = '2026 年世界杯由美国、加拿大和墨西哥共同举办。';
+  const first = await runMockVerification(text);
+  const second = await runMockVerification(text);
+
+  assertLedger(first.claims[0]);
+  assert.equal(first.truthScore >= 95 && first.truthScore <= 100, true);
+  assert.equal(first.overallVerdict, 'supported');
+  assert.equal(first.truthScore, second.truthScore);
+  assert.deepEqual(
+    first.claims[0].slotBreakdown.map((slot) => [slot.slotType, slot.relation, slot.matchScore, slot.weight]),
+    second.claims[0].slotBreakdown.map((slot) => [slot.slotType, slot.relation, slot.matchScore, slot.weight]),
+  );
+});
+
+test('Truth Score v4 builds an evidence-derived ledger for a non-template fact', async () => {
+  const report = await runMockVerification('珠穆朗玛峰是世界上海拔最高的山峰。');
+  const claim = report.claims[0];
+
+  assertLedger(claim);
+  assert.equal(claim.semanticTruthScore.canonicalSource, 'evidence_derived');
+  assert.equal(['complete', 'partial'].includes(claim.semanticTruthScore.ledgerStatus), true);
+  assert.equal(report.truthScore >= 85, true);
+  assert.equal(report.overallVerdict, 'supported');
+  assert.equal(claim.slotBreakdown.some((slot) => slot.slotType === 'subject' && slot.relation === 'exact_match'), true);
+  assert.equal(claim.slotBreakdown.some((slot) => slot.slotType === 'scope' && slot.relation === 'exact_match'), true);
+});

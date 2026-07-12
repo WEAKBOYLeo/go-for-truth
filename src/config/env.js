@@ -38,6 +38,7 @@ export function loadConfig(options = {}) {
     modelRoutingPath: options.modelRoutingPath || process.env.GTA_MODEL_ROUTING_PATH || 'model-routing.json',
     modelSecretDbPath: options.modelSecretDbPath || process.env.GTA_MODEL_SECRET_DB || '',
     budgetMode: options.budgetMode || process.env.GTA_BUDGET_MODE || 'normal',
+    outputLanguage: normalizeOutputLanguage(options.outputLanguage || process.env.GTA_OUTPUT_LANGUAGE || 'zh'),
     stageLogLevel: options.stageLogLevel || process.env.GTA_STAGE_LOG_LEVEL || 'summary',
     cwd: options.cwd || process.cwd(),
     reportsDir: process.env.GTA_REPORTS_DIR || 'reports',
@@ -90,6 +91,10 @@ function loadTavilyConfigApiKey() {
   } catch {
     return '';
   }
+}
+
+function normalizeOutputLanguage(value) {
+  return String(value || '').toLowerCase().startsWith('en') ? 'en' : 'zh';
 }
 
 function numberEnv(name, fallback) {

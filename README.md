@@ -58,22 +58,31 @@ GTA_MODEL_PROVIDER=gonka
 node src/cli.js --text "某项目昨天被黑客攻击，损失 5000 万美元，团队试图隐瞒消息。"
 ```
 
-## HTTP API
+## Web Workbench and HTTP API
 
-Start the server:
+Start the server, then open `http://127.0.0.1:8787/`:
 
 ```bash
 npm run serve
 ```
 
+The Web V1 workbench submits text as a background task, restores state after refresh, consumes domain events over SSE, and reconciles the live view with the final JSON report. It exposes Claim navigation, model roles, Evidence Room, challenge/jury rounds, Indictment Room, severity scores, final model scores, Truth Score, reliability limits, and report links.
+
 Endpoints:
 
 ```text
-POST /verify        body: {"text":"...","mock":true} or {"url":"..."}
-GET  /reports/:id   full JSON report by default; add ?format=html or ?format=md
-GET  /reports       report index
-GET  /health        service health and runtime mode
+POST /api/verifications                    body: {"text":"...","budgetMode":"normal"}
+GET  /api/verifications/:taskId            task snapshot for refresh recovery
+GET  /api/verifications/:taskId/events     SSE stream; supports Last-Event-ID or ?after=
+GET  /api/verifications/:taskId/report     final report; 409 while still running
+
+POST /verify                               compatible synchronous API
+GET  /reports/:id                          full JSON; add ?format=html or ?format=md
+GET  /reports                              recent report index
+GET  /health                               service, runtime, and Web queue status
 ```
+
+The public async API does not accept `mock`, model-routing, provider, or secret controls from browser input. Runtime mode is selected by server configuration and disclosed in the UI.
 
 ## V3 Report Contents
 

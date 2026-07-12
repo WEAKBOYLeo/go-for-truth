@@ -5,7 +5,7 @@ export function generateHtmlReport(report) {
   const claims = report.claims || [];
   const traces = report.audit?.modelTraces || [];
   return `<!doctype html>
-<html lang="en">
+<html lang="${report.outputLanguage === 'en' ? 'en' : 'zh-CN'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,8 +132,38 @@ function renderInferenceReport(inferenceReport) {
       <li>Risk / Disagreement / Evidence Penalty: ${escapeHtml(calc.riskPenalty ?? 'n/a')} / ${escapeHtml(calc.disagreementPenalty ?? 'n/a')} / ${escapeHtml(calc.evidencePenalty ?? 'n/a')}</li>
       <li>Deterministic / Raw / Final: ${escapeHtml(calc.deterministicScore ?? 'n/a')} / ${escapeHtml(calc.rawTruthScore ?? 'n/a')} / ${escapeHtml(calc.finalTruthScore ?? 'n/a')}</li>
       <li>Final Verdict: ${escapeHtml(calc.finalVerdict || 'n/a')}</li>
+      <li>Verification Confidence: ${escapeHtml(calc.verificationConfidence ?? 'n/a')}</li>
     </ul>
+    ${renderSlotTable('Correct Slots', calc.topCorrectSlots || [])}
+    ${renderSlotTable('Incorrect Slots', calc.topIncorrectSlots || [])}
+    ${renderSlotTable('Incomplete Slots', calc.topIncompleteSlots || [])}
+    ${renderSlotTable('Unverified Slots', calc.topUnverifiedSlots || [])}
   </section>`;
+}
+
+function renderSemanticLedger(semanticTruthScore) {
+  if (!semanticTruthScore) return '';
+  return `<h3>Semantic Fact Accuracy Ledger</h3>
+    <p><span class="badge">${escapeHtml(semanticTruthScore.version)}</span><span class="badge">score ${escapeHtml(semanticTruthScore.claimScore)}</span><span class="badge">${escapeHtml(semanticTruthScore.verdict)}</span><span class="badge">confidence ${escapeHtml(semanticTruthScore.verificationConfidence)}</span><span class="badge">ledger ${escapeHtml(semanticTruthScore.ledgerStatus)}</span><span class="badge">canonical ${escapeHtml(semanticTruthScore.canonicalSource)}</span></p>
+    ${semanticTruthScore.canonicalFact ? `<p><strong>Canonical Fact:</strong> <code>${escapeHtml(JSON.stringify(semanticTruthScore.canonicalFact))}</code></p>` : ''}
+    ${semanticTruthScore.uncertaintyReasons?.length ? `<p><strong>Uncertainty:</strong> ${escapeHtml(semanticTruthScore.uncertaintyReasons.join(', '))}</p>` : ''}
+    ${semanticTruthScore.capsApplied?.length ? `<p>${semanticTruthScore.capsApplied.map((cap) => `<span class="badge bad">${escapeHtml(cap.slotType)} ${escapeHtml(cap.relation)} cap ${escapeHtml(cap.cap)}</span>`).join('')}</p>` : ''}
+    ${renderRawSlotTable('Claimed Slots', semanticTruthScore.claimedSlots || [], 'claimedValue')}
+    ${renderRawSlotTable('Canonical Slots', semanticTruthScore.canonicalSlots || [], 'canonicalValue')}
+    ${renderSlotTable('Aligned Correct Slots', semanticTruthScore.topCorrectSlots || [])}
+    ${renderSlotTable('Incorrect Slots', semanticTruthScore.topIncorrectSlots || [])}
+    ${renderSlotTable('Incomplete Slots', semanticTruthScore.topIncompleteSlots || [])}
+    ${renderSlotTable('Unverified Slots', semanticTruthScore.topUnverifiedSlots || [])}`;
+}
+
+function renderRawSlotTable(title, slots, valueKey) {
+  if (!slots.length) return `<h4>${escapeHtml(title)}</h4><p class="muted">none</p>`;
+  return `<h4>${escapeHtml(title)}</h4><table><thead><tr><th>Slot</th><th>Value</th><th>Rationale</th></tr></thead><tbody>${slots.map((slot) => `<tr><td>${escapeHtml(slot.slotType)}</td><td>${escapeHtml(JSON.stringify(slot[valueKey]))}</td><td>${escapeHtml(slot.rationale || '')}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function renderSlotTable(title, slots) {
+  if (!slots.length) return `<h4>${escapeHtml(title)}</h4><p class="muted">none</p>`;
+  return `<h4>${escapeHtml(title)}</h4><table><thead><tr><th>Slot</th><th>Relation</th><th>Score</th><th>Claimed → Canonical</th><th>Rationale</th></tr></thead><tbody>${slots.map((slot) => `<tr><td>${escapeHtml(slot.slotType)}</td><td>${escapeHtml(slot.relation)}</td><td>${escapeHtml(slot.matchScore)} × ${escapeHtml(slot.weight)} = ${escapeHtml(slot.weightedContribution)}</td><td>${escapeHtml(JSON.stringify(slot.claimedValue))}<br><span class="muted">→ ${escapeHtml(JSON.stringify(slot.canonicalValue))}</span></td><td>${escapeHtml(slot.rationale)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 function renderInferenceEvidence(evidences) {
@@ -245,6 +275,7 @@ function renderClaim(claimReport) {
       <div class="card"><div class="label">Evidence</div><div class="value">${escapeHtml(profile.evidenceCount ?? 0)}</div><p class="muted">independent clusters/domains: ${escapeHtml(profile.independentDomainCount ?? 0)}</p></div>
       <div class="card"><div class="label">Relevance</div><div class="value">${escapeHtml(profile.averageRelevanceScore ?? 'n/a')}</div><p class="muted">low relevance: ${escapeHtml(profile.lowRelevanceCount ?? 0)}, duplicates: ${escapeHtml(profile.duplicateCount ?? 0)}</p></div>
     </div>
+    ${renderSemanticLedger(claimReport.semanticTruthScore)}
     <h3>Model Consensus</h3>
     ${renderConsensus(consensus)}
     <h3>Evidence Room</h3>

@@ -21,7 +21,9 @@ export async function buildEvidenceRoom(claim, input, searchProvider, warnings, 
   const queryLog = [];
   for (const plannedQuery of plannedQueries) {
     const searchedAt = new Date().toISOString();
+    await options.eventSink?.emit({ type: 'search.started', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, queryType: plannedQuery.type } });
     const searchResponse = normalizeSearchResponse(await searchProvider.search(plannedQuery.query, { maxResults: options.searchResultsPerQuery || 5, queryType: plannedQuery.type }));
+    await options.eventSink?.emit({ type: searchResponse.status === 'failed' ? 'search.failed' : 'search.completed', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, provider: searchResponse.provider, status: searchResponse.status, resultCount: searchResponse.results.length, latencyMs: searchResponse.latencyMs, errorType: searchResponse.errorType, errorMessage: searchResponse.errorMessage } });
     queryLog.push({
       queryId: plannedQuery.id,
       query: plannedQuery.query,
@@ -42,7 +44,9 @@ export async function buildEvidenceRoom(claim, input, searchProvider, warnings, 
     rawEvidences.push(...searchResponse.results.map((result) => ({ ...result, queryId: plannedQuery.id, queryType: plannedQuery.type })));
   }
 
-  return buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvidence: options.maxEvidence || 12 });
+  const room = buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvidence: options.maxEvidence || 12 });
+  await emitRoomEvidence(options.eventSink, claim.id, room, 'evidence_room');
+  return room;
 }
 
 export async function appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider, options = {}) {
@@ -50,7 +54,9 @@ export async function appendEvidenceFromQueries(evidenceRoom, claim, followUpPla
   const queryLog = [...evidenceRoom.queryLog];
   for (const plannedQuery of followUpPlan.queries || []) {
     const searchedAt = new Date().toISOString();
+    await options.eventSink?.emit({ type: 'search.started', stage: 'follow_up_search', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, queryType: plannedQuery.type, challengeId: followUpPlan.challengeId } });
     const searchResponse = normalizeSearchResponse(await searchProvider.search(plannedQuery.query, { maxResults: options.searchResultsPerQuery || 4, queryType: plannedQuery.type }));
+    await options.eventSink?.emit({ type: searchResponse.status === 'failed' ? 'search.failed' : 'search.completed', stage: 'follow_up_search', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, provider: searchResponse.provider, status: searchResponse.status, resultCount: searchResponse.results.length, latencyMs: searchResponse.latencyMs, errorType: searchResponse.errorType, errorMessage: searchResponse.errorMessage } });
     queryLog.push({
       queryId: plannedQuery.id,
       query: plannedQuery.query,
@@ -79,6 +85,8 @@ export async function appendEvidenceFromQueries(evidenceRoom, claim, followUpPla
   ];
 
   const rebuilt = buildEvidenceRoomFromRaw({ claim, rawEvidences: nextRaw, queryLog, maxEvidence: options.maxEvidence || 12 });
+  const oldKeys = new Set(evidenceRoom.evidences.map((evidence) => evidence.url || evidence.id));
+  await emitRoomEvidence(options.eventSink, claim.id, rebuilt, 'follow_up_search', oldKeys);
   return { ...rebuilt, newEvidenceCount: rebuilt.evidences.length - evidenceRoom.evidences.length };
 }
 
@@ -310,6 +318,17 @@ function addSnippetExtraction(evidence) {
     excerpts: excerpt ? [excerpt] : [],
     contentHash: normalized ? sha256(normalized) : undefined,
   };
+}
+
+async function emitRoomEvidence(eventSink, claimId, room, stage, existingKeys = new Set()) {
+  if (!eventSink) return;
+  for (const evidence of room.evidences || []) {
+    if (existingKeys.has(evidence.url || evidence.id)) continue;
+    await eventSink.emit({ type: 'evidence.added', stage, claimId, payload: { evidence } });
+  }
+  if (room.rejectedEvidenceCount > 0) {
+    await eventSink.emit({ type: 'evidence.rejected', stage, claimId, payload: { rejectedCount: room.rejectedEvidenceCount, reason: 'relevance_gate' } });
+  }
 }
 
 function pushWarningOnce(warnings, warning) {

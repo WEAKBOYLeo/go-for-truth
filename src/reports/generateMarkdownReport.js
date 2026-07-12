@@ -111,9 +111,16 @@ export function generateMarkdownReport(report) {
     lines.push(`- Prior Support Score: ${claimReport.priorSupportScore ?? 'n/a'}`);
     lines.push(`- Prior Support Band: ${claimReport.priorSupportBand?.label || 'n/a'}`);
     lines.push(`- Prior Support Verdict: ${claimReport.priorSupportVerdict || 'n/a'}`);
+    if (claimReport.semanticTruthScore) {
+      lines.push(`- Semantic Truth Score: ${claimReport.semanticTruthScore.claimScore}`);
+      lines.push(`- Semantic Version: ${claimReport.semanticTruthScore.version}`);
+      lines.push(`- Verification Confidence: ${claimReport.semanticTruthScore.verificationConfidence}`);
+    }
     if (claimReport.verdictModifiers?.length) lines.push(`- Verdict Modifiers: ${claimReport.verdictModifiers.join(', ')}`);
     lines.push(`- Claim Hash: ${claimReport.claim.hash}`);
     lines.push('');
+
+    appendSemanticLedger(lines, claimReport.semanticTruthScore);
 
     appendConsensus(lines, claimReport.modelConsensus);
 
@@ -363,6 +370,8 @@ function appendFinalAggregation(lines, finalAggregation) {
   lines.push(`- Final Truth Score: ${finalAggregation.finalTruthScore}`);
   lines.push(`- Truth Band: ${finalAggregation.finalTruthBand?.label || 'n/a'} (${finalAggregation.finalTruthBand?.zhLabel || 'n/a'})`);
   lines.push(`- Final Verdict: ${finalAggregation.finalVerdict}`);
+  if (finalAggregation.verificationConfidence !== undefined) lines.push(`- Verification Confidence: ${finalAggregation.verificationConfidence}`);
+  if (finalAggregation.truthScoreCalculation?.version) lines.push(`- Truth Score Calculation Version: ${finalAggregation.truthScoreCalculation.version}`);
   lines.push(`- Agreement Level: ${finalAggregation.agreementLevel}`);
   lines.push(`- Indictment Entry Count: ${finalAggregation.inputSummary?.indictmentEntryCount ?? 0}`);
   lines.push(`- Max Risk Impact: ${finalAggregation.indictmentRiskSummary?.maxRiskImpactScore ?? 0}`);
@@ -450,6 +459,7 @@ function appendInferenceReport(lines, inferenceReport) {
   const calc = inferenceReport.truthScoreCalculation || {};
   lines.push('### TruthScore Calculation');
   lines.push(`- Formula: ${calc.formula || 'n/a'}`);
+  if (calc.version) lines.push(`- Version: ${calc.version}`);
   lines.push(`- Prior Support Score: ${calc.priorSupportScore ?? 'n/a'}`);
   lines.push(`- Model Median Score: ${calc.modelMedianScore ?? 'n/a'}`);
   lines.push(`- Risk Penalty: ${calc.riskPenalty ?? 'n/a'}`);
@@ -459,7 +469,63 @@ function appendInferenceReport(lines, inferenceReport) {
   lines.push(`- Raw Truth Score: ${calc.rawTruthScore ?? 'n/a'}`);
   lines.push(`- Final Truth Score: ${calc.finalTruthScore ?? 'n/a'}`);
   lines.push(`- Final Verdict: ${calc.finalVerdict ?? 'n/a'}`);
+  if (calc.verificationConfidence !== undefined) lines.push(`- Verification Confidence: ${calc.verificationConfidence}`);
+  appendSlotList(lines, 'Correct Slots', calc.topCorrectSlots || []);
+  appendSlotList(lines, 'Incorrect Slots', calc.topIncorrectSlots || []);
+  appendSlotList(lines, 'Incomplete Slots', calc.topIncompleteSlots || []);
+  appendSlotList(lines, 'Unverified Slots', calc.topUnverifiedSlots || []);
   lines.push('');
+}
+
+function appendSemanticLedger(lines, semanticTruthScore) {
+  if (!semanticTruthScore) return;
+  lines.push('### Semantic Fact Accuracy Ledger');
+  lines.push(`- Version: ${semanticTruthScore.version}`);
+  lines.push(`- Claim Score: ${semanticTruthScore.claimScore}`);
+  lines.push(`- Verdict: ${semanticTruthScore.verdict}`);
+  lines.push(`- Ledger Status: ${semanticTruthScore.ledgerStatus}`);
+  lines.push(`- Canonical Source: ${semanticTruthScore.canonicalSource}`);
+  if (semanticTruthScore.canonicalFact) lines.push(`- Canonical Fact: ${JSON.stringify(semanticTruthScore.canonicalFact)}`);
+  if (semanticTruthScore.uncertaintyReasons?.length) lines.push(`- Uncertainty Reasons: ${semanticTruthScore.uncertaintyReasons.join(', ')}`);
+  lines.push(`- Raw Semantic Accuracy: ${semanticTruthScore.rawSemanticAccuracyScore}`);
+  lines.push(`- Coverage: ${semanticTruthScore.coverage}`);
+  if (semanticTruthScore.capsApplied?.length) {
+    lines.push('- Caps Applied:');
+    for (const cap of semanticTruthScore.capsApplied) lines.push(`  - ${cap.slotType}/${cap.relation}: cap=${cap.cap}; ${cap.reason}`);
+  }
+  appendRawSlotList(lines, 'Claimed Slots', semanticTruthScore.claimedSlots || [], 'claimedValue');
+  appendRawSlotList(lines, 'Canonical Slots', semanticTruthScore.canonicalSlots || [], 'canonicalValue');
+  appendSlotList(lines, 'Aligned Correct Slots', semanticTruthScore.topCorrectSlots || []);
+  appendSlotList(lines, 'Incorrect Slots', semanticTruthScore.topIncorrectSlots || []);
+  appendSlotList(lines, 'Incomplete Slots', semanticTruthScore.topIncompleteSlots || []);
+  appendSlotList(lines, 'Unverified Slots', semanticTruthScore.topUnverifiedSlots || []);
+  lines.push('');
+}
+
+function appendRawSlotList(lines, title, slots, valueKey) {
+  lines.push(`#### ${title}`);
+  if (!slots.length) {
+    lines.push('- none');
+    return;
+  }
+  for (const slot of slots) {
+    lines.push(`- ${slot.slotType}: ${JSON.stringify(slot[valueKey])}`);
+    if (slot.rationale) lines.push(`  - Rationale: ${slot.rationale}`);
+  }
+}
+
+function appendSlotList(lines, title, slots) {
+  lines.push(`#### ${title}`);
+  if (!slots.length) {
+    lines.push('- none');
+    return;
+  }
+  for (const slot of slots) {
+    lines.push(`- ${slot.slotType}: ${slot.relation} (${slot.matchScore} × ${slot.weight} = ${slot.weightedContribution})`);
+    lines.push(`  - Claimed: ${JSON.stringify(slot.claimedValue)}`);
+    if (slot.canonicalValue !== undefined) lines.push(`  - Canonical: ${JSON.stringify(slot.canonicalValue)}`);
+    lines.push(`  - Rationale: ${slot.rationale}`);
+  }
 }
 
 function appendRuntime(lines, runtime) {

@@ -148,6 +148,7 @@ function buildChallengeItems(claimReports, eventIndictmentRoom) {
 function buildTruthScoreCalculation({ finalAggregation, overallPriorSupport, eventIndictmentRoom }) {
   const calculation = finalAggregation?.truthScoreCalculation || {};
   return {
+    version: calculation.version,
     priorSupportScore: overallPriorSupport?.priorSupportScore ?? calculation.priorAverage ?? null,
     modelFinalScores: finalAggregation?.modelVerdicts?.map((item) => ({ model: item.model, finalScore: item.finalScore })) || [],
     modelMedianScore: calculation.modelMedianScore ?? finalAggregation?.rawModelMedianScore ?? null,
@@ -156,12 +157,21 @@ function buildTruthScoreCalculation({ finalAggregation, overallPriorSupport, eve
     evidencePenalty: calculation.evidencePenalty ?? null,
     deterministicScore: calculation.deterministicScore ?? null,
     blendedScore: calculation.blendedScore ?? null,
+    verificationConfidence: finalAggregation?.verificationConfidence ?? calculation.verificationConfidence,
     reliabilityApplied: Boolean(finalAggregation?.reliabilityApplied),
     reliabilityCap: finalAggregation?.reliabilityCap,
     reliabilityFloor: finalAggregation?.reliabilityFloor,
     rawTruthScore: finalAggregation?.rawTruthScore ?? finalAggregation?.finalTruthScore,
     finalTruthScore: finalAggregation?.finalTruthScore,
     finalVerdict: finalAggregation?.finalVerdict,
+    claims: calculation.claims || [],
+    ledgerStatuses: (calculation.claims || []).map((claim) => ({ claimId: claim.claimId, ledgerStatus: claim.ledgerStatus, canonicalSource: claim.canonicalSource })),
+    topCorrectSlots: calculation.topCorrectSlots || [],
+    topIncorrectSlots: calculation.topIncorrectSlots || [],
+    topIncompleteSlots: calculation.topIncompleteSlots || [],
+    topUnverifiedSlots: calculation.topUnverifiedSlots || [],
+    scoreLedger: calculation.scoreLedger || [],
+    calibrationWarnings: calculation.calibrationWarnings || [],
     indictmentCount: eventIndictmentRoom?.entries?.length ?? finalAggregation?.inputSummary?.indictmentEntryCount ?? 0,
     formula: calculation.formula || 'finalTruthScore = reliabilityGate(blend(deterministic evidence/risk score, model median final score))',
   };

@@ -1,0 +1,3901 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260709T005131Z_t5l5tp",
+  "createdAt": "2026-07-09T00:51:31.040Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "mixed",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "limited",
+    "confidenceCap": 0.85,
+    "scoreCap": 85,
+    "scoreFloor": 15,
+    "verdictReliability": "medium",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "6 次模型调用缺少可审计 request id。"
+    ],
+    "model": {
+      "totalCalls": 6,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 6,
+      "nonGonkaCalls": 6
+    },
+    "retrieval": {
+      "totalQueries": 2,
+      "okQueries": 2,
+      "emptyQueries": 0,
+      "failedQueries": 0,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 6,
+    "totalTokens": 86462
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "2026 年世界杯在美国举办。",
+    "normalizedText": "2026 年世界杯在美国举办。",
+    "fetchedAt": "2026-07-09T00:51:31.040Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 2,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 54795,
+      "timedOutStages": [],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:31.040Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:51:31.040Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:31.040Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 2109,
+          "finishedAt": "2026-07-09T00:51:33.149Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:33.150Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 24202,
+          "finishedAt": "2026-07-09T00:51:57.352Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:33.150Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:51:33.150Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:33.150Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 2
+          },
+          "timeoutMs": 60000,
+          "durationMs": 12974,
+          "finishedAt": "2026-07-09T00:51:46.124Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:46.124Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 7257,
+          "finishedAt": "2026-07-09T00:51:53.382Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:53.382Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:51:53.382Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:53.382Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 1
+          },
+          "timeoutMs": 120000,
+          "durationMs": 3969,
+          "finishedAt": "2026-07-09T00:51:57.351Z"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:57.353Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:51:57.353Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:51:57.353Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 4284,
+          "finishedAt": "2026-07-09T00:52:01.637Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:52:01.643Z",
+          "metadata": {
+            "reportHash": "787d86ae9c3fc9eac63d0aed08d2ef4c66996b891f0d87d415ae2944e16de2ef"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:52:01.643Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-09T00:52:01.643Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-five-20260709T005008Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "2026 年世界杯在美国举办。",
+        "category": "event",
+        "importance": "medium",
+        "hash": "70a0fa4d154fdddccd1d13f89857fbb50464a26c24da2dda7ae6058b17854758",
+        "atomicity": "atomic",
+        "checkability": 0.61,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.61,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "2026 年世界杯在美国举办。",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "2026 年世界杯在美国举办。 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 2 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 2,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "2026 年世界杯在美国举办。",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-09T00:51:33.150Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2599,
+            "attempts": [
+              {
+                "status": "ok",
+                "provider": "tavily_api_curl",
+                "resultCount": 3,
+                "latencyMs": 2599
+              }
+            ],
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "2026 年世界杯在美国举办。 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-09T00:51:35.749Z",
+            "provider": "tavily_cli",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2347,
+            "attempts": [
+              {
+                "status": "failed",
+                "provider": "tavily_api_curl",
+                "resultCount": 0,
+                "errorType": "unknown",
+                "errorMessage": "curl Tavily search failed or timed out",
+                "latencyMs": 8008
+              },
+              {
+                "status": "ok",
+                "provider": "tavily_cli",
+                "resultCount": 3,
+                "latencyMs": 2347
+              }
+            ],
+            "rejectedCount": 0,
+            "lowRelevanceCount": 1
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "美国、墨西哥和加拿大联合获2026年世界杯主办权 | ShareAmerica",
+            "url": "https://archive-share.america.gov/zh-hans/u-s-mexico-and-canada-win-historic-bid-to-host-2026-world-cup/index.html",
+            "domain": "archive-share.america.gov",
+            "snippet": "Soccer ball hitting net during soccer match (© Matt Dunham/AP Images)\"). 2026年世界杯将在北美举行。(© Matt Dunham/AP Images). # 美国、墨西哥和加拿大联合获2026年世界杯主办权. 美国、墨西哥和加拿大联合赢得2026年世界杯（World Cup）主办权，扩大了世界杯赛事的规模，堪称前所未有。. 国际足联（FIFA）以134对65票决定2026年世界杯在北美举办。世界杯的主办地点自1994年以来第一次回到北美地区。美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗（Carlos Cordeiro）为此表示，“这正是世界杯的精神——跨越边界和文化的美好赛事。”. 在2026年世界杯比赛期间，48个球队将在16个城市展开角逐。参赛球队从现在的32个增加到48个。有可能主办赛事的城市有埃德蒙顿（Edmonton）、墨西哥城（Mexico City）、迈阿密（Miami）和西雅图（Seattle）等。这些城市现有的世界级体育场可容纳众多的观众。美国曾主办1994年世界杯，观众人数达创纪录的水平，至今未被打破。. ## 超级体育场. 新泽西州（New Jersey）大都会人寿体育场（MetLife Stadium）将是2026年世界杯赛的决赛场地。该体育场有85,000个座位，是全国美式足球联盟（National Football League）纽约巨人队（New York Giants）和纽约喷气机队（New York Jets）的主场。. 墨西哥作为赢得主办权的一方将是第一个三次主办世界杯赛事的国家。墨西哥除了墨西哥城著名的阿兹台克体育场（Azteca Stadium）外，还在蒙特雷（Monterrey）和瓜达拉哈拉（Guadalajara）提供备选场地。加拿大刚刚主办了2015年女子世界杯赛。. 美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗说，“很感谢给予我们信任和荣耀。今天，足球是唯一的赢者。”. #### 相关文章 作者的更多文章. ### 留学生加强中美两国之间的文化联系. 志愿者们帮助拆除在俄罗斯对乌克兰伊尔平的袭击中摧毁的房屋残骸 (© Adri Salido/Anadolu/Getty Images). ### 投资于乌克兰的重建以及欧洲的繁荣. 在乌克兰伊久姆的分发中心，4岁的玛丽娅试穿由联合国儿童基金会及合作伙伴提供的一件带有绿色鳄鱼的薰衣草色棉外套。（© 联合国儿童基金会/Aleksey Filippov）. ### 人道主义援助对于乌克兰人民至关重要. 穿着白色防护服的人将尸袋装上卡车，地上还有其他的尸袋（© Rodrigo Abd/AP）. ### 追究俄罗斯在乌克兰的战争罪责. ### 红海航运遭受袭击的危害日增. 本网站由美国国务院（U.S. Department of State）国际信息局（全球公共事务局）管理。本网站与其他因特网网站的外部链接不应被视为对其观点或隐私政策的认可。.",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:51:35.749Z",
+            "searchScore": 0.88822687,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.622,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.522,
+              "search": 0.888,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "context",
+            "relationScore": 0.899,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.522.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 0.836,
+            "independenceKey": "archive-share.america.gov",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:51:35.749Z",
+              "normalizedTextLength": 1288,
+              "contentHash": "3bd6b72f6f3f7d186e9012df0b5dc8c299ed66b10c65867374b94c0e526a6a71",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "Soccer ball hitting net during soccer match (© Matt Dunham/AP Images)\"). 2026年世界杯将在北美举行。(© Matt Dunham/AP Images). # 美国、墨西哥和加拿大联合获2026年世界杯主办权. 美国、墨西哥和加拿大联合赢得2026年世界杯（World Cup）主办权，扩大了世界杯赛事的规模，堪称前所未有。. 国际足联（FIFA）以134对65票决定2026年世界杯在北美举办。世界杯的主办地点自1994年以来第一次回到北美地区。美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗（Carlos Cordeiro）为此表示，“这正是世界杯的精神——跨越边界和文化的美好赛事。”. 在2026年世界杯比赛期间，48个球队将在16个城市展开角逐。参赛球队从现在的32个增加到48个。有可能主办赛事的城市有埃德蒙顿（Edmonton）、墨西哥城（Mexico City）、迈阿密（Miami）和西雅图（Seattle）等。这些城市现有的世界级体育场可容纳众多的观众。美国曾主办1994年世界杯，观众人数达创纪录的水平，至今未被打破。. ## 超级体育场. 新泽西州（New Jersey）大都会人寿体育场（MetLife Stadium）将是2026年世界杯赛的决赛场地。该体育场有85,000个座位，是全国美式足球联盟（National Football League）纽约巨人队（New York Giants）和纽约喷气机队（New York Jets）的主场。. 墨西哥作为赢得主办权的一方将是第一个三次主办世界杯赛事的国家。墨西哥除了墨西哥城著名的阿兹台克体育场（Azteca Stadium）外，还在蒙特雷（Monterrey）和瓜达拉哈拉（Guadalajara）提供备选场地。加拿大刚刚主办了2015年女子世界杯赛。. 美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗说，“很感谢给予我们信任和荣耀。今天，足球是唯一的赢者。”. #### 相关文章 作者的更多文章. ### 留学",
+                "excerptHash": "4da1eb17b0c40969da6655d3403e418c060e775b1dfd9230f37325687177d8ab"
+              }
+            ],
+            "contentHash": "3bd6b72f6f3f7d186e9012df0b5dc8c299ed66b10c65867374b94c0e526a6a71",
+            "hash": "af96bad5f985fe4b69386b676144a23ef32e33fdff87413a78d353a05859ab61"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "2026年国际足联世界杯_百度百科",
+            "url": "https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018",
+            "domain": "baike.baidu.com",
+            "snippet": "上届赛事[2022年国际足联世界杯](https://baike.baidu.com/item/2022%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62856082?fromModule=lemma_inlink). 下届赛事[2030年国际足联世界杯](https://baike.baidu.com/item/2030%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/63448533?fromModule=lemma_inlink). 1.   1[赛事申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1). 2.   ▪[各国申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-1). 3.   ▪[推迟申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-2). 4.   ▪[决定举办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-3). 5.   2[赛事筹备](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2). 6.   ▪[筹备过程](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-1). 7.   ▪[奖金设置](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-2). 8.   ▪[赛事扩军](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-3). 9.   ▪[分组抽签](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-4). 3[赛事阵容](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#3). ▪[参赛球队](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#3-1). *   644[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-644) [突尼斯开场3分钟自摆乌龙，追平世界杯历史最快乌龙球纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPGOzP_3YH7NZI79u7fbW7NzzqIPmGapB4znScY69ccqsPRoGUSd5MgxMI9Gwb7kUg8Ysg)．虎扑社区 [引用日期2026-06-26]. *   645[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-645) [60场176球，2026世界杯超越卡塔尔世界杯，刷新单届进球纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPGNzKqkOijGZdT467DVB7pzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8Ck1H6IYQdZFdPLUi)．腾讯（虎扑体育） [引用日期2026-06-26]. *   646[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-646) [平纪录！美加墨世界杯已诞生12粒乌龙，平世界杯单届纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPLanf2kYC6SNNj56ubbAeRzzqIPmGapB5nyTcYi8MQv8eVzWgjEvddjcsIcleSvFRUQqbQPc-gzQLwnmWinF26e)．PP视频体育频道 [引用日期2026-06-26]. *   658[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-658) [被淘汰后遭到墨西哥球迷嘲讽，乌拉圭球迷与对方发生冲突](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKfYzPqkMS2SN9WuurCCU7JzzqIPmGapB4znScY69ccqsPRoGUSd5MgxM45BwrHkUg8Ysg)．虎扑社区 [引用日期2026-06-27]. *   663[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-663) [国际球迷对美国小费文化感到沮丧：买杯饮料还得再加5美元](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPffy_umNHvAN46tuLfSAbBzzqIPmGapB4znScY69ccqsPRoGUSd5MgxM45AwL7kUg8Ysg)．虎扑体育．2026-06-27 [引用日期2026-06-28]. *   686[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-686) [佛得角门将沃齐尼亚爆火后接到首支广告，推广代言C罗投资的足球游戏UFL](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKHdnfykMy3BPtmrubCFBLpzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZde0yQbcqmnT5VzHAwLng6Z5n2NwH49MXDe8B0a6zuwSv)．青岛新闻网．2026-06-30 [引用日期2026-06-30]. *   688[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-688) [荷兰本届世界杯已进11球，追平德国暂列本届进球榜榜首](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPyInvqlNX2SP9j5ubbbUuBzzqIPmGapB4znScY69ccqsPRoGUSd5Mg2MoFAz7nkUg8Ysg)．虎扑社区 [引用日期2026-06-30]. *   695[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-695) [受雷暴天气影响，世界杯墨西哥队对阵厄瓜多尔队32强淘汰赛推迟](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKHYzamhM3qXY92o7LHUVeBzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZdeozQ7Ign3H7WzvAyLzu)．百家号（光明网） [引用日期2026-07-01]. *   696[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-696) [10场11球！姆巴佩世界杯淘汰赛打入11球，刷新自己保持的最佳纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPaJz_T3NifAY96uvOHVBrZzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0wXbNzmX_4UmaQyb7iqo1vy5Ud5d9dAOlK)．直播吧．2026-07-05 [引用日期2026-07-05]. *   705[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-705) [自2010年哈维后最多，本届世界杯奥利塞已送出11次直塞球](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKeJxfr4O3nGZNWl77fWVrpzzqIPmGapB4znScY69ccqsPRoGUSd5Mg2N4ZEz7_kUg8Ysg)．虎扑社区 [引用日期2026-07-01]. *   708[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-708) [10人美国2比0战胜波黑，东道主齐进美加墨世界杯16强](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPPazP72YHmQM9yvvLPTU7JzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZdOsyQ7UinnH4WzHGzLrg6Z5n2NwH49MXDe8B0a6zuwSv)．澎湃新闻 [引用日期2026-07-02]. *   712[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-712) [1990至今，西蓬加是首位在淘汰赛攻破英格兰球门的乙级联赛球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKeKzqnyN3uRN4utvbbWA7FzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF7IYQcZtdQLUi)．腾讯新闻 [引用日期2026-07-02]. *   714[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-714) [队长救主！凯恩成英格兰队史首位世界杯75分钟后双响球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKLfyvjwMSaRY4z57bHTBudzzqIPmGapB4znScY69ccqsPRoGUSd5Mg2OI5HxbjkUg8Ysg)．虎扑社区 [引用日期2026-07-02]. *   727[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-727) [奥地利本场零射正，上次世界杯淘汰赛球队零射正是2014决赛](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPzananwZHqSP46r7LeGVrJzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF7YYQcJs2Q7Ui)．腾讯新闻·虎扑 [引用日期2026-07-03]. *   730[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-730) [#FIFA官方证实克罗地亚绝平球无效#](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATP3ayfnxMS-XNoykuObVBLdzzqIPmGapB5ngU4o9rtQw87g1RFqT5ME7MIFA2dr8bTkU7ZNFGA)．直播吧 [引用日期2026-07-03]. *   731[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-731) [奥亚萨瓦尔成2010年比利亚后，西班牙首位单届世界杯4球球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKfZya-mMXmVNon6uLzXU7JzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MoZExLnkUg8Ysg)．虎扑社区 [引用日期2026-07-03]. *   733[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-733) [自普约尔绝杀德国后，波罗为首位世界杯头球破门西班牙后卫](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKaCmq35NSqSYt_6treFB7BzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MY9Mz7jkUg8Ysg)．虎扑社区 [引用日期2026-07-03]. *   738[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-738) [库巴西+亚马尔68年来首对，世界杯淘汰赛共同首发青少年组合](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPfazK74ZyjANdX56LeHBLpzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MY5Cz7jkUg8Ysg)．虎扑 [引用日期2026-07-03]. *   741[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-741) [极限过关！阿根廷加时3-2佛得角将战埃及 梅西破门罗梅罗造乌龙](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKXamvqjNijMMIyo7ebQVLpzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0xXehz2SWnUjvEzrrg941g3oRGo4hFHvNGw6i341qkln4)．直播吧．2026-07-04 [引用日期2026-07-04]. *   749[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-749) [18岁354天！亚马尔刷新姆巴佩纪录成欧洲大赛10胜最年轻球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPyNn_z1Ny7FNtWkuOaFW7VzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MoZEz77kUg8Ysg)．虎扑社区 [引用日期2026-07-04]. *   750[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-750) [#阿根廷又创造历史#](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPeDxar0NnyQZ9mq67GAAOZzzqIPmGapB5ngU4o9rtQw87g2QlqT4M0zNoBB2dr9Dg0d561FCw)．新浪微博 [引用日期2026-07-04]. *   754[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-754) [纪录收割机，两届世界杯至少打进7球，梅西是历史首位做到球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKCJy_ikZi3AZNz67LKGAeRzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0xXbNzmX78AmbDzrbmrIxvy5Ud5d9dAOlK)．直播吧 [引用日期2026-07-04]. *   757[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-757) [亚洲区全军覆没，13个乌龙球创纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKGOnq6mNSvFMdWtubLVV7JzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZduk3Q7UrlXf6UzDBzbzj6Z5n2NwH49MXDe8B0a6zuwSv)．中国新闻网 [引用日期2026-07-04]. *   760[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-760) [世界杯第二张捂嘴说话红牌产生](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKaPzqj0NyqQYNWquuLSV7pzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZdeQ0Q7MhmHP4WzbHwbvv6Z5n2NwH49MXDe8B0a6zuwSv)．极目新闻 [引用日期2026-07-04]. *   767[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-767) [八强对阵开启！摩洛哥淘汰东道主、姆巴佩点射率法国晋级，联想AI持续护航世界杯淘汰赛](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKCPxfrzMCrAMY6vuLCHBudzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZeegzQ7wnmHH8VzPFyL7k)．百家号-新闻晨报 [引用日期2026-07-05]. *   769[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-769) [国际足联官方：受天气影响，巴拉圭vs法国延误风险很高](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPSOzvj1MC3EP9it6uGBB-NzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OINGx7zkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   770[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-770) [美加墨目前最受关注比赛！阿根廷vs佛得角全球观看量达27亿](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPbfz_yiYyfGNt767OfRUbZzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3NoBBz7nkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   772[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-772) [创造俱乐部历史，欧纳希是首位世界杯进球的吉罗纳球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPGCn6j0M33EY4ustuLRU7RzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OIFHxb7kUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   774[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-774) [创造历史，摩洛哥是首支两次晋级世界杯八强的非洲球队](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPCCzPilZCySPt74vuDXBLRzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OIFBw7vkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   775[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-775) [德尚拿到世界杯淘汰赛第10胜，成为赛事历史主帅第一人](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPaOmfqhYCaRM46s67LXUeRzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF64YQc5U8P7Ui)．腾讯新闻·懂球帝 [引用日期2026-07-05]. *   783[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-783) [39岁零9天，梅西成为世界杯淘汰赛历史最年长的南美进球球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPyNxfWjMijMN9X5vreCVOBzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OYZHx7vkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   786[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-786) [世界杯淘汰赛双响，奥亚萨瓦尔是自1986年以来西班牙第一人](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATP2Mmaj4MHuVNNqptr3RVbZzzqIPmGapB5nyTcYi8MQv8eVzWgjEvddjcsIcleSvFRUQqbQPc-gzRb0nnWinF26e)．PP视频体育频道·懂球帝 [引用日期2026-07-05]. *   788[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-788) [继续刷新纪录！梅西30场世界杯参与28球刷新纪录，第二名参与20球](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKaKmPT0NXvENYmru-aCAOBzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0xXbNzmX78ATHGzOvvrdlvy5Ud5d9dAOlK)．直播吧 [引用日期2026-07-05]. *   789[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-789) [85分钟2球领先最终被淘汰出局，塞内加尔是世界杯淘汰赛首队](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKCKn632NSyRYIn96OCGWudzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF7IYQcI5HQ7Ui)．腾讯（虎扑体育内容）．2026-07-02 [引用日期2026-07-05].",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:51:35.749Z",
+            "searchScore": 0.84027237,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.588,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.261,
+              "search": 0.84,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "supports",
+            "relationScore": 0.429,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.261.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.427,
+            "independenceKey": "baike.baidu.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:51:35.749Z",
+              "normalizedTextLength": 13092,
+              "contentHash": "f082eebf44ed0ffd825de6b0e1279407041cbe67c0c0cd2d56f1421ff4fb5579",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "上届赛事[2022年国际足联世界杯](https://baike.baidu.com/item/2022%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62856082?fromModule=lemma_inlink). 下届赛事[2030年国际足联世界杯](https://baike.baidu.com/item/2030%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/63448533?fromModule=lemma_inlink). 1. 1[赛事申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1). 2. ▪[各国申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-1). 3. ▪[推迟申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-2). 4. ▪[决定举办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-3). 5. 2[赛事筹备](https://baike.baidu.com/item/2026%E5%B9%B4%",
+                "excerptHash": "32aa0e7f9307764aa0489b3193cf916fadb3a04ac0c4ebad8efccbb4cfa374f4"
+              }
+            ],
+            "contentHash": "f082eebf44ed0ffd825de6b0e1279407041cbe67c0c0cd2d56f1421ff4fb5579",
+            "hash": "28de1ce766718be12a50940483b46e011f3215e925093c2cd466163a1b520f76"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "（美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行_中新社_陈孟统_巴拉圭",
+            "url": "https://www.sohu.com/a/1035965426_123753",
+            "domain": "sohu.com",
+            "snippet": "# （美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国球迷准备入场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为球迷在球场拍照留念。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为巴拉圭球迷。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国队球迷在球场合影。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为骑警在赛场周边执勤。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄返回搜狐，查看更多.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:51:35.749Z",
+            "searchScore": 0.8058924,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.564,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.391,
+              "search": 0.806,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "context",
+            "relationScore": 0.552,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.391.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.38,
+            "independenceKey": "sohu.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:51:35.749Z",
+              "normalizedTextLength": 602,
+              "contentHash": "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "# （美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国球迷准备入场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为球迷在球场拍照留念。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为巴拉圭球迷。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国队球迷在球场合影。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为骑警在赛场周边执勤。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄返回搜狐，查看更多.",
+                "excerptHash": "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1"
+              }
+            ],
+            "contentHash": "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1",
+            "hash": "8df79b5ac7d2c5066a1eac547d38bef00e72a00d2fbfb99c5909721b4bd92d84"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "News | FIFA World Cup 2026™ NYNJ",
+            "url": "https://nynjfwc26.com/news",
+            "domain": "nynjfwc26.com",
+            "snippet": "STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS SWEDEN MATCH AT NEW YORK NEW JERSEY STADIUM. Statement from NYNJ Host Committee CEO Alex Lasry on the Conclusion of the FIFA World Cup 2026™ Group Stage at New York New Jersey Stadium. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING GERMANY VS ECUADOR MATCH AT NEW YORK NEW JERSEY STADIUM. NYNJ Host Committee Welcomes Youth Soccer Players From New York and New Jersey to Today’s FIFA World Cup 2026™ Match. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING NORWAY VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING BRAZIL VS. NYNJ World Cup 26 Jersey Fan Hub to Power Host Committee’s Fan Experience in New Jersey.",
+            "sourceType": "unknown",
+            "isListingPage": true,
+            "retrievedAt": "2026-07-09T00:51:46.103Z",
+            "searchScore": 0.6485337,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.091,
+            "relevanceGate": "low_relevance",
+            "relevanceSignals": {
+              "lexical": 0.043,
+              "search": 0.649,
+              "entity": 0,
+              "listingPenalty": 0.2
+            },
+            "clusterId": "cluster_004",
+            "relation": "unknown",
+            "relationScore": 0.173,
+            "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0.043 and no clear support/refutation signal was found.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.187,
+            "independenceKey": "nynjfwc26.com",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:51:46.103Z",
+              "normalizedTextLength": 961,
+              "contentHash": "94baf4a6a2f935a483bce6f41d1f859f4938a884fa75a69b877a9c7e37452be7",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS SWEDEN MATCH AT NEW YORK NEW JERSEY STADIUM. Statement from NYNJ Host Committee CEO Alex Lasry on the Conclusion of the FIFA World Cup 2026™ Group Stage at New York New Jersey Stadium. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING GERMANY VS ECUADOR MATCH AT NEW YORK NEW JERSEY STADIUM. NYNJ Host Committee Welcomes Youth Soccer Players From New York and New Jersey to Today’s FIFA World Cup 2026™ Match. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING NORWAY VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING BRAZIL VS. NYNJ World Cup 26 Jersey Fa",
+                "excerptHash": "76606b8829cef589e62ad0cc1e93e387c389ad22b27b9e2557b01e97dd54e931"
+              }
+            ],
+            "contentHash": "94baf4a6a2f935a483bce6f41d1f859f4938a884fa75a69b877a9c7e37452be7",
+            "hash": "5e604f00caaa5f13435fb4d2029e616d46fc705470f3f06a0e310743c112b9b0"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "2026年国际足联世界杯 - 维基百科",
+            "url": "https://zh.wikipedia.org/zh-hans/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83",
+            "domain": "zh.wikipedia.org",
+            "snippet": "* [吴语](https://wuu.wikipedia.org/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF \"2026年国际足联世界杯 – 吴语\"). | **本文记述一项[当前的体育赛事](/wiki/Portal:%E6%96%B0%E8%81%9E%E5%8B%95%E6%85%8B/%E9%AB%94%E8%82%B2 \"Portal:新闻动态/体育\")**。随时间推移，内容或许会快速更新。 维基百科[不是新闻的收集处](/wiki/Wikipedia:%E4%B8%8D%E8%A6%81%E5%80%89%E4%BF%83%E7%B7%A8%E8%BC%AF \"Wikipedia:不要仓促编辑\")。请留心[记载正确信息](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")，在情报相对明朗之后进行[编辑更新](https://zh.wikipedia.org/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83&action=edit)。编辑时请依[可供查证](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")方针，尽可能附上来源。 |. | 一般资料 | * [外围赛](#外圍賽) * [申办过程](/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%94%B3%E8%BE%A6%E9%81%8E%E7%A8%8B&action=edit&redlink=1 \"2026年国际足协世界杯申办过程（页面不存在）\")（英语：[2026 FIFA World Cup bids](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_bids \"en:2026 FIFA World Cup bids\")） * [转播商](/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E8%BD%AC%E6%92%AD%E5%95%86%E5%88%97%E8%A1%A8 \"2026年国际足联世界杯转播商列表\") * [场地](/wiki/Template:2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E6%AF%94%E8%B3%BD%E5%A0%B4%E9%A4%A8 \"Template:2026年国际足协世界杯比赛场馆\") * [种子排名](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2026年国际足协世界杯种子排名\") * [统计数据](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%B5%B1%E8%A8%88%E6%95%B8%E6%93%9A \"2026年国际足协世界杯统计数据\") * [三重浪](/wiki/%E4%B8%89%E9%87%8D%E6%B5%AA \"三重浪\")（比赛用球） * [梅普尔、萨尤和克拉奇](/wiki/%E6%A2%85%E6%99%AE%E5%B0%94%E3%80%81%E8%90%A8%E5%B0%A4%E5%92%8C%E5%85%8B%E6%8B%89%E5%A5%87 \"梅普尔、萨尤和克拉奇\")（吉祥物） * [官方专辑](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E5%AE%98%E6%96%B9%E5%B0%88%E8%BC%AF \"2026年国际足协世界杯官方专辑\") * 《[FIFA英雄](/wiki/FIFA%E8%8B%B1%E9%9B%84 \"FIFA英雄\")》（官方游戏） * [裁判员](/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E8%A3%81%E5%88%A4%E5%91%98 \"2026年国际足联世界杯裁判员\") * [参赛球员](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E5%8F%83%E8%B3%BD%E7%90%83%E5%93%A1%E5%90%8D%E5%96%AE \"2026年国际足协世界杯参赛球员名单\") * [争议](/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E4%BA%89%E8%AE%AE \"2026年国际足联世界杯争议\") |. | 抽签 | * [1998](/w/index.php?title=1998%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E6%8A%BD%E7%AD%BE%E4%BB%AA%E5%BC%8F&action=edit&redlink=1 \"1998年国际足联世界杯抽签仪式（页面不存在）\")（英语：[1998 FIFA World Cup seeding](https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_seeding \"en:1998 FIFA World Cup seeding\")） * [2002](/w/index.php?title=2002%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E6%8A%BD%E7%AD%BE%E4%BB%AA%E5%BC%8F&action=edit&redlink=1 \"2002年国际足联世界杯抽签仪式（页面不存在）\")（英语：[2002 FIFA World Cup seeding](https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_seeding \"en:2002 FIFA World Cup seeding\")） * [2006](/wiki/2006%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2006年国际足协世界杯种子排名\") * [2010](/wiki/2010%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E9%9A%8A \"2010年国际足协世界杯种子队\") * [2014](/wiki/2014%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2014年国际足协世界杯种子排名\") * [2018](/wiki/2018%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E6%8A%BD%E7%B1%A4%E5%84%80%E5%BC%8F \"2018年国际足协世界杯抽签仪式\") * [2022](/wiki/2022%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2022年国际足协世界杯种子排名\") * [2026](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2026年国际足协世界杯种子排名\") |. | [申办](/wiki/%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E4%B8%BB%E8%BE%A6%E5%9C%8B \"国际足协世界杯主办国\") | * [2014](/wiki/2014%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%94%B3%E8%BE%A6%E9%81%8E%E7%A8%8B \"2014年国际足协世界杯申办过程\") * [2018 & 2022](/wiki/2018%E5%B9%B4%E5%92%8C2022%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E7%94%B3%E5%8A%9E%E8%BF%87%E7%A8%8B \"2018年和2022年国际足联世界杯申办过程\") * [2026](/w/index.php?title=2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E7%94%B3%E5%8A%9E%E8%BF%87%E7%A8%8B&action=edit&redlink=1 \"2026年国际足联世界杯申办过程（页面不存在）\")（英语：[2026 FIFA World Cup bids](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_bids \"en:2026 FIFA World Cup bids\")） * *[2030](/wiki/2030%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83 \"2030年国际足协世界杯\")* |.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:51:46.103Z",
+            "searchScore": 0.6410185,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.449,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.174,
+              "search": 0.641,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "supports",
+            "relationScore": 0.302,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.174.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.369,
+            "independenceKey": "zh.wikipedia.org",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:51:46.103Z",
+              "normalizedTextLength": 4863,
+              "contentHash": "1fba1198aaa6b6ba61d368c220d1a75f086c10fa7b7419ba7a071841f8baa000",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "* [吴语](https://wuu.wikipedia.org/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF \"2026年国际足联世界杯 – 吴语\"). | **本文记述一项[当前的体育赛事](/wiki/Portal:%E6%96%B0%E8%81%9E%E5%8B%95%E6%85%8B/%E9%AB%94%E8%82%B2 \"Portal:新闻动态/体育\")**。随时间推移，内容或许会快速更新。 维基百科[不是新闻的收集处](/wiki/Wikipedia:%E4%B8%8D%E8%A6%81%E5%80%89%E4%BF%83%E7%B7%A8%E8%BC%AF \"Wikipedia:不要仓促编辑\")。请留心[记载正确信息](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")，在情报相对明朗之后进行[编辑更新](https://zh.wikipedia.org/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83&action=edit)。编辑时请依[可供查证](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")方针，尽可能附上来源。 |. | 一般资料 | * [外围赛](#外圍賽) * [申办过程](/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%94%B3%E8%BE%A6%E9%81%8E%E7%A8%8B&action=edit&redlink=1 \"2026年国际足协世界杯申",
+                "excerptHash": "a9367a7439028d4d12832e6135a250a4c16d17cd36c0b2850770142791bb5627"
+              }
+            ],
+            "contentHash": "1fba1198aaa6b6ba61d368c220d1a75f086c10fa7b7419ba7a071841f8baa000",
+            "hash": "c372de04cb9d0686e21f94bfe568b7b6b6756910aa1bacc454a8651e560804e8"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 5,
+          "supportCount": 2,
+          "refuteCount": 0,
+          "contextCount": 2,
+          "unknownCount": 1,
+          "primarySourceCount": 1,
+          "independentDomainCount": 5,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 1,
+          "averageQualityScore": 0.44,
+          "averageRelevanceScore": 0.463,
+          "conflictLevel": 0,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "official": 1,
+            "unknown": 4
+          }
+        },
+        "roomHash": "e50f84ca4dbd0a5156bb26719f4ec9d6d8e0c5cf31eedc1924bccc722a2d5380"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 5,
+        "supportCount": 2,
+        "refuteCount": 0,
+        "contextCount": 2,
+        "unknownCount": 1,
+        "primarySourceCount": 1,
+        "independentDomainCount": 5,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 1,
+        "averageQualityScore": 0.44,
+        "averageRelevanceScore": 0.463,
+        "conflictLevel": 0,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "official": 1,
+          "unknown": 4
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "likely_supported",
+            "score": 82,
+            "confidence": 0.9,
+            "reasoning": "Official sources confirm US is co-host of 2026 World Cup, though claim omits Mexico and Canada as co-hosts.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_003",
+              "ev_005"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "supported",
+            "score": 85,
+            "confidence": 0.9,
+            "reasoning": "美国是2026年世界杯联合主办国之一，来自美国政府官方来源确认。",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_005"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "medium",
+        "maxScoreGap": 3,
+        "verdictDistance": 1,
+        "consensusScore": 84,
+        "consensusNote": "Independent verifiers broadly agree, with limited score/verdict distance (deepseek-v4-flash: likely_supported/82 vs deepseek-v4-flash: supported/85)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [],
+        "rebuttals": [],
+        "suspiciousPoints": [],
+        "ledgerHash": "6908c0c4d69fd07fe42c455aa76032b3a6cc3b4e80a36cb0a368f30a28339c23"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 5,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 0,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "The claim states that the 2026 World Cup is held in the United States, but official sources confirm it is a joint hosting by the United States, Mexico, and Canada. The omission of Mexico and Canada as co-hosts makes the claim incomplete and potentially misleading.",
+            "rejectionType": "jury_rejected",
+            "reason": "jury average score 0 < 62"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrcskld3_0olym",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "2026 年世界杯在美国举办。",
+            "evidenceRoomSnapshotHash": "e50f84ca4dbd0a5156bb26719f4ec9d6d8e0c5cf31eedc1924bccc722a2d5380",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 90,
+            "reasonClaim": "Evidence ev_001 explicitly says '美国、墨西哥和加拿大联合获2026年世界杯主办权' and ev_005 supports the joint hosting. The claim only mentions the US, ignoring the other co-hosts.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-09T00:51:57.351Z",
+            "rawOutput": {
+              "confidenceScore": 90,
+              "challengeValidityScore": 85,
+              "challengeText": "The claim states that the 2026 World Cup is held in the United States, but official sources confirm it is a joint hosting by the United States, Mexico, and Canada. The omission of Mexico and Canada as co-hosts makes the claim incomplete and potentially misleading.",
+              "reasonClaim": "Evidence ev_001 explicitly says '美国、墨西哥和加拿大联合获2026年世界杯主办权' and ev_005 supports the joint hosting. The claim only mentions the US, ignoring the other co-hosts.",
+              "failureMode": "semantic",
+              "requiredEvidence": [
+                "ev_001",
+                "ev_005"
+              ],
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_005"
+              ],
+              "suggestedSearchQueries": [
+                "2026 World Cup host countries",
+                "2026 FIFA World Cup co-hosts"
+              ]
+            },
+            "traceId": "10da6429-332b-4670-a5b7-2345a9a97ba8"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "a391407fca46b80406d61ddc2e430a090f48eff7fe40e24abaa9215c187e6cd3"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 69,
+      "priorSupportVerdict": "partially_correct",
+      "priorSupportBand": {
+        "score": 69,
+        "bandId": "partially_correct",
+        "verdict": "partially_correct",
+        "label": "Partially Correct",
+        "zhLabel": "部分正确 / 表达不完整",
+        "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+      },
+      "supportConfidence": 0.21,
+      "falseRisk": 0.143,
+      "scoreBreakdown": {
+        "scoreType": "semantic_fact_accuracy_ledger",
+        "priorSupportScore": 69,
+        "priorSupportVerdict": "partially_correct",
+        "priorSupportBand": {
+          "score": 69,
+          "bandId": "partially_correct",
+          "verdict": "partially_correct",
+          "label": "Partially Correct",
+          "zhLabel": "部分正确 / 表达不完整",
+          "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+        },
+        "semanticTruthScore": {
+          "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+          "semanticAvailable": true,
+          "claimId": "claim_001",
+          "claimText": "2026 年世界杯在美国举办。",
+          "claimImportance": 0.75,
+          "claimScore": 69,
+          "rawSemanticAccuracyScore": 80,
+          "coverage": 1,
+          "verdict": "partially_correct",
+          "verificationConfidence": 0.85,
+          "canonicalFact": {
+            "event": "2026 FIFA World Cup",
+            "time": "2026",
+            "hosts": [
+              "美国 / United States",
+              "加拿大 / Canada",
+              "墨西哥 / Mexico"
+            ],
+            "predicate": "jointly hosted by",
+            "source": "FIFA official tournament information"
+          },
+          "atomicFacts": [
+            {
+              "atomicFactId": "claim_001_fact_001",
+              "text": "2026 年世界杯在美国举办。",
+              "canonicalFact": {
+                "event": "2026 FIFA World Cup",
+                "time": "2026",
+                "hosts": [
+                  "美国 / United States",
+                  "加拿大 / Canada",
+                  "墨西哥 / Mexico"
+                ],
+                "predicate": "jointly hosted by",
+                "source": "FIFA official tournament information"
+              },
+              "centrality": 1,
+              "semanticAccuracyScore": 80,
+              "coverage": 1,
+              "coverageAdjustedSemanticScore": 80,
+              "challengePenalty": 0,
+              "rebuttalRecovery": 0,
+              "uncertaintyPenalty": 1,
+              "finalScore": 69,
+              "verdict": "partially_correct",
+              "slots": [
+                {
+                  "slotId": "claim_001_slot_event",
+                  "slotType": "event",
+                  "claimedValue": "世界杯 / World Cup",
+                  "canonicalValue": "2026 FIFA World Cup",
+                  "relation": "equivalent",
+                  "matchScore": 0.95,
+                  "weight": 0.25,
+                  "weightedContribution": 0.237,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+                },
+                {
+                  "slotId": "claim_001_slot_time",
+                  "slotType": "time",
+                  "claimedValue": "2026",
+                  "canonicalValue": "2026",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.2,
+                  "weightedContribution": 0.2,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed year matches the canonical tournament year."
+                },
+                {
+                  "slotId": "claim_001_slot_location",
+                  "slotType": "location",
+                  "claimedValue": [
+                    "美国 / United States"
+                  ],
+                  "canonicalValue": [
+                    "美国 / United States",
+                    "加拿大 / Canada",
+                    "墨西哥 / Mexico"
+                  ],
+                  "relation": "partial_subset",
+                  "matchScore": 0.68,
+                  "weight": 0.4,
+                  "weightedContribution": 0.272,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+                },
+                {
+                  "slotId": "claim_001_slot_scope",
+                  "slotType": "scope",
+                  "claimedValue": "举办地未列出共同主办国",
+                  "canonicalValue": "美国、加拿大、墨西哥共同主办",
+                  "relation": "incomplete_scope",
+                  "matchScore": 0.55,
+                  "weight": 0.1,
+                  "weightedContribution": 0.055,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim omits part of the co-hosting scope."
+                },
+                {
+                  "slotId": "claim_001_slot_predicate",
+                  "slotType": "predicate",
+                  "claimedValue": "举办 / hosted",
+                  "canonicalValue": "jointly hosted by",
+                  "relation": "incomplete_scope",
+                  "matchScore": 0.65,
+                  "weight": 0.05,
+                  "weightedContribution": 0.033,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+                }
+              ],
+              "challengeClusters": []
+            }
+          ],
+          "capsApplied": [
+            {
+              "slotId": "claim_001_slot_location",
+              "slotType": "location",
+              "relation": "partial_subset",
+              "cap": 70,
+              "reason": "Core location slot is partial_subset; score capped at 70."
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "claim_001_slot_event",
+              "slotType": "event",
+              "claimedValue": "世界杯 / World Cup",
+              "canonicalValue": "2026 FIFA World Cup",
+              "relation": "equivalent",
+              "matchScore": 0.95,
+              "weight": 0.25,
+              "weightedContribution": 0.237,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+            },
+            {
+              "slotId": "claim_001_slot_time",
+              "slotType": "time",
+              "claimedValue": "2026",
+              "canonicalValue": "2026",
+              "relation": "exact_match",
+              "matchScore": 1,
+              "weight": 0.2,
+              "weightedContribution": 0.2,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claimed year matches the canonical tournament year."
+            },
+            {
+              "slotId": "claim_001_slot_location",
+              "slotType": "location",
+              "claimedValue": [
+                "美国 / United States"
+              ],
+              "canonicalValue": [
+                "美国 / United States",
+                "加拿大 / Canada",
+                "墨西哥 / Mexico"
+              ],
+              "relation": "partial_subset",
+              "matchScore": 0.68,
+              "weight": 0.4,
+              "weightedContribution": 0.272,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+            },
+            {
+              "slotId": "claim_001_slot_scope",
+              "slotType": "scope",
+              "claimedValue": "举办地未列出共同主办国",
+              "canonicalValue": "美国、加拿大、墨西哥共同主办",
+              "relation": "incomplete_scope",
+              "matchScore": 0.55,
+              "weight": 0.1,
+              "weightedContribution": 0.055,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim omits part of the co-hosting scope."
+            },
+            {
+              "slotId": "claim_001_slot_predicate",
+              "slotType": "predicate",
+              "claimedValue": "举办 / hosted",
+              "canonicalValue": "jointly hosted by",
+              "relation": "incomplete_scope",
+              "matchScore": 0.65,
+              "weight": 0.05,
+              "weightedContribution": 0.033,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+            }
+          ],
+          "topCorrectSlots": [
+            {
+              "slotId": "claim_001_slot_event",
+              "slotType": "event",
+              "claimedValue": "世界杯 / World Cup",
+              "canonicalValue": "2026 FIFA World Cup",
+              "relation": "equivalent",
+              "matchScore": 0.95,
+              "weight": 0.25,
+              "weightedContribution": 0.237,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+            },
+            {
+              "slotId": "claim_001_slot_time",
+              "slotType": "time",
+              "claimedValue": "2026",
+              "canonicalValue": "2026",
+              "relation": "exact_match",
+              "matchScore": 1,
+              "weight": 0.2,
+              "weightedContribution": 0.2,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claimed year matches the canonical tournament year."
+            }
+          ],
+          "topIncorrectSlots": [],
+          "topIncompleteSlots": [
+            {
+              "slotId": "claim_001_slot_location",
+              "slotType": "location",
+              "claimedValue": [
+                "美国 / United States"
+              ],
+              "canonicalValue": [
+                "美国 / United States",
+                "加拿大 / Canada",
+                "墨西哥 / Mexico"
+              ],
+              "relation": "partial_subset",
+              "matchScore": 0.68,
+              "weight": 0.4,
+              "weightedContribution": 0.272,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+            },
+            {
+              "slotId": "claim_001_slot_scope",
+              "slotType": "scope",
+              "claimedValue": "举办地未列出共同主办国",
+              "canonicalValue": "美国、加拿大、墨西哥共同主办",
+              "relation": "incomplete_scope",
+              "matchScore": 0.55,
+              "weight": 0.1,
+              "weightedContribution": 0.055,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim omits part of the co-hosting scope."
+            },
+            {
+              "slotId": "claim_001_slot_predicate",
+              "slotType": "predicate",
+              "claimedValue": "举办 / hosted",
+              "canonicalValue": "jointly hosted by",
+              "relation": "incomplete_scope",
+              "matchScore": 0.65,
+              "weight": 0.05,
+              "weightedContribution": 0.033,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+            }
+          ],
+          "topUnverifiedSlots": [],
+          "scoreLedger": [
+            {
+              "step": "semantic_accuracy",
+              "score": 80,
+              "rationale": "Weighted sum of slot match scores."
+            },
+            {
+              "step": "coverage_adjustment",
+              "score": 80,
+              "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+            },
+            {
+              "step": "core_slot_cap",
+              "score": 70,
+              "rationale": "Core location slot is partial_subset; score capped at 70."
+            },
+            {
+              "step": "challenge_penalty",
+              "delta": 0,
+              "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+            },
+            {
+              "step": "rebuttal_recovery",
+              "delta": 0,
+              "rationale": "Recovery from dismissed challenges."
+            },
+            {
+              "step": "uncertainty_penalty",
+              "delta": -1,
+              "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+            },
+            {
+              "step": "final_claim_score",
+              "score": 69,
+              "rationale": "Final claim-level semantic truth score."
+            }
+          ],
+          "calibrationWarnings": []
+        },
+        "slotBreakdown": [
+          {
+            "slotId": "claim_001_slot_event",
+            "slotType": "event",
+            "claimedValue": "世界杯 / World Cup",
+            "canonicalValue": "2026 FIFA World Cup",
+            "relation": "equivalent",
+            "matchScore": 0.95,
+            "weight": 0.25,
+            "weightedContribution": 0.237,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+          },
+          {
+            "slotId": "claim_001_slot_time",
+            "slotType": "time",
+            "claimedValue": "2026",
+            "canonicalValue": "2026",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.2,
+            "weightedContribution": 0.2,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed year matches the canonical tournament year."
+          },
+          {
+            "slotId": "claim_001_slot_location",
+            "slotType": "location",
+            "claimedValue": [
+              "美国 / United States"
+            ],
+            "canonicalValue": [
+              "美国 / United States",
+              "加拿大 / Canada",
+              "墨西哥 / Mexico"
+            ],
+            "relation": "partial_subset",
+            "matchScore": 0.68,
+            "weight": 0.4,
+            "weightedContribution": 0.272,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+          },
+          {
+            "slotId": "claim_001_slot_scope",
+            "slotType": "scope",
+            "claimedValue": "举办地未列出共同主办国",
+            "canonicalValue": "美国、加拿大、墨西哥共同主办",
+            "relation": "incomplete_scope",
+            "matchScore": 0.55,
+            "weight": 0.1,
+            "weightedContribution": 0.055,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim omits part of the co-hosting scope."
+          },
+          {
+            "slotId": "claim_001_slot_predicate",
+            "slotType": "predicate",
+            "claimedValue": "举办 / hosted",
+            "canonicalValue": "jointly hosted by",
+            "relation": "incomplete_scope",
+            "matchScore": 0.65,
+            "weight": 0.05,
+            "weightedContribution": 0.033,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+          }
+        ],
+        "components": {
+          "evidenceSupport": 0.676,
+          "evidenceQuality": 0.44,
+          "sourceDiversity": 0.87,
+          "consistency": 0.81,
+          "modelConsensusFactor": 0.9,
+          "challengeRisk": 0.06,
+          "refutationRisk": 0.04,
+          "uncertaintyPenalty": 0.05
+        },
+        "riskContributions": [
+          {
+            "type": "low_quality_evidence",
+            "description": "Average evidence quality is low after relevance adjustment.",
+            "impact": 0.08
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "low_relevance_evidence_present",
+          "claim_ambiguous"
+        ],
+        "whyNotHigher": [
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "Risk contribution: Average evidence quality is low after relevance adjustment.",
+          "Risk contribution: subject_or_entity_is_underspecified"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "semanticTruthScore": {
+        "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+        "semanticAvailable": true,
+        "claimId": "claim_001",
+        "claimText": "2026 年世界杯在美国举办。",
+        "claimImportance": 0.75,
+        "claimScore": 69,
+        "rawSemanticAccuracyScore": 80,
+        "coverage": 1,
+        "verdict": "partially_correct",
+        "verificationConfidence": 0.85,
+        "canonicalFact": {
+          "event": "2026 FIFA World Cup",
+          "time": "2026",
+          "hosts": [
+            "美国 / United States",
+            "加拿大 / Canada",
+            "墨西哥 / Mexico"
+          ],
+          "predicate": "jointly hosted by",
+          "source": "FIFA official tournament information"
+        },
+        "atomicFacts": [
+          {
+            "atomicFactId": "claim_001_fact_001",
+            "text": "2026 年世界杯在美国举办。",
+            "canonicalFact": {
+              "event": "2026 FIFA World Cup",
+              "time": "2026",
+              "hosts": [
+                "美国 / United States",
+                "加拿大 / Canada",
+                "墨西哥 / Mexico"
+              ],
+              "predicate": "jointly hosted by",
+              "source": "FIFA official tournament information"
+            },
+            "centrality": 1,
+            "semanticAccuracyScore": 80,
+            "coverage": 1,
+            "coverageAdjustedSemanticScore": 80,
+            "challengePenalty": 0,
+            "rebuttalRecovery": 0,
+            "uncertaintyPenalty": 1,
+            "finalScore": 69,
+            "verdict": "partially_correct",
+            "slots": [
+              {
+                "slotId": "claim_001_slot_event",
+                "slotType": "event",
+                "claimedValue": "世界杯 / World Cup",
+                "canonicalValue": "2026 FIFA World Cup",
+                "relation": "equivalent",
+                "matchScore": 0.95,
+                "weight": 0.25,
+                "weightedContribution": 0.237,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+              },
+              {
+                "slotId": "claim_001_slot_time",
+                "slotType": "time",
+                "claimedValue": "2026",
+                "canonicalValue": "2026",
+                "relation": "exact_match",
+                "matchScore": 1,
+                "weight": 0.2,
+                "weightedContribution": 0.2,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The claimed year matches the canonical tournament year."
+              },
+              {
+                "slotId": "claim_001_slot_location",
+                "slotType": "location",
+                "claimedValue": [
+                  "美国 / United States"
+                ],
+                "canonicalValue": [
+                  "美国 / United States",
+                  "加拿大 / Canada",
+                  "墨西哥 / Mexico"
+                ],
+                "relation": "partial_subset",
+                "matchScore": 0.68,
+                "weight": 0.4,
+                "weightedContribution": 0.272,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+              },
+              {
+                "slotId": "claim_001_slot_scope",
+                "slotType": "scope",
+                "claimedValue": "举办地未列出共同主办国",
+                "canonicalValue": "美国、加拿大、墨西哥共同主办",
+                "relation": "incomplete_scope",
+                "matchScore": 0.55,
+                "weight": 0.1,
+                "weightedContribution": 0.055,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The claim omits part of the co-hosting scope."
+              },
+              {
+                "slotId": "claim_001_slot_predicate",
+                "slotType": "predicate",
+                "claimedValue": "举办 / hosted",
+                "canonicalValue": "jointly hosted by",
+                "relation": "incomplete_scope",
+                "matchScore": 0.65,
+                "weight": 0.05,
+                "weightedContribution": 0.033,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+              }
+            ],
+            "challengeClusters": []
+          }
+        ],
+        "capsApplied": [
+          {
+            "slotId": "claim_001_slot_location",
+            "slotType": "location",
+            "relation": "partial_subset",
+            "cap": 70,
+            "reason": "Core location slot is partial_subset; score capped at 70."
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "claim_001_slot_event",
+            "slotType": "event",
+            "claimedValue": "世界杯 / World Cup",
+            "canonicalValue": "2026 FIFA World Cup",
+            "relation": "equivalent",
+            "matchScore": 0.95,
+            "weight": 0.25,
+            "weightedContribution": 0.237,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+          },
+          {
+            "slotId": "claim_001_slot_time",
+            "slotType": "time",
+            "claimedValue": "2026",
+            "canonicalValue": "2026",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.2,
+            "weightedContribution": 0.2,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed year matches the canonical tournament year."
+          },
+          {
+            "slotId": "claim_001_slot_location",
+            "slotType": "location",
+            "claimedValue": [
+              "美国 / United States"
+            ],
+            "canonicalValue": [
+              "美国 / United States",
+              "加拿大 / Canada",
+              "墨西哥 / Mexico"
+            ],
+            "relation": "partial_subset",
+            "matchScore": 0.68,
+            "weight": 0.4,
+            "weightedContribution": 0.272,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+          },
+          {
+            "slotId": "claim_001_slot_scope",
+            "slotType": "scope",
+            "claimedValue": "举办地未列出共同主办国",
+            "canonicalValue": "美国、加拿大、墨西哥共同主办",
+            "relation": "incomplete_scope",
+            "matchScore": 0.55,
+            "weight": 0.1,
+            "weightedContribution": 0.055,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim omits part of the co-hosting scope."
+          },
+          {
+            "slotId": "claim_001_slot_predicate",
+            "slotType": "predicate",
+            "claimedValue": "举办 / hosted",
+            "canonicalValue": "jointly hosted by",
+            "relation": "incomplete_scope",
+            "matchScore": 0.65,
+            "weight": 0.05,
+            "weightedContribution": 0.033,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+          }
+        ],
+        "topCorrectSlots": [
+          {
+            "slotId": "claim_001_slot_event",
+            "slotType": "event",
+            "claimedValue": "世界杯 / World Cup",
+            "canonicalValue": "2026 FIFA World Cup",
+            "relation": "equivalent",
+            "matchScore": 0.95,
+            "weight": 0.25,
+            "weightedContribution": 0.237,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+          },
+          {
+            "slotId": "claim_001_slot_time",
+            "slotType": "time",
+            "claimedValue": "2026",
+            "canonicalValue": "2026",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.2,
+            "weightedContribution": 0.2,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed year matches the canonical tournament year."
+          }
+        ],
+        "topIncorrectSlots": [],
+        "topIncompleteSlots": [
+          {
+            "slotId": "claim_001_slot_location",
+            "slotType": "location",
+            "claimedValue": [
+              "美国 / United States"
+            ],
+            "canonicalValue": [
+              "美国 / United States",
+              "加拿大 / Canada",
+              "墨西哥 / Mexico"
+            ],
+            "relation": "partial_subset",
+            "matchScore": 0.68,
+            "weight": 0.4,
+            "weightedContribution": 0.272,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+          },
+          {
+            "slotId": "claim_001_slot_scope",
+            "slotType": "scope",
+            "claimedValue": "举办地未列出共同主办国",
+            "canonicalValue": "美国、加拿大、墨西哥共同主办",
+            "relation": "incomplete_scope",
+            "matchScore": 0.55,
+            "weight": 0.1,
+            "weightedContribution": 0.055,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim omits part of the co-hosting scope."
+          },
+          {
+            "slotId": "claim_001_slot_predicate",
+            "slotType": "predicate",
+            "claimedValue": "举办 / hosted",
+            "canonicalValue": "jointly hosted by",
+            "relation": "incomplete_scope",
+            "matchScore": 0.65,
+            "weight": 0.05,
+            "weightedContribution": 0.033,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+          }
+        ],
+        "topUnverifiedSlots": [],
+        "scoreLedger": [
+          {
+            "step": "semantic_accuracy",
+            "score": 80,
+            "rationale": "Weighted sum of slot match scores."
+          },
+          {
+            "step": "coverage_adjustment",
+            "score": 80,
+            "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+          },
+          {
+            "step": "core_slot_cap",
+            "score": 70,
+            "rationale": "Core location slot is partial_subset; score capped at 70."
+          },
+          {
+            "step": "challenge_penalty",
+            "delta": 0,
+            "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+          },
+          {
+            "step": "rebuttal_recovery",
+            "delta": 0,
+            "rationale": "Recovery from dismissed challenges."
+          },
+          {
+            "step": "uncertainty_penalty",
+            "delta": -1,
+            "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+          },
+          {
+            "step": "final_claim_score",
+            "score": 69,
+            "rationale": "Final claim-level semantic truth score."
+          }
+        ],
+        "calibrationWarnings": []
+      },
+      "slotBreakdown": [
+        {
+          "slotId": "claim_001_slot_event",
+          "slotType": "event",
+          "claimedValue": "世界杯 / World Cup",
+          "canonicalValue": "2026 FIFA World Cup",
+          "relation": "equivalent",
+          "matchScore": 0.95,
+          "weight": 0.25,
+          "weightedContribution": 0.237,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+        },
+        {
+          "slotId": "claim_001_slot_time",
+          "slotType": "time",
+          "claimedValue": "2026",
+          "canonicalValue": "2026",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.2,
+          "weightedContribution": 0.2,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed year matches the canonical tournament year."
+        },
+        {
+          "slotId": "claim_001_slot_location",
+          "slotType": "location",
+          "claimedValue": [
+            "美国 / United States"
+          ],
+          "canonicalValue": [
+            "美国 / United States",
+            "加拿大 / Canada",
+            "墨西哥 / Mexico"
+          ],
+          "relation": "partial_subset",
+          "matchScore": 0.68,
+          "weight": 0.4,
+          "weightedContribution": 0.272,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+        },
+        {
+          "slotId": "claim_001_slot_scope",
+          "slotType": "scope",
+          "claimedValue": "举办地未列出共同主办国",
+          "canonicalValue": "美国、加拿大、墨西哥共同主办",
+          "relation": "incomplete_scope",
+          "matchScore": 0.55,
+          "weight": 0.1,
+          "weightedContribution": 0.055,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim omits part of the co-hosting scope."
+        },
+        {
+          "slotId": "claim_001_slot_predicate",
+          "slotType": "predicate",
+          "claimedValue": "举办 / hosted",
+          "canonicalValue": "jointly hosted by",
+          "relation": "incomplete_scope",
+          "matchScore": 0.65,
+          "weight": 0.05,
+          "weightedContribution": 0.033,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+        }
+      ],
+      "components": {
+        "evidenceSupport": 0.676,
+        "evidenceQuality": 0.44,
+        "sourceDiversity": 0.87,
+        "consistency": 0.81,
+        "modelConsensusFactor": 0.9,
+        "challengeRisk": 0.06,
+        "refutationRisk": 0.04,
+        "uncertaintyPenalty": 0.05
+      },
+      "riskContributions": [
+        {
+          "type": "low_quality_evidence",
+          "description": "Average evidence quality is low after relevance adjustment.",
+          "impact": 0.08
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "low_relevance_evidence_present",
+        "claim_ambiguous"
+      ],
+      "whyNotHigher": [
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "Risk contribution: Average evidence quality is low after relevance adjustment.",
+        "Risk contribution: subject_or_entity_is_underspecified"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "136d68dafcd0045ff3d7cfbd0e8c88891acc3de671f97b44d26905c3c1f82b58",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_004",
+          "ev_005"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 1,
+        "viewHash": "77da2b68c47aef595af632bf719fd7b26356aeb541343d0fa03808ba3f990437"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "2026 年世界杯在美国举办。",
+        "hash": "70a0fa4d154fdddccd1d13f89857fbb50464a26c24da2dda7ae6058b17854758",
+        "evidenceViewHash": "e50f84ca4dbd0a5156bb26719f4ec9d6d8e0c5cf31eedc1924bccc722a2d5380"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://archive-share.america.gov/zh-hans/u-s-mexico-and-canada-win-historic-bid-to-host-2026-world-cup/index.html",
+        "originalUrls": [
+          "https://archive-share.america.gov/zh-hans/u-s-mexico-and-canada-win-historic-bid-to-host-2026-world-cup/index.html"
+        ],
+        "domain": "archive-share.america.gov",
+        "title": "美国、墨西哥和加拿大联合获2026年世界杯主办权 | ShareAmerica",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-09T00:51:35.749Z",
+            "searchScore": 0.88822687
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:51:35.749Z",
+          "normalizedTextLength": 1288,
+          "contentHash": "3bd6b72f6f3f7d186e9012df0b5dc8c299ed66b10c65867374b94c0e526a6a71",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "Soccer ball hitting net during soccer match (© Matt Dunham/AP Images)\"). 2026年世界杯将在北美举行。(© Matt Dunham/AP Images). # 美国、墨西哥和加拿大联合获2026年世界杯主办权. 美国、墨西哥和加拿大联合赢得2026年世界杯（World Cup）主办权，扩大了世界杯赛事的规模，堪称前所未有。. 国际足联（FIFA）以134对65票决定2026年世界杯在北美举办。世界杯的主办地点自1994年以来第一次回到北美地区。美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗（Carlos Cordeiro）为此表示，“这正是世界杯的精神——跨越边界和文化的美好赛事。”. 在2026年世界杯比赛期间，48个球队将在16个城市展开角逐。参赛球队从现在的32个增加到48个。有可能主办赛事的城市有埃德蒙顿（Edmonton）、墨西哥城（Mexico City）、迈阿密（Miami）和西雅图（Seattle）等。这些城市现有的世界级体育场可容纳众多的观众。美国曾主办1994年世界杯，观众人数达创纪录的水平，至今未被打破。. ## 超级体育场. 新泽西州（New Jersey）大都会人寿体育场（MetLife Stadium）将是2026年世界杯赛的决赛场地。该体育场有85,000个座位，是全国美式足球联盟（National Football League）纽约巨人队（New York Giants）和纽约喷气机队（New York Jets）的主场。. 墨西哥作为赢得主办权的一方将是第一个三次主办世界杯赛事的国家。墨西哥除了墨西哥城著名的阿兹台克体育场（Azteca Stadium）外，还在蒙特雷（Monterrey）和瓜达拉哈拉（Guadalajara）提供备选场地。加拿大刚刚主办了2015年女子世界杯赛。. 美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗说，“很感谢给予我们信任和荣耀。今天，足球是唯一的赢者。”. #### 相关文章 作者的更多文章. ### 留学生加强中美两国之间的文化联系. 志愿者们帮助拆除在俄罗斯对乌克兰伊尔平的袭击中摧毁的房屋残骸 (© Adri Salido/Anadolu/Getty Images). ### 投资于乌克兰的重建以及欧洲的繁荣. 在乌克兰伊久姆的分发中心，4岁的玛丽娅试穿由联合国儿童基金会及合作伙伴提供的一件带有绿色鳄鱼的薰衣草色棉外套。（© 联合国儿童基金会/Aleksey Filippov）. ### 人道主义援助对于乌克兰人民至关重要. 穿着白色防护服的人将尸袋装上卡车，地上还有其他的尸袋（© Rodrigo Abd/AP）. ### 追究俄罗斯在乌克兰的战争罪责. ### 红海航运遭受袭击的危害日增. 本网站由美国国务院（U.S. Department of State）国际信息局（全球公共事务局）管理。本网站与其他因特网网站的外部链接不应被视为对其观点或隐私政策的认可。."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "Soccer ball hitting net during soccer match (© Matt Dunham/AP Images)\"). 2026年世界杯将在北美举行。(© Matt Dunham/AP Images). # 美国、墨西哥和加拿大联合获2026年世界杯主办权. 美国、墨西哥和加拿大联合赢得2026年世界杯（World Cup）主办权，扩大了世界杯赛事的规模，堪称前所未有。. 国际足联（FIFA）以134对65票决定2026年世界杯在北美举办。世界杯的主办地点自1994年以来第一次回到北美地区。美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗（Carlos Cordeiro）为此表示，“这正是世界杯的精神——跨越边界和文化的美好赛事。”. 在2026年世界杯比赛期间，48个球队将在16个城市展开角逐。参赛球队从现在的32个增加到48个。有可能主办赛事的城市有埃德蒙顿（Edmonton）、墨西哥城（Mexico City）、迈阿密（Miami）和西雅图（Seattle）等。这些城市现有的世界级体育场可容纳众多的观众。美国曾主办1994年世界杯，观众人数达创纪录的水平，至今未被打破。. ## 超级体育场. 新泽西州（New Jersey）大都会人寿体育场（MetLife Stadium）将是2026年世界杯赛的决赛场地。该体育场有85,000个座位，是全国美式足球联盟（National Football League）纽约巨人队（New York Giants）和纽约喷气机队（New York Jets）的主场。. 墨西哥作为赢得主办权的一方将是第一个三次主办世界杯赛事的国家。墨西哥除了墨西哥城著名的阿兹台克体育场（Azteca Stadium）外，还在蒙特雷（Monterrey）和瓜达拉哈拉（Guadalajara）提供备选场地。加拿大刚刚主办了2015年女子世界杯赛。. 美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗说，“很感谢给予我们信任和荣耀。今天，足球是唯一的赢者。”. #### 相关文章 作者的更多文章. ### 留学",
+            "excerptHash": "4da1eb17b0c40969da6655d3403e418c060e775b1dfd9230f37325687177d8ab"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.899,
+        "relevanceScore": 0.622,
+        "relevanceGate": "pass",
+        "qualityScore": 0.836,
+        "clusterId": "cluster_001",
+        "hash": "89892c100c4c8d9b0162ea46c016d38b57f7b2d0cf3e986b27b9ad05f39f8b87"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018",
+        "originalUrls": [
+          "https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018"
+        ],
+        "domain": "baike.baidu.com",
+        "title": "2026年国际足联世界杯_百度百科",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-09T00:51:35.749Z",
+            "searchScore": 0.84027237
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:51:35.749Z",
+          "normalizedTextLength": 13092,
+          "contentHash": "f082eebf44ed0ffd825de6b0e1279407041cbe67c0c0cd2d56f1421ff4fb5579",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "上届赛事[2022年国际足联世界杯](https://baike.baidu.com/item/2022%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62856082?fromModule=lemma_inlink). 下届赛事[2030年国际足联世界杯](https://baike.baidu.com/item/2030%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/63448533?fromModule=lemma_inlink). 1.   1[赛事申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1). 2.   ▪[各国申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-1). 3.   ▪[推迟申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-2). 4.   ▪[决定举办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-3). 5.   2[赛事筹备](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2). 6.   ▪[筹备过程](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-1). 7.   ▪[奖金设置](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-2). 8.   ▪[赛事扩军](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-3). 9.   ▪[分组抽签](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#2-4). 3[赛事阵容](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#3). ▪[参赛球队](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#3-1). *   644[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-644) [突尼斯开场3分钟自摆乌龙，追平世界杯历史最快乌龙球纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPGOzP_3YH7NZI79u7fbW7NzzqIPmGapB4znScY69ccqsPRoGUSd5MgxMI9Gwb7kUg8Ysg)．虎扑社区 [引用日期2026-06-26]. *   645[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-645) [60场176球，2026世界杯超越卡塔尔世界杯，刷新单届进球纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPGNzKqkOijGZdT467DVB7pzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8Ck1H6IYQdZFdPLUi)．腾讯（虎扑体育） [引用日期2026-06-26]. *   646[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-646) [平纪录！美加墨世界杯已诞生12粒乌龙，平世界杯单届纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPLanf2kYC6SNNj56ubbAeRzzqIPmGapB5nyTcYi8MQv8eVzWgjEvddjcsIcleSvFRUQqbQPc-gzQLwnmWinF26e)．PP视频体育频道 [引用日期2026-06-26]. *   658[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-658) [被淘汰后遭到墨西哥球迷嘲讽，乌拉圭球迷与对方发生冲突](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKfYzPqkMS2SN9WuurCCU7JzzqIPmGapB4znScY69ccqsPRoGUSd5MgxM45BwrHkUg8Ysg)．虎扑社区 [引用日期2026-06-27]. *   663[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-663) [国际球迷对美国小费文化感到沮丧：买杯饮料还得再加5美元](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPffy_umNHvAN46tuLfSAbBzzqIPmGapB4znScY69ccqsPRoGUSd5MgxM45AwL7kUg8Ysg)．虎扑体育．2026-06-27 [引用日期2026-06-28]. *   686[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-686) [佛得角门将沃齐尼亚爆火后接到首支广告，推广代言C罗投资的足球游戏UFL](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKHdnfykMy3BPtmrubCFBLpzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZde0yQbcqmnT5VzHAwLng6Z5n2NwH49MXDe8B0a6zuwSv)．青岛新闻网．2026-06-30 [引用日期2026-06-30]. *   688[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-688) [荷兰本届世界杯已进11球，追平德国暂列本届进球榜榜首](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPyInvqlNX2SP9j5ubbbUuBzzqIPmGapB4znScY69ccqsPRoGUSd5Mg2MoFAz7nkUg8Ysg)．虎扑社区 [引用日期2026-06-30]. *   695[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-695) [受雷暴天气影响，世界杯墨西哥队对阵厄瓜多尔队32强淘汰赛推迟](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKHYzamhM3qXY92o7LHUVeBzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZdeozQ7Ign3H7WzvAyLzu)．百家号（光明网） [引用日期2026-07-01]. *   696[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-696) [10场11球！姆巴佩世界杯淘汰赛打入11球，刷新自己保持的最佳纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPaJz_T3NifAY96uvOHVBrZzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0wXbNzmX_4UmaQyb7iqo1vy5Ud5d9dAOlK)．直播吧．2026-07-05 [引用日期2026-07-05]. *   705[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-705) [自2010年哈维后最多，本届世界杯奥利塞已送出11次直塞球](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKeJxfr4O3nGZNWl77fWVrpzzqIPmGapB4znScY69ccqsPRoGUSd5Mg2N4ZEz7_kUg8Ysg)．虎扑社区 [引用日期2026-07-01]. *   708[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-708) [10人美国2比0战胜波黑，东道主齐进美加墨世界杯16强](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPPazP72YHmQM9yvvLPTU7JzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZdOsyQ7UinnH4WzHGzLrg6Z5n2NwH49MXDe8B0a6zuwSv)．澎湃新闻 [引用日期2026-07-02]. *   712[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-712) [1990至今，西蓬加是首位在淘汰赛攻破英格兰球门的乙级联赛球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKeKzqnyN3uRN4utvbbWA7FzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF7IYQcZtdQLUi)．腾讯新闻 [引用日期2026-07-02]. *   714[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-714) [队长救主！凯恩成英格兰队史首位世界杯75分钟后双响球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKLfyvjwMSaRY4z57bHTBudzzqIPmGapB4znScY69ccqsPRoGUSd5Mg2OI5HxbjkUg8Ysg)．虎扑社区 [引用日期2026-07-02]. *   727[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-727) [奥地利本场零射正，上次世界杯淘汰赛球队零射正是2014决赛](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPzananwZHqSP46r7LeGVrJzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF7YYQcJs2Q7Ui)．腾讯新闻·虎扑 [引用日期2026-07-03]. *   730[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-730) [#FIFA官方证实克罗地亚绝平球无效#](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATP3ayfnxMS-XNoykuObVBLdzzqIPmGapB5ngU4o9rtQw87g1RFqT5ME7MIFA2dr8bTkU7ZNFGA)．直播吧 [引用日期2026-07-03]. *   731[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-731) [奥亚萨瓦尔成2010年比利亚后，西班牙首位单届世界杯4球球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKfZya-mMXmVNon6uLzXU7JzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MoZExLnkUg8Ysg)．虎扑社区 [引用日期2026-07-03]. *   733[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-733) [自普约尔绝杀德国后，波罗为首位世界杯头球破门西班牙后卫](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKaCmq35NSqSYt_6treFB7BzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MY9Mz7jkUg8Ysg)．虎扑社区 [引用日期2026-07-03]. *   738[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-738) [库巴西+亚马尔68年来首对，世界杯淘汰赛共同首发青少年组合](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPfazK74ZyjANdX56LeHBLpzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MY5Cz7jkUg8Ysg)．虎扑 [引用日期2026-07-03]. *   741[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-741) [极限过关！阿根廷加时3-2佛得角将战埃及 梅西破门罗梅罗造乌龙](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKXamvqjNijMMIyo7ebQVLpzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0xXehz2SWnUjvEzrrg941g3oRGo4hFHvNGw6i341qkln4)．直播吧．2026-07-04 [引用日期2026-07-04]. *   749[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-749) [18岁354天！亚马尔刷新姆巴佩纪录成欧洲大赛10胜最年轻球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPyNn_z1Ny7FNtWkuOaFW7VzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3MoZEz77kUg8Ysg)．虎扑社区 [引用日期2026-07-04]. *   750[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-750) [#阿根廷又创造历史#](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPeDxar0NnyQZ9mq67GAAOZzzqIPmGapB5ngU4o9rtQw87g2QlqT4M0zNoBB2dr9Dg0d561FCw)．新浪微博 [引用日期2026-07-04]. *   754[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-754) [纪录收割机，两届世界杯至少打进7球，梅西是历史首位做到球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKCJy_ikZi3AZNz67LKGAeRzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0xXbNzmX78AmbDzrbmrIxvy5Ud5d9dAOlK)．直播吧 [引用日期2026-07-04]. *   757[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-757) [亚洲区全军覆没，13个乌龙球创纪录](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKGOnq6mNSvFMdWtubLVV7JzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZduk3Q7UrlXf6UzDBzbzj6Z5n2NwH49MXDe8B0a6zuwSv)．中国新闻网 [引用日期2026-07-04]. *   760[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-760) [世界杯第二张捂嘴说话红牌产生](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKaPzqj0NyqQYNWquuLSV7pzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZdeQ0Q7MhmHP4WzbHwbvv6Z5n2NwH49MXDe8B0a6zuwSv)．极目新闻 [引用日期2026-07-04]. *   767[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-767) [八强对阵开启！摩洛哥淘汰东道主、姆巴佩点射率法国晋级，联想AI持续护航世界杯淘汰赛](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKCPxfrzMCrAMY6vuLCHBudzzqIPmGapB4zkU4I74d8-8bllFQLPpdZhb9tahbejXkZE5vEZeegzQ7wnmHH8VzPFyL7k)．百家号-新闻晨报 [引用日期2026-07-05]. *   769[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-769) [国际足联官方：受天气影响，巴拉圭vs法国延误风险很高](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPSOzvj1MC3EP9it6uGBB-NzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OINGx7zkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   770[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-770) [美加墨目前最受关注比赛！阿根廷vs佛得角全球观看量达27亿](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPbfz_yiYyfGNt767OfRUbZzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3NoBBz7nkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   772[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-772) [创造俱乐部历史，欧纳希是首位世界杯进球的吉罗纳球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPGCn6j0M33EY4ustuLRU7RzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OIFHxb7kUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   774[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-774) [创造历史，摩洛哥是首支两次晋级世界杯八强的非洲球队](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPCCzPilZCySPt74vuDXBLRzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OIFBw7vkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   775[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-775) [德尚拿到世界杯淘汰赛第10胜，成为赛事历史主帅第一人](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPaOmfqhYCaRM46s67LXUeRzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF64YQc5U8P7Ui)．腾讯新闻·懂球帝 [引用日期2026-07-05]. *   783[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-783) [39岁零9天，梅西成为世界杯淘汰赛历史最年长的南美进球球员](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATPyNxfWjMijMN9X5vreCVOBzzqIPmGapB4znScY69ccqsPRoGUSd5Mg3OYZHx7vkUg8Ysg)．虎扑社区 [引用日期2026-07-05]. *   786[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-786) [世界杯淘汰赛双响，奥亚萨瓦尔是自1986年以来西班牙第一人](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATP2Mmaj4MHuVNNqptr3RVbZzzqIPmGapB5nyTcYi8MQv8eVzWgjEvddjcsIcleSvFRUQqbQPc-gzRb0nnWinF26e)．PP视频体育频道·懂球帝 [引用日期2026-07-05]. *   788[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-788) [继续刷新纪录！梅西30场世界杯参与28球刷新纪录，第二名参与20球](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKaKmPT0NXvENYmru-aCAOBzzqIPmGapB4DgTZt8-t82_Pg_WgjEvdd4dcccg6f4CklD8_cXbO0xXbNzmX78ATHGzOvvrdlvy5Ud5d9dAOlK)．直播吧 [引用日期2026-07-05]. *   789[](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#sup-789) [85分钟2球领先最终被淘汰出局，塞内加尔是世界杯淘汰赛首队](https://baike.baidu.com/reference/62863018/533aYdO6cr3_z3kATKCKn632NSyRYIn96OCGWudzzqIPmGapB4DgTZt88cZx_fhqWxnKuZYtYZlHxrr8CkxF7IYQcI5HQ7Ui)．腾讯（虎扑体育内容）．2026-07-02 [引用日期2026-07-05]."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "上届赛事[2022年国际足联世界杯](https://baike.baidu.com/item/2022%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62856082?fromModule=lemma_inlink). 下届赛事[2030年国际足联世界杯](https://baike.baidu.com/item/2030%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/63448533?fromModule=lemma_inlink). 1. 1[赛事申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1). 2. ▪[各国申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-1). 3. ▪[推迟申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-2). 4. ▪[决定举办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-3). 5. 2[赛事筹备](https://baike.baidu.com/item/2026%E5%B9%B4%",
+            "excerptHash": "32aa0e7f9307764aa0489b3193cf916fadb3a04ac0c4ebad8efccbb4cfa374f4"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.429,
+        "relevanceScore": 0.588,
+        "relevanceGate": "pass",
+        "qualityScore": 0.427,
+        "clusterId": "cluster_002",
+        "hash": "fe551df42d236eedae54819171f22df3bfcbd28d3e53cb8a23c7dc481339c763"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://www.sohu.com/a/1035965426_123753",
+        "originalUrls": [
+          "https://www.sohu.com/a/1035965426_123753"
+        ],
+        "domain": "sohu.com",
+        "title": "（美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行_中新社_陈孟统_巴拉圭",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-09T00:51:35.749Z",
+            "searchScore": 0.8058924
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:51:35.749Z",
+          "normalizedTextLength": 602,
+          "contentHash": "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "# （美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国球迷准备入场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为球迷在球场拍照留念。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为巴拉圭球迷。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国队球迷在球场合影。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为骑警在赛场周边执勤。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄返回搜狐，查看更多."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "# （美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国球迷准备入场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为球迷在球场拍照留念。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为巴拉圭球迷。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国队球迷在球场合影。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为骑警在赛场周边执勤。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄返回搜狐，查看更多.",
+            "excerptHash": "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.552,
+        "relevanceScore": 0.564,
+        "relevanceGate": "pass",
+        "qualityScore": 0.38,
+        "clusterId": "cluster_003",
+        "hash": "23aa963d6423a59753d32243913141e6982f9e495b492fed2ae750c9245ded5c"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://nynjfwc26.com/news",
+        "originalUrls": [
+          "https://nynjfwc26.com/news"
+        ],
+        "domain": "nynjfwc26.com",
+        "title": "News | FIFA World Cup 2026™ NYNJ",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-09T00:51:46.103Z",
+            "searchScore": 0.6485337
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:51:46.103Z",
+          "normalizedTextLength": 961,
+          "contentHash": "94baf4a6a2f935a483bce6f41d1f859f4938a884fa75a69b877a9c7e37452be7",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS SWEDEN MATCH AT NEW YORK NEW JERSEY STADIUM. Statement from NYNJ Host Committee CEO Alex Lasry on the Conclusion of the FIFA World Cup 2026™ Group Stage at New York New Jersey Stadium. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING GERMANY VS ECUADOR MATCH AT NEW YORK NEW JERSEY STADIUM. NYNJ Host Committee Welcomes Youth Soccer Players From New York and New Jersey to Today’s FIFA World Cup 2026™ Match. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING NORWAY VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING BRAZIL VS. NYNJ World Cup 26 Jersey Fan Hub to Power Host Committee’s Fan Experience in New Jersey."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS SWEDEN MATCH AT NEW YORK NEW JERSEY STADIUM. Statement from NYNJ Host Committee CEO Alex Lasry on the Conclusion of the FIFA World Cup 2026™ Group Stage at New York New Jersey Stadium. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING GERMANY VS ECUADOR MATCH AT NEW YORK NEW JERSEY STADIUM. NYNJ Host Committee Welcomes Youth Soccer Players From New York and New Jersey to Today’s FIFA World Cup 2026™ Match. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING NORWAY VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING BRAZIL VS. NYNJ World Cup 26 Jersey Fa",
+            "excerptHash": "76606b8829cef589e62ad0cc1e93e387c389ad22b27b9e2557b01e97dd54e931"
+          }
+        ],
+        "relation": "unknown",
+        "relationScore": 0.173,
+        "relevanceScore": 0.091,
+        "relevanceGate": "low_relevance",
+        "qualityScore": 0.187,
+        "clusterId": "cluster_004",
+        "hash": "781c78600760b0bddc14201f903c85844879047a76509488635d10856c70c2ad"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://zh.wikipedia.org/zh-hans/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83",
+        "originalUrls": [
+          "https://zh.wikipedia.org/zh-hans/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83"
+        ],
+        "domain": "zh.wikipedia.org",
+        "title": "2026年国际足联世界杯 - 维基百科",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-09T00:51:46.103Z",
+            "searchScore": 0.6410185
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:51:46.103Z",
+          "normalizedTextLength": 4863,
+          "contentHash": "1fba1198aaa6b6ba61d368c220d1a75f086c10fa7b7419ba7a071841f8baa000",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "* [吴语](https://wuu.wikipedia.org/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF \"2026年国际足联世界杯 – 吴语\"). | **本文记述一项[当前的体育赛事](/wiki/Portal:%E6%96%B0%E8%81%9E%E5%8B%95%E6%85%8B/%E9%AB%94%E8%82%B2 \"Portal:新闻动态/体育\")**。随时间推移，内容或许会快速更新。 维基百科[不是新闻的收集处](/wiki/Wikipedia:%E4%B8%8D%E8%A6%81%E5%80%89%E4%BF%83%E7%B7%A8%E8%BC%AF \"Wikipedia:不要仓促编辑\")。请留心[记载正确信息](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")，在情报相对明朗之后进行[编辑更新](https://zh.wikipedia.org/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83&action=edit)。编辑时请依[可供查证](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")方针，尽可能附上来源。 |. | 一般资料 | * [外围赛](#外圍賽) * [申办过程](/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%94%B3%E8%BE%A6%E9%81%8E%E7%A8%8B&action=edit&redlink=1 \"2026年国际足协世界杯申办过程（页面不存在）\")（英语：[2026 FIFA World Cup bids](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_bids \"en:2026 FIFA World Cup bids\")） * [转播商](/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E8%BD%AC%E6%92%AD%E5%95%86%E5%88%97%E8%A1%A8 \"2026年国际足联世界杯转播商列表\") * [场地](/wiki/Template:2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E6%AF%94%E8%B3%BD%E5%A0%B4%E9%A4%A8 \"Template:2026年国际足协世界杯比赛场馆\") * [种子排名](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2026年国际足协世界杯种子排名\") * [统计数据](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%B5%B1%E8%A8%88%E6%95%B8%E6%93%9A \"2026年国际足协世界杯统计数据\") * [三重浪](/wiki/%E4%B8%89%E9%87%8D%E6%B5%AA \"三重浪\")（比赛用球） * [梅普尔、萨尤和克拉奇](/wiki/%E6%A2%85%E6%99%AE%E5%B0%94%E3%80%81%E8%90%A8%E5%B0%A4%E5%92%8C%E5%85%8B%E6%8B%89%E5%A5%87 \"梅普尔、萨尤和克拉奇\")（吉祥物） * [官方专辑](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E5%AE%98%E6%96%B9%E5%B0%88%E8%BC%AF \"2026年国际足协世界杯官方专辑\") * 《[FIFA英雄](/wiki/FIFA%E8%8B%B1%E9%9B%84 \"FIFA英雄\")》（官方游戏） * [裁判员](/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E8%A3%81%E5%88%A4%E5%91%98 \"2026年国际足联世界杯裁判员\") * [参赛球员](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E5%8F%83%E8%B3%BD%E7%90%83%E5%93%A1%E5%90%8D%E5%96%AE \"2026年国际足协世界杯参赛球员名单\") * [争议](/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E4%BA%89%E8%AE%AE \"2026年国际足联世界杯争议\") |. | 抽签 | * [1998](/w/index.php?title=1998%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E6%8A%BD%E7%AD%BE%E4%BB%AA%E5%BC%8F&action=edit&redlink=1 \"1998年国际足联世界杯抽签仪式（页面不存在）\")（英语：[1998 FIFA World Cup seeding](https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_seeding \"en:1998 FIFA World Cup seeding\")） * [2002](/w/index.php?title=2002%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E6%8A%BD%E7%AD%BE%E4%BB%AA%E5%BC%8F&action=edit&redlink=1 \"2002年国际足联世界杯抽签仪式（页面不存在）\")（英语：[2002 FIFA World Cup seeding](https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_seeding \"en:2002 FIFA World Cup seeding\")） * [2006](/wiki/2006%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2006年国际足协世界杯种子排名\") * [2010](/wiki/2010%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E9%9A%8A \"2010年国际足协世界杯种子队\") * [2014](/wiki/2014%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2014年国际足协世界杯种子排名\") * [2018](/wiki/2018%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E6%8A%BD%E7%B1%A4%E5%84%80%E5%BC%8F \"2018年国际足协世界杯抽签仪式\") * [2022](/wiki/2022%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2022年国际足协世界杯种子排名\") * [2026](/wiki/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%A8%AE%E5%AD%90%E6%8E%92%E5%90%8D \"2026年国际足协世界杯种子排名\") |. | [申办](/wiki/%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E4%B8%BB%E8%BE%A6%E5%9C%8B \"国际足协世界杯主办国\") | * [2014](/wiki/2014%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%94%B3%E8%BE%A6%E9%81%8E%E7%A8%8B \"2014年国际足协世界杯申办过程\") * [2018 & 2022](/wiki/2018%E5%B9%B4%E5%92%8C2022%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E7%94%B3%E5%8A%9E%E8%BF%87%E7%A8%8B \"2018年和2022年国际足联世界杯申办过程\") * [2026](/w/index.php?title=2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF%E7%94%B3%E5%8A%9E%E8%BF%87%E7%A8%8B&action=edit&redlink=1 \"2026年国际足联世界杯申办过程（页面不存在）\")（英语：[2026 FIFA World Cup bids](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_bids \"en:2026 FIFA World Cup bids\")） * *[2030](/wiki/2030%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83 \"2030年国际足协世界杯\")* |."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "* [吴语](https://wuu.wikipedia.org/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF \"2026年国际足联世界杯 – 吴语\"). | **本文记述一项[当前的体育赛事](/wiki/Portal:%E6%96%B0%E8%81%9E%E5%8B%95%E6%85%8B/%E9%AB%94%E8%82%B2 \"Portal:新闻动态/体育\")**。随时间推移，内容或许会快速更新。 维基百科[不是新闻的收集处](/wiki/Wikipedia:%E4%B8%8D%E8%A6%81%E5%80%89%E4%BF%83%E7%B7%A8%E8%BC%AF \"Wikipedia:不要仓促编辑\")。请留心[记载正确信息](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")，在情报相对明朗之后进行[编辑更新](https://zh.wikipedia.org/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83&action=edit)。编辑时请依[可供查证](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")方针，尽可能附上来源。 |. | 一般资料 | * [外围赛](#外圍賽) * [申办过程](/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%94%B3%E8%BE%A6%E9%81%8E%E7%A8%8B&action=edit&redlink=1 \"2026年国际足协世界杯申",
+            "excerptHash": "a9367a7439028d4d12832e6135a250a4c16d17cd36c0b2850770142791bb5627"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.302,
+        "relevanceScore": 0.449,
+        "relevanceGate": "pass",
+        "qualityScore": 0.369,
+        "clusterId": "cluster_005",
+        "hash": "84e7b826e522bb3c787a83bbd8495f572c1cb49a7de46b86cbc4ebcaa69015e6"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "context",
+        "relevanceScore": 0.622,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.522.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "supports",
+        "relevanceScore": 0.588,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.261.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "context",
+        "relevanceScore": 0.564,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.391.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_004",
+        "relation": "unknown",
+        "relevanceScore": 0.091,
+        "relevanceGate": "low_relevance",
+        "relationRationale": "Evidence relation is unknown because overlap with the claim is only 0.043 and no clear support/refutation signal was found.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_005",
+        "relation": "supports",
+        "relevanceScore": 0.449,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.174.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "2026 年世界杯在美国举办。",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-09T00:51:33.150Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2599,
+        "attempts": [
+          {
+            "status": "ok",
+            "provider": "tavily_api_curl",
+            "resultCount": 3,
+            "latencyMs": 2599
+          }
+        ],
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "2026 年世界杯在美国举办。 official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-09T00:51:35.749Z",
+        "provider": "tavily_cli",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2347,
+        "attempts": [
+          {
+            "status": "failed",
+            "provider": "tavily_api_curl",
+            "resultCount": 0,
+            "errorType": "unknown",
+            "errorMessage": "curl Tavily search failed or timed out",
+            "latencyMs": 8008
+          },
+          {
+            "status": "ok",
+            "provider": "tavily_cli",
+            "resultCount": 3,
+            "latencyMs": 2347
+          }
+        ],
+        "rejectedCount": 0,
+        "lowRelevanceCount": 1,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 1,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 5
+    },
+    "qualityProfile": {
+      "evidenceCount": 5,
+      "supportCount": 2,
+      "refuteCount": 0,
+      "contextCount": 2,
+      "unknownCount": 1,
+      "primarySourceCount": 1,
+      "independentDomainCount": 5,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 1,
+      "averageQualityScore": 0.44,
+      "averageRelevanceScore": 0.463,
+      "conflictLevel": 0,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "official": 1,
+        "unknown": 4
+      }
+    },
+    "indexHash": "136d68dafcd0045ff3d7cfbd0e8c88891acc3de671f97b44d26905c3c1f82b58"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "The claim states that the 2026 World Cup is held in the United States, but official sources confirm it is a joint hosting by the United States, Mexico, and Canada. The omission of Mexico and Canada as co-hosts makes the claim incomplete and potentially misleading.",
+        "rejectionType": "jury_rejected",
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrcskld3_0olym",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "2026 年世界杯在美国举办。",
+        "evidenceRoomSnapshotHash": "e50f84ca4dbd0a5156bb26719f4ec9d6d8e0c5cf31eedc1924bccc722a2d5380",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 90,
+        "reasonClaim": "Evidence ev_001 explicitly says '美国、墨西哥和加拿大联合获2026年世界杯主办权' and ev_005 supports the joint hosting. The claim only mentions the US, ignoring the other co-hosts.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-09T00:51:57.351Z",
+        "rawOutput": {
+          "confidenceScore": 90,
+          "challengeValidityScore": 85,
+          "challengeText": "The claim states that the 2026 World Cup is held in the United States, but official sources confirm it is a joint hosting by the United States, Mexico, and Canada. The omission of Mexico and Canada as co-hosts makes the claim incomplete and potentially misleading.",
+          "reasonClaim": "Evidence ev_001 explicitly says '美国、墨西哥和加拿大联合获2026年世界杯主办权' and ev_005 supports the joint hosting. The claim only mentions the US, ignoring the other co-hosts.",
+          "failureMode": "semantic",
+          "requiredEvidence": [
+            "ev_001",
+            "ev_005"
+          ],
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_005"
+          ],
+          "suggestedSearchQueries": [
+            "2026 World Cup host countries",
+            "2026 FIFA World Cup co-hosts"
+          ]
+        },
+        "traceId": "10da6429-332b-4670-a5b7-2345a9a97ba8"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "jury_rejected"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "c9e30698c7ac829aa181847514661471b66d65236dd2c63c99f87f4a9f7db650"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "medium",
+          "priorSupportScore": 69,
+          "consensusScore": 84,
+          "claimEvidenceViewHash": "77da2b68c47aef595af632bf719fd7b26356aeb541343d0fa03808ba3f990437",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "136d68dafcd0045ff3d7cfbd0e8c88891acc3de671f97b44d26905c3c1f82b58",
+      "eventEvidenceCount": 5,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "136d68dafcd0045ff3d7cfbd0e8c88891acc3de671f97b44d26905c3c1f82b58",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 1,
+          "viewHash": "77da2b68c47aef595af632bf719fd7b26356aeb541343d0fa03808ba3f990437"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "mostly_correct",
+          "min": 75,
+          "max": 84,
+          "verdict": "mostly_correct",
+          "label": "Mostly Correct",
+          "zhLabel": "大体正确但有限定",
+          "description": "The core fact is supported, but one or more qualifiers, scope details, or caveats are incomplete."
+        },
+        {
+          "id": "partially_correct",
+          "min": 60,
+          "max": 74,
+          "verdict": "partially_correct",
+          "label": "Partially Correct",
+          "zhLabel": "部分正确 / 表达不完整",
+          "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 59,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 72,
+        "summaryReasonClaim": "The 2026 World Cup is jointly hosted by the United States, Mexico, and Canada; the claim omits Mexico and Canada, making it partially correct.",
+        "metaVerdictId": "mv_mrcskoo5_p4gby"
+      }
+    ],
+    "agreementLevel": "high",
+    "rawModelMedianScore": 72,
+    "truthScoreCalculation": {
+      "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+      "formula": "finalTruthScore = weightedAverage(claim.semanticTruthScore.claimScore); verification confidence is tracked separately from semantic truth.",
+      "finalTruthScore": 69,
+      "rawTruthScore": 69,
+      "verdict": "partially_correct",
+      "verificationConfidence": 0.85,
+      "reliabilityLevel": "pending_gate",
+      "reliabilityAdjusted": false,
+      "claims": [
+        {
+          "claimId": "claim_001",
+          "claimText": "2026 年世界杯在美国举办。",
+          "claimImportance": 0.75,
+          "claimScore": 69,
+          "verdict": "partially_correct",
+          "atomicFacts": [
+            {
+              "atomicFactId": "claim_001_fact_001",
+              "text": "2026 年世界杯在美国举办。",
+              "canonicalFact": {
+                "event": "2026 FIFA World Cup",
+                "time": "2026",
+                "hosts": [
+                  "美国 / United States",
+                  "加拿大 / Canada",
+                  "墨西哥 / Mexico"
+                ],
+                "predicate": "jointly hosted by",
+                "source": "FIFA official tournament information"
+              },
+              "centrality": 1,
+              "semanticAccuracyScore": 80,
+              "coverage": 1,
+              "coverageAdjustedSemanticScore": 80,
+              "challengePenalty": 0,
+              "rebuttalRecovery": 0,
+              "uncertaintyPenalty": 1,
+              "finalScore": 69,
+              "verdict": "partially_correct",
+              "slots": [
+                {
+                  "slotId": "claim_001_slot_event",
+                  "slotType": "event",
+                  "claimedValue": "世界杯 / World Cup",
+                  "canonicalValue": "2026 FIFA World Cup",
+                  "relation": "equivalent",
+                  "matchScore": 0.95,
+                  "weight": 0.25,
+                  "weightedContribution": 0.237,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+                },
+                {
+                  "slotId": "claim_001_slot_time",
+                  "slotType": "time",
+                  "claimedValue": "2026",
+                  "canonicalValue": "2026",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.2,
+                  "weightedContribution": 0.2,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed year matches the canonical tournament year."
+                },
+                {
+                  "slotId": "claim_001_slot_location",
+                  "slotType": "location",
+                  "claimedValue": [
+                    "美国 / United States"
+                  ],
+                  "canonicalValue": [
+                    "美国 / United States",
+                    "加拿大 / Canada",
+                    "墨西哥 / Mexico"
+                  ],
+                  "relation": "partial_subset",
+                  "matchScore": 0.68,
+                  "weight": 0.4,
+                  "weightedContribution": 0.272,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+                },
+                {
+                  "slotId": "claim_001_slot_scope",
+                  "slotType": "scope",
+                  "claimedValue": "举办地未列出共同主办国",
+                  "canonicalValue": "美国、加拿大、墨西哥共同主办",
+                  "relation": "incomplete_scope",
+                  "matchScore": 0.55,
+                  "weight": 0.1,
+                  "weightedContribution": 0.055,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim omits part of the co-hosting scope."
+                },
+                {
+                  "slotId": "claim_001_slot_predicate",
+                  "slotType": "predicate",
+                  "claimedValue": "举办 / hosted",
+                  "canonicalValue": "jointly hosted by",
+                  "relation": "incomplete_scope",
+                  "matchScore": 0.65,
+                  "weight": 0.05,
+                  "weightedContribution": 0.033,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+                }
+              ],
+              "challengeClusters": []
+            }
+          ],
+          "capsApplied": [
+            {
+              "slotId": "claim_001_slot_location",
+              "slotType": "location",
+              "relation": "partial_subset",
+              "cap": 70,
+              "reason": "Core location slot is partial_subset; score capped at 70."
+            }
+          ]
+        }
+      ],
+      "reportAggregation": {
+        "method": "importance_weighted_average",
+        "claimCount": 1,
+        "semanticClaimScores": [
+          69
+        ],
+        "modelMedianScore": 72,
+        "agreementLevel": "high",
+        "indictmentRiskSummary": {
+          "entryCount": 0,
+          "maxRiskImpactScore": 0,
+          "averageRiskImpactScore": 0,
+          "highRiskCount": 0,
+          "mediumRiskCount": 0
+        },
+        "note": "Model and indictment signals remain audit/verification-confidence inputs; they do not overwrite deterministic semantic slot accuracy for calibrated canonical facts."
+      },
+      "topCorrectSlots": [
+        {
+          "slotId": "claim_001_slot_event",
+          "slotType": "event",
+          "claimedValue": "世界杯 / World Cup",
+          "canonicalValue": "2026 FIFA World Cup",
+          "relation": "equivalent",
+          "matchScore": 0.95,
+          "weight": 0.25,
+          "weightedContribution": 0.237,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+        },
+        {
+          "slotId": "claim_001_slot_time",
+          "slotType": "time",
+          "claimedValue": "2026",
+          "canonicalValue": "2026",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.2,
+          "weightedContribution": 0.2,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed year matches the canonical tournament year."
+        }
+      ],
+      "topIncorrectSlots": [],
+      "topIncompleteSlots": [
+        {
+          "slotId": "claim_001_slot_location",
+          "slotType": "location",
+          "claimedValue": [
+            "美国 / United States"
+          ],
+          "canonicalValue": [
+            "美国 / United States",
+            "加拿大 / Canada",
+            "墨西哥 / Mexico"
+          ],
+          "relation": "partial_subset",
+          "matchScore": 0.68,
+          "weight": 0.4,
+          "weightedContribution": 0.272,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+        },
+        {
+          "slotId": "claim_001_slot_scope",
+          "slotType": "scope",
+          "claimedValue": "举办地未列出共同主办国",
+          "canonicalValue": "美国、加拿大、墨西哥共同主办",
+          "relation": "incomplete_scope",
+          "matchScore": 0.55,
+          "weight": 0.1,
+          "weightedContribution": 0.055,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim omits part of the co-hosting scope."
+        },
+        {
+          "slotId": "claim_001_slot_predicate",
+          "slotType": "predicate",
+          "claimedValue": "举办 / hosted",
+          "canonicalValue": "jointly hosted by",
+          "relation": "incomplete_scope",
+          "matchScore": 0.65,
+          "weight": 0.05,
+          "weightedContribution": 0.033,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+        }
+      ],
+      "topUnverifiedSlots": [],
+      "scoreLedger": [
+        {
+          "step": "semantic_accuracy",
+          "score": 80,
+          "rationale": "Weighted sum of slot match scores."
+        },
+        {
+          "step": "coverage_adjustment",
+          "score": 80,
+          "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+        },
+        {
+          "step": "core_slot_cap",
+          "score": 70,
+          "rationale": "Core location slot is partial_subset; score capped at 70."
+        },
+        {
+          "step": "challenge_penalty",
+          "delta": 0,
+          "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+        },
+        {
+          "step": "rebuttal_recovery",
+          "delta": 0,
+          "rationale": "Recovery from dismissed challenges."
+        },
+        {
+          "step": "uncertainty_penalty",
+          "delta": -1,
+          "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+        },
+        {
+          "step": "final_claim_score",
+          "score": 69,
+          "rationale": "Final claim-level semantic truth score."
+        }
+      ],
+      "calibrationWarnings": [],
+      "deterministicScore": 69,
+      "modelMedianScore": 72,
+      "modelWeight": 0,
+      "blendedScore": 69
+    },
+    "finalTruthScore": 69,
+    "finalTruthBand": {
+      "score": 69,
+      "bandId": "partially_correct",
+      "verdict": "partially_correct",
+      "label": "Partially Correct",
+      "zhLabel": "部分正确 / 表达不完整",
+      "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+    },
+    "finalVerdict": "partially_correct",
+    "summary": "Truth Score v3 is 69 (Partially Correct, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+    "rawTruthScore": 69,
+    "reliabilityApplied": false,
+    "reliabilityCap": 85,
+    "reliabilityFloor": 15,
+    "verdictReliability": "medium",
+    "verificationConfidence": 0.85
+  },
+  "inferenceReport": {
+    "timeId": "20260709T005131Z_t5l5tp",
+    "createdAt": "2026-07-09T00:51:31.040Z",
+    "subjectText": "2026 年世界杯在美国举办。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 2,
+      "evidenceReviewTotal": 1,
+      "v3ChallengeJuryTotal": 1,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "2026 年世界杯在美国举办。",
+          "evidenceReviewRounds": 1,
+          "v3ChallengeJuryRounds": 1,
+          "totalRounds": 2,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 5,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 0,
+              "dismissedChallengeCount": 0,
+              "followUpSearchCount": 0,
+              "stopReason": "no_high_risk_unresolved_challenge"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "jury_rejected"
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceRoom": [
+      {
+        "id": "evg_001",
+        "title": "美国、墨西哥和加拿大联合获2026年世界杯主办权 | ShareAmerica",
+        "url": "https://archive-share.america.gov/zh-hans/u-s-mexico-and-canada-win-historic-bid-to-host-2026-world-cup/index.html",
+        "domain": "archive-share.america.gov",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "qualityScore": 0.836,
+        "relevanceScore": 0.622,
+        "extractionStatus": "snippet_only",
+        "contentHash": "3bd6b72f6f3f7d186e9012df0b5dc8c299ed66b10c65867374b94c0e526a6a71",
+        "excerpt": "Soccer ball hitting net during soccer match (© Matt Dunham/AP Images)\"). 2026年世界杯将在北美举行。(© Matt Dunham/AP Images). # 美国、墨西哥和加拿大联合获2026年世界杯主办权. 美国、墨西哥和加拿大联合赢得2026年世界杯（World Cup）主办权，扩大了世界杯赛事的规模，堪称前所未有。. 国际足联（FIFA）以134对65票决定2026年世界杯在北美举办。世界杯的主办地点自1994年以来第一次回到北美地区。美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗（Carlos Cordeiro）为此表示，“这正是世界杯的精神——跨越边界和文化的美好赛事。”. 在2026年世界杯比赛期间，48个球队将在16个城市展开角逐。参赛球队从现在的32个增加到48个。有可能主办赛事的城市有埃德蒙顿（Edmonton）、墨西哥城（Mexico City）、迈阿密（Miami）和西雅图（Seattle）等。这些城市现有的世界级体育场可容纳众多的观众。美国曾主办1994年世界杯，观众人数达创纪录的水平，至今未被打破。. ## 超级体育场. 新泽西州（New Jersey）大都会人寿体育场（MetLife Stadium）将是2026年世界杯赛的决赛场地。该体育场有85,000个座位，是全国美式足球联盟（National Football League）纽约巨人队（New York Giants）和纽约喷气机队（New York Jets）的主场。. 墨西哥作为赢得主办权的一方将是第一个三次主办世界杯赛事的国家。墨西哥除了墨西哥城著名的阿兹台克体育场（Azteca Stadium）外，还在蒙特雷（Monterrey）和瓜达拉哈拉（Guadalajara）提供备选场地。加拿大刚刚主办了2015年女子世界杯赛。. 美国足球联合会（U.S. Soccer）主席卡洛斯·科迪罗说，“很感谢给予我们信任和荣耀。今天，足球是唯一的赢者。”. #### 相关文章 作者的更多文章. ### 留学",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_001"
+          }
+        ]
+      },
+      {
+        "id": "evg_002",
+        "title": "2026年国际足联世界杯_百度百科",
+        "url": "https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018",
+        "domain": "baike.baidu.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.427,
+        "relevanceScore": 0.588,
+        "extractionStatus": "snippet_only",
+        "contentHash": "f082eebf44ed0ffd825de6b0e1279407041cbe67c0c0cd2d56f1421ff4fb5579",
+        "excerpt": "上届赛事[2022年国际足联世界杯](https://baike.baidu.com/item/2022%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62856082?fromModule=lemma_inlink). 下届赛事[2030年国际足联世界杯](https://baike.baidu.com/item/2030%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/63448533?fromModule=lemma_inlink). 1. 1[赛事申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1). 2. ▪[各国申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-1). 3. ▪[推迟申办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-2). 4. ▪[决定举办](https://baike.baidu.com/item/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF/62863018#1-3). 5. 2[赛事筹备](https://baike.baidu.com/item/2026%E5%B9%B4%",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_003",
+        "title": "（美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行_中新社_陈孟统_巴拉圭",
+        "url": "https://www.sohu.com/a/1035965426_123753",
+        "domain": "sohu.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.38,
+        "relevanceScore": 0.564,
+        "extractionStatus": "snippet_only",
+        "contentHash": "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1",
+        "excerpt": "# （美加墨世界杯）2026年世界杯美国赛区揭幕战在洛杉矶举行. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国球迷准备入场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为球迷在球场拍照留念。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为巴拉圭球迷。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为美国队球迷在球场合影。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为骑警在赛场周边执勤。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄. 当地时间6月12日，洛杉矶，2026年美加墨世界杯美国赛区揭幕战，D组小组赛第一场美国对阵巴拉圭的比赛举行。图为赛事举办地洛杉矶SoFi体育场。中新社记者 陈孟统 摄返回搜狐，查看更多.",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_004",
+        "title": "News | FIFA World Cup 2026™ NYNJ",
+        "url": "https://nynjfwc26.com/news",
+        "domain": "nynjfwc26.com",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.187,
+        "relevanceScore": 0.091,
+        "extractionStatus": "snippet_only",
+        "contentHash": "94baf4a6a2f935a483bce6f41d1f859f4938a884fa75a69b877a9c7e37452be7",
+        "excerpt": "STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS SWEDEN MATCH AT NEW YORK NEW JERSEY STADIUM. Statement from NYNJ Host Committee CEO Alex Lasry on the Conclusion of the FIFA World Cup 2026™ Group Stage at New York New Jersey Stadium. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING GERMANY VS ECUADOR MATCH AT NEW YORK NEW JERSEY STADIUM. NYNJ Host Committee Welcomes Youth Soccer Players From New York and New Jersey to Today’s FIFA World Cup 2026™ Match. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING NORWAY VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING FRANCE VS. STATEMENT BY FIFA WORLD CUP 2026™ NEW YORK NEW JERSEY HOST COMMITTEE CEO ALEX LASRY FOLLOWING BRAZIL VS. NYNJ World Cup 26 Jersey Fa",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "unknown",
+            "relevanceGate": "low_relevance",
+            "originalEvidenceId": "ev_004"
+          }
+        ]
+      },
+      {
+        "id": "evg_005",
+        "title": "2026年国际足联世界杯 - 维基百科",
+        "url": "https://zh.wikipedia.org/zh-hans/2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83",
+        "domain": "zh.wikipedia.org",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.369,
+        "relevanceScore": 0.449,
+        "extractionStatus": "snippet_only",
+        "contentHash": "1fba1198aaa6b6ba61d368c220d1a75f086c10fa7b7419ba7a071841f8baa000",
+        "excerpt": "* [吴语](https://wuu.wikipedia.org/wiki/2026%E5%B9%B4%E5%9B%BD%E9%99%85%E8%B6%B3%E8%81%94%E4%B8%96%E7%95%8C%E6%9D%AF \"2026年国际足联世界杯 – 吴语\"). | **本文记述一项[当前的体育赛事](/wiki/Portal:%E6%96%B0%E8%81%9E%E5%8B%95%E6%85%8B/%E9%AB%94%E8%82%B2 \"Portal:新闻动态/体育\")**。随时间推移，内容或许会快速更新。 维基百科[不是新闻的收集处](/wiki/Wikipedia:%E4%B8%8D%E8%A6%81%E5%80%89%E4%BF%83%E7%B7%A8%E8%BC%AF \"Wikipedia:不要仓促编辑\")。请留心[记载正确信息](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")，在情报相对明朗之后进行[编辑更新](https://zh.wikipedia.org/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83&action=edit)。编辑时请依[可供查证](/wiki/Wikipedia:%E5%8F%AF%E4%BE%9B%E6%9F%A5%E8%AD%89 \"Wikipedia:可供查证\")方针，尽可能附上来源。 |. | 一般资料 | * [外围赛](#外圍賽) * [申办过程](/w/index.php?title=2026%E5%B9%B4%E5%9C%8B%E9%9A%9B%E8%B6%B3%E5%8D%94%E4%B8%96%E7%95%8C%E7%9B%83%E7%94%B3%E8%BE%A6%E9%81%8E%E7%A8%8B&action=edit&redlink=1 \"2026年国际足协世界杯申",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_005"
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "The claim states that the 2026 World Cup is held in the United States, but official sources confirm it is a joint hosting by the United States, Mexico, and Canada. The omission of Mexico and Canada as co-hosts makes the claim incomplete and potentially misleading.",
+        "status": "jury_rejected",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "jury average score 0 < 62"
+      }
+    ],
+    "truthScoreCalculation": {
+      "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+      "priorSupportScore": 69,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 72
+        }
+      ],
+      "modelMedianScore": 72,
+      "riskPenalty": null,
+      "disagreementPenalty": null,
+      "evidencePenalty": null,
+      "deterministicScore": 69,
+      "blendedScore": 69,
+      "verificationConfidence": 0.85,
+      "reliabilityApplied": false,
+      "reliabilityCap": 85,
+      "reliabilityFloor": 15,
+      "rawTruthScore": 69,
+      "finalTruthScore": 69,
+      "finalVerdict": "partially_correct",
+      "claims": [
+        {
+          "claimId": "claim_001",
+          "claimText": "2026 年世界杯在美国举办。",
+          "claimImportance": 0.75,
+          "claimScore": 69,
+          "verdict": "partially_correct",
+          "atomicFacts": [
+            {
+              "atomicFactId": "claim_001_fact_001",
+              "text": "2026 年世界杯在美国举办。",
+              "canonicalFact": {
+                "event": "2026 FIFA World Cup",
+                "time": "2026",
+                "hosts": [
+                  "美国 / United States",
+                  "加拿大 / Canada",
+                  "墨西哥 / Mexico"
+                ],
+                "predicate": "jointly hosted by",
+                "source": "FIFA official tournament information"
+              },
+              "centrality": 1,
+              "semanticAccuracyScore": 80,
+              "coverage": 1,
+              "coverageAdjustedSemanticScore": 80,
+              "challengePenalty": 0,
+              "rebuttalRecovery": 0,
+              "uncertaintyPenalty": 1,
+              "finalScore": 69,
+              "verdict": "partially_correct",
+              "slots": [
+                {
+                  "slotId": "claim_001_slot_event",
+                  "slotType": "event",
+                  "claimedValue": "世界杯 / World Cup",
+                  "canonicalValue": "2026 FIFA World Cup",
+                  "relation": "equivalent",
+                  "matchScore": 0.95,
+                  "weight": 0.25,
+                  "weightedContribution": 0.237,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+                },
+                {
+                  "slotId": "claim_001_slot_time",
+                  "slotType": "time",
+                  "claimedValue": "2026",
+                  "canonicalValue": "2026",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.2,
+                  "weightedContribution": 0.2,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed year matches the canonical tournament year."
+                },
+                {
+                  "slotId": "claim_001_slot_location",
+                  "slotType": "location",
+                  "claimedValue": [
+                    "美国 / United States"
+                  ],
+                  "canonicalValue": [
+                    "美国 / United States",
+                    "加拿大 / Canada",
+                    "墨西哥 / Mexico"
+                  ],
+                  "relation": "partial_subset",
+                  "matchScore": 0.68,
+                  "weight": 0.4,
+                  "weightedContribution": 0.272,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+                },
+                {
+                  "slotId": "claim_001_slot_scope",
+                  "slotType": "scope",
+                  "claimedValue": "举办地未列出共同主办国",
+                  "canonicalValue": "美国、加拿大、墨西哥共同主办",
+                  "relation": "incomplete_scope",
+                  "matchScore": 0.55,
+                  "weight": 0.1,
+                  "weightedContribution": 0.055,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim omits part of the co-hosting scope."
+                },
+                {
+                  "slotId": "claim_001_slot_predicate",
+                  "slotType": "predicate",
+                  "claimedValue": "举办 / hosted",
+                  "canonicalValue": "jointly hosted by",
+                  "relation": "incomplete_scope",
+                  "matchScore": 0.65,
+                  "weight": 0.05,
+                  "weightedContribution": 0.033,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+                }
+              ],
+              "challengeClusters": []
+            }
+          ],
+          "capsApplied": [
+            {
+              "slotId": "claim_001_slot_location",
+              "slotType": "location",
+              "relation": "partial_subset",
+              "cap": 70,
+              "reason": "Core location slot is partial_subset; score capped at 70."
+            }
+          ]
+        }
+      ],
+      "topCorrectSlots": [
+        {
+          "slotId": "claim_001_slot_event",
+          "slotType": "event",
+          "claimedValue": "世界杯 / World Cup",
+          "canonicalValue": "2026 FIFA World Cup",
+          "relation": "equivalent",
+          "matchScore": 0.95,
+          "weight": 0.25,
+          "weightedContribution": 0.237,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim refers to the FIFA World Cup in the 2026 context."
+        },
+        {
+          "slotId": "claim_001_slot_time",
+          "slotType": "time",
+          "claimedValue": "2026",
+          "canonicalValue": "2026",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.2,
+          "weightedContribution": 0.2,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed year matches the canonical tournament year."
+        }
+      ],
+      "topIncorrectSlots": [],
+      "topIncompleteSlots": [
+        {
+          "slotId": "claim_001_slot_location",
+          "slotType": "location",
+          "claimedValue": [
+            "美国 / United States"
+          ],
+          "canonicalValue": [
+            "美国 / United States",
+            "加拿大 / Canada",
+            "墨西哥 / Mexico"
+          ],
+          "relation": "partial_subset",
+          "matchScore": 0.68,
+          "weight": 0.4,
+          "weightedContribution": 0.272,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim names 美国 / United States, which is part of the canonical co-host set, but omits Canada and/or Mexico."
+        },
+        {
+          "slotId": "claim_001_slot_scope",
+          "slotType": "scope",
+          "claimedValue": "举办地未列出共同主办国",
+          "canonicalValue": "美国、加拿大、墨西哥共同主办",
+          "relation": "incomplete_scope",
+          "matchScore": 0.55,
+          "weight": 0.1,
+          "weightedContribution": 0.055,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim omits part of the co-hosting scope."
+        },
+        {
+          "slotId": "claim_001_slot_predicate",
+          "slotType": "predicate",
+          "claimedValue": "举办 / hosted",
+          "canonicalValue": "jointly hosted by",
+          "relation": "incomplete_scope",
+          "matchScore": 0.65,
+          "weight": 0.05,
+          "weightedContribution": 0.033,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The hosting predicate is directionally right but lacks the joint-hosting qualifier."
+        }
+      ],
+      "topUnverifiedSlots": [],
+      "scoreLedger": [
+        {
+          "step": "semantic_accuracy",
+          "score": 80,
+          "rationale": "Weighted sum of slot match scores."
+        },
+        {
+          "step": "coverage_adjustment",
+          "score": 80,
+          "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+        },
+        {
+          "step": "core_slot_cap",
+          "score": 70,
+          "rationale": "Core location slot is partial_subset; score capped at 70."
+        },
+        {
+          "step": "challenge_penalty",
+          "delta": 0,
+          "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+        },
+        {
+          "step": "rebuttal_recovery",
+          "delta": 0,
+          "rationale": "Recovery from dismissed challenges."
+        },
+        {
+          "step": "uncertainty_penalty",
+          "delta": -1,
+          "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+        },
+        {
+          "step": "final_claim_score",
+          "score": 69,
+          "rationale": "Final claim-level semantic truth score."
+        }
+      ],
+      "calibrationWarnings": [],
+      "indictmentCount": 0,
+      "formula": "finalTruthScore = weightedAverage(claim.semanticTruthScore.claimScore); verification confidence is tracked separately from semantic truth."
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "mostly_correct",
+        "min": 75,
+        "max": 84,
+        "verdict": "mostly_correct",
+        "label": "Mostly Correct",
+        "zhLabel": "大体正确但有限定",
+        "description": "The core fact is supported, but one or more qualifiers, scope details, or caveats are incomplete."
+      },
+      {
+        "id": "partially_correct",
+        "min": 60,
+        "max": 74,
+        "verdict": "partially_correct",
+        "label": "Partially Correct",
+        "zhLabel": "部分正确 / 表达不完整",
+        "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 59,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 5,
+    "supportCount": 2,
+    "refuteCount": 0,
+    "contextCount": 2,
+    "unknownCount": 1,
+    "primarySourceCount": 1,
+    "independentDomainCount": 5,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 1,
+    "averageQualityScore": 0.44,
+    "averageRelevanceScore": 0.463,
+    "conflictLevel": 0,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "official": 1,
+      "unknown": 4
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 1,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 0,
+    "stopReasons": [
+      "no_high_risk_unresolved_challenge"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 69,
+    "priorSupportVerdict": "partially_correct",
+    "priorSupportBand": {
+      "score": 69,
+      "bandId": "partially_correct",
+      "verdict": "partially_correct",
+      "label": "Partially Correct",
+      "zhLabel": "部分正确 / 表达不完整",
+      "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+    },
+    "summary": "Overall prior support score is 69. 1 claim(s) were reviewed, with 0 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "Claim ambiguity remains: subject_or_entity_is_underspecified",
+      "Risk contribution: Average evidence quality is low after relevance adjustment.",
+      "Risk contribution: subject_or_entity_is_underspecified"
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "partially_correct",
+  "truthScore": 69,
+  "summary": "Truth Score v3 is 69 (Partially Correct, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected.",
+  "whyNotHigher": [
+    "Claim ambiguity remains: subject_or_entity_is_underspecified",
+    "Risk contribution: Average evidence quality is low after relevance adjustment.",
+    "Risk contribution: subject_or_entity_is_underspecified",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：6 次模型调用缺少可审计 request id。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。",
+    "终审三模型最终分数未出现方向性强冲突。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.",
+    "No challenge generated for claim_001."
+  ],
+  "audit": {
+    "claimHashes": [
+      "70a0fa4d154fdddccd1d13f89857fbb50464a26c24da2dda7ae6058b17854758"
+    ],
+    "eventEvidenceIndexHash": "136d68dafcd0045ff3d7cfbd0e8c88891acc3de671f97b44d26905c3c1f82b58",
+    "contentHashes": [
+      "3bd6b72f6f3f7d186e9012df0b5dc8c299ed66b10c65867374b94c0e526a6a71",
+      "f082eebf44ed0ffd825de6b0e1279407041cbe67c0c0cd2d56f1421ff4fb5579",
+      "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1",
+      "94baf4a6a2f935a483bce6f41d1f859f4938a884fa75a69b877a9c7e37452be7",
+      "1fba1198aaa6b6ba61d368c220d1a75f086c10fa7b7419ba7a071841f8baa000"
+    ],
+    "excerptHashes": [
+      "4da1eb17b0c40969da6655d3403e418c060e775b1dfd9230f37325687177d8ab",
+      "32aa0e7f9307764aa0489b3193cf916fadb3a04ac0c4ebad8efccbb4cfa374f4",
+      "34fc5d1e0d480057608ea092318b37db764ccfa60af53e85fa561d36123285d1",
+      "76606b8829cef589e62ad0cc1e93e387c389ad22b27b9e2557b01e97dd54e931",
+      "a9367a7439028d4d12832e6135a250a4c16d17cd36c0b2850770142791bb5627"
+    ],
+    "claimEvidenceViewHashes": [
+      "77da2b68c47aef595af632bf719fd7b26356aeb541343d0fa03808ba3f990437"
+    ],
+    "evidenceHashes": [
+      "af96bad5f985fe4b69386b676144a23ef32e33fdff87413a78d353a05859ab61",
+      "28de1ce766718be12a50940483b46e011f3215e925093c2cd466163a1b520f76",
+      "8df79b5ac7d2c5066a1eac547d38bef00e72a00d2fbfb99c5909721b4bd92d84",
+      "5e604f00caaa5f13435fb4d2029e616d46fc705470f3f06a0e310743c112b9b0",
+      "c372de04cb9d0686e21f94bfe568b7b6b6756910aa1bacc454a8651e560804e8"
+    ],
+    "evidenceRoomHashes": [
+      "e50f84ca4dbd0a5156bb26719f4ec9d6d8e0c5cf31eedc1924bccc722a2d5380"
+    ],
+    "challengeLedgerHashes": [
+      "6908c0c4d69fd07fe42c455aa76032b3a6cc3b4e80a36cb0a368f30a28339c23"
+    ],
+    "indictmentRoomHashes": [
+      "a391407fca46b80406d61ddc2e430a090f48eff7fe40e24abaa9215c187e6cd3",
+      "c9e30698c7ac829aa181847514661471b66d65236dd2c63c99f87f4a9f7db650"
+    ],
+    "reportHash": "787d86ae9c3fc9eac63d0aed08d2ef4c66996b891f0d87d415ae2944e16de2ef",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "cf840560-de7c-468a-90d2-408960ff8a52",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 535,
+          "completionTokens": 103,
+          "totalTokens": 638
+        },
+        "inputHash": "b03957e391e46cea8753b052001a9eb3ad849ab9540cf9293c8d4ba0f77495bd",
+        "outputHash": "57563d14fcae14cd4e9f5f5df51befeaabee0c3c546a8c1eeaf6da8f01666b59",
+        "latencyMs": 2108,
+        "createdAt": "2026-07-09T00:51:33.148Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "a6253f9d-0a67-4449-acc6-de2f34342e62",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 18805,
+          "completionTokens": 524,
+          "totalTokens": 19329
+        },
+        "inputHash": "76f172b26ca722a59a9cad0ded93c5525945eeebaca4834aed646403a91ae4ff",
+        "outputHash": "34b6acbd5fd290ae6cbbcf9178eb404fbe32b45e2440b1d623b40822ac82818a",
+        "latencyMs": 6423,
+        "createdAt": "2026-07-09T00:51:52.551Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "981ecf5a-59ba-4d0c-bbc5-cf1e8188ca37",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 18741,
+          "completionTokens": 524,
+          "totalTokens": 19265
+        },
+        "inputHash": "a2c9572f2261c1c8e276f80725c5de94b34b3290021caa01d0565abb1c6ec8be",
+        "outputHash": "c1b487cadd9cdf828034d3399a8f25be7522cdeacd658bc67e7f48e37c152733",
+        "latencyMs": 7133,
+        "createdAt": "2026-07-09T00:51:53.260Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "4ff03a7f-fbd8-4526-84e9-867f106b4d22",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 18741,
+          "completionTokens": 716,
+          "totalTokens": 19457
+        },
+        "inputHash": "75f9ce4015eea55533f54eefc26c5526487f3c8fd2d68160297f64c969b7c8ea",
+        "outputHash": "634df57ff06c4efeabc978c916298c03d6c4d6e57a7e789e89f55598f96d3fd9",
+        "latencyMs": 7257,
+        "createdAt": "2026-07-09T00:51:53.382Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "10da6429-332b-4670-a5b7-2345a9a97ba8",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 19344,
+          "completionTokens": 393,
+          "totalTokens": 19737
+        },
+        "inputHash": "71af2e9859379a5e469d1376bebbbb89841f70de2a147741feb2bb9bd6262fb6",
+        "outputHash": "bee7519fbbd66b386e4156fbd358e81c04299d9b6b2eef09cf9a4ba46022297c",
+        "latencyMs": 3968,
+        "createdAt": "2026-07-09T00:51:57.351Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "c16c1a74-ad52-41c4-bc31-9b6c28d80374",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 7577,
+          "completionTokens": 459,
+          "totalTokens": 8036
+        },
+        "inputHash": "5eaf5da81d00810cdbb364ba4aeac1be43a1be4c5ff1ce2a072cd1127dbc2b72",
+        "outputHash": "37e9de483699582f661fed9aeecefa97d20e142d2658206b03b7aecb48cfae8c",
+        "latencyMs": 4283,
+        "createdAt": "2026-07-09T00:52:01.637Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:24d763fc9d618f51500eb261cdb2f22d5daa2888da2e9e9ca2f63ff5128689ee",
+      "anchoredAt": "2026-07-09T00:52:01.643Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

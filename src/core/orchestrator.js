@@ -26,6 +26,7 @@ import { writeMarkdownReport } from '../reports/generateMarkdownReport.js';
 import { writeHtmlReport } from '../reports/generateHtmlReport.js';
 import { buildInferenceReport } from '../reports/inferenceReport.js';
 import { buildGlobalEvidenceSummary, scoreClaim, scoreOverall } from '../scoring/truthScore.js';
+import { buildSemanticTruthScoreLedger } from '../scoring/semanticTruthScore.js';
 import { createReportId } from '../utils/ids.js';
 import { buildV3Participants, runV3ChallengeJuryLoop } from '../v3/adversarialProtocol.js';
 import { buildV3ParticipantsFromRouting, describeLoadedRouting, loadModelRouting } from '../models/modelRouting.js';
@@ -36,6 +37,7 @@ import { createStageMonitor } from '../runtime/stageMonitor.js';
 import { promptRegistrySummary } from '../gonka/prompts.js';
 import { verdictFromScore } from './types.js';
 import { scoreBandSummary } from '../scoring/scoreSemantics.js';
+import { createEventSink } from '../web/eventSink.js';
 
 export async function verify(commandInput, options = {}) {
   const config = loadConfig({
@@ -44,12 +46,14 @@ export async function verify(commandInput, options = {}) {
     modelRouting: commandInput.modelRouting ?? options.modelRouting,
     modelRoutingPath: commandInput.modelRoutingPath ?? options.modelRoutingPath,
     budgetMode: commandInput.budgetMode ?? options.budgetMode,
+    outputLanguage: commandInput.language ?? commandInput.outputLanguage ?? options.outputLanguage,
     stageLogLevel: commandInput.stageLogLevel ?? options.stageLogLevel,
   });
   const runtimeBudget = buildRuntimeBudget(config);
   applyRuntimeBudget(config, runtimeBudget);
   const warnings = validateRuntimeConfig(config);
-  const monitor = createStageMonitor({ budget: runtimeBudget, logLevel: config.stageLogLevel, warnings });
+  const eventSink = createEventSink({ taskId: options.taskId, onEvent: options.onEvent });
+  const monitor = createStageMonitor({ budget: runtimeBudget, logLevel: config.stageLogLevel, warnings, eventSink });
   const traces = [];
   const createdAt = new Date().toISOString();
   const id = createReportId(new Date(createdAt));
@@ -58,15 +62,18 @@ export async function verify(commandInput, options = {}) {
   const input = await monitor.runStage('normalize_input', { inputType: commandInput.url ? 'url' : 'text' }, () => normalizeInput(commandInput, config));
   warnings.push(...input.warnings);
 
-  const modelProvider = createModelProvider(config, warnings);
+  const modelProvider = instrumentModelProvider(createModelProvider(config, warnings), eventSink, config.outputLanguage);
   const searchProvider = createSearchProvider(config, warnings);
   const modelRouting = config.modelProvider === 'routing' ? loadModelRouting(config, warnings) : null;
   const claims = await monitor.runStage('extract_claims', { maxClaims: runtimeBudget.maxClaims }, () => extractClaims(input, modelProvider, traces, warnings, { maxClaims: runtimeBudget.maxClaims }));
-  const v3ParticipantsRaw = buildV3ParticipantsFromRouting(config, warnings) || buildV3Participants(config, warnings);
-  const v3Participants = compactRepeatedRoutingParticipants(v3ParticipantsRaw, config, warnings);
+  for (let index = 0; index < claims.length; index += 1) {
+    await eventSink.emit({ type: 'claim.extracted', claimId: claims[index].id, payload: { claim: claims[index], index, total: claims.length } });
+  }
+  const v3Participants = buildV3ParticipantsFromRouting(config, warnings) || buildV3Participants(config, warnings);
 
   const claimReports = [];
   for (const claim of claims) {
+    await eventSink.emit({ type: 'claim.started', claimId: claim.id, payload: { claimId: claim.id } });
     try {
       const claimReport = await monitor.runStage('claim_total', { claimId: claim.id }, async () => {
         const claimQuality = assessClaimQuality(claim);
@@ -80,6 +87,7 @@ export async function verify(commandInput, options = {}) {
 
       let evidenceRoom = await monitor.runStage('evidence_room', { claimId: claim.id, queryCount: queryPlan.queries.length }, () => buildEvidenceRoom(claimForPlanning, input, searchProvider, warnings, queryPlan, {
         searchResultsPerQuery: runtimeBudget.searchResultsPerQuery,
+        eventSink,
       }));
       const [modelConsensus, challenges] = await monitor.runStage('verifier_and_challenge', { claimId: claim.id }, () => Promise.all([
         runIndependentVerifiers(claimForPlanning, evidenceRoom, modelProvider, traces, warnings),
@@ -104,6 +112,7 @@ export async function verify(commandInput, options = {}) {
             const nextRoom = await appendEvidenceFromQueries(evidenceRoom, claimForPlanning, followUpPlan, searchProvider, {
               searchResultsPerQuery: runtimeBudget.followUpSearchResultsPerQuery,
               warnings,
+              eventSink,
             });
             newEvidenceCount += Math.max(0, nextRoom.newEvidenceCount || 0);
             evidenceRoom = nextRoom;
@@ -140,6 +149,7 @@ export async function verify(commandInput, options = {}) {
           traces,
           warnings,
           config,
+          eventSink,
         }));
         evidenceRoom = v3Loop.evidenceRoom;
       } catch (error) {
@@ -166,6 +176,8 @@ export async function verify(commandInput, options = {}) {
         supportConfidence: score.supportConfidence,
         falseRisk: score.falseRisk,
         scoreBreakdown: score.scoreBreakdown,
+        semanticTruthScore: score.semanticTruthScore,
+        slotBreakdown: score.slotBreakdown,
         components: score.components,
         riskContributions: score.riskContributions,
         verdictModifiers: score.verdictModifiers,
@@ -174,9 +186,11 @@ export async function verify(commandInput, options = {}) {
       };
       });
       claimReports.push(claimReport);
+      await eventSink.emit({ type: 'claim.completed', claimId: claim.id, payload: { claimId: claim.id, priorSupportScore: claimReport.priorSupportScore, evidenceCount: claimReport.evidenceRoom?.evidences?.length || 0, indictmentCount: claimReport.indictmentRoom?.entries?.length || 0 } });
     } catch (error) {
       warnings.push(`Claim ${claim.id} failed: ${error.message}`);
       claimReports.push(buildFailedClaimReport(claim, error));
+      await eventSink.emit({ type: 'claim.failed', claimId: claim.id, payload: { claimId: claim.id, error: { message: error.message } } });
     }
   }
 
@@ -193,6 +207,7 @@ export async function verify(commandInput, options = {}) {
     traces,
     warnings,
     config,
+    eventSink,
   }));
   const finalAggregationRaw = await monitor.runStage('final_aggregation', { claimCount: claimReports.length, indictmentEntryCount: allIndictmentEntries.length }, () => runFinalAggregationV3({
     claimReports,
@@ -203,6 +218,7 @@ export async function verify(commandInput, options = {}) {
     warnings,
     config,
     eventEvidenceIndex,
+    eventSink,
   }));
   eventEvidenceIndex = buildEventEvidenceIndexFromClaimReports(claimReports);
   for (const claimReport of claimReports) claimReport.claimEvidenceView = buildClaimEvidenceViewFromRoom(claimReport, eventEvidenceIndex);
@@ -210,6 +226,13 @@ export async function verify(commandInput, options = {}) {
   const degradationStatus = buildDegradationStatus({ config, traces, warnings, claimReports, v3Participants });
   const reliabilityStatus = buildReliabilityStatus({ config, traces, warnings, claimReports, v3Participants, monitorSummary: monitor.summary() });
   const finalAggregation = applyReliabilityGate(finalAggregationRaw, reliabilityStatus);
+  await eventSink.emit({ type: 'truth_score.ready', reportId: id, stage: 'final_aggregation', payload: {
+    truthScore: finalAggregation.finalTruthScore,
+    verdict: finalAggregation.finalVerdict,
+    verificationConfidence: finalAggregation.verificationConfidence,
+    agreementLevel: finalAggregation.agreementLevel,
+    modelVerdicts: finalAggregation.modelVerdicts,
+  } });
   const inferenceReport = buildInferenceReport({
     id,
     createdAt,
@@ -227,6 +250,7 @@ export async function verify(commandInput, options = {}) {
     createdAt,
     runMode: inferRunMode(config, degradationStatus),
     searchMode: inferSearchMode(config),
+    outputLanguage: config.outputLanguage,
     degradationStatus,
     reliabilityStatus,
     gonkaNetwork,
@@ -255,13 +279,15 @@ export async function verify(commandInput, options = {}) {
     overallVerdict: finalAggregation.finalVerdict,
     truthScore: finalAggregation.finalTruthScore,
     summary: finalAggregation.summary,
-    whyNotHigher: [...overallV2.whyNotHigher, ...buildV3WhyNotHigher(eventIndictmentRoom, finalAggregation), ...(degradationStatus.overallMode === 'gonka_live' ? [] : ['本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。']), ...reliabilityStatus.reasons.map((reason) => `可靠性限制：${reason}`)],
+    whyNotHigher: [...overallV2.whyNotHigher, ...buildV3WhyNotHigher(eventIndictmentRoom, finalAggregation), ...(degradationStatus.overallMode === 'gonka_live' ? [] : [config.outputLanguage === 'en' ? 'This verification used degraded model calls or a non-Gonka run mode; the conclusion requires human review.' : '本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。']), ...reliabilityStatus.reasons.map((reason) => config.outputLanguage === 'en' ? `Reliability limitation: ${reason}` : `可靠性限制：${reason}`)],
     whyNotLower: [...overallV2.whyNotLower, ...buildV3WhyNotLower(eventIndictmentRoom, finalAggregation)],
     warnings,
   };
 
   const audit = buildAuditRecord(reportWithoutAudit, traces);
+  await eventSink.emit({ type: 'audit.anchor_started', reportId: id, stage: 'anchor', payload: { reportHash: audit.reportHash } });
   audit.onChainAnchor = await monitor.runStage('anchor', { reportHash: audit.reportHash }, () => anchorReport(audit.reportHash, config));
+  await eventSink.emit({ type: 'audit.anchor_completed', reportId: id, stage: 'anchor', payload: { reportHash: audit.reportHash, anchor: audit.onChainAnchor } });
 
   const report = { ...reportWithoutAudit, audit };
   report.runtime.stageSummary = monitor.summary();
@@ -272,9 +298,63 @@ export async function verify(commandInput, options = {}) {
     htmlPath: await writeHtmlReport(report, reportsDir),
   }));
 
+  await eventSink.emit({ type: 'report.ready', reportId: id, stage: 'report_write', payload: {
+    reportId: id,
+    reportHash: audit.reportHash,
+    urls: { json: `/reports/${id}`, markdown: `/reports/${id}?format=md`, html: `/reports/${id}?format=html` },
+    anchor: audit.onChainAnchor,
+  } });
   return { report, paths: { json: jsonPath, markdown: markdownPath, html: htmlPath } };
 }
 
+
+function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh') {
+  if (!eventSink || !provider?.completeJson) return provider;
+  return new Proxy(provider, {
+    get(target, property, receiver) {
+      if (property !== 'completeJson') return Reflect.get(target, property, receiver);
+      return async (request) => {
+        const startedAt = Date.now();
+        const model = { label: request.role, modelId: request.model, role: request.role };
+        await eventSink.emit({ type: 'model.call_started', model, payload: { role: request.role, modelId: request.model } });
+        try {
+          const localizedRequest = {
+            ...request,
+            messages: (request.messages || []).map((message, index) => index === 0 && message.role === 'system'
+              ? { ...message, content: `${message.content}\n\n${languageInstruction(outputLanguage)}` }
+              : message),
+          };
+          const result = await target.completeJson(localizedRequest);
+          const trace = result?.trace || {};
+          await eventSink.emit({
+            type: trace.callStatus === 'failed' || trace.callStatus === 'timeout' ? 'model.call_failed' : 'model.call_completed',
+            model: { ...model, modelId: trace.model || request.model, providerId: trace.provider },
+            payload: {
+              durationMs: trace.latencyMs ?? Date.now() - startedAt,
+              requestId: trace.requestId,
+              responseId: trace.responseId,
+              shardId: trace.shardId,
+              fallback: Boolean(trace.fallback),
+              fallbackReason: trace.fallbackReason,
+              repaired: Boolean(trace.repaired),
+              callStatus: trace.callStatus || 'ok',
+            },
+          });
+          return result;
+        } catch (error) {
+          await eventSink.emit({ type: 'model.call_failed', model, payload: { durationMs: Date.now() - startedAt, error: { message: error.message, code: error.code } } });
+          throw error;
+        }
+      };
+    },
+  });
+}
+
+function languageInstruction(language) {
+  return language === 'en'
+    ? 'Output language: English. All human-readable JSON string values, including claims, reasons, challenges, jury opinions, summaries, and search queries, must be concise English.'
+    : '输出语言：简体中文。所有供人阅读的 JSON 字符串值，包括 Claim、理由、质疑、陪审意见、总结和检索词，都必须使用简洁的简体中文。';
+}
 
 function applyRuntimeBudget(config, runtimeBudget) {
   config.runtimeBudget = runtimeBudget;
@@ -299,9 +379,18 @@ function buildFailedClaimReport(claim, error) {
     evidenceQualityProfile,
   };
   evidenceRoom.roomHash = hashObject(evidenceRoom);
-  const priorSupportScore = 45;
-  const priorSupportBand = scoreBandSummary(priorSupportScore);
   const challengeLedger = { claimId: claim.id, challenges: [], rebuttals: [], suspiciousPoints: [], ledgerHash: hashObject({ claimId: claim.id, failed: true }) };
+  const modelConsensus = { claimId: claim.id, verifierResults: [], agreementLevel: 'low', consensusScore: 50, consensusNote: `Claim stage failed: ${error.message}` };
+  const semanticTruthScore = buildSemanticTruthScoreLedger({
+    claim: { ...claim, ...claimQuality },
+    evidenceRoom,
+    challengeLedger,
+    claimQuality,
+    modelConsensus,
+    fallbackScore: 45,
+  });
+  const priorSupportScore = semanticTruthScore.claimScore;
+  const priorSupportBand = scoreBandSummary(priorSupportScore);
   const convergenceTraceV3 = { claimId: claim.id, rounds: [], degraded: true, error: error.message };
   const indictmentRoom = { id: `indictment_${claim.id}`, claimId: claim.id, entries: [], rejections: [], metaVerdicts: [], convergenceTraceV3 };
   indictmentRoom.roomHash = hashObject(indictmentRoom);
@@ -312,17 +401,19 @@ function buildFailedClaimReport(claim, error) {
     followUpSearchPlans: [],
     evidenceRoom,
     evidenceQualityProfile,
-    modelConsensus: { claimId: claim.id, verifierResults: [], agreementLevel: 'low', consensusScore: 50, consensusNote: `Claim stage failed: ${error.message}` },
+    modelConsensus,
     challengeLedger,
     convergenceTrace: { claimId: claim.id, rounds: [{ round: 0, stopReason: 'claim_stage_failed', newEvidenceCount: 0, unresolvedChallengeCount: 0, dismissedChallengeCount: 0, upheldChallengeCount: 0, followUpSearchCount: 0 }] },
     indictmentRoom,
     convergenceTraceV3,
     priorSupportScore,
-    priorSupportVerdict: 'uncertain',
+    priorSupportVerdict: semanticTruthScore.verdict,
     priorSupportBand,
     supportConfidence: 0,
     falseRisk: 0.5,
-    scoreBreakdown: { scoreType: 'degraded_claim_fallback', priorSupportScore, priorSupportVerdict: 'uncertain', priorSupportBand, whyNotHigher: [`Claim stage failed: ${error.message}`], whyNotLower: ['The system preserved this claim instead of dropping it from the report.'] },
+    semanticTruthScore,
+    slotBreakdown: semanticTruthScore.slots,
+    scoreBreakdown: { scoreType: 'semantic_fact_accuracy_ledger', priorSupportScore, priorSupportVerdict: semanticTruthScore.verdict, priorSupportBand, semanticTruthScore, slotBreakdown: semanticTruthScore.slots, whyNotHigher: [`Claim stage failed: ${error.message}`], whyNotLower: ['The system preserved this claim instead of dropping it from the report.'] },
     components: {},
     riskContributions: [{ type: 'claim_stage_failed', description: error.message, impact: 0.2 }],
     verdictModifiers: ['claim_stage_failed', 'evidence_insufficient'],
@@ -348,16 +439,6 @@ function emptyEvidenceQualityProfile() {
     freshnessSummary: 'no_evidence',
     sourceTypeDistribution: {},
   };
-}
-
-function compactRepeatedRoutingParticipants(participants, config, warnings) {
-  if (config.useMocks || config.modelProvider !== 'routing' || process.env.GTA_ROUTING_KEEP_SIMULATED_PARTICIPANTS === '1') return participants;
-  const unique = new Set(participants.map((participant) => participant.routeLabel || participant.model || participant.label));
-  if (unique.size < participants.length) {
-    warnings.push('Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.');
-    return participants.slice(0, 1);
-  }
-  return participants;
 }
 
 function buildRoundRecord({ round, challengeLedger, newEvidenceCount = 0, followUpSearchCount = 0, stopReason }) {
@@ -474,21 +555,23 @@ function buildReliabilityStatus({ config, traces, warnings, claimReports = [], v
 
 function applyReliabilityGate(finalAggregation, reliabilityStatus) {
   const rawTruthScore = finalAggregation.finalTruthScore ?? 50;
-  const cappedScore = Math.min(rawTruthScore, reliabilityStatus.scoreCap ?? 100);
-  const finalTruthScore = Math.max(reliabilityStatus.scoreFloor ?? 0, cappedScore);
+  const publicTruthScore = rawTruthScore;
+  const rawConfidence = finalAggregation.truthScoreCalculation?.verificationConfidence ?? 1;
+  const verificationConfidence = Math.min(rawConfidence, reliabilityStatus.confidenceCap ?? 1);
   return {
     ...finalAggregation,
     rawTruthScore,
-    reliabilityApplied: finalTruthScore !== rawTruthScore,
+    reliabilityApplied: verificationConfidence !== rawConfidence,
     reliabilityCap: reliabilityStatus.scoreCap,
     reliabilityFloor: reliabilityStatus.scoreFloor,
     verdictReliability: reliabilityStatus.verdictReliability,
-    finalTruthScore,
-    finalTruthBand: scoreBandSummary(finalTruthScore),
-    finalVerdict: reliabilityStatus.level === 'unreliable' ? 'uncertain' : verdictFromScore(finalTruthScore),
-    summary: finalTruthScore === rawTruthScore
+    verificationConfidence,
+    finalTruthScore: publicTruthScore,
+    finalTruthBand: scoreBandSummary(publicTruthScore),
+    finalVerdict: verdictFromScore(publicTruthScore),
+    summary: verificationConfidence === rawConfidence
       ? finalAggregation.summary
-      : `${finalAggregation.summary} Reliability Gate capped raw Truth Score ${rawTruthScore} to ${finalTruthScore} (${reliabilityStatus.level}).`,
+      : `${finalAggregation.summary} Reliability Gate lowered verification confidence from ${rawConfidence} to ${verificationConfidence} (${reliabilityStatus.level}) without altering semantic Truth Score.`,
   };
 }
 

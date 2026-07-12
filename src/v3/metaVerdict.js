@@ -14,6 +14,7 @@ export async function runMetaVerdict({
   searchProvider,
   budget = {},
   warnings = [],
+  eventSink,
 }) {
   const snapshotHash = evidenceRoom.roomHash || hashObject(evidenceRoom);
   const selectedModel = modelIdentity?.model || undefined;
@@ -45,7 +46,7 @@ export async function runMetaVerdict({
       })),
     };
     try {
-      nextEvidenceRoom = await appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider);
+      nextEvidenceRoom = await appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider, { warnings, eventSink });
       const appended = nextEvidenceRoom.queryLog.slice(-queries.length);
       for (const item of appended) searchTrace.push({ query: item.query, resultCount: item.resultCount || 0 });
       for (const evidence of nextEvidenceRoom.evidences || []) {

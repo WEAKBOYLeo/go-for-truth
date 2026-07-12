@@ -1,0 +1,3667 @@
+{
+  "schemaVersion": "v3",
+  "id": "20260709T005009Z_3havk0",
+  "createdAt": "2026-07-09T00:50:09.011Z",
+  "runMode": "model_routing_debug",
+  "searchMode": "mixed",
+  "degradationStatus": {
+    "overallMode": "model_routing_debug",
+    "degradedCalls": [
+      {
+        "role": "claim_extractor",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_b",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "verifier_a",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "rebutter",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_challenger",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "model": "deepseek-v4-flash",
+        "reason": "provider=routing:deepseek",
+        "fallbackUsed": "routing:deepseek"
+      }
+    ],
+    "jsonRepairCount": 0,
+    "v3ProtocolDegradations": [
+      "simulated_third_identity"
+    ]
+  },
+  "reliabilityStatus": {
+    "level": "limited",
+    "confidenceCap": 0.85,
+    "scoreCap": 85,
+    "scoreFloor": 15,
+    "verdictReliability": "medium",
+    "reasons": [
+      "使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+      "V3 存在同模型多身份，不能作为多模型独立性证明。",
+      "7 次模型调用缺少可审计 request id。"
+    ],
+    "model": {
+      "totalCalls": 7,
+      "failedCalls": 0,
+      "timeoutCalls": 0,
+      "fallbackCalls": 0,
+      "requestIdMissingCalls": 7,
+      "nonGonkaCalls": 7
+    },
+    "retrieval": {
+      "totalQueries": 2,
+      "okQueries": 2,
+      "emptyQueries": 0,
+      "failedQueries": 0,
+      "criticalClaimSearchFailed": false
+    },
+    "policyFlags": [
+      "routing_debug",
+      "simulated_model_identity"
+    ]
+  },
+  "gonkaNetwork": {
+    "router": "model-routing.json -> local SQLite secret DB",
+    "modelsUsed": [
+      "deepseek-v4-flash"
+    ],
+    "shardsHit": [],
+    "totalRequests": 7,
+    "totalTokens": 71356
+  },
+  "input": {
+    "inputType": "text",
+    "rawInput": "2008 年奥运会在北京举办。",
+    "normalizedText": "2008 年奥运会在北京举办。",
+    "fetchedAt": "2026-07-09T00:50:09.012Z",
+    "warnings": []
+  },
+  "modelRouting": {
+    "enabled": true,
+    "routingPath": "/home/lrt-asus/project/code/go-for-truth/demo/model-routing.json",
+    "secretDbPath": "/home/lrt-asus/project/code/go-for-truth/demo/.local/model-secrets.sqlite",
+    "requestDefaults": {
+      "maxTokens": 2000,
+      "timeoutMs": 45000,
+      "temperature": 0.1
+    },
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "api": "openai-completions",
+            "contextWindow": 1000000
+          }
+        ]
+      }
+    },
+    "defaultRoute": {
+      "source": "local-db",
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-flash",
+      "label": "deepseek/deepseek-v4-flash"
+    },
+    "roles": {
+      "claim_extractor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_a": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "verifier_b": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "rebutter": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_challenger": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_juror": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_severity_assessor": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      },
+      "v3_final_aggregator": {
+        "source": "local-db",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash"
+      }
+    },
+    "v3Participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_b_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      },
+      {
+        "label": "judge_c_deepseek_flash",
+        "route": {
+          "source": "local-db",
+          "providerId": "deepseek",
+          "modelId": "deepseek-v4-flash"
+        },
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ]
+  },
+  "runtime": {
+    "budget": {
+      "mode": "fast",
+      "maxClaims": 4,
+      "initialQueryBudget": 2,
+      "followUpBudget": 1,
+      "searchResultsPerQuery": 3,
+      "followUpSearchResultsPerQuery": 2,
+      "followUpMaxChallenges": 1,
+      "followUpMaxQueriesPerChallenge": 1,
+      "v3MaxChallengeCycles": 1,
+      "v3RequiredSaturationCycles": 1,
+      "v3MaxSearchCallsPerMetaVerdict": 0,
+      "stageTimeoutMs": {
+        "normalize_input": 10000,
+        "extract_claims": 45000,
+        "claim_total": 180000,
+        "query_plan": 5000,
+        "evidence_room": 60000,
+        "verifier_and_challenge": 90000,
+        "rebuttals": 60000,
+        "follow_up_search": 45000,
+        "v3_challenge_jury": 120000,
+        "severity": 60000,
+        "final_aggregation": 90000,
+        "report_write": 30000,
+        "anchor": 20000,
+        "total": 360000
+      }
+    },
+    "stageSummary": {
+      "budgetMode": "fast",
+      "totalDurationMs": 65418,
+      "timedOutStages": [],
+      "erroredStages": [],
+      "events": [
+        {
+          "stage": "normalize_input",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:09.011Z",
+          "metadata": {
+            "inputType": "text"
+          },
+          "timeoutMs": 10000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:50:09.012Z"
+        },
+        {
+          "stage": "extract_claims",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:09.012Z",
+          "metadata": {
+            "maxClaims": 4
+          },
+          "timeoutMs": 45000,
+          "durationMs": 2690,
+          "finishedAt": "2026-07-09T00:50:11.702Z"
+        },
+        {
+          "stage": "claim_total",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:11.703Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 180000,
+          "durationMs": 29074,
+          "finishedAt": "2026-07-09T00:50:40.777Z"
+        },
+        {
+          "stage": "query_plan",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:11.704Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 5000,
+          "durationMs": 1,
+          "finishedAt": "2026-07-09T00:50:11.705Z"
+        },
+        {
+          "stage": "evidence_room",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:11.705Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "queryCount": 2
+          },
+          "timeoutMs": 60000,
+          "durationMs": 5608,
+          "finishedAt": "2026-07-09T00:50:17.313Z"
+        },
+        {
+          "stage": "verifier_and_challenge",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:17.313Z",
+          "metadata": {
+            "claimId": "claim_001"
+          },
+          "timeoutMs": 90000,
+          "durationMs": 8990,
+          "finishedAt": "2026-07-09T00:50:26.303Z"
+        },
+        {
+          "stage": "rebuttals",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:26.303Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "challengeCount": 1
+          },
+          "timeoutMs": 60000,
+          "durationMs": 6682,
+          "finishedAt": "2026-07-09T00:50:32.985Z"
+        },
+        {
+          "stage": "v3_challenge_jury",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:32.986Z",
+          "metadata": {
+            "claimId": "claim_001",
+            "participants": 1
+          },
+          "timeoutMs": 120000,
+          "durationMs": 7789,
+          "finishedAt": "2026-07-09T00:50:40.775Z"
+        },
+        {
+          "stage": "severity",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:40.780Z",
+          "metadata": {
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 60000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:50:40.780Z"
+        },
+        {
+          "stage": "final_aggregation",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:40.780Z",
+          "metadata": {
+            "claimCount": 1,
+            "indictmentEntryCount": 0
+          },
+          "timeoutMs": 90000,
+          "durationMs": 4584,
+          "finishedAt": "2026-07-09T00:50:45.364Z"
+        },
+        {
+          "stage": "anchor",
+          "status": "ok",
+          "startedAt": "2026-07-09T00:50:45.369Z",
+          "metadata": {
+            "reportHash": "d50755804682d4454a717846c95a662ae305f45038d385224b6e08a77544ffb3"
+          },
+          "timeoutMs": 20000,
+          "durationMs": 0,
+          "finishedAt": "2026-07-09T00:50:45.369Z"
+        },
+        {
+          "stage": "report_write",
+          "status": "running",
+          "startedAt": "2026-07-09T00:50:45.369Z",
+          "metadata": {
+            "reportsDir": "/home/lrt-asus/project/code/go-for-truth/demo/reports/real-five-20260709T005008Z"
+          },
+          "timeoutMs": 30000
+        }
+      ]
+    }
+  },
+  "v3Protocol": {
+    "participants": [
+      {
+        "label": "judge_a_deepseek_flash",
+        "model": "deepseek/deepseek-v4-flash",
+        "providerId": "deepseek",
+        "modelId": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "realIdentity": false,
+        "independence": "debug_same_model"
+      }
+    ],
+    "selfVetoThreshold": 58,
+    "juryAdmissionThreshold": 62,
+    "maxChallengeCycles": 1
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "claim_001",
+        "text": "2008 年奥运会在北京举办。",
+        "category": "event",
+        "importance": "high",
+        "hash": "7a665ed12c34bcd3e755a9a8880a7343a427f3f8ed9826c4f5beafd98a4d6fa2",
+        "atomicity": "atomic",
+        "checkability": 0.61,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "claimQuality": {
+        "atomicity": "atomic",
+        "checkability": 0.61,
+        "ambiguityWarnings": [
+          "subject_or_entity_is_underspecified"
+        ],
+        "entities": [],
+        "timeScope": "detected_in_text",
+        "quantity": "detected_in_text"
+      },
+      "queryPlan": {
+        "claimId": "claim_001",
+        "queries": [
+          {
+            "id": "q_001",
+            "priority": 1,
+            "query": "2008 年奥运会在北京举办。",
+            "type": "direct",
+            "expectedEvidenceType": "context",
+            "generatedFrom": "claim"
+          },
+          {
+            "id": "q_002",
+            "priority": 2,
+            "query": "2008 年奥运会在北京举办。 official announcement statement",
+            "type": "official",
+            "expectedEvidenceType": "primary",
+            "generatedFrom": "claim"
+          }
+        ],
+        "rationale": "Generated 2 claim-aware queries for a event claim using direct, source, contradiction, and context search strategies.",
+        "budget": {
+          "initial": 2,
+          "followUp": 1
+        }
+      },
+      "followUpSearchPlans": [],
+      "evidenceRoom": {
+        "id": "room_claim_001",
+        "claimId": "claim_001",
+        "queryLog": [
+          {
+            "queryId": "q_001",
+            "query": "2008 年奥运会在北京举办。",
+            "type": "direct",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-09T00:50:11.705Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2908,
+            "attempts": [
+              {
+                "status": "ok",
+                "provider": "tavily_api_curl",
+                "resultCount": 3,
+                "latencyMs": 2908
+              }
+            ],
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          },
+          {
+            "queryId": "q_002",
+            "query": "2008 年奥运会在北京举办。 official announcement statement",
+            "type": "official",
+            "generatedFrom": "claim",
+            "searchedAt": "2026-07-09T00:50:14.613Z",
+            "provider": "tavily_api",
+            "status": "ok",
+            "resultCount": 3,
+            "latencyMs": 2632,
+            "attempts": [
+              {
+                "status": "ok",
+                "provider": "tavily_api_curl",
+                "resultCount": 3,
+                "latencyMs": 2632
+              }
+            ],
+            "rejectedCount": 0,
+            "lowRelevanceCount": 0
+          }
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "evidences": [
+          {
+            "id": "ev_001",
+            "claimId": "claim_001",
+            "title": "一个伟大民族与一项伟大运动的历史性融合——写在北京2008年奥运会开幕之日",
+            "url": "https://news.pku.edu.cn/xwzh/129-126568.htm",
+            "domain": "news.pku.edu.cn",
+            "snippet": "2008/08/08 信息来源： 《人民日报》 8月8日. 清晨，经历了五大洲100多个城市、20000多名火炬手手手相传的奥运火炬，从中华民族的祖先栖息地——周口店猿人遗址开始传递，将在晚上抵达北京2008年奥运会主会场“鸟巢”，点燃高耸的主火炬塔，第二十九届奥运会将拉开盛大帷幕，一个期盼已久的伟大时刻到来了。. 这历史辉煌的一瞬，凝结着一个民族矢志不渝的追求，记录了一个国家坚定不移前进的脚步，倾注了亿万华夏儿女与世界人民共叙友谊、共享和平的真情。. 新世纪之初，已经走过了百余年风雨历程的现代奥林匹克运动会，与苦苦追求了百年奥运会梦想的中国紧紧拥抱。2001年7月13日，在莫斯科举行的国际奥委会第112次会议上，北京获得2008年奥运会主办权。. 在申办城市最后陈述中，中国奥委会名誉主席何振梁面对即将投票的国际奥委会委员动情地说：“无论你们今天做出怎样的选择都将载入史册。但是只有一种决定可以创造历史。”“如果你们把举办2008年奥运会的荣誉授予北京……7年之后，北京将让你们为今天的决定而自豪！”. 7年之后，2008年8月2日，第二十九届奥运会开幕前夕，国际奥委会主席罗格在北京奥运会主新闻中心对上百名记者说：“国际奥委会绝对不后悔将奥运会承办权交给北京。当8月8日那天到来之时，奥运会的巨大魔力和完美无瑕的组织工作将取代一切争论。”. “绿色奥运、科技奥运、人文奥运”，这是北京2008年奥运会的核心理念。有人评价说，把环境保护、科学进步、和谐相处等当今人类共同的向往与追求融入奥运会的筹备之中，这是中国对奥林匹克运动的独特理解与贡献。. 在北京和各协办城市，北京奥运会所需的37个竞赛场馆已全部投入使用。独特的建筑风格，良好的比赛设施，令人叹为观止，这是中国为奥林匹克运动留下的直接遗产。其实，在外形之内，这些场馆有着更深刻丰富的内涵：奥运村的太阳能光热系统，利用太阳能为16000多名运动员提供洗浴热水；“鸟巢”通过收集、处理雨水，年均节水近6万吨……这样的运动场馆，为重在参与的奥林匹克运动创造了条件；这样的设计思想，向体育之外的人们昭示了绿色、环保、爱护地球等人类深远的理念。. “鸟巢”是目前世界上跨度最大的钢结构体育场；“水立方”采用了国际首创的空间多面体结构；北京工业大学羽毛球体育馆穹顶是目前世界上跨度最大的预应力弦支穹顶结构……这样的场馆展示了新世纪的科学成果，这样的创新激发人们的科学精神。. 奥运会主新闻中心楼层景观按照《诗经》中“风、雅、颂”主题设计；“鸟巢”的圆环形碗状看台没有一根柱子，观众环绕而坐，心手相连，共同激励着赛场上的运动员，人是体育场真正的核心……北京用以人为本展现“人文奥运”，用“人文奥运”提升人们的人文素养。. 北京奥运会的筹备过程，是中华优秀文化与奥林匹克精神融合的过程。北京奥运会会徽“中国印·舞动的北京”、奖牌“金镶玉”、吉祥物“福娃”、火炬“祥云”等一系列独特形象，都清晰地闪现出中国文化的身影。北京奥运会体育图标“篆书之美”，巧妙地融合汉字书法与现代竞技项目的特点，但设计难度极大。中央美院设计团队在设计篮球图标时，从胯下运球到飞身扣篮方案的修改就用了13个月， 9次提交才获得通过。中华元素在奥林匹克的文化长廊里闪现出独特魅力。. 2008年5月8日9时17分，北京奥运会圣火成功登顶珠穆朗玛峰，“祥云”火炬第一次在世界最高峰熊熊燃烧。这是奥林匹克火炬传递史上一个伟大的壮举，充分展现了“更快、更高、更强”的奥林匹克精神，为奥林匹克运动留下一份珍贵的遗产。. 13亿中国人参与，是奥林匹克精神普及的里程碑。奥运会第一次走进世界上人口最多的国家，使奥林匹克精神和理念在地域范围、人口数量和文化融合等诸多方面，都实现了一次飞跃。. 更重要的是，北京奥运会对4亿青少年进行历史上最广泛的奥林匹克教育，在他们心中根植和平、平等、道德、参与、进取、奉献、责任感和公平竞争等奥林匹克理念与价值，努力将他们培养成理解奥林匹克精神、具有国际视野和文明素养的一代人。这些播撒在青少年心中的奥林匹克种子将会生根、发芽、成长，结出果实，并流传下去，惠泽一代又一代人。. 罗格主席认为，北京奥运会的理念、实践、目的和成果，必将在奥林匹克运动的发展历程中留下一笔宝贵财富。. 一个多世纪以来，奥运会从一个侧面记录了人类文明拾级而上的进程。2008年的北京，这段新的历史正在世人面前铺展开来。奥林匹克携手中国，翻开新的灿烂一页。. 喜气洋洋的大红灯笼、迎风招展的五星红旗和五环会旗、大街小巷佩戴奥运证件的记者、工作者、志愿者……北京奥运的气氛空前浓烈了。城市运转也随着奥运临近呈现出全新的状态：单向总长285.7公里的奥林匹克专用车道从7月20日起启用；电网变电容量为5012万千伏安，完全能够满足预计的今夏1460万千瓦最大负荷用电需求；3000余人组成的37个医疗团队，24家奥运定点医院，随时为场内场外提供全面医疗服务……在确保奥运高效运行的同时，1700万市民的日常吃穿住行保障也在有条不紊进行。. 在一个于千头万绪中有序高效运转的城市背后，人们看到了北京对奥运筹办与城市发展关系的深远思虑：认真扎实开展筹办工作，不仅为成功举办奥运会提供切实保障，而且为城市未来发展打下坚实基础。. 2001年7月13日，奥运选择中国，为北京和各协办城市提供了一个高速发展的机会。当时，曾有不少媒体记者提出这样的问题：如果没有奥运，北京会不会像目前这样发展？北京做了这样的回答：没有奥运北京也会快速发展，有了奥运北京发展进程会更快。7年历程，北京的发展不仅更快，而且实现了又好又快。. “当好东道主，热情迎嘉宾”，北京紧紧抓住了奥运良机，确立了“新北京、新奥运”的战略构想：办好一届新奥运，建设一个新北京。筹办7年间，北京结合举办奥运会的要求，致力于调整产业结构，经济总体发展势头迅猛，经济实力显著增强。按照可比价格计算，2007年，北京市经济总量已经比2001年翻了一番，年平均增长12.4％，预计2008年将突破1万亿元人民币。人均GDP已经从2001年的3262美元提高到2007年的7654美元，预计2008年将超过8000美元。. 奥运筹办加快了北京城市建设的进程。今年2月29日，世界最大单体航站楼首都机场3号航站楼正式启用。8月1日，时速高达350公里的京津城际高速铁路正式运营。2001年北京地铁只有约54公里。而随着7月19日地铁10号线、机场线和奥运支线同时开通试运营，北京轨道交通运营总里程已达到200公里，提升了城市运行效率。. 奥运筹办助推了北京环境质量的提升。自1998年以来，北京分14个阶段实施了200多项大气污染治理措施，空气质量持续改善，达标“蓝天”从1998年的100天、占27.4%，增加到2007年的246天、占67.4%，增长了40个百分点；如果从申奥成功的2001年算起，则增加了61天，增长了19个百分点。. 奥运筹办强化了北京服务体系的完善。近年来，北京与奥运有关的第三产业得到快速发展，形成了以金融保险、商务服务、现代流通、信息传输、房地产、旅游会展和文化体育等为主导产业的现代服务业体系。到2007年底，北京第三产业增加值占地区生产总值的比重已从2002年的61.3%提高到72.1%。. 在一个经济社会持续快速发展的城市背后，人们看到了北京对一个发展中大国首都未来发展的深远思虑：以奥运筹办为契机，坚决落实科学发展观，探索出一条具有中国特色、时代特征、北京特点的发展新路。. “绿色奥运”促进可持续发展。着眼于“绿色奥运”与宜居城市建设，北京做“减法”，大力推动首钢搬迁调整、焦化厂停产、节能减排；也做“加法”，瞄准“高端、高效、高辐射力”，发展现代服务业、高新技术产业、现代制造业，抢占产业结构制高点。2001年申奥成功以来，北京市以年均6.8%的能源消费的增长速度，支撑了年均12.4%的经济增长速度。北京正在向建成一座拥有青山、碧水、绿地、蓝天的生态城市迈进。. 新北京需要新引擎。自主创新成为北京科学发展的生命力所在。高科技场馆、智能交通、洁净能源，奥运会既是展示创新的窗口，也是推动创新的契机。2007年北京市研发经费支出规模达527亿元，相当于地区生产总值的5.6%。以大项目为“粘合剂”，打破条块分割，促进中央与地方创新资源整合。目前，集成电路、疫苗、新能源、生物技术等一批关键技术取得重大突破，第三代移动通信、数字电视、下一代互联网等一批重大标准进入产业化阶段。. 办好奥运依靠人民，办好奥运惠及人民。通过筹办奥运，北京城市基础设施建设速度加快，城市功能提升，自然环境改善，为广大群众创造了更好的生活工作条件。在确保奥运功能需求的同时，北京奥运场馆布局最大限度考虑民众需要，使这些设施赛后能为市民提供更多更长远的体育文化服务。门票“低价位”政策让更多人有机会亲临奥运赛场，许多普通群众举起燃烧的圣火，170万名各类志愿者在场馆内外奉献……广大群众在参与奥运、奉献奥运中受益奥运，实现身心快乐与和谐。. 8月1日，京津城际铁路正式运行。10时42分，京津城际铁路第一趟列车从天津站出发，以350公里的时速向北京飞驶，11时12分，列车抵达北京南站，所需时间仅为30分钟！. 1908年，《天津青年》首次提出：中国何时能派一名运动员参加奥运会？中国何时能派一支代表队参加奥运会？中国何时能自己举办一届奥运会？三个问号，如三声长长的叹息。在那个中国人被蔑称为“东亚病夫”的年代，奥运梦，遥远得有些飘渺……. 1949年10月1日，新中国成立，饱经沧桑的中华民族历史翻开了新的一页；1978年，改革开放的大门开启，古老的中国扬帆出航，拥抱广阔的世界；1979年，中国在国际奥委会的合法席位得到公正、圆满的解决；1984年7月29日，洛杉矶奥运会上，许海峰一声枪响，中国奥运金牌“零”的纪录成为历史！. 开放的中国盼奥运，开放的中国完全能够办好奥运。改革开放使我们有了申办的勇气和条件。上世纪90年代以来，北京两次代表中国站在申办奥林匹克运动会的讲台上。1993年9月23日，北京仅以两票之差与2000年奥运会失之交臂！经历了改革开放洗礼的中国人民，在失利后喊出了“坚定不移地走向世界”的心声。. 从百年期盼、两次申办、七年筹办，到2008年8月 8日北京奥运会如期举办，历史昭示一个深刻的结论：只有社会主义才能救中国，只有改革开放才能发展中国。. 如果说，2008年奥运会申办成功，是世界对中国改革开放的承认，是改革开放圆了中国人民的百年奥运梦想；那么2008年奥运会的筹办与举办，则使世界见证了一个事实：奥运会已经融入了中国改革开放的发展历程。. 有这样一组数字：初步核算，今年上半年国内生产总值已达130619亿元，按可比价格计算，同比增长10.4%。中国改革开放和现代化建设取得巨大成就，为举办一届有特色、高水平的奥运会奠定了坚实的物质基础；而举办奥运会的过程，也成为中国改革开放的重要发展阶段。. 2007年1月1日，国务院颁布的《北京奥运会及其筹备期间外国记者在华采访规定》开始实施，得到了国际社会和新闻舆论的积极响应。筹办奥运的中国展现出了更加开放包容的姿态。. 北京奥运场馆建设上，建立社会化的投融资机制，通过社会公开招标确定项目法人，由项目法人负责融资、建设和运营。在奥运场馆建设中，社会投资占到投资总量一半以上。. “开放办奥运”已经融入北京奥运会各项筹备工作。中国的餐饮文化享誉全球，有近水楼台先得月的便利。而北京奥组委经过严格论证，最终选定了更具有国际大型活动餐饮服务经验的国际餐饮集团爱客玛公司承担奥运会奥运村、媒体村的餐饮服务。此外，从兴奋剂检测到法律咨询，甚至连带几分神秘色彩的安保工作，都打上国际合作的印记。北京奥运会筹办所展现的开放思想、创新精神和务实理念，受到国际社会瞩目。. 中国切实履行申办承诺，严格遵守奥运会“游戏规则”，凡是与奥运会惯例相悖的规定都要被废除或修改。为此，中国承诺奥运会参加人员的注册卡可以当作签证多次往返中国。筹办奥运中的中国，快速向法制社会迈进。比如在保护奥林匹克知识产权方面，采取了国家和北京市两个层面立法的措施。而以前，这些问题许多是通过行政措施来解决的。. 奥运会是人类目前规模最大、元素最复杂的集体活动之一。奥林匹克精神的显著特点是彰显公平、崇尚规则、遵循秩序等。奥林匹克精神在中国日益发扬光大，必将对构建社会主义和谐社会、推动和谐世界建设发挥积极作用。. 5月12日，就在中国人民全力以赴筹办北京奥运会之时，四川发生特大地震。在巨大灾难面前，世界看到了中国人民在抗震过程中展现出强大的智慧、速度和力量，看到了万众一心、众志成城，不畏艰险、百折不挠，以人为本、尊重科学的伟大抗震救灾精神；看到了北京奥运会各项筹办工作在紧张有序推进。这些本质上和奥林匹克精神是一脉相通的，是对奥林匹克内涵的最好诠释。. 罗格主席表示，奥运会来到拥有世界1/5人口的中国，意义非凡。北京奥运会将为中国留下一份弥足珍贵的遗产。变革中的中国，前途光明，潜力巨大。北京奥运会将成为中国发展变革中一座重要的里程碑。. “北京，我们来了！”8月5日零时，北京首都国际机场3号航站楼。奥运代表团专用通道的自动门缓缓开启，伊拉克奥运代表团一行11人依次走出。鲜花、掌声、灿烂的笑容、热情的拥抱，他们在机场受到了热烈欢迎。. 现代奥运会之父顾拜旦当年提出恢复奥运会建议时，希望以体育盛会的形式打破种族、民族和国家的界线，让团结、和平、友谊、进步成为世界的主流。然而，其后的100多年里，世界仍然不断经历侵略、战争、仇恨和恐怖主义的威胁。. 但是，即使在最黑暗的时刻，人类也没有放弃追求和平与和谐的梦想，犹如荆棘丛中怒放的鲜花。缔造和平、稳定的“和谐世界”已经成为全人类共同的呼声，4年一届的奥运盛会更是成为增进相互了解、缔造世界和平的舞台。. 从奥林匹亚到万里长城，奥林匹克运动托起千年和平之梦。去年10月，第六十二届联大一致通过了由中国提出、186个会员国联署的《奥林匹克休战决议》。几天前的8月1日，用中英文书写着“同一个世界，同一个梦想”的北京奥运会“和平友谊墙”，在北京奥运村正式开启。. 长安街边的首都博物馆内，楼上楼下两个展厅，分别陈列着“中国记忆——5000年文明瑰宝展”和“公平的竞争——古希腊竞技精神”两个展览。一个用秦朝兵马俑、西汉金缕玉衣、宋代名瓷等展示中华民族古代的艺术成就；一个用标枪、铁饼、赛马、拳击、摔跤等演绎起源于西方的古奥运会的精髓。两个展览，把两个虽然远隔万里、风格迥异却同样年代久远、灿烂辉煌的古老文明联结成一体。. “亚洲之夜”、“非洲之夜”、“拉美之夜”、“上合之夜”、“阿拉伯之夜”……北京和6个协办城市正在高密度地进行着多达3000场次、来自世界不同文明板块国家和地区的文艺表演和文化交流活动，演绎不同文化“和谐欢聚”的主题。. 由42栋公寓楼组成的奥运村是名副其实的“世界村”。在这里，设立了宗教服务中心，开辟了基督教、佛教、伊斯兰教、犹太教、印度教的宗教活动场所，为来自不同国家和地区、不同宗教信仰的运动员、教练员和官员提供宗教服务，让不同宗教背景的人在同一屋檐下和谐共处。. 7年筹办，北京奥运会汇聚了全世界热爱奥林匹克运动的人们的梦想与热情，每一步进展也都凝聚着他们的智慧与心血。他们携手搭建奥运舞台，在这个舞台上携手相聚。. 2007年4月15日，随着北京奥运会门票销售正式启动，抢购奥运门票一时成为热门话题。与上届奥运会相比，北京奥运会门票销售的国家和地区奥委会客户增加了六七十个，许多奥委会一直在不断追加门票。从门票销售的角度来看，北京奥运会也是奥林匹克大家庭一次盛大的聚会。. 北京奥运会、残奥会需要10万名赛会志愿者，但申请人数超过112万，创下历届奥运会之最，其中有外国人2.2万；在短短一个月的北京奥运会主题口号征集，北京奥组委共收到来自全世界、用诸多语种创作的应征口号达21万条；在2500多个日夜的紧张筹备中，北京奥运会的所有重大工作都受到了国际奥委会的悉心指导……这一切，让人们再次看到奥林匹克的魅力，感受到中国承办的奥运会属于全世界。. 民族圆梦日，世界欢聚时。2008年，对中国、对世界、对奥林匹克运动都是一个标志。（记者 阎晓明 王建新 赖仁琼）.",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:50:14.613Z",
+            "searchScore": 0.8533396,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.597,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.478,
+              "search": 0.853,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_001",
+            "relation": "supports",
+            "relationScore": 0.849,
+            "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.478.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 0.855,
+            "independenceKey": "news.pku.edu.cn",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:50:14.613Z",
+              "normalizedTextLength": 6682,
+              "contentHash": "a0c66ba2fe3deb0346e93e54b0f6a2cc397ff906367e79f63d0fd51f6ebb4574",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_001_ex_001",
+                "evidenceId": "ev_001",
+                "text": "2008/08/08 信息来源： 《人民日报》 8月8日. 清晨，经历了五大洲100多个城市、20000多名火炬手手手相传的奥运火炬，从中华民族的祖先栖息地——周口店猿人遗址开始传递，将在晚上抵达北京2008年奥运会主会场“鸟巢”，点燃高耸的主火炬塔，第二十九届奥运会将拉开盛大帷幕，一个期盼已久的伟大时刻到来了。. 这历史辉煌的一瞬，凝结着一个民族矢志不渝的追求，记录了一个国家坚定不移前进的脚步，倾注了亿万华夏儿女与世界人民共叙友谊、共享和平的真情。. 新世纪之初，已经走过了百余年风雨历程的现代奥林匹克运动会，与苦苦追求了百年奥运会梦想的中国紧紧拥抱。2001年7月13日，在莫斯科举行的国际奥委会第112次会议上，北京获得2008年奥运会主办权。. 在申办城市最后陈述中，中国奥委会名誉主席何振梁面对即将投票的国际奥委会委员动情地说：“无论你们今天做出怎样的选择都将载入史册。但是只有一种决定可以创造历史。”“如果你们把举办2008年奥运会的荣誉授予北京……7年之后，北京将让你们为今天的决定而自豪！”. 7年之后，2008年8月2日，第二十九届奥运会开幕前夕，国际奥委会主席罗格在北京奥运会主新闻中心对上百名记者说：“国际奥委会绝对不后悔将奥运会承办权交给北京。当8月8日那天到来之时，奥运会的巨大魔力和完美无瑕的组织工作将取代一切争论。”. “绿色奥运、科技奥运、人文奥运”，这是北京2008年奥运会的核心理念。有人评价说，把环境保护、科学进步、和谐相处等当今人类共同的向往与追求融入奥运会的筹备之中，这是中国对奥林匹克运动的独特理解与贡献。. 在北京和各协办城市，北京奥运会所需的37个竞赛场馆已全部投入使用。独特的建筑风格，良好的比赛设施，令人叹为观止，这是中国为奥林匹克运动留下的直接遗产。其实，在外形之内，这些场馆有着更深刻丰富的内涵：奥运村的太阳能光热系统，利用太阳能为16000多名运动员提供洗浴热水；“鸟巢”通过收集、处理雨水，年均节水近6万吨……这样的运动场馆，为重在参与的奥林匹克运动创造了条件；这样的设计思想，向体育之外的人们昭示了绿色、环保、爱护地球等人类深远的理念",
+                "excerptHash": "88308053c8772b43ccec02c53951bf26fcb7d547a65b239f23a51a7ffc9813fd"
+              }
+            ],
+            "contentHash": "a0c66ba2fe3deb0346e93e54b0f6a2cc397ff906367e79f63d0fd51f6ebb4574",
+            "hash": "b90e465e0f27ef63395579df61c9b01aedb2a4d5eda84ec48f1db28e000fb593"
+          },
+          {
+            "id": "ev_002",
+            "claimId": "claim_001",
+            "title": "2008 年第29 屆北京奧運會 - 中華奧林匹克委員會",
+            "url": "https://www.tpenoc.net/game/beijing-2008",
+            "domain": "tpenoc.net",
+            "snippet": "北京依據國際奧林匹克委員會2001 年7 月13 日第112 屆年會的決議，成為2008 年第29 屆奧林匹克運動會的主辦城市，從2008 年8 月8 日開始至8 月24 日結束。此屆奧運會是",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:50:14.613Z",
+            "searchScore": 0.81979275,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.574,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.087,
+              "search": 0.82,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_002",
+            "relation": "context",
+            "relationScore": 0.251,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.087.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.384,
+            "independenceKey": "tpenoc.net",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:50:14.613Z",
+              "normalizedTextLength": 96,
+              "contentHash": "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_002_ex_001",
+                "evidenceId": "ev_002",
+                "text": "北京依據國際奧林匹克委員會2001 年7 月13 日第112 屆年會的決議，成為2008 年第29 屆奧林匹克運動會的主辦城市，從2008 年8 月8 日開始至8 月24 日結束。此屆奧運會是",
+                "excerptHash": "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01"
+              }
+            ],
+            "contentHash": "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01",
+            "hash": "9c8c15729a968383da86bb397539db929753113e587ec3300f1492c1b8393c5b"
+          },
+          {
+            "id": "ev_003",
+            "claimId": "claim_001",
+            "title": "中国经济周刊",
+            "url": "https://paper.people.com.cn/zgjjzk/html/2009-09/28/content_355755.htm",
+            "domain": "paper.people.com.cn",
+            "snippet": "日 报周 报杂 志 人民网. # 2008年 北京奥运. 一年之后，即2009年7月27日，我们奥运村运行团队重新回到了奥运村。故地重游，已经是完全不同的景象，“村长办”的院儿关着，那已经成为一件文物。. 去年的那个时候正是紧张的时候。奥运村正式开村，第一个欢迎的是中国体育代表团，陆陆续续一直到8月9日。作为奥运村村长办公室副主任，我最重要的一部分工作是要协调安排全部204个代表团的欢迎仪式，并接待各国首脑到访。. 从奥运村开村到8月12日左右的这段时间是我最忙碌的时候。“村长办”需要和各代表团联络，确定欢迎仪式举行时间，而最难确定和最容易变化的是各国首脑的到京时间。北京奥运会期间，北京奥运村共接待了总统、总理、首相、王室成员等一类贵宾70多个，二类贵宾90多个，奥运村成为一个重要的高规格的外宾接待场所。. 为了安排好欢迎仪式，我们之前和礼宾团队做了大量的联络沟通工作，征询各代表团希望什么时间举办欢迎仪式。如果没有要求就由我们来安排时间，确定时间的同时还要确定参加人数，像一些大的代表团不可能全部人员参加。. 按国际奥委会的规定，同一时间段最多不能超过5个代表团举行欢迎仪式，而且204个代表团要在8月9日之前全部完成升旗仪式。我们最忙的两天是8月7日和9日两天，从上午10点到晚上8点，全部11个时间段里每一批都是五个代表团参加仪式。也就是说，这两天里分别都有55个代表团参加了升旗。全天时间，代表团来了又走了，而我们都要坚持在现场，非常忙碌。. 8月7日和9日这两天同时还是首脑来得最多的时候，我们要分成两部分工作，分别组织代表团和接待贵宾。因为时间实在安排不开，有的时候不得不让几个代表团的首脑参加同一批的仪式。这算是我们给各国元首创造一个交流的机会：候场的时候几个首脑也趁机走到一块儿“聊天”。. 那时候，原本就不算大的村长办的小院儿里高朋满座，我们号称转身就能遇上总统。各国元首都很轻松，有的就穿着本代表团的运动服，相互交流，那种气氛非常好。. 为了安排好贵宾接待工作，我们要与有关方面密切联系，给各位村长和副村长安排好会见时间表。而外宾的时间难以确定，有时候深夜还会修改，而只要有一个调整就需要修改整个方案。. 8月8日进行北京奥运会的开幕式。按国际奥委会的规定，这天奥运村是要关闭的，但是法国总统萨科齐和日本首相福田康夫只在这天有时间，要来看望他们的代表团。于是我们破例开放，安排接待，最终奥运村接待贵宾的工作赢得了方方面面的好评，我们都感觉辛苦是值得的。. 奥运村是最早接待运动员的场所，7月20日预开村，开始接待各代表团的先遣组进村。8月5日这一天进村的代表团有90多个、将近100个代表团集中抵达，整体工作还是很平稳。. 有序的工作得益于我们的充分准备。各个团队协同配合，就像流水线一样，从机场抵达到完成入住，我们经历了从桌面推演到实地演练，无数次的磨合调整。每一个环节的时间都卡得死死地，甚至是村长从办公室到欢迎广场需要多少时间，走多少步我们都计算过，只有把工作做细才能把工作做到位。. 北京奥运会期间，平时我的工作是媒体服务。我们在7月25日召开了第一场奥运村的新闻发布会，全面介绍奥运村。8月15日召开了两场新闻发布会，介绍奥运村的运行情况。. 参与北京奥运会是对我工作能力的一次锻炼，尤其是在媒体接待方面。在工作过程中，往往不允许你四平八稳、按部就班的工作，很多时候是要应急处理一些问题。越是遇到问题的时候越不能慌乱，不能急躁和草率地进行处理。. 这让我想到了打球的时候，每次上场之前，我都会做充分的准备，想出一百个“不可能”出现的问题，如果临场出现了应该怎么应对，以免遇事慌乱。. 奥运村的运行工作是不允许出差错的，我们做了很多预案。我很理解记者们都希望挖掘新闻，而且来自不同国家的媒体或许会有不同的视角。有个别记者曾报道称，北京奥运村国际区他们国家的国旗尺寸比例不对。我们得到消息后，立即去确认。经过确认，我们准备的国旗没有任何问题，然后我们立即通知给奥组委的新闻工作人员，进行澄清。. 作为运动员时，我参加过奥运会，住过外国的奥运村。而这一次身份变化，走在我们自己的奥运村时，感觉完全不一样了。. 过去走在奥运村时心情轻松，而这一次却有所压力，因为这是我们自己的奥运村。它的一草一木，每个工作人员的精神状态和服务水平，都非常重要。走在北京奥运村里时，看到什么地方感觉不是太好，可能这方面的工作与自己并不直接相关，但还是会赶紧把事情向相关部门反馈，并做好。. 奥运村团队的每个人都有这么一种责任感，没有别人要求，但每个人都做得超出自己的职责范围，每个人都把自己的这一环做到极限，做到完美，然后再交给下一个人。这是我印象最深，也是感动最深的地方。. 如果让我回顾北京奥运村的工作经验，我认为每个人都抛开了个人利益，小到为团队，大到为国家，每个人都是凭着一种责任感在全身心投入工作的。不管工作多普通，但它体现出的都是对祖国的爱。. 很多人平时的工作很少能与国家的荣誉联系到一起。但是在奥运村，每个人的工作都是在为国争光。比如清洁人员、房间服务人员、厨师等等，大家都在尽力把自己的一份工作做到完美。奥运村团队的全部2.7万人都有这样的想法，你想，我们的工作质量能不高吗？服务能不周到吗？. 奥运村团队是2008年1月10日成立的，到9月份残奥村闭村。虽然时间很短，但是这个团队非常可爱，大家已经超越了一般的同事关系，感觉就像“战友”一样。我对这个团队很有感情，非常珍惜。. 对于我来说，过去是作为运动员在球场上争取好成绩，为国争光。这一次则是作为运行团队的一员做后台工作。每一段都是宝贵的人生经历。. 虽然后台工作不会升国旗奏国歌，但我们仍然凭借自己的努力为国家争取了荣誉。记得在奥运村的最后一次团长大会上（注：奥运村每一两天都会召开代表团团长会议，听取大家对我们工作的意见），有一位团长说，他要对我们整个团队的服务表示衷心感谢。虽然只是简短的一句话，但是这句话让我感觉到了我的价值。. 2008年北京奥运会的成功举办，是中国第一次举办世界性的体育赛事，这次奥运会既是中国走向世界的重要一步，也是向世界全面展示中国改革开放成就的重要舞台。回首奥运会举办前后的历程，从申办到筹备，从赛前的火炬传递到盛大的开幕式，在全国范围内掀起了一股规模空前的奥运浪潮。北京奥运会不仅是一次体育竞技盛会，承载着重要的人文精神，全方位的展示了中国经济发展的成就，展现出亿万国民的良好精神风貌，对于促进社会和谐、全面建设小康都具有巨大的推动作用。. 人 民 网 版 权 所 有 ，未 经 书 面 授 权 禁 止 使 用. Copyright © 1997-2008 by www.people.com.cn. | |  |  |  |  |  |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | |  |  |  |  |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | | |  | | --- | | 人民日报 | | | 人民日报海外版 | | | 环球时报 | | | 京华时报 | | | 国际金融报 | | | 江南时报 | | | 证券时报 | | | | |.",
+            "sourceType": "unknown",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:50:14.613Z",
+            "searchScore": 0.8116913,
+            "queryId": "q_001",
+            "queryType": "direct",
+            "extractedClaims": [],
+            "relevanceScore": 0.568,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.348,
+              "search": 0.812,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_003",
+            "relation": "refutes",
+            "relationScore": 0.51,
+            "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+            "sourceTier": "unknown",
+            "freshnessScore": 1,
+            "qualityScore": 0.419,
+            "independenceKey": "paper.people.com.cn",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:50:14.613Z",
+              "normalizedTextLength": 3012,
+              "contentHash": "f84cfd80ed20e519969ae890c6551d6f0d9f63b46f3f6b7c5bbc784cd76af73e",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_003_ex_001",
+                "evidenceId": "ev_003",
+                "text": "日 报周 报杂 志 人民网. # 2008年 北京奥运. 一年之后，即2009年7月27日，我们奥运村运行团队重新回到了奥运村。故地重游，已经是完全不同的景象，“村长办”的院儿关着，那已经成为一件文物。. 去年的那个时候正是紧张的时候。奥运村正式开村，第一个欢迎的是中国体育代表团，陆陆续续一直到8月9日。作为奥运村村长办公室副主任，我最重要的一部分工作是要协调安排全部204个代表团的欢迎仪式，并接待各国首脑到访。. 从奥运村开村到8月12日左右的这段时间是我最忙碌的时候。“村长办”需要和各代表团联络，确定欢迎仪式举行时间，而最难确定和最容易变化的是各国首脑的到京时间。北京奥运会期间，北京奥运村共接待了总统、总理、首相、王室成员等一类贵宾70多个，二类贵宾90多个，奥运村成为一个重要的高规格的外宾接待场所。. 为了安排好欢迎仪式，我们之前和礼宾团队做了大量的联络沟通工作，征询各代表团希望什么时间举办欢迎仪式。如果没有要求就由我们来安排时间，确定时间的同时还要确定参加人数，像一些大的代表团不可能全部人员参加。. 按国际奥委会的规定，同一时间段最多不能超过5个代表团举行欢迎仪式，而且204个代表团要在8月9日之前全部完成升旗仪式。我们最忙的两天是8月7日和9日两天，从上午10点到晚上8点，全部11个时间段里每一批都是五个代表团参加仪式。也就是说，这两天里分别都有55个代表团参加了升旗。全天时间，代表团来了又走了，而我们都要坚持在现场，非常忙碌。. 8月7日和9日这两天同时还是首脑来得最多的时候，我们要分成两部分工作，分别组织代表团和接待贵宾。因为时间实在安排不开，有的时候不得不让几个代表团的首脑参加同一批的仪式。这算是我们给各国元首创造一个交流的机会：候场的时候几个首脑也趁机走到一块儿“聊天”。. 那时候，原本就不算大的村长办的小院儿里高朋满座，我们号称转身就能遇上总统。各国元首都很轻松，有的就穿着本代表团的运动服，相互交流，那种气氛非常好。. 为了安排好贵宾接待工作，我们要与有关方面密切联系，给各位村长和副村长安排好会见时间表。而外宾的时间难以确定，有时候深夜还会修改，而只",
+                "excerptHash": "74479f500433b86ebd13c16edeb4ac6a87c63e635156b25548f839651af9694e"
+              }
+            ],
+            "contentHash": "f84cfd80ed20e519969ae890c6551d6f0d9f63b46f3f6b7c5bbc784cd76af73e",
+            "hash": "048c2e631c286ff4e28ec24eeb419cfe9bd74040d11db30c558bd233c885147e"
+          },
+          {
+            "id": "ev_004",
+            "claimId": "claim_001",
+            "title": "2008北京奥运安保国际合作会议发表共同宣言 - 驻纽约总领事馆",
+            "url": "https://newyork.china-consulate.gov.cn/xw/200709/t20070911_4232030.htm",
+            "domain": "newyork.china-consulate.gov.cn",
+            "snippet": "11日在北京闭幕的2008北京奥运安保国际合作会议通过并发表共同宣言，与会各方表示将在各自法律和规定范围内，加强沟通，密切协作，共同把北京奥运会办成一",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:50:17.245Z",
+            "searchScore": 0.62248284,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.436,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.304,
+              "search": 0.622,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_004",
+            "relation": "context",
+            "relationScore": 0.629,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.304.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 0.701,
+            "independenceKey": "newyork.china-consulate.gov.cn",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:50:17.245Z",
+              "normalizedTextLength": 75,
+              "contentHash": "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_004_ex_001",
+                "evidenceId": "ev_004",
+                "text": "11日在北京闭幕的2008北京奥运安保国际合作会议通过并发表共同宣言，与会各方表示将在各自法律和规定范围内，加强沟通，密切协作，共同把北京奥运会办成一",
+                "excerptHash": "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba"
+              }
+            ],
+            "contentHash": "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba",
+            "hash": "3f9ceea3613527cdf1623bca8beca08b03894dfe1a28727f042807704986449b"
+          },
+          {
+            "id": "ev_005",
+            "claimId": "claim_001",
+            "title": "北京2008年奥运会_中华人民共和国外交部",
+            "url": "https://www.mfa.gov.cn/ziliao_674904/zt_674979/ywzt_675099/2008zt_675545/2008olyzt_675573/index_5.shtml",
+            "domain": "mfa.gov.cn",
+            "snippet": "首页 > 资料 > 专题 > 以往专题 > 2008年专题 > 北京2008年奥运会. * 奥运，心与心齐飞（2008-08-08）. * 今夜洛城不眠　今宵世界同庆——中国驻洛杉矶总领馆举办“心系北京 情牵奥运”庆祝奥运开幕座谈会暨观看开幕式活动（2008-08-08）. * 驻特多使馆隆重举办“北京欢迎你”奥运图片展（2008-08-08）. * 见证百年梦想，共享奥运荣光（2008-08-08）. * 印度新德里举办“北京2008奥林匹克文化节”（2008-08-08）. * 驻芬兰大使馆与赫尔辛基世贸中心共同举办“迎北京奥运开幕”活动（2008-08-08）. * 胡锦涛在欢迎出席北京奥运会贵宾宴会上的祝酒词(全文)（2008-08-08）. * 最精彩的奥运，更美好的世界（2008-08-08）. * 旅朝华侨、留学生欢聚中国大使馆观看北京奥运会开幕式直播（2008-08-08）. * 驻阿尔及利亚使馆举行“庆奥运招待会”（2008-08-08）. * 远在他乡 心系祖国（2008-08-08）. * 吉布提《民族报》载文热情赞扬北京奥运（2008-08-07）. ### 微信. ### 外交部发言人办公室系列账号. 联系我们　地址：北京市朝阳区朝阳门南大街2号　邮编：100701　电话：+86-10-65961114.",
+            "sourceType": "official",
+            "isListingPage": false,
+            "retrievedAt": "2026-07-09T00:50:17.245Z",
+            "searchScore": 0.61057013,
+            "queryId": "q_002",
+            "queryType": "official",
+            "extractedClaims": [],
+            "relevanceScore": 0.427,
+            "relevanceGate": "pass",
+            "relevanceSignals": {
+              "lexical": 0.391,
+              "search": 0.611,
+              "entity": 0,
+              "listingPenalty": 1
+            },
+            "clusterId": "cluster_005",
+            "relation": "context",
+            "relationScore": 0.713,
+            "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.391.",
+            "sourceTier": "primary",
+            "freshnessScore": 1,
+            "qualityScore": 0.695,
+            "independenceKey": "mfa.gov.cn",
+            "usedBy": [],
+            "extraction": {
+              "status": "snippet_only",
+              "extractor": "search_snippet",
+              "retrievedAt": "2026-07-09T00:50:17.245Z",
+              "normalizedTextLength": 574,
+              "contentHash": "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75",
+              "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+            },
+            "excerpts": [
+              {
+                "id": "ev_005_ex_001",
+                "evidenceId": "ev_005",
+                "text": "首页 > 资料 > 专题 > 以往专题 > 2008年专题 > 北京2008年奥运会. * 奥运，心与心齐飞（2008-08-08）. * 今夜洛城不眠 今宵世界同庆——中国驻洛杉矶总领馆举办“心系北京 情牵奥运”庆祝奥运开幕座谈会暨观看开幕式活动（2008-08-08）. * 驻特多使馆隆重举办“北京欢迎你”奥运图片展（2008-08-08）. * 见证百年梦想，共享奥运荣光（2008-08-08）. * 印度新德里举办“北京2008奥林匹克文化节”（2008-08-08）. * 驻芬兰大使馆与赫尔辛基世贸中心共同举办“迎北京奥运开幕”活动（2008-08-08）. * 胡锦涛在欢迎出席北京奥运会贵宾宴会上的祝酒词(全文)（2008-08-08）. * 最精彩的奥运，更美好的世界（2008-08-08）. * 旅朝华侨、留学生欢聚中国大使馆观看北京奥运会开幕式直播（2008-08-08）. * 驻阿尔及利亚使馆举行“庆奥运招待会”（2008-08-08）. * 远在他乡 心系祖国（2008-08-08）. * 吉布提《民族报》载文热情赞扬北京奥运（2008-08-07）. ### 微信. ### 外交部发言人办公室系列账号. 联系我们 地址：北京市朝阳区朝阳门南大街2号 邮编：100701 电话：+86-10-65961114.",
+                "excerptHash": "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75"
+              }
+            ],
+            "contentHash": "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75",
+            "hash": "7ed277a0e540a0a730b870a226a3bd0371f2774f4446464ad985df9f0e4ee293"
+          }
+        ],
+        "evidenceQualityProfile": {
+          "evidenceCount": 5,
+          "supportCount": 1,
+          "refuteCount": 1,
+          "contextCount": 3,
+          "unknownCount": 0,
+          "primarySourceCount": 3,
+          "independentDomainCount": 5,
+          "duplicateCount": 0,
+          "lowRelevanceCount": 0,
+          "averageQualityScore": 0.611,
+          "averageRelevanceScore": 0.52,
+          "conflictLevel": 0.45,
+          "freshnessSummary": "mostly_recent",
+          "sourceTypeDistribution": {
+            "official": 3,
+            "unknown": 2
+          }
+        },
+        "roomHash": "7150520dd10f716b55bbc10d5abe20783983d12a3b261e54c7a7b155760f84a2"
+      },
+      "evidenceQualityProfile": {
+        "evidenceCount": 5,
+        "supportCount": 1,
+        "refuteCount": 1,
+        "contextCount": 3,
+        "unknownCount": 0,
+        "primarySourceCount": 3,
+        "independentDomainCount": 5,
+        "duplicateCount": 0,
+        "lowRelevanceCount": 0,
+        "averageQualityScore": 0.611,
+        "averageRelevanceScore": 0.52,
+        "conflictLevel": 0.45,
+        "freshnessSummary": "mostly_recent",
+        "sourceTypeDistribution": {
+          "official": 3,
+          "unknown": 2
+        }
+      },
+      "modelConsensus": {
+        "claimId": "claim_001",
+        "verifierResults": [
+          {
+            "role": "verifier_a",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "supported",
+            "score": 95,
+            "confidence": 0.98,
+            "reasoning": "Multiple official and authoritative sources (大学新闻网转人民日报、中华奥委会、外交部) directly state Beijing hosted the 2008 Olympics.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          },
+          {
+            "role": "verifier_b",
+            "provider": "routing:deepseek",
+            "model": "deepseek-v4-flash",
+            "verdict": "supported",
+            "score": 98,
+            "confidence": 0.99,
+            "reasoning": "Multiple authoritative primary sources (official government, Olympic committee, and news) confirm that Beijing hosted the 2008 Summer Olympics.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_005"
+            ],
+            "gonkaRequestId": "",
+            "shardId": "",
+            "fallback": false
+          }
+        ],
+        "agreementLevel": "high",
+        "maxScoreGap": 3,
+        "verdictDistance": 0,
+        "consensusScore": 97,
+        "consensusNote": "Independent verifiers strongly agree (deepseek-v4-flash: supported/95 vs deepseek-v4-flash: supported/98)."
+      },
+      "challengeLedger": {
+        "claimId": "claim_001",
+        "challenges": [
+          {
+            "id": "ch_001",
+            "claimId": "claim_001",
+            "raisedBy": "rule-based-challenger",
+            "source": "evidence_conflict",
+            "round": 0,
+            "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+            "failureMode": "source",
+            "targetField": "time",
+            "hypothesisIfFalse": "If this challenge is valid, the time aspect of claim \"2008 年奥运会在北京举办。\" may be unsupported, exaggerated, or contradicted by available evidence.",
+            "evidenceAssessment": "ev_003 is refutes with quality 0.419",
+            "severity": 0.82,
+            "plausibility": 0.78,
+            "evidenceGap": 0.42,
+            "score": 0.673,
+            "impactOnScore": 0.121,
+            "requiredEvidence": [
+              "核对 refutes 证据的原文上下文",
+              "寻找原始来源确认冲突点"
+            ],
+            "citedEvidenceIds": [
+              "ev_003"
+            ],
+            "status": "dismissed",
+            "followUpQueries": [
+              {
+                "id": "ch_001_fq_01",
+                "priority": 1,
+                "query": "2008 年奥运会在北京举办。 核对 refutes 证据的原文上下文",
+                "type": "time_check",
+                "expectedEvidenceType": "timeline",
+                "generatedFrom": "challenge"
+              },
+              {
+                "id": "ch_001_fq_02",
+                "priority": 2,
+                "query": "2008 年奥运会在北京举办。 contradiction OR denied OR clarified",
+                "type": "contradiction",
+                "expectedEvidenceType": "refutation",
+                "generatedFrom": "challenge"
+              }
+            ],
+            "hash": "5521e41bb7078e5e01c8761d25dc8f0bbd4976ae6cbcc9ccb57f05a80eaa0dc8"
+          }
+        ],
+        "rebuttals": [
+          {
+            "id": "reb_001",
+            "challengeId": "ch_001",
+            "byModel": "deepseek-v4-flash",
+            "position": "dismiss",
+            "reasoning": "Evidence ev_003, cited as refuting, actually describes the successful hosting of the 2008 Olympics in Beijing, supporting the claim; no contradictory or corrective evidence exists in the Evidence Room.",
+            "citedEvidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "confidence": 0.95,
+            "evidenceSufficiency": "sufficient",
+            "missingEvidence": [],
+            "resolvedFields": [
+              "time"
+            ],
+            "remainingUncertainty": "No major evidence sufficiency gap was detected by V1-refine rules.",
+            "prompt": {
+              "role": "rebuttal_reviewer",
+              "promptId": "rebuttal_reviewer_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "recommendedStatus": "dismissed",
+            "hash": "fb4da4fa17cbb270698e130f389bf570492fc201e4eaad0a3ed7d72a3b0c2303"
+          }
+        ],
+        "suspiciousPoints": [],
+        "ledgerHash": "ed285a2651eb41d5a34d2e0241fab72f175016b5d8f52d0315c8a41effea4781"
+      },
+      "convergenceTrace": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "newEvidenceCount": 5,
+            "unresolvedChallengeCount": 0,
+            "dismissedChallengeCount": 1,
+            "upheldChallengeCount": 0,
+            "followUpSearchCount": 0,
+            "stopReason": "no_high_risk_unresolved_challenge"
+          }
+        ]
+      },
+      "indictmentRoom": {
+        "id": "indictment_claim_001",
+        "claimId": "claim_001",
+        "entries": [],
+        "rejections": [
+          {
+            "claimId": "claim_001",
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "challengeText": "No material challenge exists; the claim is universally confirmed by multiple primary official sources. Any challenge would be frivolous.",
+            "rejectionType": "self_vetoed",
+            "reason": "challenger self score 10 < 58"
+          }
+        ],
+        "metaVerdicts": [
+          {
+            "id": "mv_mrcsiy9y_2j3qc",
+            "role": "challenger",
+            "modelIdentity": "judge_a_deepseek_flash",
+            "claimAnchor": "2008 年奥运会在北京举办。",
+            "evidenceRoomSnapshotHash": "7150520dd10f716b55bbc10d5abe20783983d12a3b261e54c7a7b155760f84a2",
+            "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+            "prompt": {
+              "role": "challenger",
+              "promptId": "challenger_v1",
+              "promptVersion": "gta_prompt_registry_v1.0.0",
+              "schemaVersion": "meta_verdict_schema_v1.0.0"
+            },
+            "confidenceScore": 10,
+            "reasonClaim": "All evidence strongly supports the claim without contradictions.",
+            "searchTrace": [],
+            "newEvidenceIds": [],
+            "createdAt": "2026-07-09T00:50:40.774Z",
+            "rawOutput": {
+              "confidenceScore": 10,
+              "challengeValidityScore": 5,
+              "challengeText": "No material challenge exists; the claim is universally confirmed by multiple primary official sources. Any challenge would be frivolous.",
+              "reasonClaim": "All evidence strongly supports the claim without contradictions.",
+              "failureMode": "other",
+              "requiredEvidence": [],
+              "citedEvidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_005"
+              ],
+              "suggestedSearchQueries": []
+            },
+            "traceId": "72be1f2d-eb3b-4807-92f7-0098dba82729"
+          }
+        ],
+        "convergenceTraceV3": {
+          "claimId": "claim_001",
+          "rounds": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "self_vetoed"
+            }
+          ],
+          "saturationReached": true,
+          "stoppedByHardCap": false,
+          "requiredSaturationCycles": 1
+        },
+        "roomHash": "229f6e935a5e887034714f65c5a33b1cd9dab2edd8e12373e7ac31a45988aa4a"
+      },
+      "convergenceTraceV3": {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      },
+      "priorSupportScore": 98,
+      "priorSupportVerdict": "supported",
+      "priorSupportBand": {
+        "score": 98,
+        "bandId": "highly_credible",
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      "supportConfidence": 0.286,
+      "falseRisk": 0.535,
+      "scoreBreakdown": {
+        "scoreType": "semantic_fact_accuracy_ledger",
+        "priorSupportScore": 98,
+        "priorSupportVerdict": "supported",
+        "priorSupportBand": {
+          "score": 98,
+          "bandId": "highly_credible",
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        "semanticTruthScore": {
+          "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+          "semanticAvailable": true,
+          "claimId": "claim_001",
+          "claimText": "2008 年奥运会在北京举办。",
+          "claimImportance": 1,
+          "claimScore": 98,
+          "rawSemanticAccuracyScore": 97,
+          "coverage": 1,
+          "verdict": "supported",
+          "verificationConfidence": 0.89,
+          "canonicalFact": {
+            "event": "2008 Summer Olympics",
+            "time": "2008",
+            "location": "北京 / Beijing",
+            "predicate": "held in / hosted by",
+            "source": "IOC / Olympic historical record"
+          },
+          "atomicFacts": [
+            {
+              "atomicFactId": "claim_001_fact_001",
+              "text": "2008 年奥运会在北京举办。",
+              "canonicalFact": {
+                "event": "2008 Summer Olympics",
+                "time": "2008",
+                "location": "北京 / Beijing",
+                "predicate": "held in / hosted by",
+                "source": "IOC / Olympic historical record"
+              },
+              "centrality": 1,
+              "semanticAccuracyScore": 97,
+              "coverage": 1,
+              "coverageAdjustedSemanticScore": 97,
+              "challengePenalty": 0,
+              "rebuttalRecovery": 2,
+              "uncertaintyPenalty": 1,
+              "finalScore": 98,
+              "verdict": "supported",
+              "slots": [
+                {
+                  "slotId": "claim_001_slot_event",
+                  "slotType": "event",
+                  "claimedValue": "奥运会 / Olympics",
+                  "canonicalValue": "2008 Summer Olympics",
+                  "relation": "compatible_generalization",
+                  "matchScore": 0.9,
+                  "weight": 0.25,
+                  "weightedContribution": 0.225,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+                },
+                {
+                  "slotId": "claim_001_slot_time",
+                  "slotType": "time",
+                  "claimedValue": "2008",
+                  "canonicalValue": "2008",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.2,
+                  "weightedContribution": 0.2,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed year matches the canonical year."
+                },
+                {
+                  "slotId": "claim_001_slot_location",
+                  "slotType": "location",
+                  "claimedValue": "北京",
+                  "canonicalValue": "北京 / Beijing",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.35,
+                  "weightedContribution": 0.35,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed host city matches the canonical host city."
+                },
+                {
+                  "slotId": "claim_001_slot_predicate",
+                  "slotType": "predicate",
+                  "claimedValue": "举办 / held in",
+                  "canonicalValue": "held in / hosted by",
+                  "relation": "equivalent",
+                  "matchScore": 0.95,
+                  "weight": 0.2,
+                  "weightedContribution": 0.19,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+                }
+              ],
+              "challengeClusters": [
+                {
+                  "id": "ch_001",
+                  "status": "dismissed",
+                  "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+                  "score": 0.673,
+                  "failureMode": "source"
+                }
+              ]
+            }
+          ],
+          "capsApplied": [],
+          "slots": [
+            {
+              "slotId": "claim_001_slot_event",
+              "slotType": "event",
+              "claimedValue": "奥运会 / Olympics",
+              "canonicalValue": "2008 Summer Olympics",
+              "relation": "compatible_generalization",
+              "matchScore": 0.9,
+              "weight": 0.25,
+              "weightedContribution": 0.225,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+            },
+            {
+              "slotId": "claim_001_slot_time",
+              "slotType": "time",
+              "claimedValue": "2008",
+              "canonicalValue": "2008",
+              "relation": "exact_match",
+              "matchScore": 1,
+              "weight": 0.2,
+              "weightedContribution": 0.2,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claimed year matches the canonical year."
+            },
+            {
+              "slotId": "claim_001_slot_location",
+              "slotType": "location",
+              "claimedValue": "北京",
+              "canonicalValue": "北京 / Beijing",
+              "relation": "exact_match",
+              "matchScore": 1,
+              "weight": 0.35,
+              "weightedContribution": 0.35,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claimed host city matches the canonical host city."
+            },
+            {
+              "slotId": "claim_001_slot_predicate",
+              "slotType": "predicate",
+              "claimedValue": "举办 / held in",
+              "canonicalValue": "held in / hosted by",
+              "relation": "equivalent",
+              "matchScore": 0.95,
+              "weight": 0.2,
+              "weightedContribution": 0.19,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+            }
+          ],
+          "topCorrectSlots": [
+            {
+              "slotId": "claim_001_slot_event",
+              "slotType": "event",
+              "claimedValue": "奥运会 / Olympics",
+              "canonicalValue": "2008 Summer Olympics",
+              "relation": "compatible_generalization",
+              "matchScore": 0.9,
+              "weight": 0.25,
+              "weightedContribution": 0.225,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+            },
+            {
+              "slotId": "claim_001_slot_time",
+              "slotType": "time",
+              "claimedValue": "2008",
+              "canonicalValue": "2008",
+              "relation": "exact_match",
+              "matchScore": 1,
+              "weight": 0.2,
+              "weightedContribution": 0.2,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claimed year matches the canonical year."
+            },
+            {
+              "slotId": "claim_001_slot_location",
+              "slotType": "location",
+              "claimedValue": "北京",
+              "canonicalValue": "北京 / Beijing",
+              "relation": "exact_match",
+              "matchScore": 1,
+              "weight": 0.35,
+              "weightedContribution": 0.35,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "The claimed host city matches the canonical host city."
+            },
+            {
+              "slotId": "claim_001_slot_predicate",
+              "slotType": "predicate",
+              "claimedValue": "举办 / held in",
+              "canonicalValue": "held in / hosted by",
+              "relation": "equivalent",
+              "matchScore": 0.95,
+              "weight": 0.2,
+              "weightedContribution": 0.19,
+              "evidenceIds": [
+                "ev_001",
+                "ev_002",
+                "ev_003",
+                "ev_004",
+                "ev_005"
+              ],
+              "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+            }
+          ],
+          "topIncorrectSlots": [],
+          "topIncompleteSlots": [],
+          "topUnverifiedSlots": [],
+          "scoreLedger": [
+            {
+              "step": "semantic_accuracy",
+              "score": 97,
+              "rationale": "Weighted sum of slot match scores."
+            },
+            {
+              "step": "coverage_adjustment",
+              "score": 97,
+              "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+            },
+            {
+              "step": "challenge_penalty",
+              "delta": 0,
+              "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+            },
+            {
+              "step": "rebuttal_recovery",
+              "delta": 2,
+              "rationale": "Recovery from dismissed challenges."
+            },
+            {
+              "step": "uncertainty_penalty",
+              "delta": -1,
+              "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+            },
+            {
+              "step": "final_claim_score",
+              "score": 98,
+              "rationale": "Final claim-level semantic truth score."
+            }
+          ],
+          "calibrationWarnings": []
+        },
+        "slotBreakdown": [
+          {
+            "slotId": "claim_001_slot_event",
+            "slotType": "event",
+            "claimedValue": "奥运会 / Olympics",
+            "canonicalValue": "2008 Summer Olympics",
+            "relation": "compatible_generalization",
+            "matchScore": 0.9,
+            "weight": 0.25,
+            "weightedContribution": 0.225,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+          },
+          {
+            "slotId": "claim_001_slot_time",
+            "slotType": "time",
+            "claimedValue": "2008",
+            "canonicalValue": "2008",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.2,
+            "weightedContribution": 0.2,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed year matches the canonical year."
+          },
+          {
+            "slotId": "claim_001_slot_location",
+            "slotType": "location",
+            "claimedValue": "北京",
+            "canonicalValue": "北京 / Beijing",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.35,
+            "weightedContribution": 0.35,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed host city matches the canonical host city."
+          },
+          {
+            "slotId": "claim_001_slot_predicate",
+            "slotType": "predicate",
+            "claimedValue": "举办 / held in",
+            "canonicalValue": "held in / hosted by",
+            "relation": "equivalent",
+            "matchScore": 0.95,
+            "weight": 0.2,
+            "weightedContribution": 0.19,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+          }
+        ],
+        "components": {
+          "evidenceSupport": 0.696,
+          "evidenceQuality": 0.611,
+          "sourceDiversity": 0.87,
+          "consistency": 0.774,
+          "modelConsensusFactor": 1,
+          "challengeRisk": 0.06,
+          "refutationRisk": 0.479,
+          "uncertaintyPenalty": 0.05
+        },
+        "riskContributions": [
+          {
+            "type": "refuting_evidence",
+            "id": "ev_003",
+            "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+            "impact": 0.114
+          },
+          {
+            "type": "claim_ambiguity",
+            "description": "subject_or_entity_is_underspecified",
+            "impact": 0.06
+          }
+        ],
+        "verdictModifiers": [
+          "conflicting_evidence",
+          "claim_ambiguous"
+        ],
+        "whyNotHigher": [
+          "At least one evidence item appears to refute or correct the claim.",
+          "Claim ambiguity remains: subject_or_entity_is_underspecified",
+          "FalseRisk remains elevated after evidence and challenge review.",
+          "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+          "Risk contribution: subject_or_entity_is_underspecified"
+        ],
+        "whyNotLower": [
+          "Evidence Room contains external evidence related to the claim.",
+          "At least one evidence item appears to support the claim.",
+          "Evidence comes from multiple independent semantic clusters or domains.",
+          "At least one challenge was dismissed by rebuttal review.",
+          "Independent vendor models were broadly aligned."
+        ]
+      },
+      "semanticTruthScore": {
+        "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+        "semanticAvailable": true,
+        "claimId": "claim_001",
+        "claimText": "2008 年奥运会在北京举办。",
+        "claimImportance": 1,
+        "claimScore": 98,
+        "rawSemanticAccuracyScore": 97,
+        "coverage": 1,
+        "verdict": "supported",
+        "verificationConfidence": 0.89,
+        "canonicalFact": {
+          "event": "2008 Summer Olympics",
+          "time": "2008",
+          "location": "北京 / Beijing",
+          "predicate": "held in / hosted by",
+          "source": "IOC / Olympic historical record"
+        },
+        "atomicFacts": [
+          {
+            "atomicFactId": "claim_001_fact_001",
+            "text": "2008 年奥运会在北京举办。",
+            "canonicalFact": {
+              "event": "2008 Summer Olympics",
+              "time": "2008",
+              "location": "北京 / Beijing",
+              "predicate": "held in / hosted by",
+              "source": "IOC / Olympic historical record"
+            },
+            "centrality": 1,
+            "semanticAccuracyScore": 97,
+            "coverage": 1,
+            "coverageAdjustedSemanticScore": 97,
+            "challengePenalty": 0,
+            "rebuttalRecovery": 2,
+            "uncertaintyPenalty": 1,
+            "finalScore": 98,
+            "verdict": "supported",
+            "slots": [
+              {
+                "slotId": "claim_001_slot_event",
+                "slotType": "event",
+                "claimedValue": "奥运会 / Olympics",
+                "canonicalValue": "2008 Summer Olympics",
+                "relation": "compatible_generalization",
+                "matchScore": 0.9,
+                "weight": 0.25,
+                "weightedContribution": 0.225,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+              },
+              {
+                "slotId": "claim_001_slot_time",
+                "slotType": "time",
+                "claimedValue": "2008",
+                "canonicalValue": "2008",
+                "relation": "exact_match",
+                "matchScore": 1,
+                "weight": 0.2,
+                "weightedContribution": 0.2,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The claimed year matches the canonical year."
+              },
+              {
+                "slotId": "claim_001_slot_location",
+                "slotType": "location",
+                "claimedValue": "北京",
+                "canonicalValue": "北京 / Beijing",
+                "relation": "exact_match",
+                "matchScore": 1,
+                "weight": 0.35,
+                "weightedContribution": 0.35,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "The claimed host city matches the canonical host city."
+              },
+              {
+                "slotId": "claim_001_slot_predicate",
+                "slotType": "predicate",
+                "claimedValue": "举办 / held in",
+                "canonicalValue": "held in / hosted by",
+                "relation": "equivalent",
+                "matchScore": 0.95,
+                "weight": 0.2,
+                "weightedContribution": 0.19,
+                "evidenceIds": [
+                  "ev_001",
+                  "ev_002",
+                  "ev_003",
+                  "ev_004",
+                  "ev_005"
+                ],
+                "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+              }
+            ],
+            "challengeClusters": [
+              {
+                "id": "ch_001",
+                "status": "dismissed",
+                "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+                "score": 0.673,
+                "failureMode": "source"
+              }
+            ]
+          }
+        ],
+        "capsApplied": [],
+        "slots": [
+          {
+            "slotId": "claim_001_slot_event",
+            "slotType": "event",
+            "claimedValue": "奥运会 / Olympics",
+            "canonicalValue": "2008 Summer Olympics",
+            "relation": "compatible_generalization",
+            "matchScore": 0.9,
+            "weight": 0.25,
+            "weightedContribution": 0.225,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+          },
+          {
+            "slotId": "claim_001_slot_time",
+            "slotType": "time",
+            "claimedValue": "2008",
+            "canonicalValue": "2008",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.2,
+            "weightedContribution": 0.2,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed year matches the canonical year."
+          },
+          {
+            "slotId": "claim_001_slot_location",
+            "slotType": "location",
+            "claimedValue": "北京",
+            "canonicalValue": "北京 / Beijing",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.35,
+            "weightedContribution": 0.35,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed host city matches the canonical host city."
+          },
+          {
+            "slotId": "claim_001_slot_predicate",
+            "slotType": "predicate",
+            "claimedValue": "举办 / held in",
+            "canonicalValue": "held in / hosted by",
+            "relation": "equivalent",
+            "matchScore": 0.95,
+            "weight": 0.2,
+            "weightedContribution": 0.19,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+          }
+        ],
+        "topCorrectSlots": [
+          {
+            "slotId": "claim_001_slot_event",
+            "slotType": "event",
+            "claimedValue": "奥运会 / Olympics",
+            "canonicalValue": "2008 Summer Olympics",
+            "relation": "compatible_generalization",
+            "matchScore": 0.9,
+            "weight": 0.25,
+            "weightedContribution": 0.225,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+          },
+          {
+            "slotId": "claim_001_slot_time",
+            "slotType": "time",
+            "claimedValue": "2008",
+            "canonicalValue": "2008",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.2,
+            "weightedContribution": 0.2,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed year matches the canonical year."
+          },
+          {
+            "slotId": "claim_001_slot_location",
+            "slotType": "location",
+            "claimedValue": "北京",
+            "canonicalValue": "北京 / Beijing",
+            "relation": "exact_match",
+            "matchScore": 1,
+            "weight": 0.35,
+            "weightedContribution": 0.35,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "The claimed host city matches the canonical host city."
+          },
+          {
+            "slotId": "claim_001_slot_predicate",
+            "slotType": "predicate",
+            "claimedValue": "举办 / held in",
+            "canonicalValue": "held in / hosted by",
+            "relation": "equivalent",
+            "matchScore": 0.95,
+            "weight": 0.2,
+            "weightedContribution": 0.19,
+            "evidenceIds": [
+              "ev_001",
+              "ev_002",
+              "ev_003",
+              "ev_004",
+              "ev_005"
+            ],
+            "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+          }
+        ],
+        "topIncorrectSlots": [],
+        "topIncompleteSlots": [],
+        "topUnverifiedSlots": [],
+        "scoreLedger": [
+          {
+            "step": "semantic_accuracy",
+            "score": 97,
+            "rationale": "Weighted sum of slot match scores."
+          },
+          {
+            "step": "coverage_adjustment",
+            "score": 97,
+            "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+          },
+          {
+            "step": "challenge_penalty",
+            "delta": 0,
+            "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+          },
+          {
+            "step": "rebuttal_recovery",
+            "delta": 2,
+            "rationale": "Recovery from dismissed challenges."
+          },
+          {
+            "step": "uncertainty_penalty",
+            "delta": -1,
+            "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+          },
+          {
+            "step": "final_claim_score",
+            "score": 98,
+            "rationale": "Final claim-level semantic truth score."
+          }
+        ],
+        "calibrationWarnings": []
+      },
+      "slotBreakdown": [
+        {
+          "slotId": "claim_001_slot_event",
+          "slotType": "event",
+          "claimedValue": "奥运会 / Olympics",
+          "canonicalValue": "2008 Summer Olympics",
+          "relation": "compatible_generalization",
+          "matchScore": 0.9,
+          "weight": 0.25,
+          "weightedContribution": 0.225,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+        },
+        {
+          "slotId": "claim_001_slot_time",
+          "slotType": "time",
+          "claimedValue": "2008",
+          "canonicalValue": "2008",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.2,
+          "weightedContribution": 0.2,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed year matches the canonical year."
+        },
+        {
+          "slotId": "claim_001_slot_location",
+          "slotType": "location",
+          "claimedValue": "北京",
+          "canonicalValue": "北京 / Beijing",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.35,
+          "weightedContribution": 0.35,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed host city matches the canonical host city."
+        },
+        {
+          "slotId": "claim_001_slot_predicate",
+          "slotType": "predicate",
+          "claimedValue": "举办 / held in",
+          "canonicalValue": "held in / hosted by",
+          "relation": "equivalent",
+          "matchScore": 0.95,
+          "weight": 0.2,
+          "weightedContribution": 0.19,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+        }
+      ],
+      "components": {
+        "evidenceSupport": 0.696,
+        "evidenceQuality": 0.611,
+        "sourceDiversity": 0.87,
+        "consistency": 0.774,
+        "modelConsensusFactor": 1,
+        "challengeRisk": 0.06,
+        "refutationRisk": 0.479,
+        "uncertaintyPenalty": 0.05
+      },
+      "riskContributions": [
+        {
+          "type": "refuting_evidence",
+          "id": "ev_003",
+          "description": "Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+          "impact": 0.114
+        },
+        {
+          "type": "claim_ambiguity",
+          "description": "subject_or_entity_is_underspecified",
+          "impact": 0.06
+        }
+      ],
+      "verdictModifiers": [
+        "conflicting_evidence",
+        "claim_ambiguous"
+      ],
+      "whyNotHigher": [
+        "At least one evidence item appears to refute or correct the claim.",
+        "Claim ambiguity remains: subject_or_entity_is_underspecified",
+        "FalseRisk remains elevated after evidence and challenge review.",
+        "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+        "Risk contribution: subject_or_entity_is_underspecified"
+      ],
+      "whyNotLower": [
+        "Evidence Room contains external evidence related to the claim.",
+        "At least one evidence item appears to support the claim.",
+        "Evidence comes from multiple independent semantic clusters or domains.",
+        "At least one challenge was dismissed by rebuttal review.",
+        "Independent vendor models were broadly aligned."
+      ],
+      "claimEvidenceView": {
+        "id": "view_claim_001",
+        "eventEvidenceIndexId": "event_evidence_claim_001",
+        "eventEvidenceIndexHash": "fef6d42957a4fa0d58c2f9382c52b840334004f170f8f88802d16771cab117e3",
+        "claimId": "claim_001",
+        "evidenceIds": [
+          "evg_001",
+          "evg_002",
+          "evg_003",
+          "evg_004",
+          "evg_005"
+        ],
+        "originalEvidenceIds": [
+          "ev_001",
+          "ev_002",
+          "ev_003",
+          "ev_004",
+          "ev_005"
+        ],
+        "queryLogRefs": [
+          "claim_001:q_001",
+          "claim_001:q_002"
+        ],
+        "rejectedEvidenceCount": 0,
+        "lowRelevanceEvidenceCount": 0,
+        "viewHash": "63572970870906b3a55d89832d541d8695f239f301eed41e3d3a7d5fad342e40"
+      }
+    }
+  ],
+  "eventEvidenceIndex": {
+    "id": "event_evidence_claim_001",
+    "schemaVersion": "event_evidence_v1",
+    "claims": [
+      {
+        "id": "claim_001",
+        "text": "2008 年奥运会在北京举办。",
+        "hash": "7a665ed12c34bcd3e755a9a8880a7343a427f3f8ed9826c4f5beafd98a4d6fa2",
+        "evidenceViewHash": "7150520dd10f716b55bbc10d5abe20783983d12a3b261e54c7a7b155760f84a2"
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evg_001",
+        "originalEvidenceIds": [
+          "ev_001"
+        ],
+        "canonicalUrl": "https://news.pku.edu.cn/xwzh/129-126568.htm",
+        "originalUrls": [
+          "https://news.pku.edu.cn/xwzh/129-126568.htm"
+        ],
+        "domain": "news.pku.edu.cn",
+        "title": "一个伟大民族与一项伟大运动的历史性融合——写在北京2008年奥运会开幕之日",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-09T00:50:14.613Z",
+            "searchScore": 0.8533396
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:50:14.613Z",
+          "normalizedTextLength": 6682,
+          "contentHash": "a0c66ba2fe3deb0346e93e54b0f6a2cc397ff906367e79f63d0fd51f6ebb4574",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "2008/08/08 信息来源： 《人民日报》 8月8日. 清晨，经历了五大洲100多个城市、20000多名火炬手手手相传的奥运火炬，从中华民族的祖先栖息地——周口店猿人遗址开始传递，将在晚上抵达北京2008年奥运会主会场“鸟巢”，点燃高耸的主火炬塔，第二十九届奥运会将拉开盛大帷幕，一个期盼已久的伟大时刻到来了。. 这历史辉煌的一瞬，凝结着一个民族矢志不渝的追求，记录了一个国家坚定不移前进的脚步，倾注了亿万华夏儿女与世界人民共叙友谊、共享和平的真情。. 新世纪之初，已经走过了百余年风雨历程的现代奥林匹克运动会，与苦苦追求了百年奥运会梦想的中国紧紧拥抱。2001年7月13日，在莫斯科举行的国际奥委会第112次会议上，北京获得2008年奥运会主办权。. 在申办城市最后陈述中，中国奥委会名誉主席何振梁面对即将投票的国际奥委会委员动情地说：“无论你们今天做出怎样的选择都将载入史册。但是只有一种决定可以创造历史。”“如果你们把举办2008年奥运会的荣誉授予北京……7年之后，北京将让你们为今天的决定而自豪！”. 7年之后，2008年8月2日，第二十九届奥运会开幕前夕，国际奥委会主席罗格在北京奥运会主新闻中心对上百名记者说：“国际奥委会绝对不后悔将奥运会承办权交给北京。当8月8日那天到来之时，奥运会的巨大魔力和完美无瑕的组织工作将取代一切争论。”. “绿色奥运、科技奥运、人文奥运”，这是北京2008年奥运会的核心理念。有人评价说，把环境保护、科学进步、和谐相处等当今人类共同的向往与追求融入奥运会的筹备之中，这是中国对奥林匹克运动的独特理解与贡献。. 在北京和各协办城市，北京奥运会所需的37个竞赛场馆已全部投入使用。独特的建筑风格，良好的比赛设施，令人叹为观止，这是中国为奥林匹克运动留下的直接遗产。其实，在外形之内，这些场馆有着更深刻丰富的内涵：奥运村的太阳能光热系统，利用太阳能为16000多名运动员提供洗浴热水；“鸟巢”通过收集、处理雨水，年均节水近6万吨……这样的运动场馆，为重在参与的奥林匹克运动创造了条件；这样的设计思想，向体育之外的人们昭示了绿色、环保、爱护地球等人类深远的理念。. “鸟巢”是目前世界上跨度最大的钢结构体育场；“水立方”采用了国际首创的空间多面体结构；北京工业大学羽毛球体育馆穹顶是目前世界上跨度最大的预应力弦支穹顶结构……这样的场馆展示了新世纪的科学成果，这样的创新激发人们的科学精神。. 奥运会主新闻中心楼层景观按照《诗经》中“风、雅、颂”主题设计；“鸟巢”的圆环形碗状看台没有一根柱子，观众环绕而坐，心手相连，共同激励着赛场上的运动员，人是体育场真正的核心……北京用以人为本展现“人文奥运”，用“人文奥运”提升人们的人文素养。. 北京奥运会的筹备过程，是中华优秀文化与奥林匹克精神融合的过程。北京奥运会会徽“中国印·舞动的北京”、奖牌“金镶玉”、吉祥物“福娃”、火炬“祥云”等一系列独特形象，都清晰地闪现出中国文化的身影。北京奥运会体育图标“篆书之美”，巧妙地融合汉字书法与现代竞技项目的特点，但设计难度极大。中央美院设计团队在设计篮球图标时，从胯下运球到飞身扣篮方案的修改就用了13个月， 9次提交才获得通过。中华元素在奥林匹克的文化长廊里闪现出独特魅力。. 2008年5月8日9时17分，北京奥运会圣火成功登顶珠穆朗玛峰，“祥云”火炬第一次在世界最高峰熊熊燃烧。这是奥林匹克火炬传递史上一个伟大的壮举，充分展现了“更快、更高、更强”的奥林匹克精神，为奥林匹克运动留下一份珍贵的遗产。. 13亿中国人参与，是奥林匹克精神普及的里程碑。奥运会第一次走进世界上人口最多的国家，使奥林匹克精神和理念在地域范围、人口数量和文化融合等诸多方面，都实现了一次飞跃。. 更重要的是，北京奥运会对4亿青少年进行历史上最广泛的奥林匹克教育，在他们心中根植和平、平等、道德、参与、进取、奉献、责任感和公平竞争等奥林匹克理念与价值，努力将他们培养成理解奥林匹克精神、具有国际视野和文明素养的一代人。这些播撒在青少年心中的奥林匹克种子将会生根、发芽、成长，结出果实，并流传下去，惠泽一代又一代人。. 罗格主席认为，北京奥运会的理念、实践、目的和成果，必将在奥林匹克运动的发展历程中留下一笔宝贵财富。. 一个多世纪以来，奥运会从一个侧面记录了人类文明拾级而上的进程。2008年的北京，这段新的历史正在世人面前铺展开来。奥林匹克携手中国，翻开新的灿烂一页。. 喜气洋洋的大红灯笼、迎风招展的五星红旗和五环会旗、大街小巷佩戴奥运证件的记者、工作者、志愿者……北京奥运的气氛空前浓烈了。城市运转也随着奥运临近呈现出全新的状态：单向总长285.7公里的奥林匹克专用车道从7月20日起启用；电网变电容量为5012万千伏安，完全能够满足预计的今夏1460万千瓦最大负荷用电需求；3000余人组成的37个医疗团队，24家奥运定点医院，随时为场内场外提供全面医疗服务……在确保奥运高效运行的同时，1700万市民的日常吃穿住行保障也在有条不紊进行。. 在一个于千头万绪中有序高效运转的城市背后，人们看到了北京对奥运筹办与城市发展关系的深远思虑：认真扎实开展筹办工作，不仅为成功举办奥运会提供切实保障，而且为城市未来发展打下坚实基础。. 2001年7月13日，奥运选择中国，为北京和各协办城市提供了一个高速发展的机会。当时，曾有不少媒体记者提出这样的问题：如果没有奥运，北京会不会像目前这样发展？北京做了这样的回答：没有奥运北京也会快速发展，有了奥运北京发展进程会更快。7年历程，北京的发展不仅更快，而且实现了又好又快。. “当好东道主，热情迎嘉宾”，北京紧紧抓住了奥运良机，确立了“新北京、新奥运”的战略构想：办好一届新奥运，建设一个新北京。筹办7年间，北京结合举办奥运会的要求，致力于调整产业结构，经济总体发展势头迅猛，经济实力显著增强。按照可比价格计算，2007年，北京市经济总量已经比2001年翻了一番，年平均增长12.4％，预计2008年将突破1万亿元人民币。人均GDP已经从2001年的3262美元提高到2007年的7654美元，预计2008年将超过8000美元。. 奥运筹办加快了北京城市建设的进程。今年2月29日，世界最大单体航站楼首都机场3号航站楼正式启用。8月1日，时速高达350公里的京津城际高速铁路正式运营。2001年北京地铁只有约54公里。而随着7月19日地铁10号线、机场线和奥运支线同时开通试运营，北京轨道交通运营总里程已达到200公里，提升了城市运行效率。. 奥运筹办助推了北京环境质量的提升。自1998年以来，北京分14个阶段实施了200多项大气污染治理措施，空气质量持续改善，达标“蓝天”从1998年的100天、占27.4%，增加到2007年的246天、占67.4%，增长了40个百分点；如果从申奥成功的2001年算起，则增加了61天，增长了19个百分点。. 奥运筹办强化了北京服务体系的完善。近年来，北京与奥运有关的第三产业得到快速发展，形成了以金融保险、商务服务、现代流通、信息传输、房地产、旅游会展和文化体育等为主导产业的现代服务业体系。到2007年底，北京第三产业增加值占地区生产总值的比重已从2002年的61.3%提高到72.1%。. 在一个经济社会持续快速发展的城市背后，人们看到了北京对一个发展中大国首都未来发展的深远思虑：以奥运筹办为契机，坚决落实科学发展观，探索出一条具有中国特色、时代特征、北京特点的发展新路。. “绿色奥运”促进可持续发展。着眼于“绿色奥运”与宜居城市建设，北京做“减法”，大力推动首钢搬迁调整、焦化厂停产、节能减排；也做“加法”，瞄准“高端、高效、高辐射力”，发展现代服务业、高新技术产业、现代制造业，抢占产业结构制高点。2001年申奥成功以来，北京市以年均6.8%的能源消费的增长速度，支撑了年均12.4%的经济增长速度。北京正在向建成一座拥有青山、碧水、绿地、蓝天的生态城市迈进。. 新北京需要新引擎。自主创新成为北京科学发展的生命力所在。高科技场馆、智能交通、洁净能源，奥运会既是展示创新的窗口，也是推动创新的契机。2007年北京市研发经费支出规模达527亿元，相当于地区生产总值的5.6%。以大项目为“粘合剂”，打破条块分割，促进中央与地方创新资源整合。目前，集成电路、疫苗、新能源、生物技术等一批关键技术取得重大突破，第三代移动通信、数字电视、下一代互联网等一批重大标准进入产业化阶段。. 办好奥运依靠人民，办好奥运惠及人民。通过筹办奥运，北京城市基础设施建设速度加快，城市功能提升，自然环境改善，为广大群众创造了更好的生活工作条件。在确保奥运功能需求的同时，北京奥运场馆布局最大限度考虑民众需要，使这些设施赛后能为市民提供更多更长远的体育文化服务。门票“低价位”政策让更多人有机会亲临奥运赛场，许多普通群众举起燃烧的圣火，170万名各类志愿者在场馆内外奉献……广大群众在参与奥运、奉献奥运中受益奥运，实现身心快乐与和谐。. 8月1日，京津城际铁路正式运行。10时42分，京津城际铁路第一趟列车从天津站出发，以350公里的时速向北京飞驶，11时12分，列车抵达北京南站，所需时间仅为30分钟！. 1908年，《天津青年》首次提出：中国何时能派一名运动员参加奥运会？中国何时能派一支代表队参加奥运会？中国何时能自己举办一届奥运会？三个问号，如三声长长的叹息。在那个中国人被蔑称为“东亚病夫”的年代，奥运梦，遥远得有些飘渺……. 1949年10月1日，新中国成立，饱经沧桑的中华民族历史翻开了新的一页；1978年，改革开放的大门开启，古老的中国扬帆出航，拥抱广阔的世界；1979年，中国在国际奥委会的合法席位得到公正、圆满的解决；1984年7月29日，洛杉矶奥运会上，许海峰一声枪响，中国奥运金牌“零”的纪录成为历史！. 开放的中国盼奥运，开放的中国完全能够办好奥运。改革开放使我们有了申办的勇气和条件。上世纪90年代以来，北京两次代表中国站在申办奥林匹克运动会的讲台上。1993年9月23日，北京仅以两票之差与2000年奥运会失之交臂！经历了改革开放洗礼的中国人民，在失利后喊出了“坚定不移地走向世界”的心声。. 从百年期盼、两次申办、七年筹办，到2008年8月 8日北京奥运会如期举办，历史昭示一个深刻的结论：只有社会主义才能救中国，只有改革开放才能发展中国。. 如果说，2008年奥运会申办成功，是世界对中国改革开放的承认，是改革开放圆了中国人民的百年奥运梦想；那么2008年奥运会的筹办与举办，则使世界见证了一个事实：奥运会已经融入了中国改革开放的发展历程。. 有这样一组数字：初步核算，今年上半年国内生产总值已达130619亿元，按可比价格计算，同比增长10.4%。中国改革开放和现代化建设取得巨大成就，为举办一届有特色、高水平的奥运会奠定了坚实的物质基础；而举办奥运会的过程，也成为中国改革开放的重要发展阶段。. 2007年1月1日，国务院颁布的《北京奥运会及其筹备期间外国记者在华采访规定》开始实施，得到了国际社会和新闻舆论的积极响应。筹办奥运的中国展现出了更加开放包容的姿态。. 北京奥运场馆建设上，建立社会化的投融资机制，通过社会公开招标确定项目法人，由项目法人负责融资、建设和运营。在奥运场馆建设中，社会投资占到投资总量一半以上。. “开放办奥运”已经融入北京奥运会各项筹备工作。中国的餐饮文化享誉全球，有近水楼台先得月的便利。而北京奥组委经过严格论证，最终选定了更具有国际大型活动餐饮服务经验的国际餐饮集团爱客玛公司承担奥运会奥运村、媒体村的餐饮服务。此外，从兴奋剂检测到法律咨询，甚至连带几分神秘色彩的安保工作，都打上国际合作的印记。北京奥运会筹办所展现的开放思想、创新精神和务实理念，受到国际社会瞩目。. 中国切实履行申办承诺，严格遵守奥运会“游戏规则”，凡是与奥运会惯例相悖的规定都要被废除或修改。为此，中国承诺奥运会参加人员的注册卡可以当作签证多次往返中国。筹办奥运中的中国，快速向法制社会迈进。比如在保护奥林匹克知识产权方面，采取了国家和北京市两个层面立法的措施。而以前，这些问题许多是通过行政措施来解决的。. 奥运会是人类目前规模最大、元素最复杂的集体活动之一。奥林匹克精神的显著特点是彰显公平、崇尚规则、遵循秩序等。奥林匹克精神在中国日益发扬光大，必将对构建社会主义和谐社会、推动和谐世界建设发挥积极作用。. 5月12日，就在中国人民全力以赴筹办北京奥运会之时，四川发生特大地震。在巨大灾难面前，世界看到了中国人民在抗震过程中展现出强大的智慧、速度和力量，看到了万众一心、众志成城，不畏艰险、百折不挠，以人为本、尊重科学的伟大抗震救灾精神；看到了北京奥运会各项筹办工作在紧张有序推进。这些本质上和奥林匹克精神是一脉相通的，是对奥林匹克内涵的最好诠释。. 罗格主席表示，奥运会来到拥有世界1/5人口的中国，意义非凡。北京奥运会将为中国留下一份弥足珍贵的遗产。变革中的中国，前途光明，潜力巨大。北京奥运会将成为中国发展变革中一座重要的里程碑。. “北京，我们来了！”8月5日零时，北京首都国际机场3号航站楼。奥运代表团专用通道的自动门缓缓开启，伊拉克奥运代表团一行11人依次走出。鲜花、掌声、灿烂的笑容、热情的拥抱，他们在机场受到了热烈欢迎。. 现代奥运会之父顾拜旦当年提出恢复奥运会建议时，希望以体育盛会的形式打破种族、民族和国家的界线，让团结、和平、友谊、进步成为世界的主流。然而，其后的100多年里，世界仍然不断经历侵略、战争、仇恨和恐怖主义的威胁。. 但是，即使在最黑暗的时刻，人类也没有放弃追求和平与和谐的梦想，犹如荆棘丛中怒放的鲜花。缔造和平、稳定的“和谐世界”已经成为全人类共同的呼声，4年一届的奥运盛会更是成为增进相互了解、缔造世界和平的舞台。. 从奥林匹亚到万里长城，奥林匹克运动托起千年和平之梦。去年10月，第六十二届联大一致通过了由中国提出、186个会员国联署的《奥林匹克休战决议》。几天前的8月1日，用中英文书写着“同一个世界，同一个梦想”的北京奥运会“和平友谊墙”，在北京奥运村正式开启。. 长安街边的首都博物馆内，楼上楼下两个展厅，分别陈列着“中国记忆——5000年文明瑰宝展”和“公平的竞争——古希腊竞技精神”两个展览。一个用秦朝兵马俑、西汉金缕玉衣、宋代名瓷等展示中华民族古代的艺术成就；一个用标枪、铁饼、赛马、拳击、摔跤等演绎起源于西方的古奥运会的精髓。两个展览，把两个虽然远隔万里、风格迥异却同样年代久远、灿烂辉煌的古老文明联结成一体。. “亚洲之夜”、“非洲之夜”、“拉美之夜”、“上合之夜”、“阿拉伯之夜”……北京和6个协办城市正在高密度地进行着多达3000场次、来自世界不同文明板块国家和地区的文艺表演和文化交流活动，演绎不同文化“和谐欢聚”的主题。. 由42栋公寓楼组成的奥运村是名副其实的“世界村”。在这里，设立了宗教服务中心，开辟了基督教、佛教、伊斯兰教、犹太教、印度教的宗教活动场所，为来自不同国家和地区、不同宗教信仰的运动员、教练员和官员提供宗教服务，让不同宗教背景的人在同一屋檐下和谐共处。. 7年筹办，北京奥运会汇聚了全世界热爱奥林匹克运动的人们的梦想与热情，每一步进展也都凝聚着他们的智慧与心血。他们携手搭建奥运舞台，在这个舞台上携手相聚。. 2007年4月15日，随着北京奥运会门票销售正式启动，抢购奥运门票一时成为热门话题。与上届奥运会相比，北京奥运会门票销售的国家和地区奥委会客户增加了六七十个，许多奥委会一直在不断追加门票。从门票销售的角度来看，北京奥运会也是奥林匹克大家庭一次盛大的聚会。. 北京奥运会、残奥会需要10万名赛会志愿者，但申请人数超过112万，创下历届奥运会之最，其中有外国人2.2万；在短短一个月的北京奥运会主题口号征集，北京奥组委共收到来自全世界、用诸多语种创作的应征口号达21万条；在2500多个日夜的紧张筹备中，北京奥运会的所有重大工作都受到了国际奥委会的悉心指导……这一切，让人们再次看到奥林匹克的魅力，感受到中国承办的奥运会属于全世界。. 民族圆梦日，世界欢聚时。2008年，对中国、对世界、对奥林匹克运动都是一个标志。（记者 阎晓明 王建新 赖仁琼）."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_001_ex_001",
+            "evidenceId": "evg_001",
+            "text": "2008/08/08 信息来源： 《人民日报》 8月8日. 清晨，经历了五大洲100多个城市、20000多名火炬手手手相传的奥运火炬，从中华民族的祖先栖息地——周口店猿人遗址开始传递，将在晚上抵达北京2008年奥运会主会场“鸟巢”，点燃高耸的主火炬塔，第二十九届奥运会将拉开盛大帷幕，一个期盼已久的伟大时刻到来了。. 这历史辉煌的一瞬，凝结着一个民族矢志不渝的追求，记录了一个国家坚定不移前进的脚步，倾注了亿万华夏儿女与世界人民共叙友谊、共享和平的真情。. 新世纪之初，已经走过了百余年风雨历程的现代奥林匹克运动会，与苦苦追求了百年奥运会梦想的中国紧紧拥抱。2001年7月13日，在莫斯科举行的国际奥委会第112次会议上，北京获得2008年奥运会主办权。. 在申办城市最后陈述中，中国奥委会名誉主席何振梁面对即将投票的国际奥委会委员动情地说：“无论你们今天做出怎样的选择都将载入史册。但是只有一种决定可以创造历史。”“如果你们把举办2008年奥运会的荣誉授予北京……7年之后，北京将让你们为今天的决定而自豪！”. 7年之后，2008年8月2日，第二十九届奥运会开幕前夕，国际奥委会主席罗格在北京奥运会主新闻中心对上百名记者说：“国际奥委会绝对不后悔将奥运会承办权交给北京。当8月8日那天到来之时，奥运会的巨大魔力和完美无瑕的组织工作将取代一切争论。”. “绿色奥运、科技奥运、人文奥运”，这是北京2008年奥运会的核心理念。有人评价说，把环境保护、科学进步、和谐相处等当今人类共同的向往与追求融入奥运会的筹备之中，这是中国对奥林匹克运动的独特理解与贡献。. 在北京和各协办城市，北京奥运会所需的37个竞赛场馆已全部投入使用。独特的建筑风格，良好的比赛设施，令人叹为观止，这是中国为奥林匹克运动留下的直接遗产。其实，在外形之内，这些场馆有着更深刻丰富的内涵：奥运村的太阳能光热系统，利用太阳能为16000多名运动员提供洗浴热水；“鸟巢”通过收集、处理雨水，年均节水近6万吨……这样的运动场馆，为重在参与的奥林匹克运动创造了条件；这样的设计思想，向体育之外的人们昭示了绿色、环保、爱护地球等人类深远的理念",
+            "excerptHash": "88308053c8772b43ccec02c53951bf26fcb7d547a65b239f23a51a7ffc9813fd"
+          }
+        ],
+        "relation": "supports",
+        "relationScore": 0.849,
+        "relevanceScore": 0.597,
+        "relevanceGate": "pass",
+        "qualityScore": 0.855,
+        "clusterId": "cluster_001",
+        "hash": "1ffcffaefbc4a9a0ce6f270c4ca4780959c42e2e1d53ff383bbf7974bc77a632"
+      },
+      {
+        "id": "evg_002",
+        "originalEvidenceIds": [
+          "ev_002"
+        ],
+        "canonicalUrl": "https://www.tpenoc.net/game/beijing-2008",
+        "originalUrls": [
+          "https://www.tpenoc.net/game/beijing-2008"
+        ],
+        "domain": "tpenoc.net",
+        "title": "2008 年第29 屆北京奧運會 - 中華奧林匹克委員會",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-09T00:50:14.613Z",
+            "searchScore": 0.81979275
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:50:14.613Z",
+          "normalizedTextLength": 96,
+          "contentHash": "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "北京依據國際奧林匹克委員會2001 年7 月13 日第112 屆年會的決議，成為2008 年第29 屆奧林匹克運動會的主辦城市，從2008 年8 月8 日開始至8 月24 日結束。此屆奧運會是"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_002_ex_001",
+            "evidenceId": "evg_002",
+            "text": "北京依據國際奧林匹克委員會2001 年7 月13 日第112 屆年會的決議，成為2008 年第29 屆奧林匹克運動會的主辦城市，從2008 年8 月8 日開始至8 月24 日結束。此屆奧運會是",
+            "excerptHash": "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.251,
+        "relevanceScore": 0.574,
+        "relevanceGate": "pass",
+        "qualityScore": 0.384,
+        "clusterId": "cluster_002",
+        "hash": "575a5239afdb2bb57cd009612a4d330ec33a5f465b0f96c40e39c55ac89c5b52"
+      },
+      {
+        "id": "evg_003",
+        "originalEvidenceIds": [
+          "ev_003"
+        ],
+        "canonicalUrl": "https://paper.people.com.cn/zgjjzk/html/2009-09/28/content_355755.htm",
+        "originalUrls": [
+          "https://paper.people.com.cn/zgjjzk/html/2009-09/28/content_355755.htm"
+        ],
+        "domain": "paper.people.com.cn",
+        "title": "中国经济周刊",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_001",
+            "queryType": "direct",
+            "foundAt": "2026-07-09T00:50:14.613Z",
+            "searchScore": 0.8116913
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:50:14.613Z",
+          "normalizedTextLength": 3012,
+          "contentHash": "f84cfd80ed20e519969ae890c6551d6f0d9f63b46f3f6b7c5bbc784cd76af73e",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "日 报周 报杂 志 人民网. # 2008年 北京奥运. 一年之后，即2009年7月27日，我们奥运村运行团队重新回到了奥运村。故地重游，已经是完全不同的景象，“村长办”的院儿关着，那已经成为一件文物。. 去年的那个时候正是紧张的时候。奥运村正式开村，第一个欢迎的是中国体育代表团，陆陆续续一直到8月9日。作为奥运村村长办公室副主任，我最重要的一部分工作是要协调安排全部204个代表团的欢迎仪式，并接待各国首脑到访。. 从奥运村开村到8月12日左右的这段时间是我最忙碌的时候。“村长办”需要和各代表团联络，确定欢迎仪式举行时间，而最难确定和最容易变化的是各国首脑的到京时间。北京奥运会期间，北京奥运村共接待了总统、总理、首相、王室成员等一类贵宾70多个，二类贵宾90多个，奥运村成为一个重要的高规格的外宾接待场所。. 为了安排好欢迎仪式，我们之前和礼宾团队做了大量的联络沟通工作，征询各代表团希望什么时间举办欢迎仪式。如果没有要求就由我们来安排时间，确定时间的同时还要确定参加人数，像一些大的代表团不可能全部人员参加。. 按国际奥委会的规定，同一时间段最多不能超过5个代表团举行欢迎仪式，而且204个代表团要在8月9日之前全部完成升旗仪式。我们最忙的两天是8月7日和9日两天，从上午10点到晚上8点，全部11个时间段里每一批都是五个代表团参加仪式。也就是说，这两天里分别都有55个代表团参加了升旗。全天时间，代表团来了又走了，而我们都要坚持在现场，非常忙碌。. 8月7日和9日这两天同时还是首脑来得最多的时候，我们要分成两部分工作，分别组织代表团和接待贵宾。因为时间实在安排不开，有的时候不得不让几个代表团的首脑参加同一批的仪式。这算是我们给各国元首创造一个交流的机会：候场的时候几个首脑也趁机走到一块儿“聊天”。. 那时候，原本就不算大的村长办的小院儿里高朋满座，我们号称转身就能遇上总统。各国元首都很轻松，有的就穿着本代表团的运动服，相互交流，那种气氛非常好。. 为了安排好贵宾接待工作，我们要与有关方面密切联系，给各位村长和副村长安排好会见时间表。而外宾的时间难以确定，有时候深夜还会修改，而只要有一个调整就需要修改整个方案。. 8月8日进行北京奥运会的开幕式。按国际奥委会的规定，这天奥运村是要关闭的，但是法国总统萨科齐和日本首相福田康夫只在这天有时间，要来看望他们的代表团。于是我们破例开放，安排接待，最终奥运村接待贵宾的工作赢得了方方面面的好评，我们都感觉辛苦是值得的。. 奥运村是最早接待运动员的场所，7月20日预开村，开始接待各代表团的先遣组进村。8月5日这一天进村的代表团有90多个、将近100个代表团集中抵达，整体工作还是很平稳。. 有序的工作得益于我们的充分准备。各个团队协同配合，就像流水线一样，从机场抵达到完成入住，我们经历了从桌面推演到实地演练，无数次的磨合调整。每一个环节的时间都卡得死死地，甚至是村长从办公室到欢迎广场需要多少时间，走多少步我们都计算过，只有把工作做细才能把工作做到位。. 北京奥运会期间，平时我的工作是媒体服务。我们在7月25日召开了第一场奥运村的新闻发布会，全面介绍奥运村。8月15日召开了两场新闻发布会，介绍奥运村的运行情况。. 参与北京奥运会是对我工作能力的一次锻炼，尤其是在媒体接待方面。在工作过程中，往往不允许你四平八稳、按部就班的工作，很多时候是要应急处理一些问题。越是遇到问题的时候越不能慌乱，不能急躁和草率地进行处理。. 这让我想到了打球的时候，每次上场之前，我都会做充分的准备，想出一百个“不可能”出现的问题，如果临场出现了应该怎么应对，以免遇事慌乱。. 奥运村的运行工作是不允许出差错的，我们做了很多预案。我很理解记者们都希望挖掘新闻，而且来自不同国家的媒体或许会有不同的视角。有个别记者曾报道称，北京奥运村国际区他们国家的国旗尺寸比例不对。我们得到消息后，立即去确认。经过确认，我们准备的国旗没有任何问题，然后我们立即通知给奥组委的新闻工作人员，进行澄清。. 作为运动员时，我参加过奥运会，住过外国的奥运村。而这一次身份变化，走在我们自己的奥运村时，感觉完全不一样了。. 过去走在奥运村时心情轻松，而这一次却有所压力，因为这是我们自己的奥运村。它的一草一木，每个工作人员的精神状态和服务水平，都非常重要。走在北京奥运村里时，看到什么地方感觉不是太好，可能这方面的工作与自己并不直接相关，但还是会赶紧把事情向相关部门反馈，并做好。. 奥运村团队的每个人都有这么一种责任感，没有别人要求，但每个人都做得超出自己的职责范围，每个人都把自己的这一环做到极限，做到完美，然后再交给下一个人。这是我印象最深，也是感动最深的地方。. 如果让我回顾北京奥运村的工作经验，我认为每个人都抛开了个人利益，小到为团队，大到为国家，每个人都是凭着一种责任感在全身心投入工作的。不管工作多普通，但它体现出的都是对祖国的爱。. 很多人平时的工作很少能与国家的荣誉联系到一起。但是在奥运村，每个人的工作都是在为国争光。比如清洁人员、房间服务人员、厨师等等，大家都在尽力把自己的一份工作做到完美。奥运村团队的全部2.7万人都有这样的想法，你想，我们的工作质量能不高吗？服务能不周到吗？. 奥运村团队是2008年1月10日成立的，到9月份残奥村闭村。虽然时间很短，但是这个团队非常可爱，大家已经超越了一般的同事关系，感觉就像“战友”一样。我对这个团队很有感情，非常珍惜。. 对于我来说，过去是作为运动员在球场上争取好成绩，为国争光。这一次则是作为运行团队的一员做后台工作。每一段都是宝贵的人生经历。. 虽然后台工作不会升国旗奏国歌，但我们仍然凭借自己的努力为国家争取了荣誉。记得在奥运村的最后一次团长大会上（注：奥运村每一两天都会召开代表团团长会议，听取大家对我们工作的意见），有一位团长说，他要对我们整个团队的服务表示衷心感谢。虽然只是简短的一句话，但是这句话让我感觉到了我的价值。. 2008年北京奥运会的成功举办，是中国第一次举办世界性的体育赛事，这次奥运会既是中国走向世界的重要一步，也是向世界全面展示中国改革开放成就的重要舞台。回首奥运会举办前后的历程，从申办到筹备，从赛前的火炬传递到盛大的开幕式，在全国范围内掀起了一股规模空前的奥运浪潮。北京奥运会不仅是一次体育竞技盛会，承载着重要的人文精神，全方位的展示了中国经济发展的成就，展现出亿万国民的良好精神风貌，对于促进社会和谐、全面建设小康都具有巨大的推动作用。. 人 民 网 版 权 所 有 ，未 经 书 面 授 权 禁 止 使 用. Copyright © 1997-2008 by www.people.com.cn. | |  |  |  |  |  |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | |  |  |  |  |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | | |  | | --- | | 人民日报 | | | 人民日报海外版 | | | 环球时报 | | | 京华时报 | | | 国际金融报 | | | 江南时报 | | | 证券时报 | | | | |."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_003_ex_001",
+            "evidenceId": "evg_003",
+            "text": "日 报周 报杂 志 人民网. # 2008年 北京奥运. 一年之后，即2009年7月27日，我们奥运村运行团队重新回到了奥运村。故地重游，已经是完全不同的景象，“村长办”的院儿关着，那已经成为一件文物。. 去年的那个时候正是紧张的时候。奥运村正式开村，第一个欢迎的是中国体育代表团，陆陆续续一直到8月9日。作为奥运村村长办公室副主任，我最重要的一部分工作是要协调安排全部204个代表团的欢迎仪式，并接待各国首脑到访。. 从奥运村开村到8月12日左右的这段时间是我最忙碌的时候。“村长办”需要和各代表团联络，确定欢迎仪式举行时间，而最难确定和最容易变化的是各国首脑的到京时间。北京奥运会期间，北京奥运村共接待了总统、总理、首相、王室成员等一类贵宾70多个，二类贵宾90多个，奥运村成为一个重要的高规格的外宾接待场所。. 为了安排好欢迎仪式，我们之前和礼宾团队做了大量的联络沟通工作，征询各代表团希望什么时间举办欢迎仪式。如果没有要求就由我们来安排时间，确定时间的同时还要确定参加人数，像一些大的代表团不可能全部人员参加。. 按国际奥委会的规定，同一时间段最多不能超过5个代表团举行欢迎仪式，而且204个代表团要在8月9日之前全部完成升旗仪式。我们最忙的两天是8月7日和9日两天，从上午10点到晚上8点，全部11个时间段里每一批都是五个代表团参加仪式。也就是说，这两天里分别都有55个代表团参加了升旗。全天时间，代表团来了又走了，而我们都要坚持在现场，非常忙碌。. 8月7日和9日这两天同时还是首脑来得最多的时候，我们要分成两部分工作，分别组织代表团和接待贵宾。因为时间实在安排不开，有的时候不得不让几个代表团的首脑参加同一批的仪式。这算是我们给各国元首创造一个交流的机会：候场的时候几个首脑也趁机走到一块儿“聊天”。. 那时候，原本就不算大的村长办的小院儿里高朋满座，我们号称转身就能遇上总统。各国元首都很轻松，有的就穿着本代表团的运动服，相互交流，那种气氛非常好。. 为了安排好贵宾接待工作，我们要与有关方面密切联系，给各位村长和副村长安排好会见时间表。而外宾的时间难以确定，有时候深夜还会修改，而只",
+            "excerptHash": "74479f500433b86ebd13c16edeb4ac6a87c63e635156b25548f839651af9694e"
+          }
+        ],
+        "relation": "refutes",
+        "relationScore": 0.51,
+        "relevanceScore": 0.568,
+        "relevanceGate": "pass",
+        "qualityScore": 0.419,
+        "clusterId": "cluster_003",
+        "hash": "c932f09c120a958e7dd91c83c7929bef6cbb9908a943a46c435e996607640ad6"
+      },
+      {
+        "id": "evg_004",
+        "originalEvidenceIds": [
+          "ev_004"
+        ],
+        "canonicalUrl": "https://newyork.china-consulate.gov.cn/xw/200709/t20070911_4232030.htm",
+        "originalUrls": [
+          "https://newyork.china-consulate.gov.cn/xw/200709/t20070911_4232030.htm"
+        ],
+        "domain": "newyork.china-consulate.gov.cn",
+        "title": "2008北京奥运安保国际合作会议发表共同宣言 - 驻纽约总领事馆",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-09T00:50:17.245Z",
+            "searchScore": 0.62248284
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:50:17.245Z",
+          "normalizedTextLength": 75,
+          "contentHash": "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "11日在北京闭幕的2008北京奥运安保国际合作会议通过并发表共同宣言，与会各方表示将在各自法律和规定范围内，加强沟通，密切协作，共同把北京奥运会办成一"
+        ],
+        "excerpts": [
+          {
+            "id": "evg_004_ex_001",
+            "evidenceId": "evg_004",
+            "text": "11日在北京闭幕的2008北京奥运安保国际合作会议通过并发表共同宣言，与会各方表示将在各自法律和规定范围内，加强沟通，密切协作，共同把北京奥运会办成一",
+            "excerptHash": "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.629,
+        "relevanceScore": 0.436,
+        "relevanceGate": "pass",
+        "qualityScore": 0.701,
+        "clusterId": "cluster_004",
+        "hash": "c681a23e163ee2aad5fbc009632ae5b810d40f01cf647bdb70199ecb19725891"
+      },
+      {
+        "id": "evg_005",
+        "originalEvidenceIds": [
+          "ev_005"
+        ],
+        "canonicalUrl": "https://www.mfa.gov.cn/ziliao_674904/zt_674979/ywzt_675099/2008zt_675545/2008olyzt_675573/index_5.shtml",
+        "originalUrls": [
+          "https://www.mfa.gov.cn/ziliao_674904/zt_674979/ywzt_675099/2008zt_675545/2008olyzt_675573/index_5.shtml"
+        ],
+        "domain": "mfa.gov.cn",
+        "title": "北京2008年奥运会_中华人民共和国外交部",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "searchRefs": [
+          {
+            "claimId": "claim_001",
+            "queryId": "q_002",
+            "queryType": "official",
+            "foundAt": "2026-07-09T00:50:17.245Z",
+            "searchScore": 0.61057013
+          }
+        ],
+        "extraction": {
+          "status": "snippet_only",
+          "extractor": "search_snippet",
+          "retrievedAt": "2026-07-09T00:50:17.245Z",
+          "normalizedTextLength": 574,
+          "contentHash": "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75",
+          "note": "Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability."
+        },
+        "snippets": [
+          "首页 > 资料 > 专题 > 以往专题 > 2008年专题 > 北京2008年奥运会. * 奥运，心与心齐飞（2008-08-08）. * 今夜洛城不眠　今宵世界同庆——中国驻洛杉矶总领馆举办“心系北京 情牵奥运”庆祝奥运开幕座谈会暨观看开幕式活动（2008-08-08）. * 驻特多使馆隆重举办“北京欢迎你”奥运图片展（2008-08-08）. * 见证百年梦想，共享奥运荣光（2008-08-08）. * 印度新德里举办“北京2008奥林匹克文化节”（2008-08-08）. * 驻芬兰大使馆与赫尔辛基世贸中心共同举办“迎北京奥运开幕”活动（2008-08-08）. * 胡锦涛在欢迎出席北京奥运会贵宾宴会上的祝酒词(全文)（2008-08-08）. * 最精彩的奥运，更美好的世界（2008-08-08）. * 旅朝华侨、留学生欢聚中国大使馆观看北京奥运会开幕式直播（2008-08-08）. * 驻阿尔及利亚使馆举行“庆奥运招待会”（2008-08-08）. * 远在他乡 心系祖国（2008-08-08）. * 吉布提《民族报》载文热情赞扬北京奥运（2008-08-07）. ### 微信. ### 外交部发言人办公室系列账号. 联系我们　地址：北京市朝阳区朝阳门南大街2号　邮编：100701　电话：+86-10-65961114."
+        ],
+        "excerpts": [
+          {
+            "id": "evg_005_ex_001",
+            "evidenceId": "evg_005",
+            "text": "首页 > 资料 > 专题 > 以往专题 > 2008年专题 > 北京2008年奥运会. * 奥运，心与心齐飞（2008-08-08）. * 今夜洛城不眠 今宵世界同庆——中国驻洛杉矶总领馆举办“心系北京 情牵奥运”庆祝奥运开幕座谈会暨观看开幕式活动（2008-08-08）. * 驻特多使馆隆重举办“北京欢迎你”奥运图片展（2008-08-08）. * 见证百年梦想，共享奥运荣光（2008-08-08）. * 印度新德里举办“北京2008奥林匹克文化节”（2008-08-08）. * 驻芬兰大使馆与赫尔辛基世贸中心共同举办“迎北京奥运开幕”活动（2008-08-08）. * 胡锦涛在欢迎出席北京奥运会贵宾宴会上的祝酒词(全文)（2008-08-08）. * 最精彩的奥运，更美好的世界（2008-08-08）. * 旅朝华侨、留学生欢聚中国大使馆观看北京奥运会开幕式直播（2008-08-08）. * 驻阿尔及利亚使馆举行“庆奥运招待会”（2008-08-08）. * 远在他乡 心系祖国（2008-08-08）. * 吉布提《民族报》载文热情赞扬北京奥运（2008-08-07）. ### 微信. ### 外交部发言人办公室系列账号. 联系我们 地址：北京市朝阳区朝阳门南大街2号 邮编：100701 电话：+86-10-65961114.",
+            "excerptHash": "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75"
+          }
+        ],
+        "relation": "context",
+        "relationScore": 0.713,
+        "relevanceScore": 0.427,
+        "relevanceGate": "pass",
+        "qualityScore": 0.695,
+        "clusterId": "cluster_005",
+        "hash": "bad99b3eaedc569ce32e0ce84b4ab369851701b3e1a3c3eeebbf5a41f5255d06"
+      }
+    ],
+    "claimLinks": [
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_001",
+        "originalEvidenceId": "ev_001",
+        "relation": "supports",
+        "relevanceScore": 0.597,
+        "relevanceGate": "pass",
+        "relationRationale": "Supportive factual language was detected and lexical overlap with the claim is 0.478.",
+        "citedExcerptIds": [
+          "evg_001_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_002",
+        "originalEvidenceId": "ev_002",
+        "relation": "context",
+        "relevanceScore": 0.574,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.087.",
+        "citedExcerptIds": [
+          "evg_002_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_003",
+        "originalEvidenceId": "ev_003",
+        "relation": "refutes",
+        "relevanceScore": 0.568,
+        "relevanceGate": "pass",
+        "relationRationale": "Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+        "citedExcerptIds": [
+          "evg_003_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_004",
+        "originalEvidenceId": "ev_004",
+        "relation": "context",
+        "relevanceScore": 0.436,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.304.",
+        "citedExcerptIds": [
+          "evg_004_ex_001"
+        ]
+      },
+      {
+        "claimId": "claim_001",
+        "evidenceId": "evg_005",
+        "originalEvidenceId": "ev_005",
+        "relation": "context",
+        "relevanceScore": 0.427,
+        "relevanceGate": "pass",
+        "relationRationale": "Evidence appears relevant as context; direct support/refutation signals were insufficient. Lexical overlap is 0.391.",
+        "citedExcerptIds": [
+          "evg_005_ex_001"
+        ]
+      }
+    ],
+    "queryLog": [
+      {
+        "queryId": "q_001",
+        "query": "2008 年奥运会在北京举办。",
+        "type": "direct",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-09T00:50:11.705Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2908,
+        "attempts": [
+          {
+            "status": "ok",
+            "provider": "tavily_api_curl",
+            "resultCount": 3,
+            "latencyMs": 2908
+          }
+        ],
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_001"
+      },
+      {
+        "queryId": "q_002",
+        "query": "2008 年奥运会在北京举办。 official announcement statement",
+        "type": "official",
+        "generatedFrom": "claim",
+        "searchedAt": "2026-07-09T00:50:14.613Z",
+        "provider": "tavily_api",
+        "status": "ok",
+        "resultCount": 3,
+        "latencyMs": 2632,
+        "attempts": [
+          {
+            "status": "ok",
+            "provider": "tavily_api_curl",
+            "resultCount": 3,
+            "latencyMs": 2632
+          }
+        ],
+        "rejectedCount": 0,
+        "lowRelevanceCount": 0,
+        "claimId": "claim_001",
+        "eventQueryId": "claim_001:q_002"
+      }
+    ],
+    "sourcePolicySummary": {
+      "officialCount": 3,
+      "factCheckCount": 0,
+      "onchainCount": 0,
+      "securityCount": 0,
+      "extractionFailureCount": 0,
+      "snippetOnlyCount": 5
+    },
+    "qualityProfile": {
+      "evidenceCount": 5,
+      "supportCount": 1,
+      "refuteCount": 1,
+      "contextCount": 3,
+      "unknownCount": 0,
+      "primarySourceCount": 3,
+      "independentDomainCount": 5,
+      "duplicateCount": 0,
+      "lowRelevanceCount": 0,
+      "averageQualityScore": 0.611,
+      "averageRelevanceScore": 0.52,
+      "conflictLevel": 0.45,
+      "freshnessSummary": "mostly_old_or_unknown",
+      "sourceTypeDistribution": {
+        "official": 3,
+        "unknown": 2
+      }
+    },
+    "indexHash": "fef6d42957a4fa0d58c2f9382c52b840334004f170f8f88802d16771cab117e3"
+  },
+  "eventIndictmentRoom": {
+    "id": "event_indictment_room",
+    "entries": [],
+    "rejections": [
+      {
+        "claimId": "claim_001",
+        "round": 0,
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeText": "No material challenge exists; the claim is universally confirmed by multiple primary official sources. Any challenge would be frivolous.",
+        "rejectionType": "self_vetoed",
+        "reason": "challenger self score 10 < 58"
+      }
+    ],
+    "metaVerdicts": [
+      {
+        "id": "mv_mrcsiy9y_2j3qc",
+        "role": "challenger",
+        "modelIdentity": "judge_a_deepseek_flash",
+        "claimAnchor": "2008 年奥运会在北京举办。",
+        "evidenceRoomSnapshotHash": "7150520dd10f716b55bbc10d5abe20783983d12a3b261e54c7a7b155760f84a2",
+        "pendingItemSummary": "challenge_generation: Raise one new atomic challenge against this claim. Avoid substantially repeating existing indictment entries.",
+        "prompt": {
+          "role": "challenger",
+          "promptId": "challenger_v1",
+          "promptVersion": "gta_prompt_registry_v1.0.0",
+          "schemaVersion": "meta_verdict_schema_v1.0.0"
+        },
+        "confidenceScore": 10,
+        "reasonClaim": "All evidence strongly supports the claim without contradictions.",
+        "searchTrace": [],
+        "newEvidenceIds": [],
+        "createdAt": "2026-07-09T00:50:40.774Z",
+        "rawOutput": {
+          "confidenceScore": 10,
+          "challengeValidityScore": 5,
+          "challengeText": "No material challenge exists; the claim is universally confirmed by multiple primary official sources. Any challenge would be frivolous.",
+          "reasonClaim": "All evidence strongly supports the claim without contradictions.",
+          "failureMode": "other",
+          "requiredEvidence": [],
+          "citedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_005"
+          ],
+          "suggestedSearchQueries": []
+        },
+        "traceId": "72be1f2d-eb3b-4807-92f7-0098dba82729"
+      }
+    ],
+    "convergence": [
+      {
+        "claimId": "claim_001",
+        "rounds": [
+          {
+            "round": 0,
+            "challengerModel": "judge_a_deepseek_flash",
+            "outcome": "self_vetoed"
+          }
+        ],
+        "saturationReached": true,
+        "stoppedByHardCap": false,
+        "requiredSaturationCycles": 1
+      }
+    ],
+    "roomHash": "c12b7f8431afede790ad30f8b88867cb54ca0c24d7d405d0b683a095315de161"
+  },
+  "finalAggregation": {
+    "eventId": "event_claim_001",
+    "inputSummary": {
+      "verifierPriors": [
+        {
+          "claimId": "claim_001",
+          "agreementLevel": "high",
+          "priorSupportScore": 98,
+          "consensusScore": 97,
+          "claimEvidenceViewHash": "63572970870906b3a55d89832d541d8695f239f301eed41e3d3a7d5fad342e40",
+          "citedEvidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005"
+          ],
+          "localCitedEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ]
+        }
+      ],
+      "indictmentEntryCount": 0,
+      "eventEvidenceIndexHash": "fef6d42957a4fa0d58c2f9382c52b840334004f170f8f88802d16771cab117e3",
+      "eventEvidenceCount": 5,
+      "claimEvidenceViews": [
+        {
+          "id": "view_claim_001",
+          "eventEvidenceIndexId": "event_evidence_claim_001",
+          "eventEvidenceIndexHash": "fef6d42957a4fa0d58c2f9382c52b840334004f170f8f88802d16771cab117e3",
+          "claimId": "claim_001",
+          "evidenceIds": [
+            "evg_001",
+            "evg_002",
+            "evg_003",
+            "evg_004",
+            "evg_005"
+          ],
+          "originalEvidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "queryLogRefs": [
+            "claim_001:q_001",
+            "claim_001:q_002"
+          ],
+          "rejectedEvidenceCount": 0,
+          "lowRelevanceEvidenceCount": 0,
+          "viewHash": "63572970870906b3a55d89832d541d8695f239f301eed41e3d3a7d5fad342e40"
+        }
+      ]
+    },
+    "scoreSemantics": {
+      "truthScoreBands": [
+        {
+          "id": "highly_credible",
+          "min": 85,
+          "max": 100,
+          "verdict": "supported",
+          "label": "Highly Credible",
+          "zhLabel": "基本可信",
+          "description": "Strong support from evidence and no material unresolved challenge."
+        },
+        {
+          "id": "mostly_correct",
+          "min": 75,
+          "max": 84,
+          "verdict": "mostly_correct",
+          "label": "Mostly Correct",
+          "zhLabel": "大体正确但有限定",
+          "description": "The core fact is supported, but one or more qualifiers, scope details, or caveats are incomplete."
+        },
+        {
+          "id": "partially_correct",
+          "min": 60,
+          "max": 74,
+          "verdict": "partially_correct",
+          "label": "Partially Correct",
+          "zhLabel": "部分正确 / 表达不完整",
+          "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+        },
+        {
+          "id": "uncertain_mixed",
+          "min": 45,
+          "max": 59,
+          "verdict": "uncertain",
+          "label": "Uncertain / Mixed",
+          "zhLabel": "证据混合或不足",
+          "description": "Evidence is insufficient, mixed, or materially disputed."
+        },
+        {
+          "id": "likely_false",
+          "min": 25,
+          "max": 44,
+          "verdict": "likely_refuted",
+          "label": "Likely False",
+          "zhLabel": "大概率不实",
+          "description": "Evidence and unresolved challenges lean against the claim."
+        },
+        {
+          "id": "highly_doubtful",
+          "min": 0,
+          "max": 24,
+          "verdict": "refuted",
+          "label": "Highly Doubtful",
+          "zhLabel": "基本不可信",
+          "description": "Strong refutation or severe unresolved contradictions."
+        }
+      ],
+      "dimensions": {
+        "priorSupportScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Prior Support Score",
+          "zhName": "先验支持分",
+          "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+        },
+        "challengeValidityScore": {
+          "direction": "higher_means_challenge_more_valid",
+          "publicName": "Challenge Validity",
+          "zhName": "质疑成立度",
+          "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+        },
+        "challengeSeverityScore": {
+          "direction": "higher_means_more_damage_if_valid",
+          "publicName": "Challenge Severity",
+          "zhName": "质疑严重度",
+          "description": "How damaging the challenge would be to truthfulness if valid."
+        },
+        "riskImpactScore": {
+          "direction": "higher_means_more_downside_risk",
+          "publicName": "Risk Impact",
+          "zhName": "风险杀伤力",
+          "description": "Combined downside risk from challenge validity and severity."
+        },
+        "truthScore": {
+          "direction": "higher_supports_truth",
+          "publicName": "Truth Score",
+          "zhName": "真相分",
+          "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+        }
+      },
+      "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+    },
+    "indictmentRiskSummary": {
+      "entryCount": 0,
+      "maxRiskImpactScore": 0,
+      "averageRiskImpactScore": 0,
+      "highRiskCount": 0,
+      "mediumRiskCount": 0
+    },
+    "modelVerdicts": [
+      {
+        "model": "judge_a_deepseek_flash",
+        "finalScore": 99,
+        "summaryReasonClaim": "Multiple primary official sources confirm the 2008 Olympics were hosted in Beijing.",
+        "metaVerdictId": "mv_mrcsj1tf_3zwjr"
+      }
+    ],
+    "agreementLevel": "high",
+    "rawModelMedianScore": 99,
+    "truthScoreCalculation": {
+      "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+      "formula": "finalTruthScore = weightedAverage(claim.semanticTruthScore.claimScore); verification confidence is tracked separately from semantic truth.",
+      "finalTruthScore": 98,
+      "rawTruthScore": 98,
+      "verdict": "supported",
+      "verificationConfidence": 0.89,
+      "reliabilityLevel": "pending_gate",
+      "reliabilityAdjusted": false,
+      "claims": [
+        {
+          "claimId": "claim_001",
+          "claimText": "2008 年奥运会在北京举办。",
+          "claimImportance": 1,
+          "claimScore": 98,
+          "verdict": "supported",
+          "atomicFacts": [
+            {
+              "atomicFactId": "claim_001_fact_001",
+              "text": "2008 年奥运会在北京举办。",
+              "canonicalFact": {
+                "event": "2008 Summer Olympics",
+                "time": "2008",
+                "location": "北京 / Beijing",
+                "predicate": "held in / hosted by",
+                "source": "IOC / Olympic historical record"
+              },
+              "centrality": 1,
+              "semanticAccuracyScore": 97,
+              "coverage": 1,
+              "coverageAdjustedSemanticScore": 97,
+              "challengePenalty": 0,
+              "rebuttalRecovery": 2,
+              "uncertaintyPenalty": 1,
+              "finalScore": 98,
+              "verdict": "supported",
+              "slots": [
+                {
+                  "slotId": "claim_001_slot_event",
+                  "slotType": "event",
+                  "claimedValue": "奥运会 / Olympics",
+                  "canonicalValue": "2008 Summer Olympics",
+                  "relation": "compatible_generalization",
+                  "matchScore": 0.9,
+                  "weight": 0.25,
+                  "weightedContribution": 0.225,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+                },
+                {
+                  "slotId": "claim_001_slot_time",
+                  "slotType": "time",
+                  "claimedValue": "2008",
+                  "canonicalValue": "2008",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.2,
+                  "weightedContribution": 0.2,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed year matches the canonical year."
+                },
+                {
+                  "slotId": "claim_001_slot_location",
+                  "slotType": "location",
+                  "claimedValue": "北京",
+                  "canonicalValue": "北京 / Beijing",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.35,
+                  "weightedContribution": 0.35,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed host city matches the canonical host city."
+                },
+                {
+                  "slotId": "claim_001_slot_predicate",
+                  "slotType": "predicate",
+                  "claimedValue": "举办 / held in",
+                  "canonicalValue": "held in / hosted by",
+                  "relation": "equivalent",
+                  "matchScore": 0.95,
+                  "weight": 0.2,
+                  "weightedContribution": 0.19,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+                }
+              ],
+              "challengeClusters": [
+                {
+                  "id": "ch_001",
+                  "status": "dismissed",
+                  "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+                  "score": 0.673,
+                  "failureMode": "source"
+                }
+              ]
+            }
+          ],
+          "capsApplied": []
+        }
+      ],
+      "reportAggregation": {
+        "method": "importance_weighted_average",
+        "claimCount": 1,
+        "semanticClaimScores": [
+          98
+        ],
+        "modelMedianScore": 99,
+        "agreementLevel": "high",
+        "indictmentRiskSummary": {
+          "entryCount": 0,
+          "maxRiskImpactScore": 0,
+          "averageRiskImpactScore": 0,
+          "highRiskCount": 0,
+          "mediumRiskCount": 0
+        },
+        "note": "Model and indictment signals remain audit/verification-confidence inputs; they do not overwrite deterministic semantic slot accuracy for calibrated canonical facts."
+      },
+      "topCorrectSlots": [
+        {
+          "slotId": "claim_001_slot_event",
+          "slotType": "event",
+          "claimedValue": "奥运会 / Olympics",
+          "canonicalValue": "2008 Summer Olympics",
+          "relation": "compatible_generalization",
+          "matchScore": 0.9,
+          "weight": 0.25,
+          "weightedContribution": 0.225,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+        },
+        {
+          "slotId": "claim_001_slot_time",
+          "slotType": "time",
+          "claimedValue": "2008",
+          "canonicalValue": "2008",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.2,
+          "weightedContribution": 0.2,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed year matches the canonical year."
+        },
+        {
+          "slotId": "claim_001_slot_location",
+          "slotType": "location",
+          "claimedValue": "北京",
+          "canonicalValue": "北京 / Beijing",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.35,
+          "weightedContribution": 0.35,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed host city matches the canonical host city."
+        },
+        {
+          "slotId": "claim_001_slot_predicate",
+          "slotType": "predicate",
+          "claimedValue": "举办 / held in",
+          "canonicalValue": "held in / hosted by",
+          "relation": "equivalent",
+          "matchScore": 0.95,
+          "weight": 0.2,
+          "weightedContribution": 0.19,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+        }
+      ],
+      "topIncorrectSlots": [],
+      "topIncompleteSlots": [],
+      "topUnverifiedSlots": [],
+      "scoreLedger": [
+        {
+          "step": "semantic_accuracy",
+          "score": 97,
+          "rationale": "Weighted sum of slot match scores."
+        },
+        {
+          "step": "coverage_adjustment",
+          "score": 97,
+          "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+        },
+        {
+          "step": "challenge_penalty",
+          "delta": 0,
+          "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+        },
+        {
+          "step": "rebuttal_recovery",
+          "delta": 2,
+          "rationale": "Recovery from dismissed challenges."
+        },
+        {
+          "step": "uncertainty_penalty",
+          "delta": -1,
+          "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+        },
+        {
+          "step": "final_claim_score",
+          "score": 98,
+          "rationale": "Final claim-level semantic truth score."
+        }
+      ],
+      "calibrationWarnings": [],
+      "deterministicScore": 98,
+      "modelMedianScore": 99,
+      "modelWeight": 0,
+      "blendedScore": 98
+    },
+    "finalTruthScore": 98,
+    "finalTruthBand": {
+      "score": 98,
+      "bandId": "highly_credible",
+      "verdict": "supported",
+      "label": "Highly Credible",
+      "zhLabel": "基本可信",
+      "description": "Strong support from evidence and no material unresolved challenge."
+    },
+    "finalVerdict": "supported",
+    "summary": "Truth Score v3 is 98 (Highly Credible, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate lowered verification confidence from 0.89 to 0.85 (limited) without altering semantic Truth Score.",
+    "rawTruthScore": 98,
+    "reliabilityApplied": true,
+    "reliabilityCap": 85,
+    "reliabilityFloor": 15,
+    "verdictReliability": "medium",
+    "verificationConfidence": 0.85
+  },
+  "inferenceReport": {
+    "timeId": "20260709T005009Z_3havk0",
+    "createdAt": "2026-07-09T00:50:09.011Z",
+    "subjectText": "2008 年奥运会在北京举办。",
+    "inputType": "text",
+    "reasoningRounds": {
+      "total": 2,
+      "evidenceReviewTotal": 1,
+      "v3ChallengeJuryTotal": 1,
+      "byClaim": [
+        {
+          "claimId": "claim_001",
+          "claimText": "2008 年奥运会在北京举办。",
+          "evidenceReviewRounds": 1,
+          "v3ChallengeJuryRounds": 1,
+          "totalRounds": 2,
+          "evidenceRoundDetails": [
+            {
+              "round": 0,
+              "newEvidenceCount": 5,
+              "unresolvedChallengeCount": 0,
+              "upheldChallengeCount": 0,
+              "dismissedChallengeCount": 1,
+              "followUpSearchCount": 0,
+              "stopReason": "no_high_risk_unresolved_challenge"
+            }
+          ],
+          "v3RoundDetails": [
+            {
+              "round": 0,
+              "challengerModel": "judge_a_deepseek_flash",
+              "outcome": "self_vetoed"
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceRoom": [
+      {
+        "id": "evg_001",
+        "title": "一个伟大民族与一项伟大运动的历史性融合——写在北京2008年奥运会开幕之日",
+        "url": "https://news.pku.edu.cn/xwzh/129-126568.htm",
+        "domain": "news.pku.edu.cn",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "qualityScore": 0.855,
+        "relevanceScore": 0.597,
+        "extractionStatus": "snippet_only",
+        "contentHash": "a0c66ba2fe3deb0346e93e54b0f6a2cc397ff906367e79f63d0fd51f6ebb4574",
+        "excerpt": "2008/08/08 信息来源： 《人民日报》 8月8日. 清晨，经历了五大洲100多个城市、20000多名火炬手手手相传的奥运火炬，从中华民族的祖先栖息地——周口店猿人遗址开始传递，将在晚上抵达北京2008年奥运会主会场“鸟巢”，点燃高耸的主火炬塔，第二十九届奥运会将拉开盛大帷幕，一个期盼已久的伟大时刻到来了。. 这历史辉煌的一瞬，凝结着一个民族矢志不渝的追求，记录了一个国家坚定不移前进的脚步，倾注了亿万华夏儿女与世界人民共叙友谊、共享和平的真情。. 新世纪之初，已经走过了百余年风雨历程的现代奥林匹克运动会，与苦苦追求了百年奥运会梦想的中国紧紧拥抱。2001年7月13日，在莫斯科举行的国际奥委会第112次会议上，北京获得2008年奥运会主办权。. 在申办城市最后陈述中，中国奥委会名誉主席何振梁面对即将投票的国际奥委会委员动情地说：“无论你们今天做出怎样的选择都将载入史册。但是只有一种决定可以创造历史。”“如果你们把举办2008年奥运会的荣誉授予北京……7年之后，北京将让你们为今天的决定而自豪！”. 7年之后，2008年8月2日，第二十九届奥运会开幕前夕，国际奥委会主席罗格在北京奥运会主新闻中心对上百名记者说：“国际奥委会绝对不后悔将奥运会承办权交给北京。当8月8日那天到来之时，奥运会的巨大魔力和完美无瑕的组织工作将取代一切争论。”. “绿色奥运、科技奥运、人文奥运”，这是北京2008年奥运会的核心理念。有人评价说，把环境保护、科学进步、和谐相处等当今人类共同的向往与追求融入奥运会的筹备之中，这是中国对奥林匹克运动的独特理解与贡献。. 在北京和各协办城市，北京奥运会所需的37个竞赛场馆已全部投入使用。独特的建筑风格，良好的比赛设施，令人叹为观止，这是中国为奥林匹克运动留下的直接遗产。其实，在外形之内，这些场馆有着更深刻丰富的内涵：奥运村的太阳能光热系统，利用太阳能为16000多名运动员提供洗浴热水；“鸟巢”通过收集、处理雨水，年均节水近6万吨……这样的运动场馆，为重在参与的奥林匹克运动创造了条件；这样的设计思想，向体育之外的人们昭示了绿色、环保、爱护地球等人类深远的理念",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "supports",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_001"
+          }
+        ]
+      },
+      {
+        "id": "evg_002",
+        "title": "2008 年第29 屆北京奧運會 - 中華奧林匹克委員會",
+        "url": "https://www.tpenoc.net/game/beijing-2008",
+        "domain": "tpenoc.net",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.384,
+        "relevanceScore": 0.574,
+        "extractionStatus": "snippet_only",
+        "contentHash": "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01",
+        "excerpt": "北京依據國際奧林匹克委員會2001 年7 月13 日第112 屆年會的決議，成為2008 年第29 屆奧林匹克運動會的主辦城市，從2008 年8 月8 日開始至8 月24 日結束。此屆奧運會是",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_002"
+          }
+        ]
+      },
+      {
+        "id": "evg_003",
+        "title": "中国经济周刊",
+        "url": "https://paper.people.com.cn/zgjjzk/html/2009-09/28/content_355755.htm",
+        "domain": "paper.people.com.cn",
+        "sourceType": "unknown",
+        "sourceTier": "unknown",
+        "qualityScore": 0.419,
+        "relevanceScore": 0.568,
+        "extractionStatus": "snippet_only",
+        "contentHash": "f84cfd80ed20e519969ae890c6551d6f0d9f63b46f3f6b7c5bbc784cd76af73e",
+        "excerpt": "日 报周 报杂 志 人民网. # 2008年 北京奥运. 一年之后，即2009年7月27日，我们奥运村运行团队重新回到了奥运村。故地重游，已经是完全不同的景象，“村长办”的院儿关着，那已经成为一件文物。. 去年的那个时候正是紧张的时候。奥运村正式开村，第一个欢迎的是中国体育代表团，陆陆续续一直到8月9日。作为奥运村村长办公室副主任，我最重要的一部分工作是要协调安排全部204个代表团的欢迎仪式，并接待各国首脑到访。. 从奥运村开村到8月12日左右的这段时间是我最忙碌的时候。“村长办”需要和各代表团联络，确定欢迎仪式举行时间，而最难确定和最容易变化的是各国首脑的到京时间。北京奥运会期间，北京奥运村共接待了总统、总理、首相、王室成员等一类贵宾70多个，二类贵宾90多个，奥运村成为一个重要的高规格的外宾接待场所。. 为了安排好欢迎仪式，我们之前和礼宾团队做了大量的联络沟通工作，征询各代表团希望什么时间举办欢迎仪式。如果没有要求就由我们来安排时间，确定时间的同时还要确定参加人数，像一些大的代表团不可能全部人员参加。. 按国际奥委会的规定，同一时间段最多不能超过5个代表团举行欢迎仪式，而且204个代表团要在8月9日之前全部完成升旗仪式。我们最忙的两天是8月7日和9日两天，从上午10点到晚上8点，全部11个时间段里每一批都是五个代表团参加仪式。也就是说，这两天里分别都有55个代表团参加了升旗。全天时间，代表团来了又走了，而我们都要坚持在现场，非常忙碌。. 8月7日和9日这两天同时还是首脑来得最多的时候，我们要分成两部分工作，分别组织代表团和接待贵宾。因为时间实在安排不开，有的时候不得不让几个代表团的首脑参加同一批的仪式。这算是我们给各国元首创造一个交流的机会：候场的时候几个首脑也趁机走到一块儿“聊天”。. 那时候，原本就不算大的村长办的小院儿里高朋满座，我们号称转身就能遇上总统。各国元首都很轻松，有的就穿着本代表团的运动服，相互交流，那种气氛非常好。. 为了安排好贵宾接待工作，我们要与有关方面密切联系，给各位村长和副村长安排好会见时间表。而外宾的时间难以确定，有时候深夜还会修改，而只",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "refutes",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_003"
+          }
+        ]
+      },
+      {
+        "id": "evg_004",
+        "title": "2008北京奥运安保国际合作会议发表共同宣言 - 驻纽约总领事馆",
+        "url": "https://newyork.china-consulate.gov.cn/xw/200709/t20070911_4232030.htm",
+        "domain": "newyork.china-consulate.gov.cn",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "qualityScore": 0.701,
+        "relevanceScore": 0.436,
+        "extractionStatus": "snippet_only",
+        "contentHash": "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba",
+        "excerpt": "11日在北京闭幕的2008北京奥运安保国际合作会议通过并发表共同宣言，与会各方表示将在各自法律和规定范围内，加强沟通，密切协作，共同把北京奥运会办成一",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_004"
+          }
+        ]
+      },
+      {
+        "id": "evg_005",
+        "title": "北京2008年奥运会_中华人民共和国外交部",
+        "url": "https://www.mfa.gov.cn/ziliao_674904/zt_674979/ywzt_675099/2008zt_675545/2008olyzt_675573/index_5.shtml",
+        "domain": "mfa.gov.cn",
+        "sourceType": "official",
+        "sourceTier": "primary",
+        "qualityScore": 0.695,
+        "relevanceScore": 0.427,
+        "extractionStatus": "snippet_only",
+        "contentHash": "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75",
+        "excerpt": "首页 > 资料 > 专题 > 以往专题 > 2008年专题 > 北京2008年奥运会. * 奥运，心与心齐飞（2008-08-08）. * 今夜洛城不眠 今宵世界同庆——中国驻洛杉矶总领馆举办“心系北京 情牵奥运”庆祝奥运开幕座谈会暨观看开幕式活动（2008-08-08）. * 驻特多使馆隆重举办“北京欢迎你”奥运图片展（2008-08-08）. * 见证百年梦想，共享奥运荣光（2008-08-08）. * 印度新德里举办“北京2008奥林匹克文化节”（2008-08-08）. * 驻芬兰大使馆与赫尔辛基世贸中心共同举办“迎北京奥运开幕”活动（2008-08-08）. * 胡锦涛在欢迎出席北京奥运会贵宾宴会上的祝酒词(全文)（2008-08-08）. * 最精彩的奥运，更美好的世界（2008-08-08）. * 旅朝华侨、留学生欢聚中国大使馆观看北京奥运会开幕式直播（2008-08-08）. * 驻阿尔及利亚使馆举行“庆奥运招待会”（2008-08-08）. * 远在他乡 心系祖国（2008-08-08）. * 吉布提《民族报》载文热情赞扬北京奥运（2008-08-07）. ### 微信. ### 外交部发言人办公室系列账号. 联系我们 地址：北京市朝阳区朝阳门南大街2号 邮编：100701 电话：+86-10-65961114.",
+        "claimLinks": [
+          {
+            "claimId": "claim_001",
+            "relation": "context",
+            "relevanceGate": "pass",
+            "originalEvidenceId": "ev_005"
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "source": "challenge_ledger",
+        "id": "ch_001",
+        "claimId": "claim_001",
+        "claimText": "2008 年奥运会在北京举办。",
+        "challengeText": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+        "status": "dismissed",
+        "challengeScore": 1,
+        "challengeValidityScore": 1,
+        "challengeSeverityScore": null,
+        "riskImpactScore": 0,
+        "citedEvidenceIds": [
+          "ev_003"
+        ]
+      },
+      {
+        "source": "v3_rejection",
+        "claimId": "claim_001",
+        "challengeText": "No material challenge exists; the claim is universally confirmed by multiple primary official sources. Any challenge would be frivolous.",
+        "status": "self_vetoed",
+        "challengerModel": "judge_a_deepseek_flash",
+        "challengeScore": null,
+        "challengeValidityScore": null,
+        "challengeSeverityScore": null,
+        "riskImpactScore": null,
+        "reason": "challenger self score 10 < 58"
+      }
+    ],
+    "truthScoreCalculation": {
+      "version": "truth_score_v4_semantic_fact_accuracy_ledger",
+      "priorSupportScore": 98,
+      "modelFinalScores": [
+        {
+          "model": "judge_a_deepseek_flash",
+          "finalScore": 99
+        }
+      ],
+      "modelMedianScore": 99,
+      "riskPenalty": null,
+      "disagreementPenalty": null,
+      "evidencePenalty": null,
+      "deterministicScore": 98,
+      "blendedScore": 98,
+      "verificationConfidence": 0.85,
+      "reliabilityApplied": true,
+      "reliabilityCap": 85,
+      "reliabilityFloor": 15,
+      "rawTruthScore": 98,
+      "finalTruthScore": 98,
+      "finalVerdict": "supported",
+      "claims": [
+        {
+          "claimId": "claim_001",
+          "claimText": "2008 年奥运会在北京举办。",
+          "claimImportance": 1,
+          "claimScore": 98,
+          "verdict": "supported",
+          "atomicFacts": [
+            {
+              "atomicFactId": "claim_001_fact_001",
+              "text": "2008 年奥运会在北京举办。",
+              "canonicalFact": {
+                "event": "2008 Summer Olympics",
+                "time": "2008",
+                "location": "北京 / Beijing",
+                "predicate": "held in / hosted by",
+                "source": "IOC / Olympic historical record"
+              },
+              "centrality": 1,
+              "semanticAccuracyScore": 97,
+              "coverage": 1,
+              "coverageAdjustedSemanticScore": 97,
+              "challengePenalty": 0,
+              "rebuttalRecovery": 2,
+              "uncertaintyPenalty": 1,
+              "finalScore": 98,
+              "verdict": "supported",
+              "slots": [
+                {
+                  "slotId": "claim_001_slot_event",
+                  "slotType": "event",
+                  "claimedValue": "奥运会 / Olympics",
+                  "canonicalValue": "2008 Summer Olympics",
+                  "relation": "compatible_generalization",
+                  "matchScore": 0.9,
+                  "weight": 0.25,
+                  "weightedContribution": 0.225,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+                },
+                {
+                  "slotId": "claim_001_slot_time",
+                  "slotType": "time",
+                  "claimedValue": "2008",
+                  "canonicalValue": "2008",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.2,
+                  "weightedContribution": 0.2,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed year matches the canonical year."
+                },
+                {
+                  "slotId": "claim_001_slot_location",
+                  "slotType": "location",
+                  "claimedValue": "北京",
+                  "canonicalValue": "北京 / Beijing",
+                  "relation": "exact_match",
+                  "matchScore": 1,
+                  "weight": 0.35,
+                  "weightedContribution": 0.35,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "The claimed host city matches the canonical host city."
+                },
+                {
+                  "slotId": "claim_001_slot_predicate",
+                  "slotType": "predicate",
+                  "claimedValue": "举办 / held in",
+                  "canonicalValue": "held in / hosted by",
+                  "relation": "equivalent",
+                  "matchScore": 0.95,
+                  "weight": 0.2,
+                  "weightedContribution": 0.19,
+                  "evidenceIds": [
+                    "ev_001",
+                    "ev_002",
+                    "ev_003",
+                    "ev_004",
+                    "ev_005"
+                  ],
+                  "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+                }
+              ],
+              "challengeClusters": [
+                {
+                  "id": "ch_001",
+                  "status": "dismissed",
+                  "text": "Evidence Room 中存在疑似反驳、澄清或修正 claim 的证据，需要优先核对 claim 是否被夸大、误传或细节错误。",
+                  "score": 0.673,
+                  "failureMode": "source"
+                }
+              ]
+            }
+          ],
+          "capsApplied": []
+        }
+      ],
+      "topCorrectSlots": [
+        {
+          "slotId": "claim_001_slot_event",
+          "slotType": "event",
+          "claimedValue": "奥运会 / Olympics",
+          "canonicalValue": "2008 Summer Olympics",
+          "relation": "compatible_generalization",
+          "matchScore": 0.9,
+          "weight": 0.25,
+          "weightedContribution": 0.225,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claim refers to the Olympics; in the 2008 context this is a compatible generalization of the Summer Olympics."
+        },
+        {
+          "slotId": "claim_001_slot_time",
+          "slotType": "time",
+          "claimedValue": "2008",
+          "canonicalValue": "2008",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.2,
+          "weightedContribution": 0.2,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed year matches the canonical year."
+        },
+        {
+          "slotId": "claim_001_slot_location",
+          "slotType": "location",
+          "claimedValue": "北京",
+          "canonicalValue": "北京 / Beijing",
+          "relation": "exact_match",
+          "matchScore": 1,
+          "weight": 0.35,
+          "weightedContribution": 0.35,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "The claimed host city matches the canonical host city."
+        },
+        {
+          "slotId": "claim_001_slot_predicate",
+          "slotType": "predicate",
+          "claimedValue": "举办 / held in",
+          "canonicalValue": "held in / hosted by",
+          "relation": "equivalent",
+          "matchScore": 0.95,
+          "weight": 0.2,
+          "weightedContribution": 0.19,
+          "evidenceIds": [
+            "ev_001",
+            "ev_002",
+            "ev_003",
+            "ev_004",
+            "ev_005"
+          ],
+          "rationale": "“举办” is semantically equivalent to being held in or hosted by for this event."
+        }
+      ],
+      "topIncorrectSlots": [],
+      "topIncompleteSlots": [],
+      "topUnverifiedSlots": [],
+      "scoreLedger": [
+        {
+          "step": "semantic_accuracy",
+          "score": 97,
+          "rationale": "Weighted sum of slot match scores."
+        },
+        {
+          "step": "coverage_adjustment",
+          "score": 97,
+          "rationale": "Coverage adjustment keeps underspecified facts away from artificial certainty."
+        },
+        {
+          "step": "challenge_penalty",
+          "delta": 0,
+          "rationale": "Penalty from unresolved/upheld challenges that are not merely source-quality objections."
+        },
+        {
+          "step": "rebuttal_recovery",
+          "delta": 2,
+          "rationale": "Recovery from dismissed challenges."
+        },
+        {
+          "step": "uncertainty_penalty",
+          "delta": -1,
+          "rationale": "Penalty for low checkability, missing evidence, or model disagreement."
+        },
+        {
+          "step": "final_claim_score",
+          "score": 98,
+          "rationale": "Final claim-level semantic truth score."
+        }
+      ],
+      "calibrationWarnings": [],
+      "indictmentCount": 0,
+      "formula": "finalTruthScore = weightedAverage(claim.semanticTruthScore.claimScore); verification confidence is tracked separately from semantic truth."
+    }
+  },
+  "scoreSemantics": {
+    "truthScoreBands": [
+      {
+        "id": "highly_credible",
+        "min": 85,
+        "max": 100,
+        "verdict": "supported",
+        "label": "Highly Credible",
+        "zhLabel": "基本可信",
+        "description": "Strong support from evidence and no material unresolved challenge."
+      },
+      {
+        "id": "mostly_correct",
+        "min": 75,
+        "max": 84,
+        "verdict": "mostly_correct",
+        "label": "Mostly Correct",
+        "zhLabel": "大体正确但有限定",
+        "description": "The core fact is supported, but one or more qualifiers, scope details, or caveats are incomplete."
+      },
+      {
+        "id": "partially_correct",
+        "min": 60,
+        "max": 74,
+        "verdict": "partially_correct",
+        "label": "Partially Correct",
+        "zhLabel": "部分正确 / 表达不完整",
+        "description": "The claim captures a real subset or overlap of the canonical fact, but omits or overstates important scope."
+      },
+      {
+        "id": "uncertain_mixed",
+        "min": 45,
+        "max": 59,
+        "verdict": "uncertain",
+        "label": "Uncertain / Mixed",
+        "zhLabel": "证据混合或不足",
+        "description": "Evidence is insufficient, mixed, or materially disputed."
+      },
+      {
+        "id": "likely_false",
+        "min": 25,
+        "max": 44,
+        "verdict": "likely_refuted",
+        "label": "Likely False",
+        "zhLabel": "大概率不实",
+        "description": "Evidence and unresolved challenges lean against the claim."
+      },
+      {
+        "id": "highly_doubtful",
+        "min": 0,
+        "max": 24,
+        "verdict": "refuted",
+        "label": "Highly Doubtful",
+        "zhLabel": "基本不可信",
+        "description": "Strong refutation or severe unresolved contradictions."
+      }
+    ],
+    "dimensions": {
+      "priorSupportScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Prior Support Score",
+        "zhName": "先验支持分",
+        "description": "V2 evidence + verifier prior before the V3 adversarial indictment process. This is not the final Truth Score."
+      },
+      "challengeValidityScore": {
+        "direction": "higher_means_challenge_more_valid",
+        "publicName": "Challenge Validity",
+        "zhName": "质疑成立度",
+        "description": "How credible an admitted challenge is, based on challenger self-score and juror confidence."
+      },
+      "challengeSeverityScore": {
+        "direction": "higher_means_more_damage_if_valid",
+        "publicName": "Challenge Severity",
+        "zhName": "质疑严重度",
+        "description": "How damaging the challenge would be to truthfulness if valid."
+      },
+      "riskImpactScore": {
+        "direction": "higher_means_more_downside_risk",
+        "publicName": "Risk Impact",
+        "zhName": "风险杀伤力",
+        "description": "Combined downside risk from challenge validity and severity."
+      },
+      "truthScore": {
+        "direction": "higher_supports_truth",
+        "publicName": "Truth Score",
+        "zhName": "真相分",
+        "description": "Final event-level V3 truthfulness score. This is the only score exposed as Truth Score."
+      }
+    },
+    "rule": "Only final event-level V3 output is called Truth Score. V2-derived claim score is Prior Support Score; admitted challenges use Validity, Severity, and Risk Impact."
+  },
+  "promptRegistry": {
+    "version": "gta_prompt_registry_v1.0.0",
+    "metaVerdictSchemaVersion": "meta_verdict_schema_v1.0.0",
+    "modelAgnostic": true,
+    "roles": {
+      "claim_extractor": {
+        "promptId": "claim_extractor_v1",
+        "objective": "Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.",
+        "outputContract": "{\"claims\":[{\"text\":\"...\",\"category\":\"event|number|quote|causal|identity|other\",\"importance\":\"high|medium|low\"}]}"
+      },
+      "verifier": {
+        "promptId": "verifier_v1",
+        "objective": "Judge the prior support for a claim using Evidence Room only. This is a prior support judgment, not final Truth Score.",
+        "outputContract": "{\"verdict\":\"supported|likely_supported|uncertain|likely_refuted|refuted\",\"score\":0-100,\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0}"
+      },
+      "challenger": {
+        "promptId": "challenger_v1",
+        "objective": "Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"challengeText\":\"one atomic challenge\",\"reasonClaim\":\"one atomic reason\",\"failureMode\":\"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other\",\"requiredEvidence\":[\"...\"],\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "rebuttal_reviewer": {
+        "promptId": "rebuttal_reviewer_v1",
+        "objective": "Review whether a challenge is resolved, supported, or still uncertain using Evidence Room only.",
+        "outputContract": "{\"position\":\"dismiss|support|uncertain\",\"reasoning\":\"one concise evidence-grounded reason\",\"citedEvidenceIds\":[\"ev_001\"],\"confidence\":0.0,\"evidenceSufficiency\":\"sufficient|partial|insufficient\",\"recommendedStatus\":\"dismissed|upheld|unresolved\",\"missingEvidence\":[\"...\"],\"remainingUncertainty\":\"...\"}"
+      },
+      "juror": {
+        "promptId": "juror_v1",
+        "objective": "Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeValidityScore\":0-100,\"isDuplicate\":false,\"duplicateOfEntryId\":\"optional\",\"reasonClaim\":\"one atomic reason\",\"citedEvidenceIds\":[\"ev_001\"],\"suggestedSearchQueries\":[\"...\"]}"
+      },
+      "severity_assessor": {
+        "promptId": "severity_assessor_v1",
+        "objective": "Score how damaging an admitted challenge would be to final truthfulness if the challenge is valid.",
+        "outputContract": "{\"confidenceScore\":0-100,\"challengeSeverityScore\":0-100,\"severityScore\":0-100,\"reasonClaim\":\"one atomic severity reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      },
+      "final_aggregator": {
+        "promptId": "final_aggregator_v1",
+        "objective": "Produce the final event-level Truth Score from prior support, admitted challenge validity/severity/risk, and model disagreement.",
+        "outputContract": "{\"confidenceScore\":0-100,\"finalScore\":0-100,\"summaryReasonClaim\":\"one atomic event-level reason\",\"reasonClaim\":\"same or shorter reason\",\"citedEvidenceIds\":[\"ev_001\"]}"
+      }
+    },
+    "qualityChecklist": [
+      "Source authority: prefer primary/official/on-chain/security/fact-check sources; treat social/blog/listing pages as weaker unless independently corroborated.",
+      "Timeliness: check whether evidence date and claim time scope align; stale evidence cannot settle a recent claim without continuity.",
+      "Contradictions: actively identify direct conflicts, corrections, denials, retractions, and mismatched numbers/times/entities.",
+      "Reasoning quality: avoid circular citations, source laundering, hasty generalization, false equivalence, and unsupported causal leaps.",
+      "Multimedia: if the claim depends on image/video/audio, look for provenance, original upload, metadata/context, manipulation/deepfake signs, and independent corroboration.",
+      "Debunking: look for fact-checks, official clarifications, community notes, security postmortems, or credible debunk reports.",
+      "Citation discipline: cite only evidence IDs present in Evidence Room; if no evidence supports a statement, say it is an evidence gap.",
+      "Uncertainty: when evidence is insufficient, output uncertainty instead of inventing facts."
+    ],
+    "scoreSemantics": {
+      "truthScore": "0=basically false, 45-69=uncertain/mixed, 85-100=basically credible. Only final_aggregator outputs Truth Score.",
+      "priorSupportScore": "Initial evidence/verifier support before V3 adversarial review; not final Truth Score.",
+      "challengeValidityScore": "0-100: how likely the challenge is valid.",
+      "challengeSeverityScore": "0-100: how damaging the challenge would be if valid.",
+      "riskImpactScore": "0-100: combined downside risk from validity × severity."
+    }
+  },
+  "globalEvidenceSummary": {
+    "evidenceCount": 5,
+    "supportCount": 1,
+    "refuteCount": 1,
+    "contextCount": 3,
+    "unknownCount": 0,
+    "primarySourceCount": 3,
+    "independentDomainCount": 5,
+    "duplicateCount": 0,
+    "lowRelevanceCount": 0,
+    "averageQualityScore": 0.611,
+    "averageRelevanceScore": 0.52,
+    "conflictLevel": 0.45,
+    "freshnessSummary": "mostly_old_or_unknown",
+    "sourceTypeDistribution": {
+      "official": 3,
+      "unknown": 2
+    }
+  },
+  "convergenceSummary": {
+    "totalRounds": 1,
+    "totalFollowUpSearches": 0,
+    "unresolvedHighRiskCount": 0,
+    "stopReasons": [
+      "no_high_risk_unresolved_challenge"
+    ]
+  },
+  "overallPriorSupport": {
+    "priorSupportScore": 98,
+    "priorSupportVerdict": "supported",
+    "priorSupportBand": {
+      "score": 98,
+      "bandId": "highly_credible",
+      "verdict": "supported",
+      "label": "Highly Credible",
+      "zhLabel": "基本可信",
+      "description": "Strong support from evidence and no material unresolved challenge."
+    },
+    "summary": "Overall prior support score is 98. 1 claim(s) were reviewed, with 0 suspicious point(s), 0 follow-up search(es), and 0 disputed model consensus result(s).",
+    "whyNotHigher": [
+      "At least one evidence item appears to refute or correct the claim.",
+      "Claim ambiguity remains: subject_or_entity_is_underspecified",
+      "FalseRisk remains elevated after evidence and challenge review.",
+      "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+      "Risk contribution: subject_or_entity_is_underspecified"
+    ],
+    "whyNotLower": [
+      "Evidence Room contains external evidence related to the claim.",
+      "At least one evidence item appears to support the claim.",
+      "Evidence comes from multiple independent semantic clusters or domains.",
+      "At least one challenge was dismissed by rebuttal review.",
+      "Independent vendor models were broadly aligned."
+    ]
+  },
+  "overallVerdict": "supported",
+  "truthScore": 98,
+  "summary": "Truth Score v3 is 98 (Highly Credible, agreement=high). 1 claim(s) were reviewed, 0 indictment item(s) were admitted, max risk impact is 0, 0 high-severity item(s) remain, and 0 prior/final conflict(s) were detected. Reliability Gate lowered verification confidence from 0.89 to 0.85 (limited) without altering semantic Truth Score.",
+  "whyNotHigher": [
+    "At least one evidence item appears to refute or correct the claim.",
+    "Claim ambiguity remains: subject_or_entity_is_underspecified",
+    "FalseRisk remains elevated after evidence and challenge review.",
+    "Risk contribution: Refutation/correction language was detected and lexical overlap with the claim is 0.348.",
+    "Risk contribution: subject_or_entity_is_underspecified",
+    "本次核验存在模型调用降级或非 Gonka 运行模式，结论可信度需人工复核。",
+    "可靠性限制：使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。",
+    "可靠性限制：V3 存在同模型多身份，不能作为多模型独立性证明。",
+    "可靠性限制：7 次模型调用缺少可审计 request id。"
+  ],
+  "whyNotLower": [
+    "Evidence Room contains external evidence related to the claim.",
+    "At least one evidence item appears to support the claim.",
+    "Evidence comes from multiple independent semantic clusters or domains.",
+    "At least one challenge was dismissed by rebuttal review.",
+    "Independent vendor models were broadly aligned.",
+    "V3 留痕显示部分候选质疑被自查、陪审或去重驳回，并非所有攻击都进入罪证室。",
+    "终审三模型最终分数未出现方向性强冲突。"
+  ],
+  "warnings": [
+    "Using project model-routing.json with provider credentials resolved from local SQLite secret DB; report will be marked model_routing_debug.",
+    "V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.",
+    "Runtime compacted repeated routing V3 participants to one real DeepSeek call per V3 role for baseline latency.",
+    "Model returned no challenge for claim_001; generated 1 rule-based challenge(s) from Evidence Room signals."
+  ],
+  "audit": {
+    "claimHashes": [
+      "7a665ed12c34bcd3e755a9a8880a7343a427f3f8ed9826c4f5beafd98a4d6fa2"
+    ],
+    "eventEvidenceIndexHash": "fef6d42957a4fa0d58c2f9382c52b840334004f170f8f88802d16771cab117e3",
+    "contentHashes": [
+      "a0c66ba2fe3deb0346e93e54b0f6a2cc397ff906367e79f63d0fd51f6ebb4574",
+      "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01",
+      "f84cfd80ed20e519969ae890c6551d6f0d9f63b46f3f6b7c5bbc784cd76af73e",
+      "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba",
+      "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75"
+    ],
+    "excerptHashes": [
+      "88308053c8772b43ccec02c53951bf26fcb7d547a65b239f23a51a7ffc9813fd",
+      "3d9d133a73958f73783bbc9b6e1b0f1b88e9b02af933c84d9e4cb7e9d8f40d01",
+      "74479f500433b86ebd13c16edeb4ac6a87c63e635156b25548f839651af9694e",
+      "ddedceb3193c99b8be2bfa173508cb72cfb79aeefa3caa3acd7899140af1d0ba",
+      "2165858a72309b2f50a8f264794f1c6083b1f0ede41b7ca44d5b46ea6bcc6c75"
+    ],
+    "claimEvidenceViewHashes": [
+      "63572970870906b3a55d89832d541d8695f239f301eed41e3d3a7d5fad342e40"
+    ],
+    "evidenceHashes": [
+      "b90e465e0f27ef63395579df61c9b01aedb2a4d5eda84ec48f1db28e000fb593",
+      "9c8c15729a968383da86bb397539db929753113e587ec3300f1492c1b8393c5b",
+      "048c2e631c286ff4e28ec24eeb419cfe9bd74040d11db30c558bd233c885147e",
+      "3f9ceea3613527cdf1623bca8beca08b03894dfe1a28727f042807704986449b",
+      "7ed277a0e540a0a730b870a226a3bd0371f2774f4446464ad985df9f0e4ee293"
+    ],
+    "evidenceRoomHashes": [
+      "7150520dd10f716b55bbc10d5abe20783983d12a3b261e54c7a7b155760f84a2"
+    ],
+    "challengeLedgerHashes": [
+      "ed285a2651eb41d5a34d2e0241fab72f175016b5d8f52d0315c8a41effea4781"
+    ],
+    "indictmentRoomHashes": [
+      "229f6e935a5e887034714f65c5a33b1cd9dab2edd8e12373e7ac31a45988aa4a",
+      "c12b7f8431afede790ad30f8b88867cb54ca0c24d7d405d0b683a095315de161"
+    ],
+    "reportHash": "d50755804682d4454a717846c95a662ae305f45038d385224b6e08a77544ffb3",
+    "gonkaRequestIds": [],
+    "modelTraces": [
+      {
+        "role": "claim_extractor",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "c0b60de2-e712-4505-8dbe-c112f1328449",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 536,
+          "completionTokens": 83,
+          "totalTokens": 619
+        },
+        "inputHash": "8b58b2f473757aa7c07315c9e629306d7fd48c456d85d5bd47db7b2180d4a412",
+        "outputHash": "93eb0761fc4f976035d58568ad52ad9860d83bde9cb45997581917c44d0e023e",
+        "latencyMs": 2685,
+        "createdAt": "2026-07-09T00:50:11.702Z"
+      },
+      {
+        "role": "verifier_b",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "49ad49fe-0505-4542-b9c2-8d6fc33e9cae",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 11967,
+          "completionTokens": 223,
+          "totalTokens": 12190
+        },
+        "inputHash": "c57b089e4c6f2338543991082a940d459706283777737f23934a6ced05dac6ad",
+        "outputHash": "d24035add9ac6e6e2f039b722c155e81c1b54b09ed159472237c58f4e832ba59",
+        "latencyMs": 3446,
+        "createdAt": "2026-07-09T00:50:20.762Z"
+      },
+      {
+        "role": "verifier_a",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "36368c29-7078-4e0f-ac77-446955c23b7b",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 11967,
+          "completionTokens": 266,
+          "totalTokens": 12233
+        },
+        "inputHash": "4b0b82358a7afd2c0754f6fddb519bad69a1aa849bf4272438300b9264805347",
+        "outputHash": "d8157a7ed911e630df124ec395a5862760b9c5ac2dfba273e7ff0267c590f3a6",
+        "latencyMs": 4138,
+        "createdAt": "2026-07-09T00:50:21.452Z"
+      },
+      {
+        "role": "challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "e2f8f3d7-88a7-4ebd-9198-e4a25b50390c",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 12031,
+          "completionTokens": 870,
+          "totalTokens": 12901
+        },
+        "inputHash": "c35f66b71b8740108878ac9d7234c5b0dd77032117dde290e7768ee96a08e7ed",
+        "outputHash": "35433fe5a77c95a626ecc71711b92892b71139a9cb273421671e8646ce93ed89",
+        "latencyMs": 8986,
+        "createdAt": "2026-07-09T00:50:26.303Z"
+      },
+      {
+        "role": "rebutter",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "3e16697a-38fe-4963-83c1-7dfb1d09a2fa",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 12467,
+          "completionTokens": 568,
+          "totalTokens": 13035
+        },
+        "inputHash": "86d8f708c582cf002fe52bfa95a83ede6ebeaab9b9fcfac14e0307a3a92cf93e",
+        "outputHash": "bdfc7ed042bad0c35a2be08dffd1a6848034366f2a2cd6e6fec5dbf45bffed30",
+        "latencyMs": 6681,
+        "createdAt": "2026-07-09T00:50:32.985Z"
+      },
+      {
+        "role": "v3_challenger",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "72be1f2d-eb3b-4807-92f7-0098dba82729",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 12560,
+          "completionTokens": 675,
+          "totalTokens": 13235
+        },
+        "inputHash": "990d60f16e09142a62b12eea2f3cca91bd82a01c3d5d9048ea7fb9f5929a32b9",
+        "outputHash": "07692f95ccd9182ccd74fee389497a5043fc8935a1f0a0a2febd0f6ca72a461c",
+        "latencyMs": 7787,
+        "createdAt": "2026-07-09T00:50:40.774Z"
+      },
+      {
+        "role": "v3_final_aggregator",
+        "provider": "routing:deepseek",
+        "model": "deepseek-v4-flash",
+        "routeLabel": "deepseek/deepseek-v4-flash",
+        "responseId": "db7d7729-73e7-4e3c-a1f5-026d6ac50120",
+        "requestIdUnavailable": true,
+        "fallback": false,
+        "repaired": false,
+        "usage": {
+          "promptTokens": 6808,
+          "completionTokens": 335,
+          "totalTokens": 7143
+        },
+        "inputHash": "a1f761e2bf8ebe703240acbaa0fdf7ad9dcde5f1e580c7b8c32b483c57234e21",
+        "outputHash": "4058d937dcc525cadb8362a7664561a3708505dbada88e0651394a465a2098e3",
+        "latencyMs": 4582,
+        "createdAt": "2026-07-09T00:50:45.363Z"
+      }
+    ],
+    "onChainAnchor": {
+      "method": "opentimestamps",
+      "timestampProof": "ots-pending:8d0c53379443aa35bfff08fee42592fe573067687f1a91a638937d7f71489ca5",
+      "anchoredAt": "2026-07-09T00:50:45.369Z",
+      "status": "pending_local_proof",
+      "note": "No chain credentials were configured; the report hash is packaged as a transparent pending timestamp proof for later broadcast."
+    }
+  }
+}

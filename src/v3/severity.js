@@ -1,7 +1,7 @@
 import { runMetaVerdict, clampScore } from './metaVerdict.js';
 import { calculateRiskImpactScore } from '../scoring/scoreSemantics.js';
 
-export async function assessIndictmentSeverity({ entries, claimReports, participants, modelProvider, traces, warnings = [], config }) {
+export async function assessIndictmentSeverity({ entries, claimReports, participants, modelProvider, traces, warnings = [], config, eventSink }) {
   const params = config.v3 || {};
   for (const entry of entries) {
     const claimReport = claimReports.find((item) => item.claim.id === entry.claimId);
@@ -9,7 +9,9 @@ export async function assessIndictmentSeverity({ entries, claimReports, particip
     const evidenceRoom = claimReport?.evidenceRoom || { evidences: [], roomHash: '' };
     const scores = [];
     const verdicts = [];
+    await eventSink?.emit({ type: 'severity.started', stage: 'severity', claimId: entry.claimId, payload: { entryId: entry.id, participantCount: participants.length } });
     for (const participant of participants) {
+      await eventSink?.emit({ type: 'model.role_assigned', stage: 'severity', claimId: entry.claimId, model: publicModel(participant), payload: { entryId: entry.id, status: 'active' } });
       const verdict = await runMetaVerdict({
         role: 'severity_assessor',
         modelIdentity: participant,
@@ -25,9 +27,11 @@ export async function assessIndictmentSeverity({ entries, claimReports, particip
         searchProvider: null,
         budget: { maxSearchCalls: 0 },
         warnings,
+        eventSink,
       });
       verdicts.push(verdict.record);
       scores.push(clampScore(verdict.json.severityScore ?? verdict.json.confidenceScore ?? verdict.record.confidenceScore, 50));
+      await eventSink?.emit({ type: 'severity.model_scored', stage: 'severity', claimId: entry.claimId, model: publicModel(participant), payload: { entryId: entry.id, modelScore: scores.at(-1), completedScores: [...scores], currentAverage: Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length), complete: scores.length === participants.length } });
     }
     const avgScore = Math.round(scores.reduce((sum, score) => sum + score, 0) / Math.max(1, scores.length));
     entry.challengeValidityScore = Math.round(((entry.challengerSelfScore || 50) + (entry.jurorAvgScore || 50)) / 2);
@@ -39,8 +43,13 @@ export async function assessIndictmentSeverity({ entries, claimReports, particip
       disagreement: classifyDisagreement(scores, params.severityHighDisagreementGap ?? 30, params.severityMediumDisagreementGap ?? 15),
       metaVerdictIds: verdicts.map((record) => record.id),
     };
+    await eventSink?.emit({ type: 'severity.completed', stage: 'severity', claimId: entry.claimId, payload: { entryId: entry.id, challengeValidityScore: entry.challengeValidityScore, challengeSeverityScore: entry.challengeSeverityScore, riskImpactScore: entry.riskImpactScore, scores, avgScore, disagreement: entry.severity.disagreement } });
   }
   return entries;
+}
+
+function publicModel(participant) {
+  return { label: participant.label, providerId: participant.providerId, modelId: participant.modelId || participant.model, role: 'severity_assessor', realIdentity: participant.realIdentity !== false };
 }
 
 export function classifyDisagreement(scores, highGap = 30, mediumGap = 15) {
