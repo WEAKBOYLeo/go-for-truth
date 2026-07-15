@@ -37,11 +37,15 @@ test('web API creates async tasks, serves snapshot/SSE/report, and static assets
     const invalidLanguage = await fetch(`${baseUrl}/api/verifications`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'This statement is long enough to verify.', language: 'fr' }) });
     assert.equal(invalidLanguage.status, 400);
 
+    const invalidBudget = await fetch(`${baseUrl}/api/verifications`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'This statement is long enough to verify.', budgetMode: 'unbounded' }) });
+    assert.equal(invalidBudget.status, 400);
+
     const createdResponse = await fetch(`${baseUrl}/api/verifications`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'This statement is long enough for asynchronous fact verification.', budgetMode: 'fast', language: 'en' }) });
     assert.equal(createdResponse.status, 202);
     const created = await createdResponse.json();
     assert.match(created.taskId, /^verify_/);
     assert.equal(created.language, 'en');
+    assert.equal(created.budgetMode, 'fast');
 
     let snapshot;
     for (let attempt = 0; attempt < 30; attempt += 1) {
@@ -51,6 +55,7 @@ test('web API creates async tasks, serves snapshot/SSE/report, and static assets
     }
     assert.equal(snapshot.status, 'completed');
     assert.equal(snapshot.language, 'en');
+    assert.equal(snapshot.budgetMode, 'fast');
     assert.equal(snapshot.progress.evidenceCount, 1);
 
     const reportResponse = await fetch(`${baseUrl}${created.reportUrl}`);
@@ -59,9 +64,10 @@ test('web API creates async tasks, serves snapshot/SSE/report, and static assets
     assert.equal(report.truthScore, 72);
     assert.equal(report.outputLanguage, 'en');
 
-    const urlCreatedResponse = await fetch(`${baseUrl}/api/verifications`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inputType: 'url', url: 'https://example.com/article', language: 'zh' }) });
+    const urlCreatedResponse = await fetch(`${baseUrl}/api/verifications`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inputType: 'url', url: 'https://example.com/article', budgetMode: 'forever', language: 'zh' }) });
     assert.equal(urlCreatedResponse.status, 202);
     const urlCreated = await urlCreatedResponse.json();
+    assert.equal(urlCreated.budgetMode, 'forever');
     let urlSnapshot;
     for (let attempt = 0; attempt < 30; attempt += 1) {
       urlSnapshot = await (await fetch(`${baseUrl}${urlCreated.snapshotUrl}`)).json();

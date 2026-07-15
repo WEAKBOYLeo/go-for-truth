@@ -40,7 +40,7 @@ export function loadConfig(options = {}) {
     piModelsPath: process.env.PI_MODELS_PATH || '',
     modelRoutingPath: options.modelRoutingPath || process.env.GTA_MODEL_ROUTING_PATH || 'model-routing.json',
     modelSecretDbPath: options.modelSecretDbPath || process.env.GTA_MODEL_SECRET_DB || '',
-    budgetMode: options.budgetMode || process.env.GTA_BUDGET_MODE || 'normal',
+    budgetMode: options.budgetMode || process.env.GTA_BUDGET_MODE || 'medium',
     outputLanguage: normalizeOutputLanguage(options.outputLanguage || process.env.GTA_OUTPUT_LANGUAGE || 'zh'),
     stageLogLevel: options.stageLogLevel || process.env.GTA_STAGE_LOG_LEVEL || 'summary',
     cwd: options.cwd || process.cwd(),

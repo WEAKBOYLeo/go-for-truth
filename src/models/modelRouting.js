@@ -81,14 +81,17 @@ export function buildV3ParticipantsFromRouting(config, warnings = []) {
   });
 
   const seen = new Set();
-  return resolved
-    .filter((participant) => !seen.has(participant.model) && seen.add(participant.model))
-    .map((participant, index) => ({
+  return resolved.map((participant, index) => {
+    const duplicateModel = seen.has(participant.model);
+    seen.add(participant.model);
+    return {
       ...participant,
-      label: `judge_${String.fromCharCode(97 + index)}`,
-      realIdentity: true,
-      independence: 'unique_model',
-    }));
+      label: `judge_${String.fromCharCode(97 + index)}${duplicateModel ? '_simulated' : ''}`,
+      realIdentity: !duplicateModel,
+      independence: duplicateModel ? 'reused_model_clean_prompt' : 'unique_model',
+      ...(duplicateModel ? { simulationNote: 'This seat reuses an available model with an independent clean prompt and separate request trace.' } : {}),
+    };
+  });
 }
 
 export function describeLoadedRouting(loadedRouting) {
@@ -117,16 +120,17 @@ function describeV3Participants(participants) {
       label: participant.label || `judge_${String.fromCharCode(97 + index)}`,
       route: sanitizeRouteSpec(participant.route || participant.model || participant),
     }))
-    .filter((participant) => {
+    .map((participant, index) => {
       const key = `${participant.route.providerId}/${participant.route.modelId}`;
-      return !seen.has(key) && seen.add(key);
-    })
-    .map((participant, index) => ({
-      ...participant,
-      label: `judge_${String.fromCharCode(97 + index)}`,
-      realIdentity: true,
-      independence: 'unique_model',
-    }));
+      const duplicateModel = seen.has(key);
+      seen.add(key);
+      return {
+        ...participant,
+        label: `judge_${String.fromCharCode(97 + index)}${duplicateModel ? '_simulated' : ''}`,
+        realIdentity: !duplicateModel,
+        independence: duplicateModel ? 'reused_model_clean_prompt' : 'unique_model',
+      };
+    });
 }
 
 function resolveRoutingPath(config) {

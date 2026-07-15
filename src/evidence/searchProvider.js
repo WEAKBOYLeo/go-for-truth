@@ -86,8 +86,12 @@ class TavilyCliSearchProvider {
     const startedAt = Date.now();
     try {
       const args = ['search', query, '--json', '--max-results', String(options.maxResults || 5)];
+      if (options.searchDepth) args.push('--depth', options.searchDepth);
       if (options.topic) args.push('--topic', options.topic);
       if (options.timeRange) args.push('--time-range', options.timeRange);
+      if (options.includeDomains?.length) args.push('--include-domains', options.includeDomains.join(','));
+      if (options.excludeDomains?.length) args.push('--exclude-domains', options.excludeDomains.join(','));
+      if (options.chunksPerSource) args.push('--chunks-per-source', String(options.chunksPerSource));
 
       const { stdout } = await execFileAsync(this.command, args, {
         encoding: 'utf8',
@@ -126,10 +130,15 @@ class TavilyApiSearchProvider {
       api_key: this.apiKey,
       query,
       max_results: options.maxResults || 5,
-      search_depth: 'basic',
+      search_depth: options.searchDepth || 'basic',
       include_answer: false,
       include_raw_content: false,
     };
+    if (options.topic) payload.topic = options.topic;
+    if (options.timeRange) payload.time_range = options.timeRange;
+    if (options.includeDomains?.length) payload.include_domains = options.includeDomains;
+    if (options.excludeDomains?.length) payload.exclude_domains = options.excludeDomains;
+    if (options.chunksPerSource) payload.chunks_per_source = options.chunksPerSource;
     if (this.transport === 'curl') {
       const curlResponse = await this.searchWithCurl(payload, startedAt);
       if (curlResponse) return curlResponse;

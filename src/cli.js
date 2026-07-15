@@ -19,7 +19,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`Gonka Truth Agent V4\n\nUsage:\n  npm run verify -- --text "待核验内容" [--mock|--pi-models|--model-routing] [--budget fast|normal|strict] [--stage-log silent|summary|verbose]\n  npm run verify -- --url "https://example.com/news" [--mock|--pi-models|--model-routing] [--budget fast|normal|strict] [--stage-log silent|summary|verbose]\n`);
+  console.log(`Gonka Truth Agent V4\n\nUsage:\n  npm run verify -- --text "待核验内容" [--mock|--pi-models|--model-routing] [--budget fast|medium|forever] [--stage-log silent|summary|verbose]\n  npm run verify -- --url "https://example.com/news" [--mock|--pi-models|--model-routing] [--budget fast|medium|forever] [--stage-log silent|summary|verbose]\n`);
 }
 
 const args = parseArgs(process.argv.slice(2));

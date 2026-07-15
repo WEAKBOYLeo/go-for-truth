@@ -1,5 +1,5 @@
-export const PROMPT_REGISTRY_VERSION = 'gta_prompt_registry_v1.0.0';
-export const META_VERDICT_SCHEMA_VERSION = 'meta_verdict_schema_v1.0.0';
+export const PROMPT_REGISTRY_VERSION = 'gta_prompt_registry_v1.2.0';
+export const META_VERDICT_SCHEMA_VERSION = 'meta_verdict_schema_v1.2.0';
 
 const COMMON_SYSTEM = `You are Gonka Truth Agent, a model-agnostic fact verification component.
 Use only the provided claim anchor, Evidence Room, and pending item.
@@ -27,9 +27,9 @@ const SCORE_SEMANTICS = {
 
 const ROLE_DEFINITIONS = {
   claim_extractor: {
-    id: 'claim_extractor_v1',
-    objective: 'Extract externally verifiable atomic factual claims and filter opinions, predictions, and vague statements.',
-    outputContract: '{"claims":[{"text":"...","category":"event|number|quote|causal|identity|other","importance":"high|medium|low"}]}',
+    id: 'claim_extractor_v2',
+    objective: 'Extract externally verifiable atomic factual claims, produce aligned Chinese and English variants, classify stable/scientific/current facts, and preserve invariant entities, numbers, dates, and locations.',
+    outputContract: '{"claims":[{"text":"original-language claim","textZh":"简体中文 claim","textEn":"English claim","category":"event|number|quote|causal|identity|other","importance":"high|medium|low","claimMode":"current_event|stable_fact|scientific_fact","knowledgeDomain":"natural_history|history|anthropology|medicine|general|news","entities":["..."],"invariantSlots":{"entity":"...","number":"...","time":"...","location":"..."}}]}',
   },
   verifier: {
     id: 'verifier_v1',
@@ -42,13 +42,15 @@ const ROLE_DEFINITIONS = {
     ],
   },
   challenger: {
-    id: 'challenger_v1',
-    objective: 'Act as an adversarial prosecutor. Raise at most one concrete, non-duplicative, evidence-grounded challenge that could lower truthfulness.',
-    outputContract: '{"confidenceScore":0-100,"challengeValidityScore":0-100,"challengeText":"one atomic challenge","reasonClaim":"one atomic reason","failureMode":"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other","requiredEvidence":["..."],"citedEvidenceIds":["ev_001"],"suggestedSearchQueries":["..."]}',
+    id: 'challenger_v2',
+    objective: 'Act as an adversarial prosecutor. Raise at most one concrete, materially distinct, evidence-grounded challenge that could lower truthfulness; explicitly give up when no new challenge remains.',
+    outputContract: '{"giveUp":false,"confidenceScore":0-100,"challengeValidityScore":0-100,"challengeText":"one atomic challenge or empty when giveUp=true","reasonClaim":"one atomic reason","failureMode":"time|number|source|quote|causal|semantic|identity|multimedia|debunking|reasoning|other","requiredEvidence":["..."],"citedEvidenceIds":["ev_001"],"targetEvidenceIds":["ev_001"],"attackType":"provenance|relevance|semantic|time|scope|contradiction|independence|none","falsificationStatus":"overturned|weakened|survives|unaddressed","suggestedSearchQueries":["..."]}',
     roleFocus: [
       'Look for weak authority, missing primary source, stale evidence, contradictions, suspicious multimedia provenance, debunking reports, and reasoning gaps.',
-      'Do not invent a challenge just to be adversarial; if no material challenge exists, self-veto with a low score and explain why.',
-      'Avoid repeating existing indictment entries.',
+      'Do not invent a challenge just to be adversarial. If no materially distinct challenge exists, set giveUp=true, confidenceScore=0, leave challengeText empty, and explain why in reasonClaim.',
+      'Never repeat, paraphrase, narrow, broaden, or propose a challenge whose substance is already covered by an existing indictment entry.',
+      'A different wording, evidence citation, scope, or failure-mode label does not make an already-covered challenge new.',
+      'When requiredSupportTargets is non-empty, directly test the strong supporting evidence for provenance, relevance, semantics, time, scope, contradiction, or independence before claiming severe damage.',
     ],
   },
   rebuttal_reviewer: {
@@ -64,11 +66,12 @@ const ROLE_DEFINITIONS = {
   juror: {
     id: 'juror_v1',
     objective: 'Independently judge an adversarial candidate challenge for validity and duplication before admitting it into the indictment room.',
-    outputContract: '{"confidenceScore":0-100,"challengeValidityScore":0-100,"isDuplicate":false,"duplicateOfEntryId":"optional","reasonClaim":"one atomic reason","citedEvidenceIds":["ev_001"],"suggestedSearchQueries":["..."]}',
+    outputContract: '{"confidenceScore":0-100,"challengeValidityScore":0-100,"isDuplicate":false,"duplicateOfEntryId":"optional","reasonClaim":"one atomic reason","citedEvidenceIds":["ev_001"],"supportAttackAssessment":"overturned|weakened|survives|unaddressed","addressedSupportEvidenceIds":["ev_001"],"suggestedSearchQueries":["..."]}',
     roleFocus: [
       'Check whether the challenge is materially supported by evidence gaps, contradiction, source weakness, timeliness problems, multimedia provenance, debunking, or reasoning flaws.',
       'Reject duplicates even if wording differs but the substance is already in the indictment room.',
       'Be conservative: admission requires material risk, not a trivial caveat.',
+      'Verify whether the challenger actually addressed required strong-support evidence; do not accept a claimed falsification status without evidence-grounded reasoning.',
     ],
   },
   severity_assessor: {
@@ -146,7 +149,7 @@ export function buildPromptBundle(role, context = {}) {
     role: normalizedRole,
     promptId: definition.id,
     promptVersion: PROMPT_REGISTRY_VERSION,
-    schemaVersion: normalizedRole.startsWith('claim_') ? 'claim_extraction_schema_v1.0.0' : META_VERDICT_SCHEMA_VERSION,
+    schemaVersion: normalizedRole.startsWith('claim_') ? 'claim_extraction_schema_v2.0.0' : META_VERDICT_SCHEMA_VERSION,
     system: buildSystemPrompt(normalizedRole),
     user: buildRolePrompt(normalizedRole, context),
   };
@@ -159,7 +162,7 @@ export function promptMetadata(role) {
     role: normalizedRole,
     promptId: definition.id,
     promptVersion: PROMPT_REGISTRY_VERSION,
-    schemaVersion: normalizedRole.startsWith('claim_') ? 'claim_extraction_schema_v1.0.0' : META_VERDICT_SCHEMA_VERSION,
+    schemaVersion: normalizedRole.startsWith('claim_') ? 'claim_extraction_schema_v2.0.0' : META_VERDICT_SCHEMA_VERSION,
   };
 }
 
@@ -179,27 +182,32 @@ export function normalizeRole(role = 'verifier') {
 
 function renderContext(role, context) {
   if (role === 'claim_extractor') {
-    return `Input:\n${context.inputText || ''}`;
+    return `Input:\n${context.inputText || ''}\n\nRequirements:\n- Keep each Claim atomic and externally verifiable.\n- Return semantically aligned textZh and textEn for the same Claim.\n- Preserve every entity, number, date, location, negation, and causal relation across both variants.\n- Classify claimMode and knowledgeDomain.\n- Put stable cross-language facts into invariantSlots.`;
   }
   if (role === 'verifier') {
-    return `Claim:\n${context.claim?.text || ''}\n\nEvidence Room:\n${json(context.evidenceRoom)}`;
+    return `Claim:\n${context.claim?.text || ''}\n\nEvidence Room:\n${json(activeEvidenceRoomView(context.evidenceRoom))}`;
   }
   if (role === 'challenger') {
-    return `Claim anchor:\n${context.claim?.text || ''}\n\nEvidence Room:\n${json(context.evidenceRoom)}\n\nExisting indictments to avoid:\n${json(context.existingIndictments || context.pendingItem?.existingIndictments || [])}\n\nPending item:\n${json(context.pendingItem || {})}`;
+    return `Claim anchor:\n${context.claim?.text || ''}\n\nEvidence Room:\n${json(activeEvidenceRoomView(context.evidenceRoom))}\n\nExisting indictments to avoid:\n${json(context.existingIndictments || context.pendingItem?.existingIndictments || [])}\n\nPending item:\n${json(context.pendingItem || {})}`;
   }
   if (role === 'rebuttal_reviewer') {
-    return `Claim:\n${context.claim?.text || ''}\n\nChallenge:\n${json(context.challenge || context.pendingItem || {})}\n\nEvidence Room:\n${json(context.evidenceRoom)}`;
+    return `Claim:\n${context.claim?.text || ''}\n\nChallenge:\n${json(context.challenge || context.pendingItem || {})}\n\nEvidence Room:\n${json(activeEvidenceRoomView(context.evidenceRoom))}`;
   }
   if (role === 'juror') {
-    return `Claim anchor:\n${context.claim?.text || ''}\n\nCandidate challenge:\n${context.pendingItem?.challengeText || context.challenge?.text || ''}\n\nExisting indictment room:\n${json(context.pendingItem?.existingIndictments || [])}\n\nEvidence Room:\n${json(context.evidenceRoom)}\n\nPending item:\n${json(context.pendingItem || {})}`;
+    return `Claim anchor:\n${context.claim?.text || ''}\n\nCandidate challenge:\n${context.pendingItem?.challengeText || context.challenge?.text || ''}\n\nExisting indictment room:\n${json(context.pendingItem?.existingIndictments || [])}\n\nEvidence Room:\n${json(activeEvidenceRoomView(context.evidenceRoom))}\n\nPending item:\n${json(context.pendingItem || {})}`;
   }
   if (role === 'severity_assessor') {
-    return `Claim anchor:\n${context.claim?.text || ''}\n\nAdmitted indictment entry:\n${json(context.pendingItem?.entry || context.entry || context.pendingItem || {})}\n\nEvidence Room:\n${json(context.evidenceRoom)}`;
+    return `Claim anchor:\n${context.claim?.text || ''}\n\nAdmitted indictment entry:\n${json(context.pendingItem?.entry || context.entry || context.pendingItem || {})}\n\nEvidence Room:\n${json(activeEvidenceRoomView(context.evidenceRoom))}`;
   }
   if (role === 'final_aggregator') {
-    return `Event claim anchor:\n${context.claim?.text || ''}\n\nFinal aggregation materials:\n${json(context.pendingItem || {})}\n\nEvidence Room snapshot:\n${json(context.evidenceRoom)}`;
+    return `Event claim anchor:\n${context.claim?.text || ''}\n\nFinal aggregation materials:\n${json(context.pendingItem || {})}\n\nEvidence Room snapshot:\n${json(activeEvidenceRoomView(context.evidenceRoom))}`;
   }
   return `Context:\n${json(context)}`;
+}
+
+function activeEvidenceRoomView(room = {}) {
+  const { rejectedEvidence: _rejected, quarantinedEvidence: _quarantined, ...active } = room || {};
+  return active;
 }
 
 function json(value) {

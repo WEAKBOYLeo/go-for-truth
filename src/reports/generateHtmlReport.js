@@ -195,10 +195,11 @@ function renderRuntime(runtime) {
   const summary = runtime.stageSummary || {};
   return `<section><h2>Runtime Budget & Stage Timeline</h2>
     <div class="grid">
-      <div class="card"><div class="label">Budget</div><div class="value">${escapeHtml(budget.mode || summary.budgetMode || 'unknown')}</div></div>
+      <div class="card"><div class="label">Challenge intensity</div><div class="value">${escapeHtml(budget.challengeIntensity || budget.mode || summary.budgetMode || 'unknown')}</div></div>
       <div class="card"><div class="label">Max claims</div><div class="value">${escapeHtml(budget.maxClaims ?? 'n/a')}</div></div>
       <div class="card"><div class="label">Initial queries</div><div class="value">${escapeHtml(budget.initialQueryBudget ?? 'n/a')}</div></div>
       <div class="card"><div class="label">V3 cycles</div><div class="value">${escapeHtml(budget.v3MaxChallengeCycles ?? 'n/a')}</div></div>
+      <div class="card"><div class="label">Challenge search cycles</div><div class="value">${escapeHtml(budget.v3ChallengeSearchCycles ?? 'n/a')}</div></div>
       <div class="card"><div class="label">Saturation cycles</div><div class="value">${escapeHtml(budget.v3RequiredSaturationCycles ?? 'n/a')}</div></div>
       <div class="card"><div class="label">Stage duration</div><div class="value">${escapeHtml(summary.totalDurationMs ?? 0)}ms</div></div>
     </div>
@@ -219,10 +220,12 @@ function renderV3Protocol(report) {
     <div class="grid">
       <div class="card"><div class="label">Self-veto</div><div class="value">${escapeHtml(report.v3Protocol.selfVetoThreshold)}</div></div>
       <div class="card"><div class="label">Jury admission</div><div class="value">${escapeHtml(report.v3Protocol.juryAdmissionThreshold)}</div></div>
+      <div class="card"><div class="label">Intensity</div><div class="value">${escapeHtml(report.v3Protocol.challengeIntensity || 'unknown')}</div></div>
       <div class="card"><div class="label">Max cycles</div><div class="value">${escapeHtml(report.v3Protocol.maxChallengeCycles)}</div></div>
+      <div class="card"><div class="label">Search cycles</div><div class="value">${escapeHtml(report.v3Protocol.challengeSearchCycles ?? 0)}</div></div>
       <div class="card"><div class="label">Degradations</div><div>${badges(report.degradationStatus?.v3ProtocolDegradations || [], 'none')}</div></div>
     </div>
-    <p>${participants.map((participant) => `<span class="badge">${escapeHtml(participant.label)} · ${escapeHtml(participant.model || 'unknown')}</span>`).join('')}</p>
+    <p>${participants.map((participant) => `<span class="badge ${participant.realIdentity === false ? 'bad' : ''}">${escapeHtml(participant.label)} · ${escapeHtml(participant.model || 'unknown')} · ${participant.realIdentity === false ? 'simulated seat' : 'real seat'}</span>`).join('')}</p>
   </section>`;
 }
 
@@ -267,7 +270,7 @@ function renderClaimIndictments(room, convergence) {
 
 function renderIndictmentEntries(entries) {
   if (!entries.length) return '<p class="muted">No admitted indictment entries.</p>';
-  return `<table><thead><tr><th>ID</th><th>Challenge</th><th>Validity</th><th>Severity / Risk</th></tr></thead><tbody>${entries.map((entry) => `<tr><td>${escapeHtml(entry.id)}</td><td>${escapeHtml(entry.challengeText)}<br><span class="muted">evidence: ${escapeHtml((entry.citedEvidenceIds || []).join(', ') || 'none')}</span></td><td>${escapeHtml(entry.challengeValidityScore ?? 'n/a')}<br><span class="muted">challenger=${escapeHtml(entry.challengerSelfScore ?? 'n/a')}, juryAvg=${escapeHtml(entry.jurorAvgScore ?? 'n/a')}</span></td><td>severity=${escapeHtml(entry.challengeSeverityScore ?? entry.severity?.avgScore ?? 'n/a')}<br><span class="muted">risk=${escapeHtml(entry.riskImpactScore ?? 'n/a')}, disagreement=${escapeHtml(entry.severity?.disagreement || 'n/a')}</span></td></tr>`).join('')}</tbody></table>`;
+  return `<table><thead><tr><th>ID</th><th>Challenge</th><th>Validity</th><th>Severity / Risk</th></tr></thead><tbody>${entries.map((entry) => `<tr><td>${escapeHtml(entry.id)}</td><td>${escapeHtml(entry.challengeText)}<br><span class="muted">evidence: ${escapeHtml((entry.citedEvidenceIds || []).join(', ') || 'none')} · targets: ${escapeHtml((entry.targetEvidenceIds || []).join(', ') || 'none')}</span></td><td>${escapeHtml(entry.challengeValidityScore ?? 'n/a')}<br><span class="muted">raw=${escapeHtml(entry.rawChallengeValidityScore ?? 'n/a')}, challenger=${escapeHtml(entry.challengerSelfScore ?? 'n/a')}, juryAvg=${escapeHtml(entry.jurorAvgScore ?? 'n/a')}</span></td><td>severity=${escapeHtml(entry.challengeSeverityScore ?? entry.severity?.avgScore ?? 'n/a')} raw=${escapeHtml(entry.rawChallengeSeverityScore ?? 'n/a')}<br><span class="muted">risk=${escapeHtml(entry.riskImpactScore ?? 'n/a')}, support=${escapeHtml(entry.falsificationStatus || 'unaddressed')}, coverage=${escapeHtml(entry.supportCoverage?.coverageRatio ?? 1)}, multiplier=${escapeHtml(entry.supportObligationAdjustment?.severityMultiplier ?? 1)}</span></td></tr>`).join('')}</tbody></table>`;
 }
 
 function renderConvergenceV3(convergence) {
@@ -282,10 +285,11 @@ function renderClaim(claimReport) {
   return `<section>
     <h2>Claim ${escapeHtml(claimReport.claim?.id || '')}</h2>
     <p>${escapeHtml(claimReport.claim?.text || '')}</p>
+    <p class="muted">ZH: ${escapeHtml(claimReport.claim?.textZh || claimReport.claim?.text || '')}<br>EN: ${escapeHtml(claimReport.claim?.textEn || claimReport.claim?.text || '')}<br>mode=${escapeHtml(claimReport.claim?.claimMode || 'current_event')} · domain=${escapeHtml(claimReport.claim?.knowledgeDomain || 'news')} · translation=${escapeHtml(claimReport.claim?.translationAlignment || 'unchecked')}</p>
     <p><span class="badge">prior support ${escapeHtml(claimReport.priorSupportScore ?? 'n/a')}</span><span class="badge">${escapeHtml(claimReport.priorSupportBand?.label || claimReport.priorSupportVerdict || 'n/a')}</span>${(claimReport.verdictModifiers || []).map((modifier) => `<span class="badge warn">${escapeHtml(modifier)}</span>`).join('')}</p>
     <div class="grid">
       <div class="card"><div class="label">Consensus</div><div class="value">${escapeHtml(consensus.agreementLevel || 'n/a')}</div><p>${escapeHtml(consensus.consensusNote || '')}</p></div>
-      <div class="card"><div class="label">Evidence</div><div class="value">${escapeHtml(profile.evidenceCount ?? 0)}</div><p class="muted">independent clusters/domains: ${escapeHtml(profile.independentDomainCount ?? 0)}</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">${escapeHtml(profile.evidenceCount ?? 0)}</div><p class="muted">support/refute/context: ${escapeHtml((claimReport.evidenceRoom?.supportingEvidence || []).length)} / ${escapeHtml((claimReport.evidenceRoom?.refutingEvidence || []).length)} / ${escapeHtml((claimReport.evidenceRoom?.contextEvidence || []).length)}<br>quarantined: ${escapeHtml((claimReport.evidenceRoom?.quarantinedEvidence || []).length)} · strong support: ${escapeHtml((claimReport.evidenceRoom?.strongSupportObligations || []).length)}</p></div>
       <div class="card"><div class="label">Relevance</div><div class="value">${escapeHtml(profile.averageRelevanceScore ?? 'n/a')}</div><p class="muted">low relevance: ${escapeHtml(profile.lowRelevanceCount ?? 0)}, duplicates: ${escapeHtml(profile.duplicateCount ?? 0)}</p></div>
     </div>
     ${renderSemanticLedger(claimReport.semanticTruthScore)}
@@ -310,7 +314,7 @@ function renderConsensus(consensus) {
 
 function renderEvidence(evidences) {
   if (!evidences.length) return '<p class="muted">No evidence collected.</p>';
-  return evidences.map((evidence) => `<div class="evidence"><p><strong>${escapeHtml(evidence.id)}:</strong> <a href="${escapeAttribute(evidence.url)}">${escapeHtml(evidence.title)}</a></p><p class="muted">${escapeHtml(evidence.domain)} · ${escapeHtml(evidence.sourceType)} / ${escapeHtml(evidence.sourceTier)} · relevance ${escapeHtml(evidence.relevanceScore)} (${escapeHtml(evidence.relevanceGate)}) · cluster ${escapeHtml(evidence.clusterId || 'n/a')}${evidence.duplicateOf ? ` duplicateOf=${escapeHtml(evidence.duplicateOf)}` : ''}</p><p>${escapeHtml(evidence.snippet || '')}</p></div>`).join('');
+  return evidences.map((evidence) => `<div class="evidence"><p><strong>${escapeHtml(evidence.id)}:</strong> <a href="${escapeAttribute(evidence.url)}">${escapeHtml(evidence.title)}</a></p><p class="muted">${escapeHtml(evidence.domain)} · ${escapeHtml(evidence.sourceType)} / ${escapeHtml(evidence.sourceTier)} · reputation ${escapeHtml(evidence.reputationTier || 'standard')} · lane ${escapeHtml(evidence.searchLane || 'open_web')} · relevance ${escapeHtml(evidence.relevanceScore)} (${escapeHtml(evidence.relevanceGate)}) · cluster ${escapeHtml(evidence.clusterId || 'n/a')}${evidence.duplicateOf ? ` duplicateOf=${escapeHtml(evidence.duplicateOf)}` : ''}</p><p>${escapeHtml(evidence.snippet || '')}</p></div>`).join('');
 }
 
 function renderAnchor(anchor) {

@@ -25,6 +25,7 @@ export function createTaskStore(options = {}) {
 
   function appendEvent(id, event) {
     const task = requireTask(id);
+    if (isLateEvent(task, event)) return null;
     const sequence = task.nextEventSequence++;
     const envelope = {
       ...structuredClone(event), id: `evt_${String(sequence).padStart(6, '0')}`, sequence, taskId: id,
@@ -99,7 +100,7 @@ export function createTaskStore(options = {}) {
 
 export function serializeTask(task) {
   return {
-    taskId: task.id, status: task.status, language: task.input?.language || 'zh', currentStage: task.currentStage, createdAt: task.createdAt,
+    taskId: task.id, status: task.status, language: task.input?.language || 'zh', budgetMode: task.input?.budgetMode || 'medium', currentStage: task.currentStage, createdAt: task.createdAt,
     startedAt: task.startedAt, updatedAt: task.updatedAt, completedAt: task.completedAt, reportId: task.reportId,
     error: task.error, progress: task.progress, snapshot: task.snapshot,
     lastEventId: task.events.at(-1)?.id || null,
@@ -125,12 +126,19 @@ function trimEvents(task, maxEvents) {
   if (task.events.length > maxEvents) task.events.splice(0, task.events.length - maxEvents);
 }
 
+function isLateEvent(task, event) {
+  if (task.status === 'completed') return event.type !== 'task.completed';
+  if (task.status === 'failed') return event.type !== 'task.failed';
+  if (task.status === 'interrupted') return true;
+  return false;
+}
+
 function updateProgress(task, event) {
   const p = task.progress;
   if (event.type === 'claim.extracted') p.claimsTotal = Math.max(p.claimsTotal, Number(event.payload.total || Object.keys(task.snapshot.claims).length));
   if (event.type === 'claim.completed') p.claimsCompleted += 1;
   if (event.type === 'evidence.added') p.evidenceCount = Object.keys(task.snapshot.evidences).length;
   if (event.type === 'challenge.admitted') p.indictmentCount = Object.keys(task.snapshot.indictments).length;
-  if (event.type.endsWith('_rejected') || event.type === 'challenge.self_vetoed') p.rejectionCount = task.snapshot.rejections.length;
+  if (event.type.endsWith('_rejected') || event.type === 'challenge.self_vetoed' || event.type === 'challenge.gave_up') p.rejectionCount = task.snapshot.rejections.length;
   if (event.type === 'model.call_started') p.modelCallCount += 1;
 }

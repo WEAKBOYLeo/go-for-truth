@@ -5,9 +5,11 @@ import { hashObject, sha256 } from '../audit/hash.js';
 import { createSequenceId } from '../utils/ids.js';
 import { getDomain } from '../utils/domain.js';
 import { analyzeEvidenceRelation } from './relation.js';
+import { authorityMediaEvidenceMetadata, buildAuthoritySearchPlans } from './authorityMediaCatalog.js';
 import { buildQueriesForClaim, normalizeSearchResponse } from './searchProvider.js';
 import { enrichEvidenceQuality, buildEvidenceQualityProfile } from './evidenceQuality.js';
 import { evaluateEvidenceRelevance, tokenize } from './relevanceGate.js';
+import { buildStrongSupportObligations } from './supportObligations.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SOURCE_REPUTATION = readSourceReputation();
@@ -17,18 +19,26 @@ export async function buildEvidenceRoom(claim, input, searchProvider, warnings, 
     ? queryPlan.queries
     : buildQueriesForClaim(claim, input).map((query, index) => ({ id: createSequenceId('q', index), query, type: 'direct', generatedFrom: 'legacy' }));
 
+  const searchPlan = [...buildAuthoritySearchPlans(claim), ...plannedQueries];
   const rawEvidences = [];
   const queryLog = [];
-  for (const plannedQuery of plannedQueries) {
+  for (const plannedQuery of searchPlan) {
+    const authoritySearch = ['authority_media', 'authority_knowledge'].includes(plannedQuery.type);
+    const searchOptions = authoritySearch
+      ? { maxResults: plannedQuery.type === 'authority_knowledge' ? 10 : 20, queryType: plannedQuery.type, topic: plannedQuery.type === 'authority_knowledge' ? 'general' : 'news', searchDepth: 'advanced', chunksPerSource: 3, includeDomains: plannedQuery.includeDomains }
+      : { maxResults: options.searchResultsPerQuery || 5, queryType: plannedQuery.type };
     const searchedAt = new Date().toISOString();
-    await options.eventSink?.emit({ type: 'search.started', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, queryType: plannedQuery.type } });
-    const searchResponse = normalizeSearchResponse(await searchProvider.search(plannedQuery.query, { maxResults: options.searchResultsPerQuery || 5, queryType: plannedQuery.type }));
-    await options.eventSink?.emit({ type: searchResponse.status === 'failed' ? 'search.failed' : 'search.completed', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, provider: searchResponse.provider, status: searchResponse.status, resultCount: searchResponse.results.length, latencyMs: searchResponse.latencyMs, errorType: searchResponse.errorType, errorMessage: searchResponse.errorMessage } });
+    await options.eventSink?.emit({ type: 'search.started', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, queryType: plannedQuery.type, queryLanguage: plannedQuery.language, searchLane: plannedQuery.searchLane || 'open_web', includeDomainCount: searchOptions.includeDomains?.length || 0 } });
+    const searchResponse = normalizeSearchResponse(await searchProvider.search(plannedQuery.query, searchOptions));
+    await options.eventSink?.emit({ type: searchResponse.status === 'failed' ? 'search.failed' : 'search.completed', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, provider: searchResponse.provider, status: searchResponse.status, resultCount: searchResponse.results.length, latencyMs: searchResponse.latencyMs, errorType: searchResponse.errorType, errorMessage: searchResponse.errorMessage, searchLane: plannedQuery.searchLane || 'open_web' } });
     queryLog.push({
       queryId: plannedQuery.id,
       query: plannedQuery.query,
       type: plannedQuery.type,
       generatedFrom: plannedQuery.generatedFrom,
+      searchLane: plannedQuery.searchLane || 'open_web',
+      includeDomains: searchOptions.includeDomains,
+      language: plannedQuery.language,
       searchedAt,
       provider: searchResponse.provider,
       status: searchResponse.status,
@@ -41,7 +51,7 @@ export async function buildEvidenceRoom(claim, input, searchProvider, warnings, 
       lowRelevanceCount: 0,
     });
     if (searchResponse.status === 'failed') pushWarningOnce(warnings, `Search failed for ${plannedQuery.id}: ${searchResponse.errorType || 'unknown'} ${searchResponse.errorMessage || ''}`.trim());
-    rawEvidences.push(...searchResponse.results.map((result) => ({ ...result, queryId: plannedQuery.id, queryType: plannedQuery.type })));
+    rawEvidences.push(...searchResponse.results.map((result) => ({ ...result, queryId: plannedQuery.id, queryType: plannedQuery.type, searchLane: plannedQuery.searchLane || 'open_web' })));
   }
 
   const room = buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvidence: options.maxEvidence || 12 });
@@ -96,7 +106,11 @@ export function buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvi
     .map((result) => {
       if (result.id && result.hash && result.existing) return result;
       const domain = result.domain || getDomain(result.url);
-      const sourceType = inferSourceType(domain || result.url);
+      const authorityMedia = authorityMediaEvidenceMetadata(domain || result.url);
+      const sourceType = authorityMedia ? (authorityMedia.sourceKind === 'knowledge' ? 'authority_knowledge' : 'authority_media') : inferSourceType(domain || result.url);
+      const knowledgeDomainMatch = authorityMedia?.sourceKind === 'knowledge'
+        ? ['stable_fact', 'scientific_fact'].includes(claim.claimMode) && authorityMedia.knowledgeDomains.includes(claim.knowledgeDomain)
+        : undefined;
       const isListingPage = detectListingPage(result.url);
       const base = {
         title: result.title || result.url,
@@ -104,10 +118,13 @@ export function buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvi
         domain,
         snippet: result.snippet || result.content || '',
         sourceType,
+        authorityMedia,
+        knowledgeDomainMatch,
+        reputationTier: authorityMedia?.credibilityTier,
         isListingPage,
         publishedAt: result.publishedAt,
         retrievedAt: result.retrievedAt || new Date().toISOString(),
-        searchScore: result.score,
+        searchScore: scaleAuthoritySearchScore(result.score, authorityMedia?.searchPriorityWeight),
         queryId: result.queryId,
         queryType: result.queryType,
         extractedClaims: result.extractedClaims || [],
@@ -116,7 +133,8 @@ export function buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvi
     });
 
   const rejected = prepared.filter((item) => item.relevanceGate === 'reject');
-  const eligible = prepared.filter((item) => item.relevanceGate !== 'reject');
+  const quarantined = prepared.filter((item) => item.relevanceGate === 'low_relevance');
+  const eligible = prepared.filter((item) => item.relevanceGate === 'pass');
   const queryStats = summarizeGateByQuery(prepared);
   const enrichedQueryLog = queryLog.map((entry) => ({
     ...entry,
@@ -140,6 +158,10 @@ export function buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvi
       domain: result.domain || getDomain(result.url),
       snippet: result.snippet || result.content || '',
       sourceType: result.sourceType || inferSourceType(result.domain || result.url),
+      authorityMedia: result.authorityMedia,
+      knowledgeDomainMatch: result.knowledgeDomainMatch,
+      reputationTier: result.reputationTier,
+      searchLane: result.searchLane || 'open_web',
       isListingPage: Boolean(result.isListingPage),
       publishedAt: result.publishedAt,
       retrievedAt: result.retrievedAt || new Date().toISOString(),
@@ -160,12 +182,22 @@ export function buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvi
     return { ...withExtraction, hash: hashObject(withExtraction) };
   });
 
+  const supportingEvidence = evidences.filter((evidence) => evidence.relation === 'supports');
+  const refutingEvidence = evidences.filter((evidence) => evidence.relation === 'refutes');
+  const contextEvidence = evidences.filter((evidence) => !['supports', 'refutes'].includes(evidence.relation));
+  const strongSupportObligations = buildStrongSupportObligations(claim, supportingEvidence);
   const roomWithoutHash = {
     id: `room_${claim.id}`,
     claimId: claim.id,
     queryLog: enrichedQueryLog,
     rejectedEvidenceCount: rejected.length,
-    lowRelevanceEvidenceCount: evidences.filter((evidence) => evidence.relevanceGate === 'low_relevance').length,
+    lowRelevanceEvidenceCount: quarantined.length,
+    rejectedEvidence: rejected,
+    quarantinedEvidence: quarantined,
+    supportingEvidence,
+    refutingEvidence,
+    contextEvidence,
+    strongSupportObligations,
     evidences,
     evidenceQualityProfile: buildEvidenceQualityProfile(evidences),
   };
@@ -174,6 +206,8 @@ export function buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvi
 }
 
 export function inferSourceType(domainOrUrl = '') {
+  const authoritySource = authorityMediaEvidenceMetadata(domainOrUrl);
+  if (authoritySource) return authoritySource.sourceKind === 'knowledge' ? 'authority_knowledge' : 'authority_media';
   const value = domainOrUrl.toLowerCase();
   const domain = value.replace(/^https?:\/\//, '').split('/')[0].replace(/^www\./, '');
   if (matchesDomainList(domain, SOURCE_REPUTATION.low_quality)) return 'low_quality';
@@ -246,6 +280,7 @@ function detectListingPage(url) {
     const parsed = new URL(url);
     const path = parsed.pathname.replace(/\/$/, '') || '/';
     if (path === '/' || path === '/home') return true;
+    if (/\.xml$/i.test(path) || /\/primary_source\/gutenberg\//i.test(path)) return true;
     return (SOURCE_REPUTATION.listing_page_patterns || []).some((pattern) => new RegExp(pattern).test(path));
   } catch {
     return false;
@@ -329,6 +364,12 @@ async function emitRoomEvidence(eventSink, claimId, room, stage, existingKeys = 
   if (room.rejectedEvidenceCount > 0) {
     await eventSink.emit({ type: 'evidence.rejected', stage, claimId, payload: { rejectedCount: room.rejectedEvidenceCount, reason: 'relevance_gate' } });
   }
+}
+
+function scaleAuthoritySearchScore(score, priorityWeight) {
+  const numeric = Number(score);
+  if (!Number.isFinite(numeric)) return score;
+  return Math.min(1, numeric * Number(priorityWeight || 1));
 }
 
 function pushWarningOnce(warnings, warning) {

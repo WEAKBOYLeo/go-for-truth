@@ -30,19 +30,19 @@ class GonkaModelProvider {
     this.warnings = warnings;
   }
 
-  async completeJson({ role, messages, model, stage, claimId, stepId }) {
+  async completeJson({ role, messages, model, stage, claimId, stepId, signal }) {
     const selectedModel = model || this.selectModel(role);
     const primaryStepId = stepId || createStepId();
     const metadata = { role, stage: stage || stageForRole(role), claimId: claimId || null, model: selectedModel };
     try {
-      const primary = await this.requestJson({ ...metadata, messages, temperature: 0.1, stepId: primaryStepId });
+      const primary = await this.requestJson({ ...metadata, messages, temperature: 0.1, stepId: primaryStepId, signal });
       try {
         return { json: parseModelJson(primary.raw), raw: primary.raw, trace: primary.trace, traces: [primary.trace] };
       } catch (parseError) {
         const repair = await this.requestJson({
           role: 'json_repair', stage: metadata.stage, claimId: metadata.claimId, model: selectedModel,
           messages: [...messages.slice(0, 1), { role: 'user', content: repairJsonPrompt(primary.raw) }],
-          temperature: 0, stepId: createStepId(), parentStepId: primaryStepId,
+          temperature: 0, stepId: createStepId(), parentStepId: primaryStepId, signal,
         });
         this.warnings.push(`Gonka ${role} output needed JSON repair.`);
         primary.trace.repaired = true;
@@ -90,12 +90,12 @@ class GonkaModelProvider {
     throw createGonkaError('gonka_model_call_failed', 'Gonka request retry loop exhausted.');
   }
 
-  async requestJsonOnce({ role, stage, claimId, model, messages, temperature, stepId, parentStepId }) {
+  async requestJsonOnce({ role, stage, claimId, model, messages, temperature, stepId, parentStepId, signal }) {
     const startedAt = Date.now();
     const inputHash = hashObject({ role, messages, model, provider: 'gonka' });
     try {
       const response = await fetchWithTimeout(this.resolveEndpoint(), {
-        method: 'POST', timeoutMs: this.config.modelRequestTimeoutMs,
+        method: 'POST', timeoutMs: this.config.modelRequestTimeoutMs, signal,
         headers: { 'content-type': 'application/json', authorization: `Bearer ${this.config.gonka.apiKey}` },
         body: JSON.stringify({ model, messages, temperature, response_format: { type: 'json_object' } }),
       });
@@ -196,7 +196,7 @@ class MockModelProvider {
 function mockJsonForRole(role, messages = []) {
   const lastMessage = messages.at(-1)?.content || '';
   if (role === 'claim_extractor') {
-    const input = lastMessage.split('Input:\n').at(-1)?.trim() || lastMessage;
+    const input = lastMessage.match(/Input:\n([\s\S]*?)(?:\n\nRequirements:|$)/)?.[1]?.trim() || lastMessage;
     const clauses = input.split(/[。.!?！？；;\n]/).map((item) => item.trim()).filter(Boolean);
     return {
       claims: clauses.slice(0, 3).map((text, index) => ({

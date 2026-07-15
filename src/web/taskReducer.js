@@ -43,7 +43,7 @@ export function reduceTaskSnapshot(snapshot = createTaskSnapshot(), event) {
     case 'model.output': {
       const model = event.model || {};
       const key = model.label || model.modelId || payload.model || 'unknown';
-      next.models[key] = { ...(next.models[key] || {}), ...model, ...payload, status: modelStatus(event.type) };
+      next.models[key] = { ...(next.models[key] || {}), ...model, ...payload, status: event.type === 'model.role_assigned' ? payload.status || 'waiting' : modelStatus(event.type) };
       if (payload.stepId) next.inferenceSteps[payload.stepId] = { ...(next.inferenceSteps[payload.stepId] || {}), ...payload, stepId: payload.stepId, stage: payload.stage || event.stage, claimId: payload.claimId || event.claimId || null, model: payload.model || model.modelId, role: payload.role || model.role, status: payload.status || (event.type.endsWith('started') ? 'started' : event.type.endsWith('failed') ? 'failed' : 'ok'), createdAt: payload.createdAt || event.timestamp };
       break;
     }
@@ -53,7 +53,12 @@ export function reduceTaskSnapshot(snapshot = createTaskSnapshot(), event) {
     case 'jury.verdict': {
       const key = `${event.claimId || payload.claimId || 'event'}:${payload.round ?? 0}`;
       const round = next.challengeRounds[key] || { claimId: event.claimId, round: payload.round ?? 0, jurors: [] };
-      if (event.type === 'challenge.proposed') Object.assign(round, payload, { status: 'waiting_jury', challenger: event.model });
+      if (event.type === 'challenge.started') Object.assign(round, payload, { status: 'challenging', challenger: event.model, challengerModel: event.model?.label });
+      if (event.type === 'challenge.proposed') Object.assign(round, payload, { status: 'waiting_jury', challenger: event.model, challengerModel: event.model?.label, challengerReason: payload.reasonClaim });
+      if (event.type === 'jury.started') {
+        round.status = 'jury_review';
+        round.jurors = (payload.jurors || round.jurors || []).map((juror, index) => round.jurors?.[index] || { model: juror });
+      }
       if (event.type === 'jury.verdict') {
         const jurorKey = event.model?.label || String(payload.jurorIndex ?? round.jurors.length);
         const index = round.jurors.findIndex((item) => (item.model?.label || String(item.jurorIndex)) === jurorKey);
@@ -66,14 +71,15 @@ export function reduceTaskSnapshot(snapshot = createTaskSnapshot(), event) {
     case 'challenge.admitted': {
       const entry = payload.entry || payload;
       if (entry.id) next.indictments[entry.id] = { ...(next.indictments[entry.id] || {}), ...entry, status: 'admitted' };
-      updateRoundOutcome(next, event, 'admitted');
+      updateRoundOutcome(next, event, 'admitted', { entry });
       break;
     }
     case 'challenge.self_vetoed':
+    case 'challenge.gave_up':
     case 'challenge.jury_rejected':
     case 'challenge.duplicate_rejected':
       addRejection(next, event);
-      updateRoundOutcome(next, event, event.type.split('.')[1]);
+      updateRoundOutcome(next, event, payload.rejectionType || event.type.split('.')[1]);
       break;
     case 'severity.model_scored': {
       const entry = next.indictments[payload.entryId] || { id: payload.entryId };
@@ -81,6 +87,12 @@ export function reduceTaskSnapshot(snapshot = createTaskSnapshot(), event) {
       entry.challengeSeverityScore = payload.currentAverage;
       entry.severity = { ...(entry.severity || {}), scores: entry.severityScores, avgScore: payload.currentAverage, disagreement: payload.disagreement };
       if (payload.riskImpactScore !== undefined) entry.riskImpactScore = payload.riskImpactScore;
+      next.indictments[payload.entryId] = entry;
+      break;
+    }
+    case 'severity.completed': {
+      const entry = next.indictments[payload.entryId] || { id: payload.entryId, claimId: event.claimId };
+      Object.assign(entry, payload, { severity: { ...(entry.severity || {}), scores: payload.scores, avgScore: payload.avgScore, rawAvgScore: payload.rawChallengeSeverityScore, severityMultiplier: payload.severityMultiplier, supportCoverageRatio: payload.supportCoverageRatio, disagreement: payload.disagreement } });
       next.indictments[payload.entryId] = entry;
       break;
     }
@@ -106,14 +118,15 @@ export function reduceTaskSnapshot(snapshot = createTaskSnapshot(), event) {
   return next;
 }
 
-function updateRoundOutcome(snapshot, event, outcome) {
+function updateRoundOutcome(snapshot, event, outcome, extra = {}) {
   const payload = event.payload || {};
   const key = `${event.claimId || payload.claimId || 'event'}:${payload.round ?? 0}`;
-  snapshot.challengeRounds[key] = { ...(snapshot.challengeRounds[key] || {}), claimId: event.claimId, round: payload.round ?? 0, outcome, status: outcome };
+  snapshot.challengeRounds[key] = { ...(snapshot.challengeRounds[key] || {}), claimId: event.claimId, round: payload.round ?? 0, outcome, status: outcome, ...extra };
 }
 
 function addRejection(snapshot, event) {
-  const record = { ...(event.payload || {}), claimId: event.claimId, rejectionType: event.type.split('.')[1] };
+  const payload = event.payload || {};
+  const record = { ...payload, claimId: event.claimId, rejectionType: payload.rejectionType || event.type.split('.')[1] };
   const key = `${record.claimId}:${record.round}:${record.rejectionType}:${record.challengeText}`;
   if (!snapshot.rejections.some((item) => item._key === key)) snapshot.rejections.push({ ...record, _key: key });
 }

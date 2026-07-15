@@ -10,6 +10,7 @@ import { createTaskStore, serializeTask } from './web/taskStore.js';
 import { createTaskManager } from './web/taskManager.js';
 import { serveTaskEvents } from './web/sse.js';
 import { serveStatic } from './web/staticFiles.js';
+import { normalizeBudgetMode } from './runtime/budget.js';
 
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 8787);
@@ -42,7 +43,7 @@ async function routeRequest(request, response, cwd, services) {
       status: 'ok', service: 'gonka-truth-agent-v4', schemaVersion: 'v4', runtimeProfile: config.runtimeProfile,
       runMode: config.useMocks ? 'mock' : config.modelProvider === 'routing' ? 'model_routing_debug' : config.modelProvider,
       competitionReady: competition.competitionReady, checks: competition.checks, readinessReasons: competition.reasons,
-      budgetMode: config.budgetMode, outputLanguage: config.outputLanguage, stageLogLevel: config.stageLogLevel,
+      budgetMode: normalizeBudgetMode(config.budgetMode), outputLanguage: config.outputLanguage, stageLogLevel: config.stageLogLevel,
       web: { enabled: true, ...services.taskManager.stats() },
     });
   }
@@ -55,13 +56,14 @@ async function routeRequest(request, response, cwd, services) {
       const readiness = validateCompetitionConfig(config);
       if (!readiness.competitionReady) return sendJson(response, 503, { error: 'competition_config_invalid', message: 'Competition runtime is not ready.', details: readiness });
     }
-    const budgetMode = body.budgetMode || 'normal';
-    if (!['fast', 'normal', 'strict'].includes(budgetMode)) return sendJson(response, 400, { error: 'invalid_request', message: 'budgetMode must be fast, normal, or strict.' });
+    const requestedBudgetMode = body.budgetMode || 'medium';
+    if (!['fast', 'medium', 'forever', 'normal', 'strict'].includes(requestedBudgetMode)) return sendJson(response, 400, { error: 'invalid_request', message: 'budgetMode must be fast, medium, or forever.' });
+    const budgetMode = normalizeBudgetMode(requestedBudgetMode);
     const language = body.language || 'zh';
     if (!['zh', 'en'].includes(language)) return sendJson(response, 400, { error: 'invalid_request', message: 'language must be zh or en.' });
     const task = services.taskManager.create({ ...input, budgetMode, language });
     return sendJson(response, 202, {
-      taskId: task.id, status: task.status, createdAt: task.createdAt, language,
+      taskId: task.id, status: task.status, createdAt: task.createdAt, language, budgetMode,
       eventsUrl: `/api/verifications/${task.id}/events`, snapshotUrl: `/api/verifications/${task.id}`,
       reportUrl: `/api/verifications/${task.id}/report`,
     });

@@ -7,6 +7,7 @@ export function enrichEvidenceQuality(evidence) {
   return {
     ...evidence,
     sourceTier,
+    reputationTier: evidence.reputationTier || (['authority_media', 'authority_knowledge'].includes(evidence.sourceType) ? 'very_high' : 'standard'),
     freshnessScore,
     qualityScore,
     independenceKey: inferIndependenceKey(evidence),
@@ -25,6 +26,7 @@ export function buildEvidenceQualityProfile(evidences = []) {
   const contextCount = evidences.filter((evidence) => evidence.relation === 'context').length;
   const unknownCount = evidences.filter((evidence) => evidence.relation === 'unknown').length;
   const primarySourceCount = evidences.filter((evidence) => evidence.sourceTier === 'primary').length;
+  const veryHighAuthorityMediaCount = evidences.filter((evidence) => ['authority_media', 'authority_knowledge'].includes(evidence.sourceType) && evidence.reputationTier === 'very_high').length;
   const independentDomainCount = new Set(
     evidences
       .filter((evidence) => !evidence.duplicateOf)
@@ -44,6 +46,7 @@ export function buildEvidenceQualityProfile(evidences = []) {
     contextCount,
     unknownCount,
     primarySourceCount,
+    veryHighAuthorityMediaCount,
     independentDomainCount,
     duplicateCount,
     lowRelevanceCount,
@@ -57,13 +60,17 @@ export function buildEvidenceQualityProfile(evidences = []) {
 
 export function inferSourceTier(evidence) {
   if (['official', 'onchain'].includes(evidence.sourceType)) return 'primary';
-  if (['security', 'fact_check', 'media'].includes(evidence.sourceType)) return 'secondary';
+  if (['security', 'fact_check', 'media', 'authority_media', 'authority_knowledge'].includes(evidence.sourceType)) return 'secondary';
   if (['blog', 'social'].includes(evidence.sourceType)) return 'tertiary';
   return 'unknown';
 }
 
 function inferQualityScore(evidence) {
-  const sourceTypeBase = {
+  const sourceTypeBase = evidence.sourceType === 'authority_knowledge' && evidence.knowledgeDomainMatch === false
+    ? 0.68
+    : ['authority_media', 'authority_knowledge'].includes(evidence.sourceType)
+      ? Number(evidence.authorityMedia?.credibilityWeight || 0.94)
+      : {
     official: 0.9,
     onchain: 0.88,
     security: 0.82,

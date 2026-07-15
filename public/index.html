@@ -3,42 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Gonka Truth Agent 多模型对抗式事实核验工作台">
-  <title>Gonka Truth Agent</title>
+  <meta name="description" content="魔鬼代言人：由 Gonka 驱动的多模型对抗式事实核验法庭">
+  <title>魔鬼代言人 · Devil's Advocate · Gonka Truth Agent</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div><strong>Gonka Truth Agent</strong><span id="app-subtitle" class="subtitle">多模型对抗式事实核验法庭</span></div>
-    <div class="status-line"><span id="health-status" class="badge neutral">检查中</span><span id="run-mode" class="badge neutral">--</span><button id="language-toggle" type="button" aria-label="Switch language">EN</button><a id="reports-link" href="#recent-reports">历史报告</a></div>
+    <a class="brand" href="/" aria-label="魔鬼代言人首页">
+      <span class="brand-mark" aria-hidden="true"><span>D</span><i></i><span>A</span></span>
+      <span class="brand-copy"><strong>魔鬼代言人</strong><small>DEVIL'S ADVOCATE</small></span>
+    </a>
+    <div id="case-context" class="case-context" hidden>
+      <span id="header-case-id" class="case-id">NEW CASE</span>
+      <span class="case-divider" aria-hidden="true"></span>
+      <span id="header-stage">案件受理</span>
+    </div>
+    <div class="status-line">
+      <span id="health-status" class="badge neutral">检查中</span>
+      <span id="run-mode" class="badge neutral status-button" title="当前运行模式">--</span>
+      <button id="language-toggle" class="utility-button" type="button" aria-label="Switch language">EN</button>
+      <a id="reports-link" class="utility-link" href="#recent-reports">历史卷宗</a>
+    </div>
   </header>
+
   <main>
-    <section id="input-panel" class="panel">
-      <div class="section-heading"><div><h1 id="input-title">提交待核验内容</h1><p id="input-description">支持文本片段或普通网页链接。系统提取 Claim、实时检索并通过 Gonka 完成推理。</p></div><span id="char-count">0 / 10000</span></div>
-      <div class="input-type-switch" role="tablist"><button id="input-type-text" type="button" class="active" data-input-type="text">文本</button><button id="input-type-url" type="button" data-input-type="url">网页链接</button></div>
-      <textarea id="verification-text" rows="6" maxlength="10000" placeholder="粘贴新闻、社交媒体言论或公共声明（10–10000 字符）"></textarea>
-      <input id="verification-url" type="url" maxlength="2048" placeholder="https://example.com/article" hidden>
-      <div class="actions"><button id="verify-button" class="primary" disabled>开始核验</button><button id="clear-button">清空</button><button id="new-button" hidden>核验新文本</button></div>
-      <p id="form-error" class="error" role="alert"></p>
+    <section id="input-panel" class="intake-section">
+      <div class="intake-inner">
+        <div class="section-heading intake-heading">
+          <div>
+            <p class="eyebrow" id="intake-eyebrow">NEW CASE · 案件受理</p>
+            <h1 id="input-title">提交待核验陈述</h1>
+            <p id="input-description" class="section-description">先质疑，再相信。提交新闻、公共声明或公开网页，由证据与多模型交叉核验形成可追溯判决。</p>
+          </div>
+          <span id="char-count" class="counter">0 / 10000</span>
+        </div>
+        <div class="intake-controls">
+          <div class="input-type-switch" role="tablist" aria-label="输入类型">
+            <button id="input-type-text" type="button" class="active" role="tab" aria-selected="true" data-input-type="text">文本陈述</button>
+            <button id="input-type-url" type="button" role="tab" aria-selected="false" data-input-type="url">网页链接</button>
+          </div>
+          <fieldset class="intensity-control">
+            <legend id="intensity-label">质疑强度</legend>
+            <div class="intensity-options">
+              <label title="初始检索一次；三个模型各质疑一次；不再补搜"><input type="radio" name="challenge-intensity" value="fast"><span>FAST<small>1 轮</small></span></label>
+              <label title="最多三轮；第一轮每位质疑者可补搜一次"><input type="radio" name="challenge-intensity" value="medium" checked><span>MEDIUM<small>最多 3 轮</small></span></label>
+              <label title="最多十轮；每轮质疑者可补搜；整轮无新罪证停止"><input type="radio" name="challenge-intensity" value="forever"><span>FOREVER<small>最多 10 轮</small></span></label>
+            </div>
+          </fieldset>
+        </div>
+        <label class="sr-only" for="verification-text">待核验文本</label>
+        <textarea id="verification-text" rows="6" maxlength="10000" placeholder="粘贴新闻、社交媒体言论或公共声明（10–10000 字符）"></textarea>
+        <label class="sr-only" for="verification-url">待核验网页链接</label>
+        <input id="verification-url" type="url" maxlength="2048" placeholder="https://example.com/article" hidden>
+        <div class="intake-footer">
+          <p id="form-error" class="error" role="alert"></p>
+          <div class="actions">
+            <button id="clear-button" class="secondary-button" type="button">清空</button>
+            <button id="new-button" class="secondary-button" type="button" hidden>新建案件</button>
+            <button id="verify-button" class="primary" type="button" disabled>
+              <span id="verify-button-label">提交核验</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="warning-panel" class="panel warning-panel" hidden aria-live="polite"></section>
-    <section id="task-summary" class="panel" hidden></section>
-    <nav id="claim-tabs" class="claim-tabs" aria-label="Claim 导航" hidden></nav>
+    <section id="warning-panel" class="notice warning-panel" hidden aria-live="polite"></section>
+    <section id="task-summary" class="docket-summary" hidden aria-label="案件进度"></section>
+    <nav id="claim-tabs" class="claim-tabs" aria-label="Claim 卷宗" hidden></nav>
 
     <div id="workspace" class="workspace" hidden>
       <div class="main-stage">
-        <section class="panel"><h2 id="models-title">模型席位</h2><div id="model-seats" class="model-seats"></div></section>
-        <section class="panel"><h2 id="challenge-title">当前质疑与陪审</h2><div id="challenge-panel"></div></section>
-        <section class="panel"><h2 id="indictment-title">罪证室</h2><div id="indictment-room"></div></section>
+        <section class="work-section bench-section">
+          <div class="section-title-row">
+            <div><p class="section-index">01 · THE BENCH</p><h2 id="models-title">模型合议席</h2></div>
+            <p class="section-note">身份、角色与调用凭证独立留痕</p>
+          </div>
+          <div id="model-seats" class="model-seats"></div>
+        </section>
+        <section class="work-section hearing-section">
+          <div class="section-title-row">
+            <div><p class="section-index">02 · OPEN HEARING</p><h2 id="challenge-title">公开庭审</h2></div>
+            <p class="section-note">质疑 → 双陪审 → 准入裁决</p>
+          </div>
+          <div id="challenge-panel"></div>
+        </section>
+        <section class="work-section dispute-section">
+          <div class="section-title-row">
+            <div><p class="section-index">03 · DISPUTED MATTERS</p><h2 id="indictment-title">争议事项</h2></div>
+            <p class="section-note">准入不等同于 Claim 已被反驳</p>
+          </div>
+          <div id="indictment-room"></div>
+        </section>
       </div>
-      <aside class="panel activity-panel"><div class="section-heading"><h2 id="activity-title">实时活动流</h2><span id="connection-status" class="badge neutral">未连接</span></div><div id="activity-log" class="activity-log" aria-live="off"></div></aside>
+      <aside class="clerk-panel">
+        <div class="section-title-row clerk-heading">
+          <div><p class="section-index">LIVE CLERK</p><h2 id="activity-title">实时书记员</h2></div>
+          <span id="connection-status" class="badge neutral">未连接</span>
+        </div>
+        <div id="activity-log" class="activity-log" aria-live="off"></div>
+      </aside>
     </div>
 
-    <section id="evidence-section" class="panel" hidden><div class="section-heading"><h2 id="evidence-title">证据室</h2><div class="filters"><select id="evidence-relation"><option value="all">全部关系</option><option value="supports">支持</option><option value="refutes">反驳</option><option value="context">背景</option><option value="unknown">未知</option></select><input id="evidence-search" type="search" placeholder="搜索来源"></div></div><div id="evidence-room" class="evidence-mini-grid"></div></section>
-    <section id="inference-section" class="panel" hidden><h2 id="inference-title">Gonka 推理轨迹</h2><div id="inference-steps" class="inference-timeline"></div></section>
-    <section id="final-result" class="panel" hidden></section>
-    <section id="recent-reports" class="panel"><h2 id="reports-title">最近报告</h2><div id="report-list"><p class="muted">加载中…</p></div></section>
+    <section id="evidence-section" class="records-section" hidden>
+      <div class="section-title-row records-heading">
+        <div><p class="section-index">CASE RECORD · EVIDENCE</p><h2 id="evidence-title">证据卷宗</h2></div>
+        <div class="filters">
+          <label class="sr-only" for="evidence-relation">证据关系</label>
+          <select id="evidence-relation"><option value="all">全部关系</option><option value="supports">支持</option><option value="refutes">反驳</option><option value="context">背景</option><option value="unknown">未知</option></select>
+          <label class="sr-only" for="evidence-search">搜索来源</label>
+          <input id="evidence-search" type="search" placeholder="搜索来源">
+        </div>
+      </div>
+      <div id="evidence-room" class="evidence-docket"></div>
+    </section>
+
+    <section id="inference-section" class="records-section" hidden>
+      <div class="section-title-row records-heading"><div><p class="section-index">GONKA CREDENTIALS</p><h2 id="inference-title">Gonka 调用凭证</h2></div><p class="section-note">Request ID 与模型调用轨迹</p></div>
+      <div id="inference-steps" class="inference-timeline"></div>
+    </section>
+
+    <section id="final-result" class="verdict-document" hidden></section>
+
+    <section id="recent-reports" class="archive-section">
+      <div class="section-title-row records-heading"><div><p class="section-index">CASE ARCHIVE</p><h2 id="reports-title">最近卷宗</h2></div><p class="section-note">已完成核验与审计报告</p></div>
+      <div id="report-list"><p class="muted">加载中…</p></div>
+    </section>
   </main>
   <script type="module" src="/js/app.js"></script>
 </body>

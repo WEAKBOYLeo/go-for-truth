@@ -15,6 +15,7 @@ export async function runMetaVerdict({
   budget = {},
   warnings = [],
   eventSink,
+  deferSearch = false,
 }) {
   const snapshotHash = evidenceRoom.roomHash || hashObject(evidenceRoom);
   const selectedModel = modelIdentity?.model || undefined;
@@ -32,33 +33,21 @@ export async function runMetaVerdict({
   const { json, trace } = result;
   traces.push(...(result.traces || [trace]));
 
-  let nextEvidenceRoom = evidenceRoom;
-  const searchTrace = [];
-  const newEvidenceIds = [];
-  const queries = normalizeQueries(json.suggestedSearchQueries || json.searchQueries).slice(0, budget.maxSearchCalls ?? 0);
-
-  if (queries.length && searchProvider) {
-    const beforeUrls = new Set((evidenceRoom.evidences || []).map((item) => item.url));
-    const followUpPlan = {
-      challengeId: `${role}_${Date.now().toString(36)}`,
-      queries: queries.map((query, index) => ({
-        id: createSequenceId(`qv3_${role}`, index),
-        query,
-        type: 'v3_meta_verdict',
-        generatedFrom: `v3_${role}`,
-      })),
-    };
-    try {
-      nextEvidenceRoom = await appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider, { warnings, eventSink });
-      const appended = nextEvidenceRoom.queryLog.slice(-queries.length);
-      for (const item of appended) searchTrace.push({ query: item.query, resultCount: item.resultCount || 0 });
-      for (const evidence of nextEvidenceRoom.evidences || []) {
-        if (!beforeUrls.has(evidence.url)) newEvidenceIds.push(evidence.id);
-      }
-    } catch (error) {
-      warnings.push(`V3 ${role} search expansion failed: ${error.message}`);
-    }
-  }
+  const queries = normalizeQueries(json.suggestedSearchQueries || json.searchQueries);
+  const expansion = deferSearch
+    ? { evidenceRoom, searchTrace: [], newEvidenceIds: [] }
+    : await expandMetaVerdictEvidence({
+      role,
+      claim,
+      evidenceRoom,
+      queries,
+      maxSearchCalls: budget.maxSearchCalls ?? 0,
+      searchProvider,
+      warnings,
+      eventSink,
+    });
+  const nextEvidenceRoom = expansion.evidenceRoom;
+  const { searchTrace, newEvidenceIds } = expansion;
 
   const normalized = normalizeMetaVerdictJson(json);
   const record = {
@@ -80,7 +69,32 @@ export async function runMetaVerdict({
     stepId: trace.stepId,
   };
 
-  return { json: normalized.rawOutput, record, evidenceRoom: nextEvidenceRoom };
+  return { json: normalized.rawOutput, record, evidenceRoom: nextEvidenceRoom, suggestedSearchQueries: queries };
+}
+
+export async function expandMetaVerdictEvidence({ role, claim, evidenceRoom, queries, maxSearchCalls = 0, searchProvider, warnings = [], eventSink }) {
+  const selectedQueries = normalizeQueries(queries).slice(0, maxSearchCalls);
+  if (!selectedQueries.length || !searchProvider) return { evidenceRoom, searchTrace: [], newEvidenceIds: [] };
+
+  const beforeUrls = new Set((evidenceRoom.evidences || []).map((item) => item.url));
+  const followUpPlan = {
+    challengeId: `${role}_${Date.now().toString(36)}`,
+    queries: selectedQueries.map((query, index) => ({
+      id: createSequenceId(`qv3_${role}`, index),
+      query,
+      type: 'v3_meta_verdict',
+      generatedFrom: `v3_${role}`,
+    })),
+  };
+  try {
+    const nextEvidenceRoom = await appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider, { warnings, eventSink });
+    const searchTrace = nextEvidenceRoom.queryLog.slice(-selectedQueries.length).map((item) => ({ query: item.query, resultCount: item.resultCount || 0 }));
+    const newEvidenceIds = (nextEvidenceRoom.evidences || []).filter((item) => !beforeUrls.has(item.url)).map((item) => item.id);
+    return { evidenceRoom: nextEvidenceRoom, searchTrace, newEvidenceIds };
+  } catch (error) {
+    warnings.push(`V3 ${role} search expansion failed: ${error.message}`);
+    return { evidenceRoom, searchTrace: [], newEvidenceIds: [] };
+  }
 }
 
 export function normalizeMetaVerdictJson(json = {}) {

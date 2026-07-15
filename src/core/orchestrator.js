@@ -4,18 +4,15 @@ import { anchorReport } from '../audit/anchorOnChain.js';
 import { assessClaimQuality } from '../claims/claimQuality.js';
 import { extractClaims } from '../claims/extractClaims.js';
 import { buildChallengeLedger } from '../challenge/challengeLedger.js';
-import { generateChallenges } from '../challenge/generateChallenges.js';
-import { reviewRebuttals } from '../challenge/reviewRebuttals.js';
 import {
-  buildFollowUpPlans,
   createConvergenceTrace,
   recordConvergenceRound,
-  shouldRunFollowUp,
   summarizeConvergence,
 } from '../convergence/convergenceController.js';
 import { assertCompetitionConfig, loadConfig, validateRuntimeConfig } from '../config/env.js';
 import { runIndependentVerifiers } from '../consensus/independentVerify.js';
-import { buildEvidenceRoom, appendEvidenceFromQueries } from '../evidence/evidenceRoom.js';
+import { buildEvidenceRoom } from '../evidence/evidenceRoom.js';
+import { buildAuthoritySearchPlans } from '../evidence/authorityMediaCatalog.js';
 import { buildClaimEvidenceViewFromRoom, buildEventEvidenceIndexFromClaimReports } from '../evidence/eventEvidenceIndex.js';
 import { createSearchProvider } from '../evidence/searchProvider.js';
 import { createModelProvider } from '../gonka/gonkaClient.js';
@@ -53,17 +50,17 @@ export async function verify(commandInput, options = {}) {
   const runtimeBudget = buildRuntimeBudget(config);
   applyRuntimeBudget(config, runtimeBudget);
   const warnings = validateRuntimeConfig(config);
-  const eventSink = createEventSink({ taskId: options.taskId, onEvent: options.onEvent });
-  const monitor = createStageMonitor({ budget: runtimeBudget, logLevel: config.stageLogLevel, warnings, eventSink });
-  const traces = [];
   const createdAt = new Date().toISOString();
   const id = createReportId(new Date(createdAt));
+  const eventSink = createEventSink({ taskId: options.taskId, reportId: id, onEvent: options.onEvent });
+  const monitor = createStageMonitor({ budget: runtimeBudget, logLevel: config.stageLogLevel, warnings, eventSink, context: { taskId: options.taskId || id } });
+  const traces = [];
   const reportsDir = resolve(options.cwd || process.cwd(), config.reportsDir);
 
   const input = await monitor.runStage('normalize_input', { inputType: commandInput.url ? 'url' : 'text' }, () => normalizeInput(commandInput, config));
   warnings.push(...input.warnings);
 
-  const modelProvider = instrumentModelProvider(createModelProvider(config, warnings), eventSink, config.outputLanguage);
+  const modelProvider = instrumentModelProvider(createModelProvider(config, warnings), eventSink, config.outputLanguage, options.signal);
   const searchProvider = createSearchProvider(config, warnings);
   const modelRouting = config.modelProvider === 'routing' ? loadModelRouting(config, warnings) : null;
   const claims = await monitor.runStage('extract_claims', { maxClaims: runtimeBudget.maxClaims }, () => extractClaims(input, modelProvider, traces, warnings, { maxClaims: runtimeBudget.maxClaims }));
@@ -86,57 +83,19 @@ export async function verify(commandInput, options = {}) {
       const convergenceTrace = createConvergenceTrace(claim.id);
       const followUpSearchPlans = [];
 
-      let evidenceRoom = await monitor.runStage('evidence_room', { claimId: claim.id, queryCount: queryPlan.queries.length }, () => buildEvidenceRoom(claimForPlanning, input, searchProvider, warnings, queryPlan, {
+      const authoritySearchCount = buildAuthoritySearchPlans(claimForPlanning).length;
+      let evidenceRoom = await monitor.runStage('evidence_room', { claimId: claim.id, queryCount: queryPlan.queries.length + authoritySearchCount, authoritySearchCount }, () => buildEvidenceRoom(claimForPlanning, input, searchProvider, warnings, queryPlan, {
         searchResultsPerQuery: runtimeBudget.searchResultsPerQuery,
         eventSink,
       }));
-      const [modelConsensus, challenges] = await monitor.runStage('verifier_and_challenge', { claimId: claim.id }, async () => {
-        const consensus = await runIndependentVerifiers(claimForPlanning, evidenceRoom, modelProvider, traces, warnings);
-        const generatedChallenges = await generateChallenges(claimForPlanning, evidenceRoom, modelProvider, traces, warnings);
-        return [consensus, generatedChallenges];
-      });
-      let rebuttals = await monitor.runStage('rebuttals', { claimId: claim.id, challengeCount: challenges.length }, () => reviewRebuttals(claimForPlanning, challenges, evidenceRoom, modelProvider, traces, warnings));
-      let challengeLedger = buildChallengeLedger(claimForPlanning, challenges, rebuttals);
-
-      recordConvergenceRound(convergenceTrace, buildRoundRecord({ round: 0, challengeLedger, newEvidenceCount: evidenceRoom.evidences.length }));
-
-      const followUpDecision = shouldRunFollowUp({ round: 0, challengeLedger, evidenceRoom, maxRounds: 1 });
-      if (followUpDecision.run) {
-        const plans = buildFollowUpPlans(claimForPlanning, challengeLedger, evidenceRoom, {
-          maxChallenges: runtimeBudget.followUpMaxChallenges,
-          maxQueriesPerChallenge: runtimeBudget.followUpMaxQueriesPerChallenge,
-        });
-        followUpSearchPlans.push(...plans);
-
-        let newEvidenceCount = 0;
-        await monitor.runStage('follow_up_search', { claimId: claim.id, planCount: plans.length }, async () => {
-          for (const followUpPlan of plans) {
-            const nextRoom = await appendEvidenceFromQueries(evidenceRoom, claimForPlanning, followUpPlan, searchProvider, {
-              searchResultsPerQuery: runtimeBudget.followUpSearchResultsPerQuery,
-              warnings,
-              eventSink,
-            });
-            newEvidenceCount += Math.max(0, nextRoom.newEvidenceCount || 0);
-            evidenceRoom = nextRoom;
-          }
-        });
-
-        if (newEvidenceCount > 0) {
-          rebuttals = await monitor.runStage('rebuttals', { claimId: claim.id, reason: 'after_follow_up' }, () => reviewRebuttals(claimForPlanning, challenges, evidenceRoom, modelProvider, traces, warnings));
-          challengeLedger = buildChallengeLedger(claimForPlanning, challenges, rebuttals);
-        }
-
-        const stopReason = newEvidenceCount > 0 ? 'max_rounds_reached_after_follow_up' : 'follow_up_found_no_new_evidence';
-        recordConvergenceRound(convergenceTrace, buildRoundRecord({
-          round: 1,
-          challengeLedger,
-          newEvidenceCount,
-          followUpSearchCount: plans.reduce((sum, plan) => sum + plan.queries.length, 0),
-          stopReason,
-        }));
-      } else {
-        convergenceTrace.rounds[0].stopReason = followUpDecision.reason;
-      }
+      const modelConsensus = await monitor.runStage('verifier_and_challenge', { claimId: claim.id, legacyChallengeDisabled: true }, () => runIndependentVerifiers(claimForPlanning, evidenceRoom, modelProvider, traces, warnings));
+      const challengeLedger = buildChallengeLedger(claimForPlanning, [], []);
+      recordConvergenceRound(convergenceTrace, buildRoundRecord({
+        round: 0,
+        challengeLedger,
+        newEvidenceCount: evidenceRoom.evidences.length,
+        stopReason: 'legacy_prechallenge_disabled',
+      }));
 
       let v3Loop;
       try {
@@ -272,9 +231,13 @@ export async function verify(commandInput, options = {}) {
     },
     v3Protocol: {
       participants: v3Participants.map(sanitizeParticipantForReport),
+      challengeIntensity: runtimeBudget.challengeIntensity,
       selfVetoThreshold: config.v3.selfVetoThreshold,
       juryAdmissionThreshold: config.v3.juryAdmissionThreshold,
       maxChallengeCycles: config.v3.maxChallengeCycles,
+      challengeSearchCycles: config.v3.challengeSearchCycles,
+      maxSearchCallsPerChallenger: config.v3.maxSearchCallsPerChallenger,
+      stopCondition: 'stop_after_full_cycle_without_admission',
     },
     claims: claimReports,
     eventEvidenceIndex,
@@ -360,7 +323,7 @@ function buildCompliance({ config, traces, claimReports, finalAggregation, monit
   return { allAiCallsViaGonka, allSuccessfulCallsHaveRequestId, realTimeSearchExecuted, hasTraceableExplanation: traces.length > 0 && claimReports.length > 0, claimExtractionSucceeded, finalAggregationSucceeded, status, reasons };
 }
 
-function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh') {
+function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh', signal) {
   if (!eventSink || !provider?.completeJson) return provider;
   return new Proxy(provider, {
     get(target, property, receiver) {
@@ -374,8 +337,9 @@ function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh') {
           const localizedRequest = {
             ...request,
             stepId,
+            signal,
             messages: (request.messages || []).map((message, index) => index === 0 && message.role === 'system'
-              ? { ...message, content: `${message.content}\n\n${languageInstruction(outputLanguage)}` }
+              ? { ...message, content: `${message.content}\n\n${languageInstruction(outputLanguage, request.role)}` }
               : message),
           };
           const result = await target.completeJson(localizedRequest);
@@ -405,18 +369,25 @@ function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh') {
   });
 }
 
-function languageInstruction(language) {
+function languageInstruction(language, role) {
+  if (role === 'claim_extractor') {
+    return 'Claim extraction is bilingual: textZh must be concise Simplified Chinese and textEn must be concise English. Preserve identical entities, numbers, dates, locations, negations, and causal meaning in both fields. The text field must preserve the input language.';
+  }
   return language === 'en'
     ? 'Output language: English. All human-readable JSON string values, including claims, reasons, challenges, jury opinions, summaries, and search queries, must be concise English.'
     : '输出语言：简体中文。所有供人阅读的 JSON 字符串值，包括 Claim、理由、质疑、陪审意见、总结和检索词，都必须使用简洁的简体中文。';
 }
 
 function applyRuntimeBudget(config, runtimeBudget) {
+  config.budgetMode = runtimeBudget.mode;
   config.runtimeBudget = runtimeBudget;
   config.v3 = {
     ...config.v3,
+    challengeIntensity: runtimeBudget.challengeIntensity,
     maxChallengeCycles: runtimeBudget.v3MaxChallengeCycles,
     requiredSaturationCycles: runtimeBudget.v3RequiredSaturationCycles,
+    challengeSearchCycles: runtimeBudget.v3ChallengeSearchCycles,
+    maxSearchCallsPerChallenger: runtimeBudget.v3MaxSearchCallsPerMetaVerdict,
     maxSearchCallsPerMetaVerdict: runtimeBudget.v3MaxSearchCallsPerMetaVerdict,
   };
 }
@@ -522,8 +493,9 @@ function buildDegradationStatus({ config, traces, warnings, claimReports = [], v
   if (config.useMocks) overallMode = 'mock';
   else if (config.modelProvider === 'routing') overallMode = 'model_routing_debug';
   else if (config.modelProvider === 'pi') overallMode = 'pi_dev_fallback';
-  else if (degradedCalls.length > 0 || warnings.some((warning) => /falling back|incomplete|failed/i.test(warning))) overallMode = 'gonka_partial';
+  else if (degradedCalls.length > 0 || v3Participants.some((participant) => participant.realIdentity === false) || warnings.some((warning) => /falling back|incomplete|failed/i.test(warning))) overallMode = 'gonka_partial';
   const v3ProtocolDegradations = [];
+  if (v3Participants.some((participant) => participant.realIdentity === false)) v3ProtocolDegradations.push('simulated_third_identity');
   if (claimReports.some((claimReport) => claimReport.convergenceTraceV3?.stoppedByHardCap)) v3ProtocolDegradations.push('challenge_loop_hard_cap');
   return { overallMode, degradedCalls, jsonRepairCount, v3ProtocolDegradations };
 }
@@ -562,6 +534,7 @@ function buildReliabilityStatus({ config, traces, warnings, claimReports = [], v
   if (config.useMocks) limit('unreliable', 55, 0.45, 'mock 模式只能证明流程，不能作为真实核验结论。', 45);
   if (config.modelProvider === 'pi') limit('degraded', 70, 0.65, '使用 Pi 本地模型代理，非正式 Gonka live 路由。', 30);
   if (config.modelProvider === 'routing') limit('limited', 95, 0.9, '使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。', 0);
+  if (v3Participants.some((participant) => participant.realIdentity === false)) limit('limited', 95, 0.9, '第三席位复用已有模型并采用独立 clean prompt，不等同于第三个独立模型身份。', 0);
   if (fallbackCalls > 0) limit('degraded', 70, 0.65, `${fallbackCalls} 次模型调用进入 fallback。`, 30);
   if (timeoutCalls > 0 || failedCalls > 0) limit('degraded', 70, 0.65, `${timeoutCalls + failedCalls} 次模型调用失败或超时。`, 30);
   if (requestIdMissingCalls > 0) limit('limited', 85, 0.85, `${requestIdMissingCalls} 次模型调用缺少可审计 request id。`, 15);
@@ -601,6 +574,7 @@ function buildReliabilityStatus({ config, traces, warnings, claimReports = [], v
       ...(config.useMocks ? ['mock_mode'] : []),
       ...(config.modelProvider === 'pi' ? ['pi_dev_fallback'] : []),
       ...(config.modelProvider === 'routing' ? ['routing_debug'] : []),
+      ...(v3Participants.some((participant) => participant.realIdentity === false) ? ['simulated_model_identity'] : []),
     ],
   };
 }
@@ -683,8 +657,9 @@ function sanitizeParticipantForReport(participant) {
     providerId: participant.providerId,
     modelId: participant.modelId,
     routeLabel: participant.routeLabel,
-    realIdentity: true,
+    realIdentity: participant.realIdentity !== false,
     independence: participant.independence || 'unique_model',
+    simulationNote: participant.simulationNote,
   };
 }
 

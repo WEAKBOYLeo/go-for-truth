@@ -119,6 +119,10 @@ export function generateMarkdownReport(report) {
   for (const claimReport of report.claims) {
     lines.push(`## Claim ${claimReport.claim.id}`);
     lines.push(`- Text: ${claimReport.claim.text}`);
+    lines.push(`- Chinese Claim: ${claimReport.claim.textZh || claimReport.claim.text}`);
+    lines.push(`- English Claim: ${claimReport.claim.textEn || claimReport.claim.text}`);
+    lines.push(`- Claim Mode / Knowledge Domain: ${claimReport.claim.claimMode || 'current_event'} / ${claimReport.claim.knowledgeDomain || 'news'}`);
+    lines.push(`- Translation Alignment: ${claimReport.claim.translationAlignment || 'unchecked'}`);
     lines.push(`- Category: ${claimReport.claim.category}`);
     lines.push(`- Importance: ${claimReport.claim.importance}`);
     lines.push(`- Atomicity: ${claimReport.claimQuality?.atomicity || claimReport.claim.atomicity || 'unknown'}`);
@@ -157,7 +161,9 @@ export function generateMarkdownReport(report) {
     lines.push('### Evidence Quality Profile');
     appendEvidenceProfile(lines, claimReport.evidenceQualityProfile || claimReport.evidenceRoom.evidenceQualityProfile);
     lines.push(`- Rejected by Relevance Gate: ${claimReport.evidenceRoom.rejectedEvidenceCount || 0}`);
-    lines.push(`- Low Relevance Kept for Audit: ${claimReport.evidenceRoom.lowRelevanceEvidenceCount || 0}`);
+    lines.push(`- Quarantined Low-Relevance Evidence: ${claimReport.evidenceRoom.lowRelevanceEvidenceCount || 0}`);
+    lines.push(`- Supporting / Refuting / Context: ${(claimReport.evidenceRoom.supportingEvidence || []).length} / ${(claimReport.evidenceRoom.refutingEvidence || []).length} / ${(claimReport.evidenceRoom.contextEvidence || []).length}`);
+    lines.push(`- Strong Support Obligations: ${(claimReport.evidenceRoom.strongSupportObligations || []).length}`);
     lines.push('');
 
     if (claimReport.claimEvidenceView) {
@@ -177,6 +183,8 @@ export function generateMarkdownReport(report) {
         lines.push(`- ${evidence.id}: [${evidence.title}](${evidence.url})`);
         lines.push(`  - Domain: ${evidence.domain}`);
         lines.push(`  - Type/Tier: ${evidence.sourceType} / ${evidence.sourceTier || 'unknown'}`);
+        lines.push(`  - Reputation/Search Lane: ${evidence.reputationTier || 'standard'} / ${evidence.searchLane || 'open_web'}`);
+        if (evidence.authorityMedia) lines.push(`  - Authority Media: ${evidence.authorityMedia.name} (${evidence.authorityMedia.region}, weight=${evidence.authorityMedia.credibilityWeight})`);
         lines.push(`  - Relevance: ${evidence.relevanceScore ?? 'n/a'} (${evidence.relevanceGate || 'unknown'})`);
         if (evidence.isListingPage) lines.push('  - Listing Page: true');
         lines.push(`  - Cluster: ${evidence.clusterId || 'n/a'}${evidence.duplicateOf ? ` duplicateOf=${evidence.duplicateOf}` : ''}`);
@@ -372,10 +380,13 @@ function appendV3Protocol(lines, report) {
   lines.push('## V3 Adversarial Protocol');
   lines.push(`- Self-veto Threshold: ${report.v3Protocol.selfVetoThreshold}`);
   lines.push(`- Jury Admission Threshold: ${report.v3Protocol.juryAdmissionThreshold}`);
+  lines.push(`- Challenge Intensity: ${report.v3Protocol.challengeIntensity || 'unknown'}`);
   lines.push(`- Max Challenge Cycles: ${report.v3Protocol.maxChallengeCycles}`);
+  lines.push(`- Challenge Search Cycles: ${report.v3Protocol.challengeSearchCycles ?? 0}`);
+  lines.push(`- Stop Condition: ${report.v3Protocol.stopCondition || 'unknown'}`);
   lines.push(`- Protocol Degradations: ${(report.degradationStatus?.v3ProtocolDegradations || []).join(', ') || 'none'}`);
   for (const participant of report.v3Protocol.participants || []) {
-    lines.push(`- ${participant.label}: ${participant.model || 'unknown'}`);
+    lines.push(`- ${participant.label}: ${participant.model || 'unknown'} (${participant.realIdentity === false ? 'simulated seat' : 'real seat'})`);
   }
   lines.push('');
 }
@@ -409,7 +420,9 @@ function appendEventIndictmentRoom(lines, room) {
   for (const entry of room.entries || []) {
     lines.push(`- ${entry.id} (${entry.claimId}): ${entry.challengeText}`);
     lines.push(`  - Challenge Validity: ${entry.challengeValidityScore ?? 'n/a'} (challenger=${entry.challengerSelfScore}, juryAvg=${entry.jurorAvgScore})`);
-    lines.push(`  - Challenge Severity: ${entry.challengeSeverityScore ?? entry.severity?.avgScore ?? 'n/a'} scores=${(entry.severity?.scores || []).join(', ') || 'n/a'} disagreement=${entry.severity?.disagreement || 'n/a'}`);
+    lines.push(`  - Challenge Severity: ${entry.challengeSeverityScore ?? entry.severity?.avgScore ?? 'n/a'} raw=${entry.rawChallengeSeverityScore ?? 'n/a'} scores=${(entry.severity?.scores || []).join(', ') || 'n/a'} disagreement=${entry.severity?.disagreement || 'n/a'}`);
+    lines.push(`  - Strong-Support Attack: ${entry.falsificationStatus || 'unaddressed'} coverage=${entry.supportCoverage?.coverageRatio ?? 1} multiplier=${entry.supportObligationAdjustment?.severityMultiplier ?? 1}`);
+    lines.push(`  - Target Evidence: ${(entry.targetEvidenceIds || []).join(', ') || 'none'}`);
     lines.push(`  - Risk Impact: ${entry.riskImpactScore ?? 'n/a'}`);
     lines.push(`  - Cited Evidence: ${(entry.citedEvidenceIds || []).join(', ') || 'none'}`);
   }
@@ -428,7 +441,7 @@ function appendClaimIndictmentRoom(lines, room, convergence) {
   lines.push(`- Saturation Reached: ${Boolean(convergence?.saturationReached)}`);
   lines.push(`- Stopped By Hard Cap: ${Boolean(convergence?.stoppedByHardCap)}`);
   for (const round of convergence?.rounds || []) {
-    lines.push(`- Round ${round.round}: ${round.challengerModel} -> ${round.outcome}${round.entryId ? ` (${round.entryId})` : ''}`);
+    lines.push(`- Round ${round.round}: ${round.challengerModel} -> ${round.outcome}${round.entryId ? ` (${round.entryId})` : ''}; supportCoverage=${round.supportCoverageRatio ?? 1}; falsification=${round.falsificationStatus || 'n/a'}`);
   }
   for (const rejection of room.rejections || []) {
     lines.push(`- Rejected ${rejection.rejectionType}: ${rejection.challengeText}`);
@@ -549,13 +562,14 @@ function appendRuntime(lines, runtime) {
   const budget = runtime.budget || {};
   const summary = runtime.stageSummary || {};
   lines.push('## Runtime Budget & Stage Timeline');
-  lines.push(`- Budget Mode: ${budget.mode || summary.budgetMode || 'unknown'}`);
+  lines.push(`- Challenge Intensity: ${budget.challengeIntensity || budget.mode || summary.budgetMode || 'unknown'}`);
   lines.push(`- Max Claims: ${budget.maxClaims ?? 'n/a'}`);
   lines.push(`- Initial Query Budget: ${budget.initialQueryBudget ?? 'n/a'}`);
   lines.push(`- Search Results Per Query: ${budget.searchResultsPerQuery ?? 'n/a'}`);
   lines.push(`- V3 Max Challenge Cycles: ${budget.v3MaxChallengeCycles ?? 'n/a'}`);
+  lines.push(`- V3 Challenge Search Cycles: ${budget.v3ChallengeSearchCycles ?? 'n/a'}`);
   lines.push(`- V3 Required Saturation Cycles: ${budget.v3RequiredSaturationCycles ?? 'n/a'}`);
-  lines.push(`- V3 Meta Search Calls: ${budget.v3MaxSearchCallsPerMetaVerdict ?? 'n/a'}`);
+  lines.push(`- Search Calls Per Challenger: ${budget.v3MaxSearchCallsPerMetaVerdict ?? 'n/a'}`);
   lines.push(`- Total Recorded Stage Duration: ${summary.totalDurationMs ?? 0}ms`);
   lines.push(`- Timed Out Stages: ${(summary.timedOutStages || []).join(', ') || 'none'}`);
   lines.push(`- Errored Stages: ${(summary.erroredStages || []).join(', ') || 'none'}`);

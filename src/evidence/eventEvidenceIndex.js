@@ -29,6 +29,10 @@ export function buildEventEvidenceIndexFromClaimReports(claimReports = []) {
           title: evidence.title || evidence.url || 'Untitled evidence',
           sourceType: evidence.sourceType || 'unknown',
           sourceTier: evidence.sourceTier || 'unknown',
+          reputationTier: evidence.reputationTier || 'standard',
+          authorityMedia: evidence.authorityMedia,
+          knowledgeDomainMatch: evidence.knowledgeDomainMatch,
+          searchLane: evidence.searchLane || 'open_web',
           searchRefs: [],
           extraction,
           snippets: evidence.snippet ? [evidence.snippet] : [],
@@ -56,6 +60,7 @@ export function buildEventEvidenceIndexFromClaimReports(claimReports = []) {
         queryType: evidence.queryType,
         foundAt: evidence.retrievedAt,
         searchScore: evidence.searchScore,
+        searchLane: evidence.searchLane || 'open_web',
       });
       claimLinks.push({
         claimId,
@@ -74,6 +79,10 @@ export function buildEventEvidenceIndexFromClaimReports(claimReports = []) {
   const claims = claimReports.map((claimReport) => ({
     id: claimReport.claim?.id,
     text: claimReport.claim?.text,
+    textZh: claimReport.claim?.textZh,
+    textEn: claimReport.claim?.textEn,
+    claimMode: claimReport.claim?.claimMode,
+    knowledgeDomain: claimReport.claim?.knowledgeDomain,
     hash: claimReport.claim?.hash,
     evidenceViewHash: claimReport.evidenceRoom?.roomHash,
   }));
@@ -104,6 +113,10 @@ export function buildFinalAggregationEvidenceRoom(eventEvidenceIndex) {
     domain: evidence.domain,
     sourceType: evidence.sourceType,
     sourceTier: evidence.sourceTier,
+    reputationTier: evidence.reputationTier,
+    authorityMedia: evidence.authorityMedia,
+    knowledgeDomainMatch: evidence.knowledgeDomainMatch,
+    searchLane: evidence.searchLane,
     snippet: evidence.excerpts?.[0]?.text || evidence.snippets?.[0] || '',
     relation: evidence.relation || 'context',
     relationScore: evidence.relationScore ?? 0,
@@ -188,6 +201,9 @@ function canonicalEvidenceKey(evidence) {
 function buildSourcePolicySummary(evidences) {
   return {
     officialCount: evidences.filter((evidence) => evidence.sourceType === 'official').length,
+    authorityMediaCount: evidences.filter((evidence) => evidence.sourceType === 'authority_media').length,
+    authorityKnowledgeCount: evidences.filter((evidence) => evidence.sourceType === 'authority_knowledge').length,
+    veryHighReputationCount: evidences.filter((evidence) => evidence.reputationTier === 'very_high').length,
     factCheckCount: evidences.filter((evidence) => evidence.sourceType === 'fact_check').length,
     onchainCount: evidences.filter((evidence) => evidence.sourceType === 'onchain').length,
     securityCount: evidences.filter((evidence) => evidence.sourceType === 'security').length,

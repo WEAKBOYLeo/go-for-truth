@@ -29,16 +29,19 @@ export function createTaskManager({ taskStore, cwd, verifyRunner = defaultVerify
     const task = taskStore.get(taskId);
     if (!task) return;
     taskStore.markRunning(taskId);
+    const controller = new AbortController();
     try {
       const verificationInput = task.input.inputType === 'url'
         ? { inputType: 'url', url: task.input.url }
         : { inputType: 'text', text: task.input.text };
       const result = await verifyRunner({ ...verificationInput, budgetMode: task.input.budgetMode, language: task.input.language }, {
         cwd, budgetMode: task.input.budgetMode, outputLanguage: task.input.language, taskId,
+        signal: controller.signal,
         onEvent: async (event) => taskStore.appendEvent(taskId, event),
       });
       taskStore.markCompleted(taskId, result);
     } catch (error) {
+      controller.abort(error);
       taskStore.markFailed(taskId, error);
     }
   }

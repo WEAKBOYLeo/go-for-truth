@@ -8,7 +8,7 @@ async function requestJson(url, options) {
 export const api = {
   health: () => requestJson('/health'),
   reports: () => requestJson('/reports'),
-  createTask: (input, budgetMode = 'normal', language = 'zh') => requestJson('/api/verifications', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...input, budgetMode, language }) }),
+  createTask: (input, budgetMode = 'medium', language = 'zh') => requestJson('/api/verifications', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...input, budgetMode, language }) }),
   snapshot: (taskId) => requestJson(`/api/verifications/${encodeURIComponent(taskId)}`),
   report: (taskId) => requestJson(`/api/verifications/${encodeURIComponent(taskId)}/report`),
   reportById: (reportId) => requestJson(`/reports/${encodeURIComponent(reportId)}`),

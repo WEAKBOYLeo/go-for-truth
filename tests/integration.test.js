@@ -16,8 +16,11 @@ test('mock verification generates complete report files', async () => {
 
   assert.equal(report.claims.length >= 1, true);
   assert.equal(report.claims[0].evidenceRoom.evidences.length >= 3, true);
-  assert.equal(report.claims[0].challengeLedger.challenges.length >= 1, true);
-  assert.equal(report.claims[0].challengeLedger.rebuttals.length >= 1, true);
+  assert.equal(report.claims[0].challengeLedger.challenges.length, 0);
+  assert.equal(report.claims[0].challengeLedger.rebuttals.length, 0);
+  assert.equal(report.claims[0].convergenceTrace.rounds[0].stopReason, 'legacy_prechallenge_disabled');
+  assert.equal(report.claims[0].convergenceTraceV3.rounds.length >= 3, true);
+  assert.equal(report.claims[0].indictmentRoom.metaVerdicts.length >= 3, true);
   assert.equal(typeof report.truthScore, 'number');
   assert.ok(report.audit.reportHash);
   assert.equal(existsSync(paths.json), true);

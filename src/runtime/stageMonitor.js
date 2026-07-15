@@ -2,12 +2,13 @@ export class StageTimeoutError extends Error {
   constructor(stageName, timeoutMs) {
     super(`Stage timed out after ${timeoutMs}ms: ${stageName}`);
     this.name = 'StageTimeoutError';
+    this.code = 'stage_timeout';
     this.stageName = stageName;
     this.timeoutMs = timeoutMs;
   }
 }
 
-export function createStageMonitor({ budget, logLevel = 'summary', warnings = [], eventSink } = {}) {
+export function createStageMonitor({ budget, logLevel = 'summary', warnings = [], eventSink, context = {} } = {}) {
   const events = [];
   const shouldLog = logLevel !== 'silent';
   const monitorStartedAt = Date.now();
@@ -32,7 +33,7 @@ export function createStageMonitor({ budget, logLevel = 'summary', warnings = []
     };
     events.push(event);
     await eventSink?.emit({ type: 'stage.started', stage: stageName, payload: { metadata: event.metadata, timeoutMs } });
-    if (shouldLog && logLevel === 'verbose') logLine('start', event);
+    if (shouldLog && logLevel === 'verbose') logLine('start', event, context);
 
     let timer;
     const started = Date.now();
@@ -47,7 +48,7 @@ export function createStageMonitor({ budget, logLevel = 'summary', warnings = []
       event.status = 'ok';
       event.durationMs = Date.now() - started;
       event.finishedAt = new Date().toISOString();
-      if (shouldLog && ['verbose', 'summary'].includes(logLevel)) logLine('ok', event);
+      if (shouldLog && ['verbose', 'summary'].includes(logLevel)) logLine('ok', event, context);
       await eventSink?.emit({ type: 'stage.completed', stage: stageName, payload: { metadata: event.metadata, durationMs: event.durationMs } });
       return result;
     } catch (error) {
@@ -56,7 +57,7 @@ export function createStageMonitor({ budget, logLevel = 'summary', warnings = []
       event.finishedAt = new Date().toISOString();
       event.error = error.message;
       warnings?.push(`${stageName} ${event.status}: ${error.message}`);
-      if (shouldLog) logLine(event.status, event);
+      if (shouldLog) logLine(event.status, event, context);
       await eventSink?.emit({
         type: error instanceof StageTimeoutError ? 'stage.timeout' : 'stage.failed',
         stage: stageName,
@@ -81,8 +82,9 @@ export function createStageMonitor({ budget, logLevel = 'summary', warnings = []
   return { runStage, events, summary };
 }
 
-function logLine(prefix, event) {
+function logLine(prefix, event, context = {}) {
   const parts = [`[gta:${prefix}]`, event.stage];
+  if (context.taskId) parts.push(`task=${context.taskId}`);
   if (event.durationMs !== undefined) parts.push(`${event.durationMs}ms`);
   if (event.timeoutMs) parts.push(`timeout=${event.timeoutMs}ms`);
   if (event.metadata) parts.push(JSON.stringify(event.metadata));

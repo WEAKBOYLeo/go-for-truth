@@ -1,6 +1,9 @@
 const PROFILES = {
   fast: {
     mode: 'fast',
+    challengeIntensity: 'fast',
+    enableLegacyFollowUpSearch: false,
+    v3ChallengeSearchCycles: 0,
     maxClaims: 4,
     initialQueryBudget: 2,
     followUpBudget: 1,
@@ -14,22 +17,25 @@ const PROFILES = {
     stageTimeoutMs: {
       normalize_input: 10_000,
       extract_claims: 45_000,
-      claim_total: 180_000,
+      claim_total: 600_000,
       query_plan: 5_000,
       evidence_room: 60_000,
       verifier_and_challenge: 90_000,
       rebuttals: 60_000,
       follow_up_search: 45_000,
-      v3_challenge_jury: 120_000,
+      v3_challenge_jury: 360_000,
       severity: 60_000,
       final_aggregation: 90_000,
       report_write: 30_000,
       anchor: 20_000,
-      total: 360_000,
+      total: 900_000,
     },
   },
-  normal: {
-    mode: 'normal',
+  medium: {
+    mode: 'medium',
+    challengeIntensity: 'medium',
+    enableLegacyFollowUpSearch: false,
+    v3ChallengeSearchCycles: 1,
     maxClaims: 4,
     initialQueryBudget: 4,
     followUpBudget: 2,
@@ -37,28 +43,31 @@ const PROFILES = {
     followUpSearchResultsPerQuery: 4,
     followUpMaxChallenges: 2,
     followUpMaxQueriesPerChallenge: 2,
-    v3MaxChallengeCycles: 2,
+    v3MaxChallengeCycles: 3,
     v3RequiredSaturationCycles: 1,
     v3MaxSearchCallsPerMetaVerdict: 1,
     stageTimeoutMs: {
       normalize_input: 15_000,
       extract_claims: 90_000,
-      claim_total: 420_000,
+      claim_total: 1_200_000,
       query_plan: 5_000,
       evidence_room: 120_000,
       verifier_and_challenge: 180_000,
       rebuttals: 120_000,
       follow_up_search: 120_000,
-      v3_challenge_jury: 240_000,
+      v3_challenge_jury: 900_000,
       severity: 180_000,
       final_aggregation: 180_000,
       report_write: 30_000,
       anchor: 20_000,
-      total: 900_000,
+      total: 1_800_000,
     },
   },
-  strict: {
-    mode: 'strict',
+  forever: {
+    mode: 'forever',
+    challengeIntensity: 'forever',
+    enableLegacyFollowUpSearch: false,
+    v3ChallengeSearchCycles: 10,
     maxClaims: 6,
     initialQueryBudget: 6,
     followUpBudget: 3,
@@ -66,37 +75,39 @@ const PROFILES = {
     followUpSearchResultsPerQuery: 5,
     followUpMaxChallenges: 3,
     followUpMaxQueriesPerChallenge: 3,
-    v3MaxChallengeCycles: 4,
-    v3RequiredSaturationCycles: 2,
-    v3MaxSearchCallsPerMetaVerdict: 2,
+    v3MaxChallengeCycles: 10,
+    v3RequiredSaturationCycles: 1,
+    v3MaxSearchCallsPerMetaVerdict: 1,
     stageTimeoutMs: {
       normalize_input: 20_000,
       extract_claims: 120_000,
-      claim_total: 900_000,
+      claim_total: 4_200_000,
       query_plan: 10_000,
       evidence_room: 240_000,
       verifier_and_challenge: 300_000,
       rebuttals: 240_000,
       follow_up_search: 240_000,
-      v3_challenge_jury: 600_000,
+      v3_challenge_jury: 3_600_000,
       severity: 360_000,
       final_aggregation: 300_000,
       report_write: 45_000,
       anchor: 30_000,
-      total: 1_800_000,
+      total: 5_400_000,
     },
   },
 };
 
 export function buildRuntimeBudget(config = {}) {
-  const mode = normalizeBudgetMode(config.budgetMode || process.env.GTA_BUDGET_MODE || 'normal');
+  const mode = normalizeBudgetMode(config.budgetMode || process.env.GTA_BUDGET_MODE || 'medium');
   const profile = structuredClone(PROFILES[mode]);
   applyNumericOverrides(profile);
   return profile;
 }
 
 export function normalizeBudgetMode(value) {
-  return ['fast', 'normal', 'strict'].includes(value) ? value : 'normal';
+  const aliases = { normal: 'medium', strict: 'forever' };
+  const normalized = aliases[value] || value;
+  return ['fast', 'medium', 'forever'].includes(normalized) ? normalized : 'medium';
 }
 
 function applyNumericOverrides(profile) {
@@ -110,6 +121,7 @@ function applyNumericOverrides(profile) {
   overrideNumber(profile, 'v3MaxChallengeCycles', 'GTA_V3_MAX_CHALLENGE_CYCLES');
   overrideNumber(profile, 'v3RequiredSaturationCycles', 'GTA_V3_REQUIRED_SATURATION_CYCLES');
   overrideNumber(profile, 'v3MaxSearchCallsPerMetaVerdict', 'GTA_V3_MAX_SEARCH_CALLS');
+  overrideNumber(profile, 'v3ChallengeSearchCycles', 'GTA_V3_CHALLENGE_SEARCH_CYCLES');
   overrideStageTimeouts(profile);
 }
 

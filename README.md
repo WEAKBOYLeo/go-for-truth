@@ -4,6 +4,14 @@ Gonka Truth Agent V4 是面向新闻、公共声明和普通网页的事实核�
 
 当前支持文本和公开 HTTP/HTTPS 网页链接。不支持图片上传、OCR、深伪检测或推文专用解析。设计背景见 [`doc/design-V4.md`](doc/design-V4.md) 和 [`doc/赛题.md`](doc/赛题.md)。
 
+## 重点能力：博物与稳定事实核验
+
+项目把博物学、自然史、历史学、人类学和医学中的稳定事实作为重点能力。Claim 提取会在同一 Claim ID 下保存中英文变体、事实模式、知识领域、实体和跨语言不变量；`stable_fact` 与 `scientific_fact` 会优先检索 Encyclopaedia Britannica、Encyclopedia of Life、MedlinePlus 等匹配领域的知识源，再执行中文媒体、英文媒体和开放网络检索。
+
+典型场景包括核验“爱勋爵岛竹节虫生活在加拉帕戈斯群岛”一类跨物种、地点和分布范围的陈述。Evidence Room 把有效证据分为正面、反面和背景证据；无 Claim 锚点的高搜索分噪声会被拒绝，低相关结果进入隔离区且不会发送给模型。系统还会从可信度、相关性、关系强度、提取状态和时效性计算强支持证据义务。Challenger 若未回应强支持证据，其质疑严重性按覆盖率折扣；若陪审认定强支持证据仍然成立，质疑成立度会被限制。
+
+当前能力面向文本和可审计搜索摘录，支持 JSON、Markdown、HTML 与 Web 状态展示。它不等同于专业分类学或临床数据库结论，也不包含图片鉴种、标本鉴定、医学诊断或多媒体取证。
+
 ## 环境要求
 
 - Node.js `>=24`
@@ -83,8 +91,8 @@ compliance.status: compliant
 真实 CLI 核验会读取项目根目录 `.env`：
 
 ```bash
-npm run verify -- --text "待核验完整陈述" --budget normal
-npm run verify -- --url "https://example.com/article" --budget normal
+npm run verify -- --text "待核验完整陈述" --budget medium
+npm run verify -- --url "https://example.com/article" --budget medium
 ```
 
 CLI 输出报告 ID、Truth Score、Verdict，以及 JSON、Markdown、HTML 文件路径。
@@ -114,7 +122,7 @@ Pi 模式读取本地模型配置，报告标记为 `pi_models`。CLI 还支持�
 
 ```text
 --model-routing-path <path>
---budget fast|normal|strict
+--budget fast|medium|forever
 --stage-log silent|summary|verbose
 ```
 
@@ -128,7 +136,7 @@ Pi 模式读取本地模型配置，报告标记为 `pi_models`。CLI 还支持�
 POST /api/verifications
 Content-Type: application/json
 
-{"inputType":"text","text":"待核验完整陈述","budgetMode":"normal","language":"zh"}
+{"inputType":"text","text":"待核验完整陈述","budgetMode":"medium","language":"zh"}
 ```
 
 异步网页任务：
@@ -137,7 +145,7 @@ Content-Type: application/json
 POST /api/verifications
 Content-Type: application/json
 
-{"inputType":"url","url":"https://example.com/article","budgetMode":"normal","language":"zh"}
+{"inputType":"url","url":"https://example.com/article","budgetMode":"medium","language":"zh"}
 ```
 
 接口：
@@ -157,11 +165,18 @@ GET  /reports/:id?format=json|md|html
 
 - 文本长度：10–10000 字符；
 - URL：公开 HTTP/HTTPS 地址，最长 2048 字符；
-- `budgetMode`：`fast`、`normal` 或 `strict`；
+- `budgetMode`：`fast`、`medium` 或 `forever`；旧值 `normal`、`strict` 分别兼容映射到 `medium`、`forever`；
 - `language`：`zh` 或 `en`；
 - 请求体上限：1 MB。
 
 任务队列和 SSE 事件保存在进程内，服务重启后任务状态丢失。完成的报告写入 `reports/`，或写入 `GTA_REPORTS_DIR` 指定目录。默认同时运行 1 个任务、最多排队 10 个，可通过 `GTA_WEB_MAX_CONCURRENT_TASKS` 和 `GTA_WEB_MAX_QUEUED_TASKS` 调整。
+
+质疑强度：
+
+- `fast`：只执行初始证据检索；A、B、C 三个席位各担任一次质疑者；不执行质疑后补搜；一轮后聚合结果。
+- `medium`：最多三轮；每轮包含 A、B、C 三次质疑机会；第一轮每位质疑者最多执行一次定向补搜；某一整轮没有新质疑准入时提前停止。
+- `forever`：最多十轮；每轮每位质疑者最多执行一次定向补搜；某一整轮没有新质疑准入时提前停止；连续有新质疑时运行至十轮安全上限。
+- Challenger 不得重复、改写、缩小、扩大或提出已被现有争议事项覆盖的质疑。没有独立新质疑时必须返回 `giveUp: true`，该回合记录为主动放弃且不进入双辩护。
 
 ## 核验流程
 
