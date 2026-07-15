@@ -14,7 +14,7 @@ const requiredChecklistTerms = [
 test('prompt registry is model agnostic and role based', () => {
   const summary = promptRegistrySummary();
   assert.equal(summary.modelAgnostic, true);
-  for (const role of ['challenger', 'rebuttal_reviewer', 'juror', 'severity_assessor', 'final_aggregator']) {
+  for (const role of ['information_screener', 'challenger', 'rebuttal_reviewer', 'juror', 'severity_assessor', 'final_aggregator']) {
     assert.ok(summary.roles[role], `missing role ${role}`);
     assert.match(summary.roles[role].promptId, /_v\d/);
   }
@@ -32,6 +32,8 @@ test('adversarial prompts include authority, timeliness, contradiction, reasonin
   for (const pattern of requiredChecklistTerms) assert.match(combined, pattern);
   assert.match(combined, /challengeValidityScore/);
   assert.match(combined, /suggestedSearchQueries/);
+  assert.match(combined, /queryReason/);
+  assert.match(combined, /expectedEvidence/);
   assert.match(combined, /giveUp/);
   assert.match(combined, /repeat|paraphrase|narrow|broaden|covered/i);
 });
@@ -50,13 +52,28 @@ test('model prompts expose active evidence but never quarantined evidence conten
   assert.doesNotMatch(bundle.user, /QUARANTINED_NOISE_MARKER|REJECTED_NOISE_MARKER/);
 });
 
-test('claim extractor prompt requires bilingual aligned variants and knowledge classification', () => {
-  const bundle = buildPromptBundle('claim_extractor', { inputText: '爱勋爵岛竹节虫生活在加拉帕戈斯群岛' });
+test('claim extractor prompt requires bilingual variants, type classification, and reference time', () => {
+  const bundle = buildPromptBundle('claim_extractor', { inputText: '该事件最近发生', referenceTime: '2026-07-15T00:00:00.000Z' });
   assert.match(bundle.user, /textZh/);
   assert.match(bundle.user, /textEn/);
+  assert.match(bundle.user, /claimType/);
   assert.match(bundle.user, /claimMode/);
   assert.match(bundle.user, /knowledgeDomain/);
-  assert.equal(bundle.schemaVersion, 'claim_extraction_schema_v2.0.0');
+  assert.match(bundle.user, /2026-07-15T00:00:00.000Z/);
+  assert.equal(bundle.schemaVersion, 'claim_extraction_schema_v3.0.0');
+});
+
+test('information screening prompt exposes only auditable candidate metadata and selection limit', () => {
+  const bundle = buildPromptBundle('information_screener', {
+    claim: { id: 'claim_001', text: '示例 Claim' },
+    maxSelections: 2,
+    screeningType: 'initial_open_web',
+    candidates: [{ candidateId: 'candidate_001', title: '标题', snippet: '摘要', domain: 'example.com', publishedAt: '2026-07-15' }],
+  });
+  assert.match(bundle.user, /candidate_001/);
+  assert.match(bundle.user, /maxSelections/);
+  assert.match(bundle.user, /publishedAt/);
+  assert.equal(bundle.schemaVersion, 'information_screening_schema_v1.0.0');
 });
 
 test('juror and final aggregator expose unified prompt metadata', () => {

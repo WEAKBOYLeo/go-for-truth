@@ -48,7 +48,7 @@ export function loadConfig(options = {}) {
     searchProvider: process.env.GTA_SEARCH_PROVIDER || 'auto',
     tavilyCommand: process.env.TAVILY_COMMAND || 'tavily',
     tavilyApiKey,
-    searchTimeoutMs: numberEnv('GTA_SEARCH_TIMEOUT_MS', 8_000),
+    searchTimeoutMs: numberEnv('GTA_SEARCH_TIMEOUT_MS', 30_000),
     modelRequestTimeoutMs: numberEnv('GTA_MODEL_REQUEST_TIMEOUT_MS', 90_000),
     enableUrlFetch: runtimeProfile === 'competition' || process.env.GTA_ENABLE_URL_FETCH === '1' || process.env.GTA_ENABLE_URL_FETCH === 'true',
     urlFetchTimeoutMs: numberEnv('GTA_URL_FETCH_TIMEOUT_MS', 8_000),

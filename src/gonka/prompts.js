@@ -6,8 +6,12 @@ export function systemPrompt(role = 'verifier') {
   return buildSystemPrompt(role);
 }
 
-export function claimExtractionPrompt(inputText) {
-  return buildRolePrompt('claim_extractor', { inputText });
+export function claimExtractionPrompt(inputText, context = {}) {
+  return buildRolePrompt('claim_extractor', { inputText, ...context });
+}
+
+export function informationScreeningPrompt(context) {
+  return buildRolePrompt('information_screener', context);
 }
 
 export function challengePrompt(claim, evidenceRoom) {

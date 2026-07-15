@@ -8,6 +8,21 @@ test('enrichEvidenceQuality assigns source tier and quality score', () => {
   assert.equal(evidence.qualityScore > 0.8, true);
 });
 
+test('explicit high-trust source weight participates in quality scoring', () => {
+  const evidence = enrichEvidenceQuality({
+    sourceType: 'authority_media',
+    sourceWeight: 1,
+    relation: 'supports',
+    relationScore: 0.9,
+    relevanceScore: 0.9,
+    freshnessScore: 1,
+    domain: 'reuters.com',
+    url: 'https://reuters.com/example',
+  });
+  assert.equal(evidence.sourceWeight, 1);
+  assert.equal(evidence.qualityScore >= 0.9, true);
+});
+
 test('buildEvidenceQualityProfile summarizes evidence relations', () => {
   const profile = buildEvidenceQualityProfile([
     enrichEvidenceQuality({ sourceType: 'official', relation: 'supports', domain: 'a.com', url: 'https://a.com/1' }),

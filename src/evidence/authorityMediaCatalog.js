@@ -1,43 +1,51 @@
 const VERY_HIGH = 'very_high';
 
 export const AUTHORITY_MEDIA_CATALOG = Object.freeze([
-  source('xinhua', 'Xinhua News Agency', 'CN', ['xinhuanet.com'], { searchLanguage: 'zh', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('peoples_daily', "People's Daily", 'CN', ['people.com.cn'], { searchLanguage: 'zh', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('cctv_news', 'CCTV News', 'CN', ['cctv.com'], { searchLanguage: 'zh', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('cgtn', 'CGTN', 'CN', ['cgtn.com'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('china_daily', 'China Daily', 'CN', ['chinadaily.com.cn'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('caixin', 'Caixin', 'CN', ['caixin.com'], { searchLanguage: 'zh', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('yicai', 'Yicai', 'CN', ['yicai.com'], { searchLanguage: 'zh', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('the_paper', 'The Paper', 'CN', ['thepaper.cn'], { searchLanguage: 'zh', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('associated_press', 'Associated Press', 'US', ['apnews.com'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('new_york_times', 'The New York Times', 'US', ['nytimes.com'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('washington_post', 'The Washington Post', 'US', ['washingtonpost.com'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('wall_street_journal', 'The Wall Street Journal', 'US', ['wsj.com'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('npr', 'NPR', 'US', ['npr.org'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('bloomberg', 'Bloomberg', 'US', ['bloomberg.com'], { searchLanguage: 'en', credibilityWeight: 0.96, searchPriorityWeight: 1.1 }),
-  source('reuters', 'Reuters', 'GLOBAL', ['reuters.com'], { searchLanguage: 'en', credibilityWeight: 0.94 }),
-  source('bbc', 'BBC News', 'GLOBAL', ['bbc.com', 'bbc.co.uk'], { searchLanguage: 'en', credibilityWeight: 0.94 }),
-  source('financial_times', 'Financial Times', 'GLOBAL', ['ft.com'], { searchLanguage: 'en', credibilityWeight: 0.94 }),
-  source('britannica', 'Encyclopaedia Britannica', 'KNOWLEDGE', ['britannica.com'], { sourceKind: 'knowledge', searchLanguage: 'en', credibilityWeight: 0.95, searchPriorityWeight: 1.15, knowledgeDomains: ['history', 'anthropology', 'general', 'natural_history'] }),
-  source('encyclopedia_of_life', 'Encyclopedia of Life', 'KNOWLEDGE', ['eol.org'], { sourceKind: 'knowledge', searchLanguage: 'en', credibilityWeight: 0.97, searchPriorityWeight: 1.2, knowledgeDomains: ['natural_history'] }),
-  source('medlineplus', 'MedlinePlus', 'KNOWLEDGE', ['medlineplus.gov'], { sourceKind: 'knowledge', searchLanguage: 'en', credibilityWeight: 0.98, searchPriorityWeight: 1.2, knowledgeDomains: ['medicine'] }),
+  source('xinhua', 'Xinhua News Agency', 'CN', ['xinhuanet.com'], { searchLanguage: 'zh' }),
+  source('cctv_news', 'CCTV News', 'CN', ['cctv.com'], { searchLanguage: 'zh' }),
+  source('peoples_daily', "People's Daily", 'CN', ['people.com.cn'], { searchLanguage: 'zh' }),
+  source('associated_press', 'Associated Press', 'US', ['apnews.com'], { searchLanguage: 'en' }),
+  source('bbc', 'BBC News', 'UK', ['bbc.com', 'bbc.co.uk'], { searchLanguage: 'en' }),
+  source('nhk', 'NHK', 'JP', ['nhk.or.jp'], { searchLanguage: 'en' }),
+  source('reuters', 'Reuters', 'GLOBAL', ['reuters.com'], { searchLanguage: 'en' }),
+  source('smithsonian', 'Smithsonian Institution', 'KNOWLEDGE', ['si.edu'], {
+    sourceKind: 'knowledge', searchLanguage: 'en', knowledgeDomains: ['natural_history', 'history', 'anthropology', 'medicine', 'general', 'news'],
+  }),
+  source('britannica', 'Encyclopaedia Britannica', 'KNOWLEDGE', ['britannica.com'], {
+    sourceKind: 'knowledge', searchLanguage: 'en', knowledgeDomains: ['natural_history', 'history', 'anthropology', 'medicine', 'general', 'news'],
+  }),
+  source('british_museum', 'British Museum', 'KNOWLEDGE', ['britishmuseum.org'], {
+    sourceKind: 'knowledge', searchLanguage: 'en', knowledgeDomains: ['history', 'anthropology', 'general'],
+  }),
 ]);
 
 export const AUTHORITY_MEDIA_DOMAINS = Object.freeze(AUTHORITY_MEDIA_CATALOG.flatMap((item) => item.domains));
 
-export function buildAuthoritySearchPlans(claim) {
-  const knowledgeDomain = claim?.knowledgeDomain || 'general';
-  const stableFact = ['stable_fact', 'scientific_fact'].includes(claim?.claimMode);
-  const knowledge = AUTHORITY_MEDIA_CATALOG.filter((item) => item.sourceKind === 'knowledge' && stableFact && item.knowledgeDomains.includes(knowledgeDomain));
-  const media = AUTHORITY_MEDIA_CATALOG.filter((item) => item.sourceKind === 'media');
-  const plans = [];
-  if (knowledge.length) plans.push(plan('aq_knowledge', claim.textEn || claim.text, 'authority_knowledge', 'en', knowledge));
-  for (const language of ['zh', 'en']) {
-    const outlets = media.filter((item) => item.searchLanguage === language);
-    if (!outlets.length) continue;
-    plans.push(plan(`aq_media_${language}`, language === 'zh' ? claim.textZh || claim.text : claim.textEn || claim.text, 'authority_media', language, outlets));
+export function buildAuthoritySearchPlans(claim = {}) {
+  const factual = claim.claimType === 'factual' || ['stable_fact', 'scientific_fact'].includes(claim.claimMode);
+  if (factual) {
+    const sources = AUTHORITY_MEDIA_CATALOG.filter((item) => item.sourceKind === 'knowledge');
+    return [plan('hq_fact_en', claim.textEn || claim.text, 'high_trust_factual', 'en', sources, {
+      maxResults: 10,
+      selectionLimit: 6,
+      topic: 'general',
+    })];
   }
-  return plans;
+
+  const chinese = AUTHORITY_MEDIA_CATALOG.filter((item) => item.sourceKind === 'media' && item.region === 'CN');
+  const international = AUTHORITY_MEDIA_CATALOG.filter((item) => item.sourceKind === 'media' && item.region !== 'CN');
+  return [
+    plan('hq_news_zh', claim.textZh || claim.text, 'high_trust_news', 'zh', chinese, {
+      maxResults: 10,
+      selectionLimit: 6,
+      topic: 'news',
+    }),
+    plan('hq_news_en', claim.textEn || claim.text, 'high_trust_news', 'en', international, {
+      maxResults: 10,
+      selectionLimit: 6,
+      topic: 'news',
+    }),
+  ];
 }
 
 export function findAuthorityMedia(domainOrUrl) {
@@ -72,20 +80,25 @@ function source(id, name, region, domains, options = {}) {
     searchLanguage: options.searchLanguage || 'en',
     knowledgeDomains: Object.freeze(options.knowledgeDomains || []),
     credibilityTier: VERY_HIGH,
-    credibilityWeight: options.credibilityWeight || 0.94,
-    searchPriorityWeight: options.searchPriorityWeight || 1,
+    credibilityWeight: 1,
+    searchPriorityWeight: 1,
   });
 }
 
-function plan(id, query, type, language, outlets) {
+function plan(id, query, type, language, outlets, options = {}) {
   return {
     id,
-    query,
+    query: String(query || '').replace(/\s+/g, ' ').trim(),
     type,
     language,
-    generatedFrom: 'authority_source_catalog',
-    searchLane: type,
+    generatedFrom: 'high_trust_source_catalog',
+    searchLane: 'high_trust',
+    trustTier: 'high_trust',
+    sourceWeight: 1,
     includeDomains: outlets.flatMap((item) => item.domains),
+    maxResults: options.maxResults || 10,
+    selectionLimit: options.selectionLimit || 6,
+    topic: options.topic || 'general',
   };
 }
 

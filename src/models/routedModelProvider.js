@@ -50,7 +50,7 @@ export class RoutedModelProvider {
       return { json, raw, trace: this.trace({ role, resolved, requestId, responseId, usage, inputHash, raw, fallback: false, repaired, startedAt }) };
     } catch (error) {
       this.warnings.push(`Routed model ${role} failed (${resolved.providerId}/${resolved.modelId}): ${error.message}`);
-      const fallback = routedFallbackJsonForRole(role);
+      const fallback = routedFallbackJsonForRole(role, messages);
       raw = JSON.stringify(fallback);
       return { json: fallback, raw, trace: this.trace({ role, resolved, requestId, responseId, usage, inputHash, raw, fallback: true, repaired: false, startedAt, fallbackReason: error.name === 'AbortError' ? `timeout after ${resolved.request.timeoutMs}ms` : error.message }) };
     }
@@ -124,9 +124,15 @@ function normalizeUsage(usage = {}) {
   };
 }
 
-function routedFallbackJsonForRole(role) {
+function routedFallbackJsonForRole(role, messages = []) {
   if (role === 'claim_extractor') {
     return { claims: [{ text: '模型路由调用失败，无法可靠提取事实声明', category: 'other', importance: 'low' }] };
+  }
+  if (role === 'information_screener') {
+    const content = messages.at(-1)?.content || '';
+    const candidateSection = content.split('\n\nCandidates:\n').at(-1) || '';
+    const candidateIds = [...candidateSection.matchAll(/"candidateId":\s*"([^"]+)"/g)].map((match) => match[1]);
+    return { selected: [], rejected: [...new Set(candidateIds)].map((candidateId) => ({ candidateId, reason: 'Information screening model route failed.' })) };
   }
   if (role === 'verifier_a' || role === 'verifier_b') {
     return { verdict: 'uncertain', score: 50, reasoning: '模型路由调用失败，无法完成真实先验判断。', citedEvidenceIds: [], confidence: 0.3 };

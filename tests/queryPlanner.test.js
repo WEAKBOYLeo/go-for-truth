@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { planFollowUpQueries, planQueries } from '../src/query/planQueries.js';
 
-test('planQueries creates typed claim-aware queries', () => {
+test('planQueries creates one unrestricted initial open-web query', () => {
   const plan = planQueries({ id: 'claim_001', text: '项目损失 5000 万美元', category: 'number' }, {});
   assert.equal(plan.claimId, 'claim_001');
-  assert.equal(plan.queries.length >= 4, true);
-  assert.equal(plan.queries.some((query) => query.type === 'number_check'), true);
-  assert.equal(plan.queries.some((query) => query.type === 'official'), true);
+  assert.equal(plan.queries.length, 1);
+  assert.equal(plan.queries[0].type, 'open_web');
+  assert.equal(plan.queries[0].maxResults, 10);
+  assert.equal(plan.queries[0].selectionLimit, 2);
 });
 
 test('planFollowUpQueries creates challenge-driven queries', () => {

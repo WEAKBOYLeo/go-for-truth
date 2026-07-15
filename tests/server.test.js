@@ -25,6 +25,20 @@ test('server exposes health, verify, report detail, and report list endpoints', 
     assert.equal(health.status, 200);
     assert.equal((await health.json()).schemaVersion, 'v4');
 
+    const invalidTextResponse = await fetch(`${baseUrl}/verify`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text: '短', mock: true }),
+    });
+    assert.equal(invalidTextResponse.status, 400);
+
+    const invalidOptionsResponse = await fetch(`${baseUrl}/verify`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text: 'This statement is long enough to verify.', budgetMode: 'unbounded', language: 'fr', mock: true }),
+    });
+    assert.equal(invalidOptionsResponse.status, 400);
+
     const verifyResponse = await fetch(`${baseUrl}/verify`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

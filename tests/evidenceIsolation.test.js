@@ -50,7 +50,7 @@ test('partial proper-name overlap and generic attack wording cannot create suppo
   assert.equal(room.rejectedEvidence[0]?.isListingPage || room.quarantinedEvidence[0]?.isListingPage, true);
 });
 
-test('active evidence room separates supporting, refuting, and context evidence', () => {
+test('active evidence room admits only direct supporting or refuting evidence', () => {
   const room = buildEvidenceRoomFromRaw({
     claim,
     queryLog,
@@ -73,7 +73,8 @@ test('active evidence room separates supporting, refuting, and context evidence'
   });
 
   assert.equal(room.refutingEvidence.length, 1);
-  assert.equal(room.contextEvidence.length, 1);
+  assert.equal(room.contextEvidence.length, 0);
   assert.equal(room.supportingEvidence.length, 0);
-  assert.equal(room.evidences.length, 2);
+  assert.equal(room.evidences.length, 1);
+  assert.equal(room.rejectedEvidenceCount, 1);
 });

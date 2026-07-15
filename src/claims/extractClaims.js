@@ -6,7 +6,7 @@ export async function extractClaims(verificationInput, modelProvider, traces, wa
     role: 'claim_extractor', stage: 'extract_claims',
     messages: [
       { role: 'system', content: systemPrompt('claim_extractor') },
-      { role: 'user', content: claimExtractionPrompt(verificationInput.normalizedText) },
+      { role: 'user', content: claimExtractionPrompt(verificationInput.normalizedText, { referenceTime: options.referenceTime }) },
     ],
   });
   const { json, trace } = result;
@@ -16,7 +16,7 @@ export async function extractClaims(verificationInput, modelProvider, traces, wa
   const claims = expandAtomicClaims(rawClaims, options.maxClaims || 3)
     .filter((claim) => claim?.text && String(claim.text).trim().length > 4)
     .slice(0, options.maxClaims || 3)
-    .map((claim, index) => normalizeClaimRecord(claim, index));
+    .map((claim, index) => normalizeClaimRecord(claim, index, { referenceTime: options.referenceTime }));
 
   if (claims.length === 0) {
     warnings.push('No externally verifiable claim could be extracted; preserving the original input as an unverifiable claim for transparent scoring.');
@@ -24,7 +24,7 @@ export async function extractClaims(verificationInput, modelProvider, traces, wa
       text: verificationInput.normalizedText || verificationInput.rawInput,
       category: 'other',
       importance: 'medium',
-    }, 0)];
+    }, 0, { referenceTime: options.referenceTime })];
   }
   return claims;
 }

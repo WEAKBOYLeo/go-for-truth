@@ -179,18 +179,21 @@ async function assertPublicHttpUrl(value) {
 }
 
 export function isPrivateIp(value) {
-  const ipVersion = isIP(value);
+  const normalized = String(value || '').trim().toLowerCase().replace(/^\[|\]$/g, '').split('%')[0];
+  const ipVersion = isIP(normalized);
   if (!ipVersion) return false;
   if (ipVersion === 6) {
-    const normalized = value.toLowerCase();
+    const mappedIpv4 = ipv4FromMappedIpv6(normalized);
+    if (mappedIpv4) return isPrivateIp(mappedIpv4);
     return normalized === '::1'
-      || normalized.startsWith('fc')
-      || normalized.startsWith('fd')
-      || normalized.startsWith('fe80:')
       || normalized === '::'
-      || normalized.startsWith('0:0:0:0:0:0:0:1');
+      || /^f[cd]/.test(normalized)
+      || /^fe[89ab]/.test(normalized)
+      || /^ff/.test(normalized)
+      || normalized === '0:0:0:0:0:0:0:1'
+      || normalized.startsWith('2001:db8:');
   }
-  const parts = value.split('.').map(Number);
+  const parts = normalized.split('.').map(Number);
   const [a, b, c] = parts;
   return a === 10
     || a === 127
@@ -205,6 +208,16 @@ export function isPrivateIp(value) {
     || (a === 198 && b === 51 && c === 100)
     || (a === 203 && b === 0 && c === 113)
     || a >= 224;
+}
+
+function ipv4FromMappedIpv6(value) {
+  const dotted = value.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/)?.[1];
+  if (dotted && isIP(dotted) === 4) return dotted;
+  const hexadecimal = value.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (!hexadecimal) return null;
+  const high = Number.parseInt(hexadecimal[1], 16);
+  const low = Number.parseInt(hexadecimal[2], 16);
+  return `${high >>> 8}.${high & 0xff}.${low >>> 8}.${low & 0xff}`;
 }
 
 function htmlToText(html) {

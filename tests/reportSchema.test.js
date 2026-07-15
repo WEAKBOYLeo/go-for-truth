@@ -13,6 +13,11 @@ test('verification report exposes v4 schema fields', async () => {
 
   assert.equal(report.schemaVersion, 'v4');
   assert.equal(Array.isArray(report.inferenceSteps), true);
+  assert.equal(report.inferenceSteps.some((step) => step.stage === 'model_reasoning'), false);
+  assert.equal(report.inferenceSteps.find((step) => step.role === 'claim_extractor')?.stage, 'extract_claims');
+  assert.equal(report.inferenceSteps.find((step) => step.role === 'information_screener')?.stage, 'information_screening');
+  assert.equal(report.inferenceSteps.filter((step) => step.role !== 'claim_extractor').every((step) => step.claimId), true);
+  assert.equal(new Set(report.inferenceSteps.map((step) => step.stepId)).size, report.inferenceSteps.length);
   assert.ok(report.gonka);
   assert.ok(report.compliance);
   assert.equal(report.compliance.status, 'non_compliant');
@@ -23,11 +28,20 @@ test('verification report exposes v4 schema fields', async () => {
   assert.ok(report.gonkaNetwork);
   assert.ok(report.globalEvidenceSummary);
   assert.ok(report.convergenceSummary);
+  assert.ok(report.referenceTime);
+  assert.equal(report.informationCollectionPolicy.version, 'model_information_screening_v1');
+  assert.equal(report.informationCollectionPolicy.highTrustSourceWeight, 1);
   assert.ok(report.claims[0].queryPlan);
   assert.ok(report.claims[0].claim.textZh);
   assert.ok(report.claims[0].claim.textEn);
+  assert.ok(report.claims[0].claim.claimType);
   assert.ok(report.claims[0].claim.claimMode);
   assert.ok(report.claims[0].claim.knowledgeDomain);
+  assert.ok(report.claims[0].claim.referenceTime);
+  assert.ok(report.claims[0].claim.resolvedTimeRange);
+  assert.equal(report.claims[0].evidenceRoom.admissionPolicy, 'model_information_screening_v1');
+  assert.equal(Array.isArray(report.claims[0].evidenceRoom.screeningLog), true);
+  assert.equal(report.claims[0].evidenceRoom.screeningLog.length, 2);
   assert.equal(Array.isArray(report.claims[0].evidenceRoom.supportingEvidence), true);
   assert.equal(Array.isArray(report.claims[0].evidenceRoom.refutingEvidence), true);
   assert.equal(Array.isArray(report.claims[0].evidenceRoom.contextEvidence), true);

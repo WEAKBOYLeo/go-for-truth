@@ -181,7 +181,7 @@ function renderSlotTable(title, slots) {
 
 function renderInferenceEvidence(evidences) {
   if (!evidences.length) return '<p class="muted">No evidence recorded.</p>';
-  return `<table><thead><tr><th>ID</th><th>Source</th><th>Quality</th><th>Excerpt</th></tr></thead><tbody>${evidences.map((evidence) => `<tr><td>${escapeHtml(evidence.id)}</td><td><a href="${escapeAttribute(evidence.url || '')}">${escapeHtml(evidence.title || evidence.url || '')}</a><br><span class="muted">${escapeHtml(evidence.domain || '')} · ${escapeHtml(evidence.sourceType || '')}</span></td><td>q=${escapeHtml(evidence.qualityScore ?? 'n/a')}<br>rel=${escapeHtml(evidence.relevanceScore ?? 'n/a')}</td><td>${escapeHtml(String(evidence.excerpt || '').slice(0, 260))}</td></tr>`).join('')}</tbody></table>`;
+  return `<table><thead><tr><th>ID</th><th>Source</th><th>Quality</th><th>Excerpt</th></tr></thead><tbody>${evidences.map((evidence) => `<tr><td>${escapeHtml(evidence.id)}</td><td><a href="${safeUrlAttribute(evidence.url)}">${escapeHtml(evidence.title || evidence.url || '')}</a><br><span class="muted">${escapeHtml(evidence.domain || '')} · ${escapeHtml(evidence.sourceType || '')}</span></td><td>q=${escapeHtml(evidence.qualityScore ?? 'n/a')}<br>rel=${escapeHtml(evidence.relevanceScore ?? 'n/a')}</td><td>${escapeHtml(String(evidence.excerpt || '').slice(0, 260))}</td></tr>`).join('')}</tbody></table>`;
 }
 
 function renderInferenceChallenges(challenges) {
@@ -285,12 +285,12 @@ function renderClaim(claimReport) {
   return `<section>
     <h2>Claim ${escapeHtml(claimReport.claim?.id || '')}</h2>
     <p>${escapeHtml(claimReport.claim?.text || '')}</p>
-    <p class="muted">ZH: ${escapeHtml(claimReport.claim?.textZh || claimReport.claim?.text || '')}<br>EN: ${escapeHtml(claimReport.claim?.textEn || claimReport.claim?.text || '')}<br>mode=${escapeHtml(claimReport.claim?.claimMode || 'current_event')} · domain=${escapeHtml(claimReport.claim?.knowledgeDomain || 'news')} · translation=${escapeHtml(claimReport.claim?.translationAlignment || 'unchecked')}</p>
+    <p class="muted">ZH: ${escapeHtml(claimReport.claim?.textZh || claimReport.claim?.text || '')}<br>EN: ${escapeHtml(claimReport.claim?.textEn || claimReport.claim?.text || '')}<br>type=${escapeHtml(claimReport.claim?.claimType || 'current_news')} · mode=${escapeHtml(claimReport.claim?.claimMode || 'current_event')} · domain=${escapeHtml(claimReport.claim?.knowledgeDomain || 'news')} · translation=${escapeHtml(claimReport.claim?.translationAlignment || 'unchecked')}<br>reference=${escapeHtml(claimReport.claim?.referenceTime || 'n/a')} · temporal=${escapeHtml(claimReport.claim?.temporalExpression || 'n/a')}</p>
     <p><span class="badge">prior support ${escapeHtml(claimReport.priorSupportScore ?? 'n/a')}</span><span class="badge">${escapeHtml(claimReport.priorSupportBand?.label || claimReport.priorSupportVerdict || 'n/a')}</span>${(claimReport.verdictModifiers || []).map((modifier) => `<span class="badge warn">${escapeHtml(modifier)}</span>`).join('')}</p>
     <div class="grid">
       <div class="card"><div class="label">Consensus</div><div class="value">${escapeHtml(consensus.agreementLevel || 'n/a')}</div><p>${escapeHtml(consensus.consensusNote || '')}</p></div>
-      <div class="card"><div class="label">Evidence</div><div class="value">${escapeHtml(profile.evidenceCount ?? 0)}</div><p class="muted">support/refute/context: ${escapeHtml((claimReport.evidenceRoom?.supportingEvidence || []).length)} / ${escapeHtml((claimReport.evidenceRoom?.refutingEvidence || []).length)} / ${escapeHtml((claimReport.evidenceRoom?.contextEvidence || []).length)}<br>quarantined: ${escapeHtml((claimReport.evidenceRoom?.quarantinedEvidence || []).length)} · strong support: ${escapeHtml((claimReport.evidenceRoom?.strongSupportObligations || []).length)}</p></div>
-      <div class="card"><div class="label">Relevance</div><div class="value">${escapeHtml(profile.averageRelevanceScore ?? 'n/a')}</div><p class="muted">low relevance: ${escapeHtml(profile.lowRelevanceCount ?? 0)}, duplicates: ${escapeHtml(profile.duplicateCount ?? 0)}</p></div>
+      <div class="card"><div class="label">Evidence</div><div class="value">${escapeHtml(profile.evidenceCount ?? 0)}</div><p class="muted">support/refute: ${escapeHtml((claimReport.evidenceRoom?.supportingEvidence || []).length)} / ${escapeHtml((claimReport.evidenceRoom?.refutingEvidence || []).length)}<br>screening rejected: ${escapeHtml(claimReport.evidenceRoom?.rejectedEvidenceCount || 0)} · strong support: ${escapeHtml((claimReport.evidenceRoom?.strongSupportObligations || []).length)}</p></div>
+      <div class="card"><div class="label">Information Screening</div><div class="value">${escapeHtml((claimReport.evidenceRoom?.screeningLog || []).length)}</div><p class="muted">policy: ${escapeHtml(claimReport.evidenceRoom?.admissionPolicy || 'unknown')}<br>duplicates: ${escapeHtml(profile.duplicateCount ?? 0)}</p></div>
     </div>
     ${renderSemanticLedger(claimReport.semanticTruthScore)}
     <h3>Model Consensus</h3>
@@ -314,12 +314,12 @@ function renderConsensus(consensus) {
 
 function renderEvidence(evidences) {
   if (!evidences.length) return '<p class="muted">No evidence collected.</p>';
-  return evidences.map((evidence) => `<div class="evidence"><p><strong>${escapeHtml(evidence.id)}:</strong> <a href="${escapeAttribute(evidence.url)}">${escapeHtml(evidence.title)}</a></p><p class="muted">${escapeHtml(evidence.domain)} · ${escapeHtml(evidence.sourceType)} / ${escapeHtml(evidence.sourceTier)} · reputation ${escapeHtml(evidence.reputationTier || 'standard')} · lane ${escapeHtml(evidence.searchLane || 'open_web')} · relevance ${escapeHtml(evidence.relevanceScore)} (${escapeHtml(evidence.relevanceGate)}) · cluster ${escapeHtml(evidence.clusterId || 'n/a')}${evidence.duplicateOf ? ` duplicateOf=${escapeHtml(evidence.duplicateOf)}` : ''}</p><p>${escapeHtml(evidence.snippet || '')}</p></div>`).join('');
+  return evidences.map((evidence) => `<div class="evidence"><p><strong>${escapeHtml(evidence.id)}:</strong> <a href="${safeUrlAttribute(evidence.url)}">${escapeHtml(evidence.title)}</a></p><p class="muted">${escapeHtml(evidence.domain)} · ${escapeHtml(evidence.sourceType)} / ${escapeHtml(evidence.sourceTier)} · ${escapeHtml(evidence.relation)} · trust ${escapeHtml(evidence.trustTier || 'open_web')} · weight ${escapeHtml(evidence.sourceWeight ?? 'unset')} · lane ${escapeHtml(evidence.searchLane || 'open_web')} · screening ${escapeHtml(evidence.relevanceScore)} (${escapeHtml(evidence.relevanceGate)}) · cluster ${escapeHtml(evidence.clusterId || 'n/a')}${evidence.duplicateOf ? ` duplicateOf=${escapeHtml(evidence.duplicateOf)}` : ''}</p>${evidence.selectionReason ? `<p><strong>Selection:</strong> ${escapeHtml(evidence.selectionReason)}</p>` : ''}<p>${escapeHtml(evidence.snippet || '')}</p></div>`).join('');
 }
 
 function renderAnchor(anchor) {
   if (!anchor) return '<p class="muted">No anchor recorded.</p>';
-  return `<div class="card"><p><span class="badge">${escapeHtml(anchor.method)}</span><span class="badge ${anchor.status === 'anchored' ? '' : 'warn'}">${escapeHtml(anchor.status || 'recorded')}</span></p><p>Anchored At: ${escapeHtml(anchor.anchoredAt || '')}</p>${anchor.txHash ? `<p>Tx Hash: <code>${escapeHtml(anchor.txHash)}</code></p>` : ''}${anchor.explorerUrl ? `<p><a href="${escapeAttribute(anchor.explorerUrl)}">Explorer</a></p>` : ''}${anchor.timestampProof ? `<p>Timestamp Proof: <code>${escapeHtml(anchor.timestampProof)}</code></p>` : ''}</div>`;
+  return `<div class="card"><p><span class="badge">${escapeHtml(anchor.method)}</span><span class="badge ${anchor.status === 'anchored' ? '' : 'warn'}">${escapeHtml(anchor.status || 'recorded')}</span></p><p>Anchored At: ${escapeHtml(anchor.anchoredAt || '')}</p>${anchor.txHash ? `<p>Tx Hash: <code>${escapeHtml(anchor.txHash)}</code></p>` : ''}${anchor.explorerUrl ? `<p><a href="${safeUrlAttribute(anchor.explorerUrl)}">Explorer</a></p>` : ''}${anchor.timestampProof ? `<p>Timestamp Proof: <code>${escapeHtml(anchor.timestampProof)}</code></p>` : ''}</div>`;
 }
 
 function renderTraces(traces) {
@@ -348,4 +348,14 @@ function escapeHtml(value) {
 
 function escapeAttribute(value) {
   return escapeHtml(value).replace(/`/g, '&#96;');
+}
+
+function safeUrlAttribute(value) {
+  try {
+    const url = new URL(String(value || ''));
+    if (!['http:', 'https:'].includes(url.protocol)) return '';
+    return escapeAttribute(url.href);
+  } catch {
+    return '';
+  }
 }

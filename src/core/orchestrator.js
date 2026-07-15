@@ -63,7 +63,7 @@ export async function verify(commandInput, options = {}) {
   const modelProvider = instrumentModelProvider(createModelProvider(config, warnings), eventSink, config.outputLanguage, options.signal);
   const searchProvider = createSearchProvider(config, warnings);
   const modelRouting = config.modelProvider === 'routing' ? loadModelRouting(config, warnings) : null;
-  const claims = await monitor.runStage('extract_claims', { maxClaims: runtimeBudget.maxClaims }, () => extractClaims(input, modelProvider, traces, warnings, { maxClaims: runtimeBudget.maxClaims }));
+  const claims = await monitor.runStage('extract_claims', { maxClaims: runtimeBudget.maxClaims, referenceTime: createdAt }, () => extractClaims(input, modelProvider, traces, warnings, { maxClaims: runtimeBudget.maxClaims, referenceTime: createdAt }));
   for (let index = 0; index < claims.length; index += 1) {
     await eventSink.emit({ type: 'claim.extracted', claimId: claims[index].id, payload: { claim: claims[index], index, total: claims.length } });
   }
@@ -85,7 +85,8 @@ export async function verify(commandInput, options = {}) {
 
       const authoritySearchCount = buildAuthoritySearchPlans(claimForPlanning).length;
       let evidenceRoom = await monitor.runStage('evidence_room', { claimId: claim.id, queryCount: queryPlan.queries.length + authoritySearchCount, authoritySearchCount }, () => buildEvidenceRoom(claimForPlanning, input, searchProvider, warnings, queryPlan, {
-        searchResultsPerQuery: runtimeBudget.searchResultsPerQuery,
+        modelProvider,
+        traces,
         eventSink,
       }));
       const modelConsensus = await monitor.runStage('verifier_and_challenge', { claimId: claim.id, legacyChallengeDisabled: true }, () => runIndependentVerifiers(claimForPlanning, evidenceRoom, modelProvider, traces, warnings));
@@ -211,6 +212,16 @@ export async function verify(commandInput, options = {}) {
     runMode: inferRunMode(config, degradationStatus),
     searchMode: inferSearchMode(config),
     outputLanguage: config.outputLanguage,
+    referenceTime: createdAt,
+    informationCollectionPolicy: {
+      version: 'model_information_screening_v1',
+      claimTypes: ['current_news', 'factual'],
+      highTrustCandidateLimit: { currentNewsChinese: 10, currentNewsInternational: 10, factual: 10 },
+      selectionLimits: { highTrust: 6, initialOpenWeb: 2, followUpPerQuery: 1 },
+      followUpSearchResultsPerQuery: 5,
+      activeEvidenceRelations: ['supports', 'refutes'],
+      highTrustSourceWeight: 1,
+    },
     degradationStatus,
     reliabilityStatus,
     gonkaNetwork,
@@ -302,7 +313,7 @@ function buildInferenceSteps(traces = []) {
 }
 
 function inferenceStageLabel(stage) {
-  return ({ extract_claims: '提取事实声明', verifier_and_challenge: '独立验证与质疑', rebuttals: '证据辩护', v3_challenge_jury: '质疑与陪审', severity: '严重性评估', final_aggregation: '最终聚合' })[stage] || stage || '模型推理';
+  return ({ extract_claims: '提取事实声明', information_screening: '信息筛选', follow_up_information_screening: '后续信息筛选', verifier_and_challenge: '独立验证与质疑', rebuttals: '证据辩护', v3_challenge_jury: '质疑与陪审', severity: '严重性评估', final_aggregation: '最终聚合' })[stage] || stage || '模型推理';
 }
 
 function buildCompliance({ config, traces, claimReports, finalAggregation, monitorSummary }) {
@@ -343,7 +354,15 @@ function instrumentModelProvider(provider, eventSink, outputLanguage = 'zh', sig
               : message),
           };
           const result = await target.completeJson(localizedRequest);
-          for (const trace of result?.traces || [result?.trace || {}]) {
+          const providerTraces = result?.traces?.length ? result.traces : [result?.trace].filter(Boolean);
+          for (let traceIndex = 0; traceIndex < providerTraces.length; traceIndex += 1) {
+            const trace = providerTraces[traceIndex];
+            trace.stepId ||= traceIndex === 0 ? stepId : `${stepId}_child_${traceIndex}`;
+            trace.stage ||= request.stage || 'model_reasoning';
+            trace.claimId ??= request.claimId || null;
+            trace.role ||= request.role;
+            trace.model ||= request.model;
+            trace.createdAt ||= new Date(startedAt).toISOString();
             await eventSink.emit({
               type: trace.callStatus === 'failed' || trace.callStatus === 'timeout' ? 'model.call_failed' : 'model.call_completed',
               stage: trace.stage || request.stage, claimId: trace.claimId || request.claimId,
@@ -398,9 +417,17 @@ function buildFailedClaimReport(claim, error) {
   const evidenceRoom = {
     id: `room_${claim.id}`,
     claimId: claim.id,
+    admissionPolicy: 'model_information_screening_v1',
     queryLog: [],
+    screeningLog: [],
     rejectedEvidenceCount: 0,
     lowRelevanceEvidenceCount: 0,
+    rejectedEvidence: [],
+    quarantinedEvidence: [],
+    supportingEvidence: [],
+    refutingEvidence: [],
+    contextEvidence: [],
+    strongSupportObligations: [],
     evidences: [],
     evidenceQualityProfile,
   };

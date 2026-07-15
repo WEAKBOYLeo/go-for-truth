@@ -1,53 +1,24 @@
 import { createSequenceId } from '../utils/ids.js';
 
-const CATEGORY_QUERY_TYPES = {
-  event: ['direct', 'official', 'fact_check', 'contradiction'],
-  number: ['direct', 'number_check', 'official', 'fact_check'],
-  quote: ['direct', 'official', 'contradiction', 'entity_context'],
-  causal: ['direct', 'entity_context', 'contradiction', 'fact_check'],
-  identity: ['direct', 'official', 'entity_context', 'contradiction'],
-  other: ['direct', 'official', 'fact_check', 'contradiction'],
-};
-
-export function planQueries(claim, input = {}, options = {}) {
-  const category = claim.category || 'other';
-  const queryTypes = CATEGORY_QUERY_TYPES[category] || CATEGORY_QUERY_TYPES.other;
-  const entities = claim.entities?.length ? claim.entities : extractEntities(claim.text);
-  const hints = claim.searchHints?.length ? claim.searchHints : [];
-  const base = normalizeQuery(claim.text);
-  const sourceDomain = input.sourceDomain;
-  const budget = {
-    initial: options.initialBudget || Math.min(6, Math.max(4, queryTypes.length + 1)),
-    followUp: options.followUpBudget || 2,
-  };
-
-  const rawQueries = [];
-  for (const type of queryTypes) {
-    rawQueries.push(buildQueryByType({ claim, base, type, entities, sourceDomain }));
-  }
-
-  for (const hint of hints.slice(0, 2)) {
-    rawQueries.push({
-      query: normalizeQuery(`${base} ${hint}`),
-      type: 'entity_context',
-      expectedEvidenceType: 'context',
-      generatedFrom: 'claim',
-    });
-  }
-
-  const queries = uniqueQueries(rawQueries)
-    .slice(0, budget.initial)
-    .map((query, index) => ({
-      id: createSequenceId('q', index),
-      priority: index + 1,
-      ...query,
-    }));
+export function planQueries(claim, _input = {}, options = {}) {
+  const query = normalizeQuery(claim.textOriginal || claim.text);
+  const queries = query ? [{
+    id: createSequenceId('q_open_web', 0),
+    priority: 1,
+    query,
+    type: 'open_web',
+    expectedEvidenceType: 'support_or_refutation',
+    generatedFrom: 'initial_information_collection',
+    searchLane: 'open_web',
+    maxResults: 10,
+    selectionLimit: 2,
+  }] : [];
 
   return {
     claimId: claim.id,
     queries,
-    rationale: `Generated ${queries.length} claim-aware queries for a ${category} claim using direct, source, contradiction, and context search strategies.`,
-    budget,
+    rationale: 'One unrestricted Tavily search follows high-trust source screening; the information screening model may admit at most two direct supporting or refuting results.',
+    budget: { initial: queries.length, followUp: options.followUpBudget || 2 },
   };
 }
 

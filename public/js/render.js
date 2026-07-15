@@ -3,12 +3,12 @@ import { judgeSeatLetter, roundPhase, seatStage, selectRoundPage } from './round
 
 const STAGES = {
   zh: {
-    normalize_input: '整理输入', extract_claims: '提取事实声明', claim_total: '处理 Claim', query_plan: '规划证据检索', evidence_room: '建立证据卷宗',
+    normalize_input: '整理输入', extract_claims: '提取事实声明', claim_total: '处理 Claim', query_plan: '规划证据检索', evidence_room: '建立证据卷宗', information_screening: '信息筛选', follow_up_information_screening: '后续信息筛选',
     verifier_and_challenge: '独立验证与初步质疑', rebuttals: '证据辩护', follow_up_search: '补充证据检索', v3_challenge_jury: '质疑与双陪审',
     severity: '争议严重性评估', final_aggregation: '模型终审', anchor: '审计锚定', report_write: '生成报告',
   },
   en: {
-    normalize_input: 'Normalize input', extract_claims: 'Extract claims', claim_total: 'Process claim', query_plan: 'Plan retrieval', evidence_room: 'Build evidence docket',
+    normalize_input: 'Normalize input', extract_claims: 'Extract claims', claim_total: 'Process claim', query_plan: 'Plan retrieval', evidence_room: 'Build evidence docket', information_screening: 'Information screening', follow_up_information_screening: 'Follow-up information screening',
     verifier_and_challenge: 'Independent verification', rebuttals: 'Evidence rebuttal', follow_up_search: 'Follow-up search', v3_challenge_jury: 'Challenge and jury',
     severity: 'Dispute severity', final_aggregation: 'Final aggregation', anchor: 'Audit anchor', report_write: 'Write report',
   },
@@ -28,7 +28,7 @@ const EVENT_LABELS = {
     'task.created': '案件已创建', 'task.started': '庭审开始', 'task.completed': '核验完成', 'task.failed': '任务失败', 'task.warning': '可靠性提示',
     'stage.started': '阶段开始', 'stage.completed': '阶段完成', 'stage.failed': '阶段失败', 'stage.timeout': '阶段超时',
     'claim.extracted': '提取 Claim', 'claim.started': '处理 Claim', 'claim.completed': 'Claim 完成', 'claim.failed': 'Claim 失败',
-    'search.started': '开始检索', 'search.completed': '检索完成', 'search.failed': '检索失败', 'evidence.added': '证据入卷', 'evidence.rejected': '证据门控拒绝',
+    'search.started': '开始检索', 'search.completed': '检索完成', 'search.failed': '检索失败', 'evidence.added': '证据入卷', 'evidence.rejected': '信息筛选驳回',
     'model.role_assigned': '席位分配', 'model.call_started': '模型调用', 'model.call_completed': '调用完成', 'model.call_failed': '调用失败',
     'challenge.proposed': '质疑提出', 'challenge.self_vetoed': '自我否决', 'challenge.gave_up': '放弃质疑', 'jury.verdict': '陪审意见', 'challenge.admitted': '争议准入',
     'challenge.jury_rejected': '陪审驳回', 'challenge.duplicate_rejected': '重复质疑', 'challenge.cycle_limit_reached': '达到强度上限', 'severity.model_scored': '严重性评分',
@@ -38,7 +38,7 @@ const EVENT_LABELS = {
     'task.created': 'Case created', 'task.started': 'Hearing started', 'task.completed': 'Verification completed', 'task.failed': 'Task failed', 'task.warning': 'Reliability notice',
     'stage.started': 'Stage started', 'stage.completed': 'Stage completed', 'stage.failed': 'Stage failed', 'stage.timeout': 'Stage timeout',
     'claim.extracted': 'Claim extracted', 'claim.started': 'Claim started', 'claim.completed': 'Claim completed', 'claim.failed': 'Claim failed',
-    'search.started': 'Search started', 'search.completed': 'Search completed', 'search.failed': 'Search failed', 'evidence.added': 'Evidence filed', 'evidence.rejected': 'Evidence gated',
+    'search.started': 'Search started', 'search.completed': 'Search completed', 'search.failed': 'Search failed', 'evidence.added': 'Evidence filed', 'evidence.rejected': 'Screening rejected',
     'model.role_assigned': 'Seat assigned', 'model.call_started': 'Model call', 'model.call_completed': 'Call completed', 'model.call_failed': 'Call failed',
     'challenge.proposed': 'Challenge proposed', 'challenge.self_vetoed': 'Self-vetoed', 'challenge.gave_up': 'Challenge abandoned', 'jury.verdict': 'Jury opinion', 'challenge.admitted': 'Dispute admitted',
     'challenge.jury_rejected': 'Jury rejected', 'challenge.duplicate_rejected': 'Duplicate challenge', 'challenge.cycle_limit_reached': 'Intensity limit reached', 'severity.model_scored': 'Severity scored',
@@ -282,7 +282,7 @@ export function renderChallenge(state) {
       badge(claim ? (zh ? '已提取' : 'Extracted') : (zh ? '处理中' : 'Processing'), claim ? 'success' : 'neutral'),
     ]),
     el('blockquote', { class: 'claim-document', text: claim?.text || (zh ? '系统正在从原始陈述中提取可独立核验的事实声明。' : 'The system is extracting independently verifiable factual claims.') }),
-    claim ? el('p', { class: 'meta', text: `${zh ? '类型' : 'Category'}: ${claim.category || '--'} · ${zh ? '模式' : 'Mode'}: ${claim.claimMode || 'current_event'} · ${zh ? '知识域' : 'Domain'}: ${claim.knowledgeDomain || 'news'} · ${zh ? '可核验性' : 'Checkability'}: ${claim.checkability ?? '--'} · ID: ${claim.id}` }) : null,
+    claim ? el('p', { class: 'meta', text: `${zh ? '类型' : 'Type'}: ${claim.claimType || 'current_news'} · ${zh ? '模式' : 'Mode'}: ${claim.claimMode || 'current_event'} · ${zh ? '知识域' : 'Domain'}: ${claim.knowledgeDomain || 'news'} · ${zh ? '时间基准' : 'Reference'}: ${claim.referenceTime || '--'} · ${zh ? '可核验性' : 'Checkability'}: ${claim.checkability ?? '--'} · ID: ${claim.id}` }) : null,
   ]);
 
   if (!round) {
@@ -428,7 +428,7 @@ export function renderEvidence(state) {
 
   const zh = state.language === 'zh';
   const reportRooms = (state.report?.claims || []).filter((claimReport) => selected(state, claimReport.claim?.id)).map((claimReport) => claimReport.evidenceRoom || {});
-  const roomSummary = reportRooms.length ? el('p', { class: 'evidence-room-summary', text: `${zh ? '正面' : 'Supporting'} ${reportRooms.reduce((sum, room) => sum + (room.supportingEvidence || []).length, 0)} · ${zh ? '反面' : 'Refuting'} ${reportRooms.reduce((sum, room) => sum + (room.refutingEvidence || []).length, 0)} · ${zh ? '背景' : 'Context'} ${reportRooms.reduce((sum, room) => sum + (room.contextEvidence || []).length, 0)} · ${zh ? '隔离' : 'Quarantined'} ${reportRooms.reduce((sum, room) => sum + (room.quarantinedEvidence || []).length, 0)} · ${zh ? '强支持义务' : 'Strong-support obligations'} ${reportRooms.reduce((sum, room) => sum + (room.strongSupportObligations || []).length, 0)}` }) : null;
+  const roomSummary = reportRooms.length ? el('p', { class: 'evidence-room-summary', text: `${zh ? '支持' : 'Supporting'} ${reportRooms.reduce((sum, room) => sum + (room.supportingEvidence || []).length, 0)} · ${zh ? '反对' : 'Refuting'} ${reportRooms.reduce((sum, room) => sum + (room.refutingEvidence || []).length, 0)} · ${zh ? '筛选驳回' : 'Screening rejected'} ${reportRooms.reduce((sum, room) => sum + (room.rejectedEvidenceCount || 0), 0)} · ${zh ? '强支持义务' : 'Strong-support obligations'} ${reportRooms.reduce((sum, room) => sum + (room.strongSupportObligations || []).length, 0)}` }) : null;
   const cards = items.map((item, index) => {
     const relationName = normalizeRelation(item.relation);
     const evidenceId = item.id || `EV-${String(index + 1).padStart(3, '0')}`;
@@ -439,7 +439,7 @@ export function renderEvidence(state) {
         badge(t(state.language, relationName), relationName === 'refutes' ? 'danger' : relationName === 'supports' ? 'success' : relationName === 'context' ? 'info' : 'neutral'),
       ]),
       el('h3', { class: 'evidence-title', text: item.title || item.domain || (zh ? '未命名来源' : 'Untitled source') }),
-      el('p', { class: 'meta evidence-source', text: `${item.domain || '--'} · ${item.sourceTier || item.sourceType || (zh ? '来源等级未知' : 'Unknown source tier')}${item.reputationTier === 'very_high' ? ` · ${zh ? '极高信誉' : 'Very high reputation'}` : ''}` }),
+      el('p', { class: 'meta evidence-source', text: `${item.domain || '--'} · ${item.sourceTier || item.sourceType || (zh ? '来源等级未知' : 'Unknown source tier')} · ${item.trustTier === 'high_trust' ? (zh ? '极高可信' : 'High trust') : (zh ? '开放网络' : 'Open web')}${item.sourceWeight === 1 ? ' · weight 1' : ''}` }),
       el('p', { class: 'evidence-summary', text: excerpt }),
       el('div', { class: 'evidence-scores' }, [
         el('span', { text: `${zh ? '质量' : 'Quality'} ${item.qualityScore ?? '--'}` }),

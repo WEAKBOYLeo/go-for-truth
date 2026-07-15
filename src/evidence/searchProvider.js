@@ -206,35 +206,20 @@ class EmptySearchProvider {
 }
 
 class MockSearchProvider {
-  async search(query) {
+  async search(query, options = {}) {
     const now = new Date().toISOString();
     const encoded = encodeURIComponent(query.toLowerCase().replace(/\s+/g, '-').slice(0, 60));
-    const results = [
-      {
-        title: `Official context for ${query}`,
-        url: `https://official.example.org/${encoded}`,
-        domain: 'official.example.org',
-        snippet: `A mock official source containing relevant context about: ${query}`,
-        retrievedAt: now,
-        score: 0.9,
-      },
-      {
-        title: `Independent reporting on ${query}`,
-        url: `https://news.example.com/${encoded}`,
-        domain: 'news.example.com',
-        snippet: `A mock independent media result discussing the claim and related timeline: ${query}`,
-        retrievedAt: now,
-        score: 0.8,
-      },
-      {
-        title: `Background analysis for ${query}`,
-        url: `https://research.example.net/${encoded}`,
-        domain: 'research.example.net',
-        snippet: `A mock background source that helps evaluate evidence gaps and uncertainty: ${query}`,
-        retrievedAt: now,
-        score: 0.7,
-      },
-    ];
+    const domains = options.includeDomains?.length
+      ? options.includeDomains.slice(0, 3)
+      : ['official.example.org', 'news.example.com', 'research.example.net'];
+    const results = domains.map((domain, index) => ({
+      title: `Mock direct evidence ${index + 1} for ${query}`,
+      url: `https://${domain}/${encoded}-${index + 1}`,
+      domain,
+      snippet: `A mock source directly confirms the Claim details and timeline for: ${query}`,
+      retrievedAt: now,
+      score: 0.9 - index * 0.1,
+    }));
     return { status: 'ok', provider: 'mock', results, resultCount: results.length, latencyMs: 0 };
   }
 }

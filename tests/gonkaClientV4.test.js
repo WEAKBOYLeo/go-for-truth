@@ -82,6 +82,25 @@ test('Gonka provider retries non-JSON upstream 5xx responses', async () => {
   });
 });
 
+test('Kimi K2.6 structured calls disable thinking and omit incompatible temperature', async () => {
+  let requestBody;
+  await withJsonServer(async (request, response) => {
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    requestBody = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    response.writeHead(200, { 'content-type': 'application/json', 'x-request-id': 'req-kimi' });
+    response.end(JSON.stringify({ id: 'resp-kimi', choices: [{ message: { content: '{"selected":[]}' } }] }));
+  }, async (baseUrl) => {
+    const provider = createModelProvider(config(baseUrl, false, { defaultModel: 'moonshotai/Kimi-K2.6', modelClaim: 'moonshotai/Kimi-K2.6' }), []);
+    const result = await provider.completeJson({ role: 'information_screener', stage: 'information_screening', messages: [{ role: 'user', content: 'test' }] });
+    assert.deepEqual(result.json, { selected: [] });
+    assert.deepEqual(requestBody.thinking, { type: 'disabled' });
+    assert.equal(requestBody.max_tokens, 8192);
+    assert.deepEqual(requestBody.chat_template_kwargs, { thinking: false });
+    assert.equal(Object.hasOwn(requestBody, 'temperature'), false);
+  });
+});
+
 test('competition Gonka provider fails closed instead of returning mock JSON', async () => {
   await withJsonServer((_request, response) => {
     response.writeHead(502, { 'content-type': 'application/json' });

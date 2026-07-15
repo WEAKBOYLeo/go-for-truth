@@ -8,200 +8,155 @@ import { analyzeEvidenceRelation } from './relation.js';
 import { authorityMediaEvidenceMetadata, buildAuthoritySearchPlans } from './authorityMediaCatalog.js';
 import { buildQueriesForClaim, normalizeSearchResponse } from './searchProvider.js';
 import { enrichEvidenceQuality, buildEvidenceQualityProfile } from './evidenceQuality.js';
-import { evaluateEvidenceRelevance, tokenize } from './relevanceGate.js';
+import { tokenize } from './relevanceGate.js';
 import { buildStrongSupportObligations } from './supportObligations.js';
+import { screenEvidenceCandidates } from './informationFilter.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SOURCE_REPUTATION = readSourceReputation();
 
 export async function buildEvidenceRoom(claim, input, searchProvider, warnings, queryPlan, options = {}) {
-  const plannedQueries = queryPlan?.queries?.length
-    ? queryPlan.queries
-    : buildQueriesForClaim(claim, input).map((query, index) => ({ id: createSequenceId('q', index), query, type: 'direct', generatedFrom: 'legacy' }));
+  const highTrustPlans = buildAuthoritySearchPlans(claim);
+  const highTrustSearch = await executeSearchPlans(claim, highTrustPlans, searchProvider, warnings, options, 'evidence_room');
+  const highTrustCandidates = assignCandidateIds(highTrustSearch.rawEvidences, 'candidate_high_trust');
+  const highTrustScreening = await screenEvidenceCandidates({
+    claim,
+    candidates: highTrustCandidates,
+    limit: 6,
+    modelProvider: options.modelProvider,
+    traces: options.traces,
+    warnings,
+    stage: 'information_screening',
+    screeningType: claim.claimType === 'factual' ? 'high_trust_factual' : 'high_trust_news',
+  });
 
-  const searchPlan = [...buildAuthoritySearchPlans(claim), ...plannedQueries];
-  const rawEvidences = [];
-  const queryLog = [];
-  for (const plannedQuery of searchPlan) {
-    const authoritySearch = ['authority_media', 'authority_knowledge'].includes(plannedQuery.type);
-    const searchOptions = authoritySearch
-      ? { maxResults: plannedQuery.type === 'authority_knowledge' ? 10 : 20, queryType: plannedQuery.type, topic: plannedQuery.type === 'authority_knowledge' ? 'general' : 'news', searchDepth: 'advanced', chunksPerSource: 3, includeDomains: plannedQuery.includeDomains }
-      : { maxResults: options.searchResultsPerQuery || 5, queryType: plannedQuery.type };
-    const searchedAt = new Date().toISOString();
-    await options.eventSink?.emit({ type: 'search.started', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, queryType: plannedQuery.type, queryLanguage: plannedQuery.language, searchLane: plannedQuery.searchLane || 'open_web', includeDomainCount: searchOptions.includeDomains?.length || 0 } });
-    const searchResponse = normalizeSearchResponse(await searchProvider.search(plannedQuery.query, searchOptions));
-    await options.eventSink?.emit({ type: searchResponse.status === 'failed' ? 'search.failed' : 'search.completed', stage: 'evidence_room', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, provider: searchResponse.provider, status: searchResponse.status, resultCount: searchResponse.results.length, latencyMs: searchResponse.latencyMs, errorType: searchResponse.errorType, errorMessage: searchResponse.errorMessage, searchLane: plannedQuery.searchLane || 'open_web' } });
-    queryLog.push({
-      queryId: plannedQuery.id,
-      query: plannedQuery.query,
-      type: plannedQuery.type,
-      generatedFrom: plannedQuery.generatedFrom,
-      searchLane: plannedQuery.searchLane || 'open_web',
-      includeDomains: searchOptions.includeDomains,
-      language: plannedQuery.language,
-      searchedAt,
-      provider: searchResponse.provider,
-      status: searchResponse.status,
-      resultCount: searchResponse.results.length,
-      errorType: searchResponse.errorType,
-      errorMessage: searchResponse.errorMessage,
-      latencyMs: searchResponse.latencyMs,
-      attempts: searchResponse.attempts,
-      rejectedCount: 0,
-      lowRelevanceCount: 0,
-    });
-    if (searchResponse.status === 'failed') pushWarningOnce(warnings, `Search failed for ${plannedQuery.id}: ${searchResponse.errorType || 'unknown'} ${searchResponse.errorMessage || ''}`.trim());
-    rawEvidences.push(...searchResponse.results.map((result) => ({ ...result, queryId: plannedQuery.id, queryType: plannedQuery.type, searchLane: plannedQuery.searchLane || 'open_web' })));
-  }
+  const plannedOpenWeb = queryPlan?.queries?.length
+    ? queryPlan.queries.slice(0, 1)
+    : buildQueriesForClaim(claim, input).slice(0, 1).map((query, index) => ({
+      id: createSequenceId('q_open_web', index), query, type: 'open_web', generatedFrom: 'initial_information_collection',
+      searchLane: 'open_web', maxResults: 10, selectionLimit: 2,
+    }));
+  const openWebSearch = await executeSearchPlans(claim, plannedOpenWeb, searchProvider, warnings, options, 'evidence_room');
+  const openWebCandidates = assignCandidateIds(openWebSearch.rawEvidences, 'candidate_open_web');
+  const openWebScreening = await screenEvidenceCandidates({
+    claim,
+    candidates: openWebCandidates,
+    limit: 2,
+    modelProvider: options.modelProvider,
+    traces: options.traces,
+    warnings,
+    stage: 'information_screening',
+    screeningType: 'initial_open_web',
+  });
 
-  const room = buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvidence: options.maxEvidence || 12 });
+  const queryLog = applyScreeningCounts(
+    [...highTrustSearch.queryLog, ...openWebSearch.queryLog],
+    [...highTrustScreening.selected, ...openWebScreening.selected],
+    [...highTrustScreening.rejected, ...openWebScreening.rejected],
+  );
+  const room = buildEvidenceRoomFromRaw({
+    claim,
+    rawEvidences: [...highTrustScreening.selected, ...openWebScreening.selected],
+    queryLog,
+    rejectedEvidence: [...highTrustScreening.rejected, ...openWebScreening.rejected],
+    screeningLog: [highTrustScreening.screening, openWebScreening.screening],
+    maxEvidence: options.maxEvidence || 12,
+  });
   await emitRoomEvidence(options.eventSink, claim.id, room, 'evidence_room');
   return room;
 }
 
 export async function appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider, options = {}) {
-  const rawEvidences = [];
-  const queryLog = [...evidenceRoom.queryLog];
-  for (const plannedQuery of followUpPlan.queries || []) {
-    const searchedAt = new Date().toISOString();
-    await options.eventSink?.emit({ type: 'search.started', stage: 'follow_up_search', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, queryType: plannedQuery.type, challengeId: followUpPlan.challengeId } });
-    const searchResponse = normalizeSearchResponse(await searchProvider.search(plannedQuery.query, { maxResults: options.searchResultsPerQuery || 4, queryType: plannedQuery.type }));
-    await options.eventSink?.emit({ type: searchResponse.status === 'failed' ? 'search.failed' : 'search.completed', stage: 'follow_up_search', claimId: claim.id, payload: { queryId: plannedQuery.id, query: plannedQuery.query, provider: searchResponse.provider, status: searchResponse.status, resultCount: searchResponse.results.length, latencyMs: searchResponse.latencyMs, errorType: searchResponse.errorType, errorMessage: searchResponse.errorMessage } });
-    queryLog.push({
-      queryId: plannedQuery.id,
-      query: plannedQuery.query,
-      type: plannedQuery.type,
-      generatedFrom: plannedQuery.generatedFrom,
+  const queryLog = [...(evidenceRoom.queryLog || [])];
+  const selected = [];
+  const rejected = [...(evidenceRoom.rejectedEvidence || [])];
+  const screeningLog = [...(evidenceRoom.screeningLog || [])];
+
+  for (const plannedQuery of (followUpPlan.queries || []).slice(0, followUpPlan.maxSearchCalls || 1)) {
+    const search = await executeSearchPlans(claim, [{ ...plannedQuery, maxResults: 5, searchLane: 'follow_up' }], searchProvider, options.warnings || [], options, 'follow_up_search', {
       challengeId: followUpPlan.challengeId,
-      searchedAt,
-      provider: searchResponse.provider,
-      status: searchResponse.status,
-      resultCount: searchResponse.results.length,
-      errorType: searchResponse.errorType,
-      errorMessage: searchResponse.errorMessage,
-      latencyMs: searchResponse.latencyMs,
-      attempts: searchResponse.attempts,
-      rejectedCount: 0,
-      lowRelevanceCount: 0,
+      queryReason: followUpPlan.queryReason,
+      hypothesis: followUpPlan.hypothesis,
+      expectedEvidence: followUpPlan.expectedEvidence,
     });
-    if (searchResponse.status === 'failed') pushWarningOnce(options.warnings || [], `Follow-up search failed for ${plannedQuery.id}: ${searchResponse.errorType || 'unknown'} ${searchResponse.errorMessage || ''}`.trim());
-    rawEvidences.push(...searchResponse.results.map((result) => ({ ...result, queryId: plannedQuery.id, queryType: plannedQuery.type })));
+    const candidates = assignCandidateIds(search.rawEvidences, `candidate_follow_up_${sanitizeId(plannedQuery.id)}`);
+    const screening = await screenEvidenceCandidates({
+      claim,
+      candidates,
+      limit: 1,
+      modelProvider: options.modelProvider,
+      traces: options.traces,
+      warnings: options.warnings || [],
+      stage: 'follow_up_information_screening',
+      screeningType: 'follow_up_hypothesis',
+      hypothesis: followUpPlan.hypothesis,
+      queryReason: followUpPlan.queryReason,
+      expectedEvidence: followUpPlan.expectedEvidence,
+    });
+    queryLog.push(...applyScreeningCounts(search.queryLog, screening.selected, screening.rejected));
+    selected.push(...screening.selected);
+    rejected.push(...screening.rejected);
+    screeningLog.push(screening.screening);
   }
 
-  const existingUrls = new Set(evidenceRoom.evidences.map((evidence) => normalizeUrl(evidence.url)));
+  const existingUrls = new Set((evidenceRoom.evidences || []).map((evidence) => normalizeUrl(evidence.url)));
   const nextRaw = [
-    ...evidenceRoom.evidences.map((evidence) => ({ ...evidence, existing: true })),
-    ...rawEvidences.filter((result) => !existingUrls.has(normalizeUrl(result.url))),
+    ...(evidenceRoom.evidences || []).map((evidence) => ({ ...evidence, existing: true })),
+    ...selected.filter((result) => !existingUrls.has(normalizeUrl(result.url))),
   ];
-
-  const rebuilt = buildEvidenceRoomFromRaw({ claim, rawEvidences: nextRaw, queryLog, maxEvidence: options.maxEvidence || 12 });
-  const oldKeys = new Set(evidenceRoom.evidences.map((evidence) => evidence.url || evidence.id));
-  await emitRoomEvidence(options.eventSink, claim.id, rebuilt, 'follow_up_search', oldKeys);
-  return { ...rebuilt, newEvidenceCount: rebuilt.evidences.length - evidenceRoom.evidences.length };
+  const rebuilt = buildEvidenceRoomFromRaw({
+    claim,
+    rawEvidences: nextRaw,
+    queryLog,
+    rejectedEvidence: rejected,
+    screeningLog,
+    maxEvidence: options.maxEvidence || 12,
+  });
+  const oldUrls = new Set((evidenceRoom.evidences || []).map((evidence) => normalizeUrl(evidence.url)));
+  const newEvidence = rebuilt.evidences.filter((evidence) => !oldUrls.has(normalizeUrl(evidence.url)));
+  await emitRoomEvidence(options.eventSink, claim.id, rebuilt, 'follow_up_search', new Set((evidenceRoom.evidences || []).map((evidence) => evidence.url || evidence.id)));
+  return { ...rebuilt, newEvidenceCount: newEvidence.length };
 }
 
-export function buildEvidenceRoomFromRaw({ claim, rawEvidences, queryLog, maxEvidence = 12 }) {
+export function buildEvidenceRoomFromRaw({ claim, rawEvidences = [], queryLog = [], rejectedEvidence = [], screeningLog = [], maxEvidence = 12 }) {
+  const nonDirect = [];
   const prepared = rawEvidences
     .filter((result) => result.url)
-    .map((result) => {
-      if (result.id && result.hash && result.existing) return result;
-      const domain = result.domain || getDomain(result.url);
-      const authorityMedia = authorityMediaEvidenceMetadata(domain || result.url);
-      const sourceType = authorityMedia ? (authorityMedia.sourceKind === 'knowledge' ? 'authority_knowledge' : 'authority_media') : inferSourceType(domain || result.url);
-      const knowledgeDomainMatch = authorityMedia?.sourceKind === 'knowledge'
-        ? ['stable_fact', 'scientific_fact'].includes(claim.claimMode) && authorityMedia.knowledgeDomains.includes(claim.knowledgeDomain)
-        : undefined;
-      const isListingPage = detectListingPage(result.url);
-      const base = {
-        title: result.title || result.url,
-        url: result.url,
-        domain,
-        snippet: result.snippet || result.content || '',
-        sourceType,
-        authorityMedia,
-        knowledgeDomainMatch,
-        reputationTier: authorityMedia?.credibilityTier,
-        isListingPage,
-        publishedAt: result.publishedAt,
-        retrievedAt: result.retrievedAt || new Date().toISOString(),
-        searchScore: scaleAuthoritySearchScore(result.score, authorityMedia?.searchPriorityWeight),
-        queryId: result.queryId,
-        queryType: result.queryType,
-        extractedClaims: result.extractedClaims || [],
-      };
-      return { ...result, ...base, ...evaluateEvidenceRelevance(claim, base) };
+    .map((result) => prepareEvidenceCandidate(claim, result))
+    .filter((result) => {
+      if (['supports', 'refutes'].includes(result.relation)) return true;
+      nonDirect.push({ ...result, rejectionReason: result.rejectionReason || 'Candidate does not directly support or refute the Claim.', relevanceGate: 'model_rejected' });
+      return false;
     });
 
-  const rejected = prepared.filter((item) => item.relevanceGate === 'reject');
-  const quarantined = prepared.filter((item) => item.relevanceGate === 'low_relevance');
-  const eligible = prepared.filter((item) => item.relevanceGate === 'pass');
-  const queryStats = summarizeGateByQuery(prepared);
-  const enrichedQueryLog = queryLog.map((entry) => ({
-    ...entry,
-    rejectedCount: queryStats.get(entry.queryId)?.reject || entry.rejectedCount || 0,
-    lowRelevanceCount: queryStats.get(entry.queryId)?.low_relevance || entry.lowRelevanceCount || 0,
-  }));
-
-  const clustered = clusterRawEvidence(eligible).slice(0, maxEvidence);
-  const finalIdByRepresentative = new Map();
-  clustered.forEach((result, index) => {
-    if (result.representativeKey && !result.duplicateOfKey) finalIdByRepresentative.set(result.representativeKey, createSequenceId('ev', index));
-  });
-  const evidences = clustered.map((result, index) => {
-    if (result.id && result.hash && result.existing) return result;
-
-    const base = {
-      id: createSequenceId('ev', index),
-      claimId: claim.id,
-      title: result.title || result.url,
-      url: result.url,
-      domain: result.domain || getDomain(result.url),
-      snippet: result.snippet || result.content || '',
-      sourceType: result.sourceType || inferSourceType(result.domain || result.url),
-      authorityMedia: result.authorityMedia,
-      knowledgeDomainMatch: result.knowledgeDomainMatch,
-      reputationTier: result.reputationTier,
-      searchLane: result.searchLane || 'open_web',
-      isListingPage: Boolean(result.isListingPage),
-      publishedAt: result.publishedAt,
-      retrievedAt: result.retrievedAt || new Date().toISOString(),
-      searchScore: result.searchScore ?? result.score,
-      queryId: result.queryId,
-      queryType: result.queryType,
-      extractedClaims: result.extractedClaims || [],
-      relevanceScore: result.relevanceScore ?? 0,
-      relevanceGate: result.relevanceGate || 'low_relevance',
-      relevanceSignals: result.relevanceSignals || {},
-      clusterId: result.clusterId,
-      duplicateOf: result.duplicateOfKey ? finalIdByRepresentative.get(result.duplicateOfKey) : result.duplicateOf,
-    };
-    const relationAnalysis = analyzeEvidenceRelation(claim, base);
-    const withRelation = { ...base, ...relationAnalysis };
-    const withQuality = enrichEvidenceQuality(withRelation);
-    const withExtraction = addSnippetExtraction(withQuality);
-    return { ...withExtraction, hash: hashObject(withExtraction) };
-  });
+  const clustered = clusterRawEvidence(prepared).slice(0, maxEvidence);
+  const assigned = assignEvidenceIds(clustered);
+  const representativeIds = new Map(assigned
+    .filter((item) => item.representativeKey && !item.duplicateOfKey)
+    .map((item) => [item.representativeKey, item.id]));
+  const evidences = assigned.map((result) => materializeEvidence(claim, result, representativeIds));
 
   const supportingEvidence = evidences.filter((evidence) => evidence.relation === 'supports');
   const refutingEvidence = evidences.filter((evidence) => evidence.relation === 'refutes');
-  const contextEvidence = evidences.filter((evidence) => !['supports', 'refutes'].includes(evidence.relation));
   const strongSupportObligations = buildStrongSupportObligations(claim, supportingEvidence);
+  const allRejected = dedupeRejected([...rejectedEvidence, ...nonDirect]);
   const roomWithoutHash = {
     id: `room_${claim.id}`,
     claimId: claim.id,
-    queryLog: enrichedQueryLog,
-    rejectedEvidenceCount: rejected.length,
-    lowRelevanceEvidenceCount: quarantined.length,
-    rejectedEvidence: rejected,
-    quarantinedEvidence: quarantined,
+    admissionPolicy: 'model_information_screening_v1',
+    queryLog,
+    screeningLog,
+    rejectedEvidenceCount: allRejected.length,
+    lowRelevanceEvidenceCount: 0,
+    rejectedEvidence: allRejected,
+    quarantinedEvidence: [],
     supportingEvidence,
     refutingEvidence,
-    contextEvidence,
+    contextEvidence: [],
     strongSupportObligations,
     evidences,
     evidenceQualityProfile: buildEvidenceQualityProfile(evidences),
   };
-
   return { ...roomWithoutHash, roomHash: hashObject(roomWithoutHash) };
 }
 
@@ -225,54 +180,226 @@ export function inferSourceType(domainOrUrl = '') {
   return 'unknown';
 }
 
+async function executeSearchPlans(claim, plans, searchProvider, warnings, options, stage, context = {}) {
+  const rawEvidences = [];
+  const queryLog = [];
+  for (const plannedQuery of plans) {
+    const searchOptions = {
+      maxResults: plannedQuery.maxResults || 10,
+      queryType: plannedQuery.type,
+      topic: plannedQuery.topic,
+      searchDepth: plannedQuery.searchLane === 'high_trust' ? 'advanced' : undefined,
+      chunksPerSource: plannedQuery.searchLane === 'high_trust' ? 3 : undefined,
+      includeDomains: plannedQuery.includeDomains,
+    };
+    const searchedAt = new Date().toISOString();
+    await options.eventSink?.emit({ type: 'search.started', stage, claimId: claim.id, payload: {
+      queryId: plannedQuery.id, query: plannedQuery.query, queryType: plannedQuery.type, queryLanguage: plannedQuery.language,
+      searchLane: plannedQuery.searchLane || 'open_web', includeDomainCount: searchOptions.includeDomains?.length || 0,
+      queryReason: context.queryReason,
+    } });
+    const providerResponse = normalizeSearchResponse(await searchProvider.search(plannedQuery.query, searchOptions));
+    const domainFilter = enforceIncludedDomains(providerResponse.results, searchOptions.includeDomains);
+    const searchResponse = {
+      ...providerResponse,
+      results: domainFilter.results,
+      resultCount: domainFilter.results.length,
+      status: providerResponse.status === 'failed' ? 'failed' : domainFilter.results.length ? 'ok' : 'empty',
+    };
+    await options.eventSink?.emit({ type: searchResponse.status === 'failed' ? 'search.failed' : 'search.completed', stage, claimId: claim.id, payload: {
+      queryId: plannedQuery.id, query: plannedQuery.query, provider: searchResponse.provider, status: searchResponse.status,
+      resultCount: searchResponse.results.length, providerResultCount: providerResponse.results.length, domainRejectedCount: domainFilter.rejected.length,
+      latencyMs: searchResponse.latencyMs, errorType: searchResponse.errorType,
+      errorMessage: searchResponse.errorMessage, searchLane: plannedQuery.searchLane || 'open_web',
+    } });
+    queryLog.push({
+      queryId: plannedQuery.id,
+      query: plannedQuery.query,
+      type: plannedQuery.type,
+      generatedFrom: plannedQuery.generatedFrom,
+      searchLane: plannedQuery.searchLane || 'open_web',
+      trustTier: plannedQuery.trustTier || 'open_web',
+      includeDomains: searchOptions.includeDomains,
+      language: plannedQuery.language,
+      searchedAt,
+      provider: searchResponse.provider,
+      status: searchResponse.status,
+      resultCount: searchResponse.results.length,
+      providerResultCount: providerResponse.results.length,
+      domainRejectedCount: domainFilter.rejected.length,
+      errorType: searchResponse.errorType,
+      errorMessage: searchResponse.errorMessage,
+      latencyMs: searchResponse.latencyMs,
+      attempts: searchResponse.attempts,
+      rejectedCount: 0,
+      selectedCount: 0,
+      queryReason: context.queryReason || plannedQuery.queryReason || null,
+      hypothesis: context.hypothesis || plannedQuery.hypothesis || null,
+      expectedEvidence: context.expectedEvidence || plannedQuery.expectedEvidence || null,
+      challengeId: context.challengeId || null,
+    });
+    if (searchResponse.status === 'failed') pushWarningOnce(warnings, `Search failed for ${plannedQuery.id}: ${searchResponse.errorType || 'unknown'} ${searchResponse.errorMessage || ''}`.trim());
+    rawEvidences.push(...searchResponse.results.map((result) => ({
+      ...result,
+      queryId: plannedQuery.id,
+      queryType: plannedQuery.type,
+      searchLane: plannedQuery.searchLane || 'open_web',
+      trustTier: plannedQuery.trustTier || 'open_web',
+      sourceWeight: plannedQuery.sourceWeight ?? null,
+    })));
+  }
+  return { rawEvidences, queryLog };
+}
+
+function enforceIncludedDomains(results, includedDomains) {
+  if (!includedDomains?.length) return { results, rejected: [] };
+  const allowed = includedDomains.map(normalizeDomain).filter(Boolean);
+  const accepted = [];
+  const rejected = [];
+  for (const result of results) {
+    const domain = normalizeDomain(getDomain(result.url));
+    if (allowed.some((candidate) => domain === candidate || domain.endsWith(`.${candidate}`))) accepted.push(result);
+    else rejected.push(result);
+  }
+  return { results: accepted, rejected };
+}
+
+function normalizeDomain(value) {
+  return String(value || '').toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
+}
+
+function prepareEvidenceCandidate(claim, result) {
+  if (result.id && result.hash && result.existing) return result;
+  const urlDomain = getDomain(result.url);
+  const domain = urlDomain === 'unknown' ? normalizeDomain(result.domain) || 'unknown' : urlDomain;
+  const authorityMedia = authorityMediaEvidenceMetadata(urlDomain === 'unknown' ? '' : urlDomain);
+  const sourceType = authorityMedia ? (authorityMedia.sourceKind === 'knowledge' ? 'authority_knowledge' : 'authority_media') : inferSourceType(domain || result.url);
+  const base = {
+    ...result,
+    title: result.title || result.url,
+    url: result.url,
+    domain,
+    snippet: result.snippet || result.content || '',
+    sourceType,
+    authorityMedia,
+    knowledgeDomainMatch: authorityMedia?.sourceKind === 'knowledge' ? claim.claimType === 'factual' : undefined,
+    reputationTier: authorityMedia?.credibilityTier,
+    isListingPage: detectListingPage(result.url),
+    publishedAt: result.publishedAt,
+    retrievedAt: result.retrievedAt || new Date().toISOString(),
+    searchScore: result.searchScore ?? result.score,
+    extractedClaims: result.extractedClaims || [],
+    trustTier: authorityMedia ? 'high_trust' : result.trustTier || 'open_web',
+    sourceWeight: authorityMedia ? 1 : result.sourceWeight ?? null,
+    relevanceScore: result.relevanceScore ?? result.relationScore ?? 0.8,
+    relevanceGate: result.relevanceGate || 'model_selected',
+    relevanceSignals: result.relevanceSignals || { modelSelected: true },
+  };
+  if (['supports', 'refutes'].includes(result.relation)) return base;
+  const fallbackAnalysis = analyzeEvidenceRelation(claim, { ...base, relevanceGate: undefined });
+  return { ...base, ...fallbackAnalysis, relevanceGate: fallbackAnalysis.relation === 'supports' || fallbackAnalysis.relation === 'refutes' ? 'legacy_relation_fallback' : 'model_rejected' };
+}
+
+function assignCandidateIds(items, prefix) {
+  return items.map((item, index) => ({ ...item, candidateId: `${prefix}_${String(index + 1).padStart(3, '0')}` }));
+}
+
+function applyScreeningCounts(queryLog, selected, rejected) {
+  return queryLog.map((entry) => ({
+    ...entry,
+    selectedCount: selected.filter((item) => item.queryId === entry.queryId).length,
+    rejectedCount: rejected.filter((item) => item.queryId === entry.queryId).length,
+  }));
+}
+
+function assignEvidenceIds(items) {
+  const used = new Set(items.filter((item) => item.existing && item.id).map((item) => item.id));
+  let index = 0;
+  return items.map((item) => {
+    if (item.existing && item.id) return item;
+    let id;
+    do {
+      id = createSequenceId('ev', index);
+      index += 1;
+    } while (used.has(id));
+    used.add(id);
+    return { ...item, id };
+  });
+}
+
+function materializeEvidence(claim, result, representativeIds) {
+  if (result.existing && result.id && result.hash) return result;
+  const base = {
+    id: result.id,
+    candidateId: result.candidateId,
+    claimId: claim.id,
+    title: result.title || result.url,
+    url: result.url,
+    domain: result.domain || getDomain(result.url),
+    snippet: result.snippet || result.content || '',
+    sourceType: result.sourceType || inferSourceType(result.domain || result.url),
+    authorityMedia: result.authorityMedia,
+    knowledgeDomainMatch: result.knowledgeDomainMatch,
+    reputationTier: result.reputationTier,
+    trustTier: result.trustTier || 'open_web',
+    sourceWeight: result.sourceWeight ?? null,
+    searchLane: result.searchLane || 'open_web',
+    isListingPage: Boolean(result.isListingPage),
+    publishedAt: result.publishedAt,
+    retrievedAt: result.retrievedAt || new Date().toISOString(),
+    searchScore: result.searchScore ?? result.score,
+    queryId: result.queryId,
+    queryType: result.queryType,
+    extractedClaims: result.extractedClaims || [],
+    relevanceScore: result.relevanceScore ?? 0.8,
+    relevanceGate: result.relevanceGate || 'model_selected',
+    relevanceSignals: result.relevanceSignals || { modelSelected: true },
+    relation: result.relation,
+    relationScore: result.relationScore ?? 0.8,
+    relationRationale: result.selectionReason || result.relationRationale || 'Classified by information screening model.',
+    selectionReason: result.selectionReason,
+    screeningType: result.screeningType,
+    clusterId: result.clusterId,
+    duplicateOf: result.duplicateOfKey ? representativeIds.get(result.representativeKey) : result.duplicateOf,
+  };
+  const withQuality = enrichEvidenceQuality(base);
+  const withExtraction = addSnippetExtraction(withQuality);
+  return { ...withExtraction, hash: hashObject(withExtraction) };
+}
+
 function clusterRawEvidence(items) {
   const exactUrls = new Set();
   const exactTitles = new Set();
   const representatives = [];
   const output = [];
-
   for (const item of items) {
     const urlKey = normalizeUrl(item.url);
     const titleKey = normalizeTitle(item.title || '');
     if (!urlKey || exactUrls.has(urlKey)) continue;
     if (titleKey && exactTitles.has(titleKey)) continue;
-
     exactUrls.add(urlKey);
     if (titleKey) exactTitles.add(titleKey);
-
     const duplicateOf = findSemanticDuplicate(item, representatives);
     if (duplicateOf) {
       output.push({ ...item, clusterId: duplicateOf.clusterId, representativeKey: duplicateOf.representativeKey, duplicateOfKey: duplicateOf.representativeKey });
       continue;
     }
-
     const clusterId = `cluster_${String(representatives.length + 1).padStart(3, '0')}`;
     const representativeKey = `rep_${String(representatives.length + 1).padStart(3, '0')}`;
-    const rep = { ...item, representativeKey, clusterId };
-    representatives.push(rep);
-    output.push({ ...item, representativeKey, clusterId });
+    const representative = { ...item, representativeKey, clusterId };
+    representatives.push(representative);
+    output.push(representative);
   }
-
   return output.sort((left, right) => (right.searchScore ?? right.score ?? 0) - (left.searchScore ?? left.score ?? 0));
 }
 
 function findSemanticDuplicate(item, representatives) {
-  for (const rep of representatives) {
-    const titleSimilarity = ngramJaccard(item.title || '', rep.title || '', 3);
-    const snippetSimilarity = ngramJaccard(item.snippet || item.content || '', rep.snippet || rep.content || '', 3);
-    if (titleSimilarity >= 0.8 || snippetSimilarity >= 0.85) return rep;
+  for (const representative of representatives) {
+    const titleSimilarity = ngramJaccard(item.title || '', representative.title || '', 3);
+    const snippetSimilarity = ngramJaccard(item.snippet || item.content || '', representative.snippet || representative.content || '', 3);
+    if (titleSimilarity >= 0.8 || snippetSimilarity >= 0.85) return representative;
   }
   return null;
-}
-
-function summarizeGateByQuery(items) {
-  const map = new Map();
-  for (const item of items) {
-    if (!item.queryId) continue;
-    if (!map.has(item.queryId)) map.set(item.queryId, { reject: 0, low_relevance: 0, pass: 0 });
-    map.get(item.queryId)[item.relevanceGate] = (map.get(item.queryId)[item.relevanceGate] || 0) + 1;
-  }
-  return map;
 }
 
 function detectListingPage(url) {
@@ -317,9 +444,7 @@ function normalizeUrl(url) {
   try {
     const parsed = new URL(url);
     parsed.hash = '';
-    for (const key of [...parsed.searchParams.keys()]) {
-      if (/^utm_|^fbclid$|^gclid$|^mc_/.test(key)) parsed.searchParams.delete(key);
-    }
+    for (const key of [...parsed.searchParams.keys()]) if (/^utm_|^fbclid$|^gclid$|^mc_/.test(key)) parsed.searchParams.delete(key);
     parsed.hostname = parsed.hostname.replace(/^www\./, '').replace(/^m\./, '').replace(/^amp\./, '');
     parsed.pathname = parsed.pathname.replace(/\/amp\/?$/, '').replace(/\/$/, '');
     return parsed.toString().replace(/\/$/, '');
@@ -335,24 +460,28 @@ function normalizeTitle(title) {
 function addSnippetExtraction(evidence) {
   const normalized = String(evidence.snippet || '').replace(/\s+/g, ' ').trim();
   const excerpt = normalized ? {
-    id: `${evidence.id || 'ev'}_ex_001`,
-    evidenceId: evidence.id,
-    text: normalized.slice(0, 900),
-    excerptHash: sha256(normalized.slice(0, 900)),
+    id: `${evidence.id || 'ev'}_ex_001`, evidenceId: evidence.id, text: normalized.slice(0, 900), excerptHash: sha256(normalized.slice(0, 900)),
   } : null;
   return {
     ...evidence,
     extraction: {
-      status: normalized ? 'snippet_only' : 'not_attempted',
-      extractor: 'search_snippet',
-      retrievedAt: evidence.retrievedAt,
-      normalizedTextLength: normalized.length,
-      contentHash: normalized ? sha256(normalized) : undefined,
-      note: 'Search snippet retained as auditable excerpt; full-page extraction is intentionally optional for local demo stability.',
+      status: normalized ? 'snippet_only' : 'not_attempted', extractor: 'search_snippet', retrievedAt: evidence.retrievedAt,
+      normalizedTextLength: normalized.length, contentHash: normalized ? sha256(normalized) : undefined,
+      note: 'Search title and snippet retained as the auditable input used by information screening.',
     },
     excerpts: excerpt ? [excerpt] : [],
     contentHash: normalized ? sha256(normalized) : undefined,
   };
+}
+
+function dedupeRejected(items) {
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = `${item.candidateId || ''}:${normalizeUrl(item.url)}:${item.rejectionReason || ''}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 async function emitRoomEvidence(eventSink, claimId, room, stage, existingKeys = new Set()) {
@@ -362,14 +491,12 @@ async function emitRoomEvidence(eventSink, claimId, room, stage, existingKeys = 
     await eventSink.emit({ type: 'evidence.added', stage, claimId, payload: { evidence } });
   }
   if (room.rejectedEvidenceCount > 0) {
-    await eventSink.emit({ type: 'evidence.rejected', stage, claimId, payload: { rejectedCount: room.rejectedEvidenceCount, reason: 'relevance_gate' } });
+    await eventSink.emit({ type: 'evidence.rejected', stage, claimId, payload: { rejectedCount: room.rejectedEvidenceCount, reason: 'information_screening' } });
   }
 }
 
-function scaleAuthoritySearchScore(score, priorityWeight) {
-  const numeric = Number(score);
-  if (!Number.isFinite(numeric)) return score;
-  return Math.min(1, numeric * Number(priorityWeight || 1));
+function sanitizeId(value) {
+  return String(value || 'query').replace(/[^a-z0-9_-]+/gi, '_');
 }
 
 function pushWarningOnce(warnings, warning) {

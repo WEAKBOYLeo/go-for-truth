@@ -4,11 +4,13 @@ Gonka Truth Agent V4 是面向新闻、公共声明和普通网页的事实核�
 
 当前支持文本和公开 HTTP/HTTPS 网页链接。不支持图片上传、OCR、深伪检测或推文专用解析。设计背景见 [`doc/design-V4.md`](doc/design-V4.md) 和 [`doc/赛题.md`](doc/赛题.md)。
 
-## 重点能力：博物与稳定事实核验
+## 重点能力：分型检索与模型信息筛选
 
-项目把博物学、自然史、历史学、人类学和医学中的稳定事实作为重点能力。Claim 提取会在同一 Claim ID 下保存中英文变体、事实模式、知识领域、实体和跨语言不变量；`stable_fact` 与 `scientific_fact` 会优先检索 Encyclopaedia Britannica、Encyclopedia of Life、MedlinePlus 等匹配领域的知识源，再执行中文媒体、英文媒体和开放网络检索。
+Claim 提取会在同一 Claim ID 下保存中英文变体、`current_news | factual` 类型、知识领域、实体和跨语言不变量。任务启动时固定 UTC `referenceTime`；“今天、昨天、最近、近期、本周、本月、今年、刚刚、目前”等相对时间会解析为可审计时间范围，并强制按时效新闻处理。
 
-典型场景包括核验“爱勋爵岛竹节虫生活在加拉帕戈斯群岛”一类跨物种、地点和分布范围的陈述。Evidence Room 把有效证据分为正面、反面和背景证据；无 Claim 锚点的高搜索分噪声会被拒绝，低相关结果进入隔离区且不会发送给模型。系统还会从可信度、相关性、关系强度、提取状态和时效性计算强支持证据义务。Challenger 若未回应强支持证据，其质疑严重性按覆盖率折扣；若陪审认定强支持证据仍然成立，质疑成立度会被限制。
+时效新闻先分别检索新华社、央视、人民日报组成的中文池，以及 AP、BBC、NHK、Reuters 组成的英文池，每池最多 10 条。事实型 Claim 只检索 Smithsonian、Encyclopaedia Britannica、British Museum，最多 10 条。K2.6 信息筛选模型读取标题、摘要、来源和发布日期，从高可信候选中最多选择 6 条直接支持或反驳 Claim 的证据；随后执行一轮无域名限制的 Tavily 搜索，从 10 条候选中最多选择 2 条。白名单证据统一记录 `sourceWeight: 1`。
+
+Evidence Room 活跃区只包含支持与反对证据。旧词汇阈值门控不再决定准入；背景、含糊、时间不符和无法建立直接关系的结果由模型筛选驳回。URL 规范化、去重、聚类、质量分析、查询日志和内容哈希继续保留。后续 Challenger 搜索必须先给出假设、查询理由和预期证据；每轮 Tavily 返回 5 条，信息筛选最多接纳 1 条，全部不成立时只驳回结果并保留设想。
 
 当前能力面向文本和可审计搜索摘录，支持 JSON、Markdown、HTML 与 Web 状态展示。它不等同于专业分类学或临床数据库结论，也不包含图片鉴种、标本鉴定、医学诊断或多媒体取证。
 
@@ -183,9 +185,11 @@ GET  /reports/:id?format=json|md|html
 ```text
 文本 / 普通网页链接
   -> 输入标准化与网页正文提取
-  -> Claim 提取
-  -> 查询规划与实时检索
-  -> Evidence Room、相关性过滤和去重
+  -> 原子 Claim 提取、新闻/事实分型、相对时间解析
+  -> 高可信白名单定向检索
+  -> K2.6 信息筛选（新闻最多 20 选 6；事实最多 10 选 6）
+  -> Tavily 开放全网 10 选 2
+  -> 支持/反对 Evidence Room 与去重
   -> 独立验证、质疑与反驳
   -> V3 对抗式质疑、双陪审和收敛
   -> 严重性评估与最终聚合
@@ -204,7 +208,7 @@ V4 报告包含：
 - `schemaVersion: "v4"`；
 - `runMode`、`compliance`、`degradationStatus`、`reliabilityStatus`；
 - 原始输入、网页标题、域名、提取时间和方式；
-- Claim、Evidence Room、查询日志、证据关系和内容哈希；
+- Claim 类型、时间基准、解析时间范围、Evidence Room、信息筛选日志、查询理由、证据关系和内容哈希；
 - verifier、challenger、juror、severity、aggregator 结果；
 - `inferenceSteps` 中的阶段、角色、模型、状态、耗时和 Request ID；
 - Truth Score、Verdict、Verification Confidence、`whyNotHigher`、`whyNotLower`；

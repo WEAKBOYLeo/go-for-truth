@@ -97,7 +97,7 @@ class GonkaModelProvider {
       const response = await fetchWithTimeout(this.resolveEndpoint(), {
         method: 'POST', timeoutMs: this.config.modelRequestTimeoutMs, signal,
         headers: { 'content-type': 'application/json', authorization: `Bearer ${this.config.gonka.apiKey}` },
-        body: JSON.stringify({ model, messages, temperature, response_format: { type: 'json_object' } }),
+        body: JSON.stringify(buildChatCompletionBody({ model, messages, temperature })),
       });
       const responseText = await response.text();
       let payload;
@@ -131,7 +131,7 @@ class GonkaModelProvider {
   }
 
   selectModel(role) {
-    if (role === 'claim_extractor') return this.config.gonka.modelClaim || this.config.gonka.defaultModel;
+    if (role === 'claim_extractor' || role === 'information_screener') return this.config.gonka.modelClaim || this.config.gonka.defaultModel;
     if (role === 'verifier_a') return this.config.gonka.modelVerifierA || this.config.gonka.modelA || this.config.gonka.defaultModel;
     if (role === 'verifier_b') return this.config.gonka.modelVerifierB || this.config.gonka.modelB || this.config.gonka.defaultModel;
     if (role === 'challenger') return this.config.gonka.modelChallenger || this.config.gonka.modelB || this.config.gonka.defaultModel;
@@ -203,6 +203,25 @@ function mockJsonForRole(role, messages = []) {
         text,
         category: detectCategory(text),
         importance: index === 0 ? 'high' : 'medium',
+      })),
+    };
+  }
+  if (role === 'information_screener') {
+    const candidateSection = lastMessage.split('\n\nCandidates:\n').at(-1) || '';
+    const candidateIds = [...candidateSection.matchAll(/"candidateId":\s*"([^"]+)"/g)].map((match) => match[1]);
+    const maxSelections = Number(lastMessage.match(/"maxSelections":\s*(\d+)/)?.[1] || 0);
+    const selectedIds = [...new Set(candidateIds)].slice(0, maxSelections);
+    return {
+      selected: selectedIds.map((candidateId) => ({
+        candidateId,
+        relation: 'support',
+        relevanceScore: 0.9,
+        confidence: 0.85,
+        reason: 'Mock information screening selected a direct candidate for deterministic testing.',
+      })),
+      rejected: [...new Set(candidateIds)].filter((candidateId) => !selectedIds.includes(candidateId)).map((candidateId) => ({
+        candidateId,
+        reason: 'Candidate exceeded the deterministic mock selection limit.',
       })),
     };
   }
@@ -334,6 +353,7 @@ function createStepId() {
 
 function stageForRole(role) {
   if (role === 'claim_extractor') return 'extract_claims';
+  if (role === 'information_screener') return 'information_screening';
   if (role === 'verifier_a' || role === 'verifier_b' || role === 'challenger') return 'verifier_and_challenge';
   if (role === 'rebutter') return 'rebuttals';
   if (role.startsWith('v3_severity')) return 'severity';
@@ -355,6 +375,19 @@ function normalizeUsage(usage = {}) {
     completionTokens: usage.completion_tokens ?? usage.completionTokens ?? 0,
     totalTokens: usage.total_tokens ?? usage.totalTokens ?? 0,
   };
+}
+
+function buildChatCompletionBody({ model, messages, temperature }) {
+  const body = { model, messages, response_format: { type: 'json_object' } };
+  if (/kimi[-_]?k2\.6/i.test(String(model))) {
+    return {
+      ...body,
+      max_tokens: 8192,
+      thinking: { type: 'disabled' },
+      chat_template_kwargs: { thinking: false },
+    };
+  }
+  return { ...body, temperature };
 }
 
 function detectCategory(text) {

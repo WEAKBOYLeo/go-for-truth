@@ -1,12 +1,13 @@
 import { hashObject } from '../audit/hash.js';
 import { createSequenceId } from '../utils/ids.js';
+import { enrichClaimTemporalContext } from './temporalContext.js';
 
 const CLAIM_MODES = new Set(['current_event', 'stable_fact', 'scientific_fact']);
 const KNOWLEDGE_DOMAINS = new Set(['natural_history', 'history', 'anthropology', 'medicine', 'general', 'news']);
 const CATEGORIES = new Set(['event', 'number', 'quote', 'causal', 'identity', 'other']);
 const IMPORTANCE = new Set(['high', 'medium', 'low']);
 
-export function normalizeClaimRecord(rawClaim = {}, index = 0) {
+export function normalizeClaimRecord(rawClaim = {}, index = 0, options = {}) {
   const text = String(rawClaim.text || rawClaim.textOriginal || rawClaim.textZh || rawClaim.textEn || '').trim();
   const originalLanguage = rawClaim.originalLanguage || detectLanguage(text);
   const textZh = String(rawClaim.textZh || (originalLanguage === 'zh' ? text : '') || text).trim();
@@ -15,7 +16,7 @@ export function normalizeClaimRecord(rawClaim = {}, index = 0) {
   const knowledgeDomain = KNOWLEDGE_DOMAINS.has(rawClaim.knowledgeDomain)
     ? rawClaim.knowledgeDomain
     : inferKnowledgeDomain(`${textZh} ${textEn}`, claimMode);
-  const normalized = {
+  const normalized = enrichClaimTemporalContext({
     id: rawClaim.id || createSequenceId('claim', index),
     text,
     textOriginal: text,
@@ -24,12 +25,14 @@ export function normalizeClaimRecord(rawClaim = {}, index = 0) {
     originalLanguage,
     translationAlignment: inferTranslationAlignment(textZh, textEn),
     claimMode,
+    claimType: rawClaim.claimType,
     knowledgeDomain,
     category: CATEGORIES.has(rawClaim.category) ? rawClaim.category : 'other',
     importance: IMPORTANCE.has(rawClaim.importance) ? rawClaim.importance : 'medium',
     entities: normalizeStringArray(rawClaim.entities),
     invariantSlots: normalizeInvariantSlots(rawClaim.invariantSlots),
-  };
+    temporalExpression: rawClaim.temporalExpression,
+  }, options.referenceTime);
   return { ...normalized, hash: hashObject(normalized) };
 }
 

@@ -43,8 +43,13 @@ export async function runMetaVerdict({
       queries,
       maxSearchCalls: budget.maxSearchCalls ?? 0,
       searchProvider,
+      modelProvider,
+      traces,
       warnings,
       eventSink,
+      hypothesis: json.hypothesis || pendingItem?.challengeText || pendingItem?.instruction,
+      queryReason: json.queryReason || json.reasonClaim || json.reasoning,
+      expectedEvidence: json.expectedEvidence || pendingItem?.requiredEvidence,
     });
   const nextEvidenceRoom = expansion.evidenceRoom;
   const { searchTrace, newEvidenceIds } = expansion;
@@ -72,13 +77,17 @@ export async function runMetaVerdict({
   return { json: normalized.rawOutput, record, evidenceRoom: nextEvidenceRoom, suggestedSearchQueries: queries };
 }
 
-export async function expandMetaVerdictEvidence({ role, claim, evidenceRoom, queries, maxSearchCalls = 0, searchProvider, warnings = [], eventSink }) {
+export async function expandMetaVerdictEvidence({ role, claim, evidenceRoom, queries, maxSearchCalls = 0, searchProvider, modelProvider, traces = [], warnings = [], eventSink, hypothesis, queryReason, expectedEvidence }) {
   const selectedQueries = normalizeQueries(queries).slice(0, maxSearchCalls);
   if (!selectedQueries.length || !searchProvider) return { evidenceRoom, searchTrace: [], newEvidenceIds: [] };
 
   const beforeUrls = new Set((evidenceRoom.evidences || []).map((item) => item.url));
   const followUpPlan = {
     challengeId: `${role}_${Date.now().toString(36)}`,
+    maxSearchCalls,
+    hypothesis: String(hypothesis || '').trim() || `${role} follow-up hypothesis`,
+    queryReason: String(queryReason || '').trim() || `${role} requested evidence to test its pending hypothesis.`,
+    expectedEvidence: Array.isArray(expectedEvidence) ? expectedEvidence.join('; ') : String(expectedEvidence || '').trim() || 'A direct source that supports or refutes the hypothesis.',
     queries: selectedQueries.map((query, index) => ({
       id: createSequenceId(`qv3_${role}`, index),
       query,
@@ -87,8 +96,15 @@ export async function expandMetaVerdictEvidence({ role, claim, evidenceRoom, que
     })),
   };
   try {
-    const nextEvidenceRoom = await appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider, { warnings, eventSink });
-    const searchTrace = nextEvidenceRoom.queryLog.slice(-selectedQueries.length).map((item) => ({ query: item.query, resultCount: item.resultCount || 0 }));
+    const nextEvidenceRoom = await appendEvidenceFromQueries(evidenceRoom, claim, followUpPlan, searchProvider, { modelProvider, traces, warnings, eventSink });
+    const searchTrace = nextEvidenceRoom.queryLog.slice(-selectedQueries.length).map((item) => ({
+      query: item.query,
+      queryReason: item.queryReason,
+      hypothesis: item.hypothesis,
+      resultCount: item.resultCount || 0,
+      selectedCount: item.selectedCount || 0,
+      rejectedCount: item.rejectedCount || 0,
+    }));
     const newEvidenceIds = (nextEvidenceRoom.evidences || []).filter((item) => !beforeUrls.has(item.url)).map((item) => item.id);
     return { evidenceRoom: nextEvidenceRoom, searchTrace, newEvidenceIds };
   } catch (error) {

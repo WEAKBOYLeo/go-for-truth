@@ -121,8 +121,11 @@ export function generateMarkdownReport(report) {
     lines.push(`- Text: ${claimReport.claim.text}`);
     lines.push(`- Chinese Claim: ${claimReport.claim.textZh || claimReport.claim.text}`);
     lines.push(`- English Claim: ${claimReport.claim.textEn || claimReport.claim.text}`);
-    lines.push(`- Claim Mode / Knowledge Domain: ${claimReport.claim.claimMode || 'current_event'} / ${claimReport.claim.knowledgeDomain || 'news'}`);
+    lines.push(`- Claim Type / Mode / Knowledge Domain: ${claimReport.claim.claimType || 'current_news'} / ${claimReport.claim.claimMode || 'current_event'} / ${claimReport.claim.knowledgeDomain || 'news'}`);
     lines.push(`- Translation Alignment: ${claimReport.claim.translationAlignment || 'unchecked'}`);
+    lines.push(`- Reference Time: ${claimReport.claim.referenceTime || 'n/a'}`);
+    lines.push(`- Temporal Expression: ${claimReport.claim.temporalExpression || 'n/a'}`);
+    if (claimReport.claim.resolvedTimeRange) lines.push(`- Resolved Time Range: ${claimReport.claim.resolvedTimeRange.start || 'open'} → ${claimReport.claim.resolvedTimeRange.end || 'open'} (${claimReport.claim.resolvedTimeRange.basis})`);
     lines.push(`- Category: ${claimReport.claim.category}`);
     lines.push(`- Importance: ${claimReport.claim.importance}`);
     lines.push(`- Atomicity: ${claimReport.claimQuality?.atomicity || claimReport.claim.atomicity || 'unknown'}`);
@@ -160,10 +163,20 @@ export function generateMarkdownReport(report) {
 
     lines.push('### Evidence Quality Profile');
     appendEvidenceProfile(lines, claimReport.evidenceQualityProfile || claimReport.evidenceRoom.evidenceQualityProfile);
-    lines.push(`- Rejected by Relevance Gate: ${claimReport.evidenceRoom.rejectedEvidenceCount || 0}`);
-    lines.push(`- Quarantined Low-Relevance Evidence: ${claimReport.evidenceRoom.lowRelevanceEvidenceCount || 0}`);
-    lines.push(`- Supporting / Refuting / Context: ${(claimReport.evidenceRoom.supportingEvidence || []).length} / ${(claimReport.evidenceRoom.refutingEvidence || []).length} / ${(claimReport.evidenceRoom.contextEvidence || []).length}`);
+    lines.push(`- Admission Policy: ${claimReport.evidenceRoom.admissionPolicy || 'unknown'}`);
+    lines.push(`- Rejected by Information Screening: ${claimReport.evidenceRoom.rejectedEvidenceCount || 0}`);
+    lines.push(`- Supporting / Refuting: ${(claimReport.evidenceRoom.supportingEvidence || []).length} / ${(claimReport.evidenceRoom.refutingEvidence || []).length}`);
     lines.push(`- Strong Support Obligations: ${(claimReport.evidenceRoom.strongSupportObligations || []).length}`);
+    lines.push('');
+
+    lines.push('### Information Screening');
+    for (const screening of claimReport.evidenceRoom.screeningLog || []) {
+      lines.push(`- ${screening.type}: candidates=${screening.candidateCount}, selected=${screening.selectedCount}, rejected=${screening.rejectedCount}, limit=${screening.selectionLimit}`);
+      lines.push(`  - Model: ${screening.model || 'n/a'}`);
+      if (screening.hypothesis) lines.push(`  - Hypothesis: ${screening.hypothesis}`);
+      if (screening.queryReason) lines.push(`  - Query Reason: ${screening.queryReason}`);
+      if (screening.requestId) lines.push(`  - Request ID: ${screening.requestId}`);
+    }
     lines.push('');
 
     if (claimReport.claimEvidenceView) {
@@ -184,8 +197,10 @@ export function generateMarkdownReport(report) {
         lines.push(`  - Domain: ${evidence.domain}`);
         lines.push(`  - Type/Tier: ${evidence.sourceType} / ${evidence.sourceTier || 'unknown'}`);
         lines.push(`  - Reputation/Search Lane: ${evidence.reputationTier || 'standard'} / ${evidence.searchLane || 'open_web'}`);
-        if (evidence.authorityMedia) lines.push(`  - Authority Media: ${evidence.authorityMedia.name} (${evidence.authorityMedia.region}, weight=${evidence.authorityMedia.credibilityWeight})`);
-        lines.push(`  - Relevance: ${evidence.relevanceScore ?? 'n/a'} (${evidence.relevanceGate || 'unknown'})`);
+        lines.push(`  - Trust Tier / Source Weight: ${evidence.trustTier || 'open_web'} / ${evidence.sourceWeight ?? 'unset'}`);
+        if (evidence.authorityMedia) lines.push(`  - High-trust Source: ${evidence.authorityMedia.name} (${evidence.authorityMedia.region}, weight=${evidence.authorityMedia.credibilityWeight})`);
+        lines.push(`  - Information Screening: ${evidence.relevanceScore ?? 'n/a'} (${evidence.relevanceGate || 'unknown'})`);
+        if (evidence.selectionReason) lines.push(`  - Selection Reason: ${evidence.selectionReason}`);
         if (evidence.isListingPage) lines.push('  - Listing Page: true');
         lines.push(`  - Cluster: ${evidence.clusterId || 'n/a'}${evidence.duplicateOf ? ` duplicateOf=${evidence.duplicateOf}` : ''}`);
         lines.push(`  - Relation: ${evidence.relation}${typeof evidence.relationScore === 'number' ? ` (${evidence.relationScore})` : ''}`);

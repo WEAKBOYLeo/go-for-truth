@@ -114,8 +114,13 @@ export async function runV3ChallengeJuryLoop({
         queries: challengeVerdict.suggestedSearchQueries,
         maxSearchCalls: allowedSearchCalls,
         searchProvider,
+        modelProvider,
+        traces,
         warnings,
         eventSink,
+        hypothesis: candidate.challengeText,
+        queryReason: challengeVerdict.json?.queryReason || candidate.reasonClaim || candidate.challengeText,
+        expectedEvidence: challengeVerdict.json?.expectedEvidence || `Direct evidence that tests: ${candidate.challengeText}`,
       });
       room = expansion.evidenceRoom;
       challengeVerdict.record.searchTrace.push(...expansion.searchTrace);

@@ -33,6 +33,10 @@ export function buildEventEvidenceIndexFromClaimReports(claimReports = []) {
           authorityMedia: evidence.authorityMedia,
           knowledgeDomainMatch: evidence.knowledgeDomainMatch,
           searchLane: evidence.searchLane || 'open_web',
+          trustTier: evidence.trustTier || 'open_web',
+          sourceWeight: evidence.sourceWeight ?? null,
+          selectionReason: evidence.selectionReason,
+          screeningType: evidence.screeningType,
           searchRefs: [],
           extraction,
           snippets: evidence.snippet ? [evidence.snippet] : [],
@@ -42,8 +46,8 @@ export function buildEventEvidenceIndexFromClaimReports(claimReports = []) {
           relevanceScore: evidence.relevanceScore,
           relevanceGate: evidence.relevanceGate,
           qualityScore: evidence.qualityScore,
-          clusterId: evidence.clusterId,
-          duplicateOf: evidence.duplicateOf,
+          clusterId: namespaceClaimLocalId(claimId, evidence.clusterId),
+          duplicateOf: namespaceClaimLocalId(claimId, evidence.duplicateOf),
         };
         evidenceByKey.set(key, { ...document, hash: hashObject(document) });
       } else {
@@ -117,6 +121,10 @@ export function buildFinalAggregationEvidenceRoom(eventEvidenceIndex) {
     authorityMedia: evidence.authorityMedia,
     knowledgeDomainMatch: evidence.knowledgeDomainMatch,
     searchLane: evidence.searchLane,
+    trustTier: evidence.trustTier || 'open_web',
+    sourceWeight: evidence.sourceWeight ?? null,
+    selectionReason: evidence.selectionReason,
+    screeningType: evidence.screeningType,
     snippet: evidence.excerpts?.[0]?.text || evidence.snippets?.[0] || '',
     relation: evidence.relation || 'context',
     relationScore: evidence.relationScore ?? 0,
@@ -183,6 +191,10 @@ function normalizeExtraction(evidence, contentText) {
   };
 }
 
+function namespaceClaimLocalId(claimId, value) {
+  return value ? `${claimId}:${value}` : undefined;
+}
+
 function canonicalEvidenceKey(evidence) {
   try {
     const parsed = new URL(evidence.url);
@@ -204,6 +216,8 @@ function buildSourcePolicySummary(evidences) {
     authorityMediaCount: evidences.filter((evidence) => evidence.sourceType === 'authority_media').length,
     authorityKnowledgeCount: evidences.filter((evidence) => evidence.sourceType === 'authority_knowledge').length,
     veryHighReputationCount: evidences.filter((evidence) => evidence.reputationTier === 'very_high').length,
+    highTrustCount: evidences.filter((evidence) => evidence.trustTier === 'high_trust').length,
+    openWebCount: evidences.filter((evidence) => evidence.trustTier !== 'high_trust').length,
     factCheckCount: evidences.filter((evidence) => evidence.sourceType === 'fact_check').length,
     onchainCount: evidences.filter((evidence) => evidence.sourceType === 'onchain').length,
     securityCount: evidences.filter((evidence) => evidence.sourceType === 'security').length,

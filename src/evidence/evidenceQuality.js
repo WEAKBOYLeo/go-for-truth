@@ -66,11 +66,14 @@ export function inferSourceTier(evidence) {
 }
 
 function inferQualityScore(evidence) {
-  const sourceTypeBase = evidence.sourceType === 'authority_knowledge' && evidence.knowledgeDomainMatch === false
-    ? 0.68
-    : ['authority_media', 'authority_knowledge'].includes(evidence.sourceType)
-      ? Number(evidence.authorityMedia?.credibilityWeight || 0.94)
-      : {
+  const explicitSourceWeight = evidence.sourceWeight === null || evidence.sourceWeight === undefined ? Number.NaN : Number(evidence.sourceWeight);
+  const sourceTypeBase = Number.isFinite(explicitSourceWeight)
+    ? clamp01(explicitSourceWeight)
+    : evidence.sourceType === 'authority_knowledge' && evidence.knowledgeDomainMatch === false
+      ? 0.68
+      : ['authority_media', 'authority_knowledge'].includes(evidence.sourceType)
+        ? Number(evidence.authorityMedia?.credibilityWeight || 0.94)
+        : {
     official: 0.9,
     onchain: 0.88,
     security: 0.82,
@@ -79,8 +82,8 @@ function inferQualityScore(evidence) {
     blog: 0.48,
     social: 0.38,
     low_quality: 0.18,
-    unknown: 0.42,
-  }[evidence.sourceType || 'unknown'] || 0.42;
+      unknown: 0.42,
+    }[evidence.sourceType || 'unknown'] || 0.42;
   const tierBoost = evidence.sourceTier === 'primary' ? 0.08 : evidence.sourceTier === 'secondary' ? 0.03 : 0;
   const relationBoost = evidence.relation === 'supports' || evidence.relation === 'refutes' ? 0.05 : 0;
   const searchScoreBoost = typeof evidence.searchScore === 'number' ? Math.min(0.08, Math.max(0, evidence.searchScore) * 0.08) : 0;

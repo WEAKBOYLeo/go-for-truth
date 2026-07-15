@@ -56,11 +56,8 @@ async function routeRequest(request, response, cwd, services) {
       const readiness = validateCompetitionConfig(config);
       if (!readiness.competitionReady) return sendJson(response, 503, { error: 'competition_config_invalid', message: 'Competition runtime is not ready.', details: readiness });
     }
-    const requestedBudgetMode = body.budgetMode || 'medium';
-    if (!['fast', 'medium', 'forever', 'normal', 'strict'].includes(requestedBudgetMode)) return sendJson(response, 400, { error: 'invalid_request', message: 'budgetMode must be fast, medium, or forever.' });
-    const budgetMode = normalizeBudgetMode(requestedBudgetMode);
-    const language = body.language || 'zh';
-    if (!['zh', 'en'].includes(language)) return sendJson(response, 400, { error: 'invalid_request', message: 'language must be zh or en.' });
+    const budgetMode = validateBudgetMode(body.budgetMode);
+    const language = validateLanguage(body.language);
     const task = services.taskManager.create({ ...input, budgetMode, language });
     return sendJson(response, 202, {
       taskId: task.id, status: task.status, createdAt: task.createdAt, language, budgetMode,
@@ -96,12 +93,14 @@ async function routeRequest(request, response, cwd, services) {
 
   if (request.method === 'POST' && url.pathname === '/verify') {
     const body = await readJsonBody(request);
-    if (!body.text && !body.url) return sendJson(response, 400, { error: 'invalid_request', message: 'Expected JSON body with text or url.' });
+    const input = validateVerificationInput(body);
+    const budgetMode = validateBudgetMode(body.budgetMode);
+    const language = validateLanguage(body.language);
     const verifyOptions = {
       cwd, mock: Boolean(body.mock), piModels: Boolean(body.piModels), modelRouting: Boolean(body.modelRouting),
-      modelRoutingPath: body.modelRoutingPath, budgetMode: body.budgetMode, stageLogLevel: body.stageLogLevel,
+      modelRoutingPath: body.modelRoutingPath, budgetMode, outputLanguage: language, stageLogLevel: body.stageLogLevel,
     };
-    const { report, paths } = await verify({ ...body }, verifyOptions);
+    const { report, paths } = await verify({ ...body, ...input, budgetMode, language }, verifyOptions);
     return sendJson(response, 200, {
       reportId: report.id, status: 'done', schemaVersion: report.schemaVersion, runMode: report.runMode,
       degradationStatus: report.degradationStatus, truthScore: report.truthScore, verdict: report.overallVerdict, paths, report,
@@ -141,6 +140,20 @@ function validateVerificationText(value) {
   const text = value.trim();
   if (text.length < 10 || text.length > 10_000) { const error = new Error('Text must contain 10-10000 characters.'); error.statusCode = 400; error.code = 'invalid_request'; throw error; }
   return text;
+}
+
+function validateBudgetMode(value = 'medium') {
+  if (!['fast', 'medium', 'forever', 'normal', 'strict'].includes(value)) {
+    const error = new Error('budgetMode must be fast, medium, or forever.'); error.statusCode = 400; error.code = 'invalid_request'; throw error;
+  }
+  return normalizeBudgetMode(value);
+}
+
+function validateLanguage(value = 'zh') {
+  if (!['zh', 'en'].includes(value)) {
+    const error = new Error('language must be zh or en.'); error.statusCode = 400; error.code = 'invalid_request'; throw error;
+  }
+  return value;
 }
 
 function validateTaskId(value) {
