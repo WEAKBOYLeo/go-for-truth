@@ -42,6 +42,9 @@ export function extractClaimSlots(claimText, claimId = 'claim') {
   const predicate = extractPredicate(text);
   if (predicate) add('predicate', predicate, 0.18, 'Predicate extracted from the claim text.');
 
+  const members = extractMembers(text);
+  if (members.length >= 2) add('members', members, 0.5, 'Personnel or membership list extracted from the claim text.');
+
   const years = [...new Set([...text.matchAll(/(?:19|20)\d{2}/g)].map((match) => match[0]))];
   for (const year of years) add('time', year, 0.16, 'Year extracted from the claim text.');
 
@@ -111,6 +114,18 @@ function extractPredicate(text) {
   if (/裁员|layoff/i.test(text)) return 'will lay off';
   if (/是|为| is | are | was /i.test(` ${text} `)) return 'is';
   return '';
+}
+
+function extractMembers(text) {
+  if (!/(?:宇航员|人员|成员|名单|乘组|crew|members?)/i.test(text)) return [];
+  const match = text.match(/(?:为|是|包括|包含|名单(?:为)?[:：]?)\s*([^。！？!?；;\n]+)/i);
+  if (!match?.[1]) return [];
+  const values = match[1]
+    .replace(/[：:]\s*$/, '')
+    .split(/\s*(?:、|,|，|和|及|与|以及|and)\s*/i)
+    .map((item) => item.replace(/[。；;：:]\s*$/, '').trim())
+    .filter((item) => item.length >= 2);
+  return values.length >= 2 ? values : [];
 }
 
 function extractNumbers(text) {

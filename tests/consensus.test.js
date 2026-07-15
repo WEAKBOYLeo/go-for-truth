@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { aggregateConsensus } from '../src/consensus/aggregateConsensus.js';
+import { runIndependentVerifiers } from '../src/consensus/independentVerify.js';
 
 const base = {
   provider: 'gonka',
@@ -41,4 +42,34 @@ test('aggregateConsensus returns disputed for directionally conflicting verdicts
   assert.equal(result.agreementLevel, 'disputed');
   assert.equal(result.consensusScore > 35 && result.consensusScore < 65, true);
   assert.match(result.consensusNote, /conflicting|分歧|Different vendor/i);
+});
+
+test('independent verifiers run sequentially for rate-limited Gonka keys', async () => {
+  let activeCalls = 0;
+  let maxActiveCalls = 0;
+  const roleOrder = [];
+  const traces = [];
+  const modelProvider = {
+    async completeJson({ role }) {
+      activeCalls += 1;
+      maxActiveCalls = Math.max(maxActiveCalls, activeCalls);
+      roleOrder.push(role);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      activeCalls -= 1;
+      return {
+        json: { verdict: 'supported', score: 80, confidence: 0.8, reasoning: 'supported', citedEvidenceIds: ['ev_001'] },
+        trace: { role, provider: 'gonka', model: role, requestId: `req-${role}` },
+      };
+    },
+  };
+  const result = await runIndependentVerifiers(
+    { id: 'claim_001', text: 'Test claim' },
+    { evidences: [{ id: 'ev_001', title: 'Evidence' }] },
+    modelProvider,
+    traces,
+  );
+  assert.equal(maxActiveCalls, 1);
+  assert.deepEqual(roleOrder, ['verifier_a', 'verifier_b']);
+  assert.equal(result.verifierResults.length, 2);
+  assert.equal(traces.length, 2);
 });

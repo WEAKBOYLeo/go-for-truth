@@ -18,6 +18,8 @@ test('verification report exposes v4 schema fields', async () => {
   assert.equal(report.compliance.status, 'non_compliant');
   assert.ok(report.degradationStatus);
   assert.equal(report.degradationStatus.overallMode, 'mock');
+  assert.equal(report.degradationStatus.v3ProtocolDegradations.includes('simulated_third_identity'), false);
+  assert.equal(report.reliabilityStatus.policyFlags.includes('simulated_model_identity'), false);
   assert.ok(report.gonkaNetwork);
   assert.ok(report.globalEvidenceSummary);
   assert.ok(report.convergenceSummary);
@@ -37,9 +39,9 @@ test('verification report exposes v4 schema fields', async () => {
   assert.ok(report.scoreSemantics);
   assert.equal(typeof report.claims[0].priorSupportScore, 'number');
   assert.equal(Object.hasOwn(report.claims[0], 'truthScore'), false);
-  assert.equal(report.finalAggregation.modelVerdicts.length, 3);
+  assert.equal(report.finalAggregation.modelVerdicts.length, 2);
   assert.ok(report.v3Protocol);
-  assert.equal(report.v3Protocol.participants.length, 3);
+  assert.equal(report.v3Protocol.participants.length, 2);
   assert.ok(report.claims[0].indictmentRoom);
   assert.ok(report.claims[0].convergenceTraceV3);
   assert.equal(Array.isArray(report.audit.indictmentRoomHashes), true);

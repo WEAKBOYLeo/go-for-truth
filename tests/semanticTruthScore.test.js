@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { verify } from '../src/index.js';
+import { buildSemanticTruthScoreLedger } from '../src/scoring/semanticTruthScore.js';
 
 async function runMockVerification(text) {
   const cwd = await mkdtemp(join(tmpdir(), 'gta-semantic-score-'));
@@ -78,6 +79,33 @@ test('Truth Score v4 rewards full 2026 World Cup co-host scope and is determinis
     first.claims[0].slotBreakdown.map((slot) => [slot.slotType, slot.relation, slot.matchScore, slot.weight]),
     second.claims[0].slotBreakdown.map((slot) => [slot.slotType, slot.relation, slot.matchScore, slot.weight]),
   );
+});
+
+test('Truth Score v4 derives a Chinese personnel list from NASA evidence', () => {
+  const ledger = buildSemanticTruthScoreLedger({
+    claim: { id: 'claim_apollo_11', text: '阿波罗11号宇航员为尼尔·阿姆斯特朗、巴兹·奥尔德林和迈克尔·柯林斯。' },
+    evidenceRoom: {
+      evidences: [{
+        id: 'ev_nasa_001',
+        title: '美宇航局纪念登月40年阿波罗11号宇航员再相逢',
+        snippet: '40年前阿波罗11号登月飞船上的3位宇航员：尼尔·阿姆斯特朗、巴兹·奥尔德林、迈克尔·柯林斯。',
+        relation: 'supports',
+      }],
+      evidenceQualityProfile: { supportCount: 1, primarySourceCount: 1, independentDomainCount: 1, averageRelevanceScore: 0.9 },
+    },
+    challengeLedger: { challenges: [] },
+    claimQuality: { checkability: 1, ambiguityWarnings: [] },
+    modelConsensus: { agreementLevel: 'high', consensusScore: 92 },
+    fallbackScore: 92,
+  });
+
+  const members = ledger.alignedSlots.find((slot) => slot.slotType === 'members');
+  assert.equal(ledger.canonicalSource, 'evidence_derived');
+  assert.equal(ledger.ledgerStatus, 'partial');
+  assert.deepEqual(ledger.canonicalFact.members, ['尼尔·阿姆斯特朗', '巴兹·奥尔德林', '迈克尔·柯林斯']);
+  assert.equal(members.relation, 'exact_match');
+  assert.equal(ledger.claimScore >= 85, true);
+  assert.equal(ledger.verdict, 'supported');
 });
 
 test('Truth Score v4 builds an evidence-derived ledger for a non-template fact', async () => {

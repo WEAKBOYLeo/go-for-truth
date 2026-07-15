@@ -1,7 +1,7 @@
 import { t } from './language.js';
 
 const STAGES = {
-  zh:{normalize_input:'整理输入',extract_claims:'提取事实声明',claim_total:'处理 Claim',query_plan:'规划证据检索',evidence_room:'建立证据室',verifier_and_challenge:'独立验证与初步质疑',rebuttals:'证据辩护',follow_up_search:'补充证据检索',v3_challenge_jury:'质疑与双陪审',severity:'罪证严重性评估',final_aggregation:'三模型终审',anchor:'审计锚定',report_write:'生成报告'},
+  zh:{normalize_input:'整理输入',extract_claims:'提取事实声明',claim_total:'处理 Claim',query_plan:'规划证据检索',evidence_room:'建立证据室',verifier_and_challenge:'独立验证与初步质疑',rebuttals:'证据辩护',follow_up_search:'补充证据检索',v3_challenge_jury:'质疑与双陪审',severity:'罪证严重性评估',final_aggregation:'模型终审',anchor:'审计锚定',report_write:'生成报告'},
   en:{normalize_input:'Normalize input',extract_claims:'Extract claims',claim_total:'Process claim',query_plan:'Plan retrieval',evidence_room:'Build evidence room',verifier_and_challenge:'Independent verification',rebuttals:'Evidence rebuttal',follow_up_search:'Follow-up search',v3_challenge_jury:'Challenge and jury',severity:'Severity assessment',final_aggregation:'Final aggregation',anchor:'Audit anchor',report_write:'Write report'},
 };
 const EVENT_LABELS = {
@@ -65,13 +65,12 @@ export function renderModels(state) {
   const allModels=Object.values(state.models);
   let models=allModels.filter(model=>/^judge_/.test(model.label||'')||['challenger','juror','severity_assessor','final_aggregator'].includes(model.role));
   if (!models.length) models=allModels.filter(model=>/^verifier_[abc]$/.test(model.label||''));
-  if (!models.length) models=[{label:'Model A'},{label:'Model B'},{label:'Model C'}];
-  while(models.length<3) models.push({label:`Model ${String.fromCharCode(65+models.length)}`,realIdentity:false});
-  replace(container,models.slice(0,3).map(model=>el('article',{class:`card model-card ${model.status==='failed'?'failed':model.role==='juror'?'juror':model.status==='running'?'active':''}`},[
+  if (!models.length) models=[{label:'Model A'},{label:'Model B'}];
+  while(models.length<2) models.push({label:`Model ${String.fromCharCode(65+models.length)}`});
+  replace(container,models.slice(0,2).map(model=>el('article',{class:`card model-card ${model.status==='failed'?'failed':model.role==='juror'?'juror':model.status==='running'?'active':''}`},[
     el('h3',{text:model.label||model.modelId||(zh?'等待分配':'Unassigned')}), badge(model.role||(zh?'等待中':'waiting'),model.realIdentity===false?'warning':'info'),
     textLine(zh?'模型':'Model',model.modelId||model.model||'--'), textLine(zh?'状态':'Status',model.status||'waiting'), textLine('Claim',model.claimId||'--'),
     textLine(zh?'最近分数':'Latest score',model.score??model.finalScore??model.modelScore??'--'), textLine('Request ID',model.requestId||(zh?'不可用':'unavailable')),
-    model.realIdentity===false?el('p',{class:'error',text:zh?'模拟身份 / 非独立模型':'Simulated identity / not an independent model'}):null,
   ].filter(Boolean))));
 }
 

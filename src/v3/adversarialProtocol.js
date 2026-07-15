@@ -3,18 +3,25 @@ import { createSequenceId } from '../utils/ids.js';
 import { buildRuleBasedChallenges } from '../challenge/generateChallenges.js';
 import { runMetaVerdict, clampScore, normalizeEvidenceIds } from './metaVerdict.js';
 
-export function buildV3Participants(config, warnings = []) {
+export function buildV3Participants(config, _warnings = []) {
   const models = [
-    { label: 'judge_a', model: config.gonka.modelA || config.gonka.modelVerifierA || config.gonka.defaultModel, realIdentity: true },
-    { label: 'judge_b', model: config.gonka.modelB || config.gonka.modelVerifierB || config.gonka.defaultModel, realIdentity: true },
-    { label: 'judge_c', model: config.gonka.modelC || config.gonka.modelAggregator || config.gonka.defaultModel, realIdentity: true },
+    { label: 'judge_a', model: config.gonka.modelA || config.gonka.modelVerifierA || config.gonka.defaultModel },
+    { label: 'judge_b', model: config.gonka.modelB || config.gonka.modelVerifierB || config.gonka.defaultModel },
+    { label: 'judge_c', model: config.gonka.modelC || config.gonka.modelAggregator || config.gonka.defaultModel },
   ];
-  const unique = new Set(models.map((item) => item.model).filter(Boolean));
-  if (unique.size < 3) {
-    models[2] = { ...models[2], label: 'judge_c_simulated', realIdentity: false, simulationNote: 'Third V3 identity reuses an available model with an independent clean prompt.' };
-    warnings.push('V3 model identity degraded: fewer than three distinct Gonka model names configured; judge_c is marked as simulated identity.');
-  }
-  return models;
+  return uniqueParticipants(models);
+}
+
+function uniqueParticipants(participants) {
+  const seen = new Set();
+  return participants
+    .filter((participant) => participant.model && !seen.has(participant.model) && seen.add(participant.model))
+    .map((participant, index) => ({
+      ...participant,
+      label: `judge_${String.fromCharCode(97 + index)}`,
+      realIdentity: true,
+      independence: 'unique_model',
+    }));
 }
 
 export async function runV3ChallengeJuryLoop({

@@ -28,7 +28,7 @@ export function loadConfig(options = {}) {
       : explicitProvider || (process.env.GONKA_BROKER_API_KEY ? 'gonka' : 'routing');
   const useMocks = Boolean(options.mock || process.env.GTA_USE_MOCKS === 'true');
   const tavilyApiKey = process.env.TAVILY_API_KEY || loadTavilyConfigApiKey();
-  const defaultGonkaBaseUrl = 'https://api.gonkascan.com/v1';
+  const defaultGonkaBaseUrl = 'https://api.gonkarouter.io/v1';
   const defaultClaimModel = 'moonshotai/Kimi-K2.6';
   const defaultVerifierB = 'MiniMaxAI/MiniMax-M2.7';
 
@@ -70,6 +70,8 @@ export function loadConfig(options = {}) {
       modelA: process.env.GONKA_MODEL_A || defaultClaimModel,
       modelB: process.env.GONKA_MODEL_B || defaultVerifierB,
       modelC: process.env.GONKA_MODEL_C || defaultClaimModel,
+      maxRetries: numberEnv('GTA_GONKA_MAX_RETRIES', 3),
+      retryBaseMs: numberEnv('GTA_GONKA_RETRY_BASE_MS', 5_000),
     },
     v3: {
       enabled: process.env.GTA_V3_ENABLED !== 'false',

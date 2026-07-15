@@ -375,7 +375,7 @@ function appendV3Protocol(lines, report) {
   lines.push(`- Max Challenge Cycles: ${report.v3Protocol.maxChallengeCycles}`);
   lines.push(`- Protocol Degradations: ${(report.degradationStatus?.v3ProtocolDegradations || []).join(', ') || 'none'}`);
   for (const participant of report.v3Protocol.participants || []) {
-    lines.push(`- ${participant.label}: ${participant.model || 'unknown'}${participant.realIdentity === false ? ' (simulated identity)' : ''}`);
+    lines.push(`- ${participant.label}: ${participant.model || 'unknown'}`);
   }
   lines.push('');
 }

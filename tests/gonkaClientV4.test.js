@@ -10,10 +10,10 @@ async function withJsonServer(handler, callback) {
   finally { await new Promise((resolve) => server.close(resolve)); }
 }
 
-function config(baseUrl, competitionMode = false) {
+function config(baseUrl, competitionMode = false, gonkaOverrides = {}) {
   return {
     useMocks: false, modelProvider: 'gonka', competitionMode, modelRequestTimeoutMs: 2_000,
-    gonka: { baseUrl, apiKey: 'test-key', defaultModel: 'test-model', modelClaim: 'test-model' },
+    gonka: { baseUrl, apiKey: 'test-key', defaultModel: 'test-model', modelClaim: 'test-model', maxRetries: 0, retryBaseMs: 1, ...gonkaOverrides },
   };
 }
 
@@ -34,6 +34,51 @@ test('Gonka provider records header Request ID and independent JSON repair trace
     assert.equal(result.traces[1].requestId, 'req-repair');
     assert.equal(result.traces[1].parentStepId, result.traces[0].stepId);
     assert.equal(result.traces[1].role, 'json_repair');
+  });
+});
+
+test('Gonka provider retries rate limits and preserves failed request metadata', async () => {
+  let calls = 0;
+  await withJsonServer((_request, response) => {
+    calls += 1;
+    if (calls === 1) {
+      response.writeHead(429, { 'content-type': 'application/json', 'x-request-id': 'req-rate-limited', 'retry-after': '0' });
+      response.end(JSON.stringify({ error: { message: 'rate limit exceeded: too many concurrent requests' } }));
+      return;
+    }
+    response.writeHead(200, { 'content-type': 'application/json', 'x-request-id': 'req-success' });
+    response.end(JSON.stringify({ id: 'resp-success', choices: [{ message: { content: '{"ok":true}' } }] }));
+  }, async (baseUrl) => {
+    const provider = createModelProvider(config(baseUrl, true, { maxRetries: 1, retryBaseMs: 1 }), []);
+    const result = await provider.completeJson({ role: 'verifier_a', stage: 'verifier_and_challenge', messages: [{ role: 'user', content: 'test' }] });
+    assert.equal(calls, 2);
+    assert.equal(result.json.ok, true);
+    assert.equal(result.trace.requestId, 'req-success');
+    assert.equal(result.trace.attemptCount, 2);
+    assert.equal(result.trace.retryAttempts[0].httpStatus, 429);
+    assert.equal(result.trace.retryAttempts[0].requestId, 'req-rate-limited');
+  });
+});
+
+test('Gonka provider retries non-JSON upstream 5xx responses', async () => {
+  let calls = 0;
+  await withJsonServer((_request, response) => {
+    calls += 1;
+    if (calls === 1) {
+      response.writeHead(502, { 'content-type': 'text/html', 'x-request-id': 'req-html-502' });
+      response.end('<!doctype html><title>Bad gateway</title>');
+      return;
+    }
+    response.writeHead(200, { 'content-type': 'application/json', 'x-request-id': 'req-after-html' });
+    response.end(JSON.stringify({ id: 'resp-after-html', choices: [{ message: { content: '{"ok":true}' } }] }));
+  }, async (baseUrl) => {
+    const provider = createModelProvider(config(baseUrl, true, { maxRetries: 1, retryBaseMs: 1 }), []);
+    const result = await provider.completeJson({ role: 'verifier_a', stage: 'verifier_and_challenge', messages: [{ role: 'user', content: 'test' }] });
+    assert.equal(calls, 2);
+    assert.equal(result.json.ok, true);
+    assert.equal(result.trace.attemptCount, 2);
+    assert.equal(result.trace.retryAttempts[0].httpStatus, 502);
+    assert.equal(result.trace.retryAttempts[0].requestId, 'req-html-502');
   });
 });
 

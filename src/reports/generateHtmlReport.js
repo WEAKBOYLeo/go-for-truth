@@ -222,7 +222,7 @@ function renderV3Protocol(report) {
       <div class="card"><div class="label">Max cycles</div><div class="value">${escapeHtml(report.v3Protocol.maxChallengeCycles)}</div></div>
       <div class="card"><div class="label">Degradations</div><div>${badges(report.degradationStatus?.v3ProtocolDegradations || [], 'none')}</div></div>
     </div>
-    <p>${participants.map((participant) => `<span class="badge ${participant.realIdentity === false ? 'warn' : ''}">${escapeHtml(participant.label)} · ${escapeHtml(participant.model || 'unknown')}${participant.realIdentity === false ? ' · simulated' : ''}</span>`).join('')}</p>
+    <p>${participants.map((participant) => `<span class="badge">${escapeHtml(participant.label)} · ${escapeHtml(participant.model || 'unknown')}</span>`).join('')}</p>
   </section>`;
 }
 

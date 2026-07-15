@@ -1,4 +1,7 @@
+.env
 .local/
+/doc/
+/reports/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

@@ -64,20 +64,62 @@ class GonkaModelProvider {
     }
   }
 
-  async requestJson({ role, stage, claimId, model, messages, temperature, stepId, parentStepId }) {
+  async requestJson(request) {
+    const maxRetries = Math.max(0, Math.round(this.config.gonka.maxRetries ?? 3));
+    const retryBaseMs = Math.max(100, Math.round(this.config.gonka.retryBaseMs ?? 5_000));
+    const retryAttempts = [];
+
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      try {
+        const result = await this.requestJsonOnce(request);
+        result.trace.attemptCount = attempt + 1;
+        result.trace.retryAttempts = retryAttempts;
+        return result;
+      } catch (error) {
+        if (attempt >= maxRetries || !isRetryableGonkaError(error)) throw error;
+        retryAttempts.push({
+          attempt: attempt + 1,
+          code: error.code,
+          httpStatus: error.httpStatus,
+          requestId: error.requestId,
+          message: String(error.message || error).slice(0, 200),
+        });
+        await delay(resolveRetryDelayMs(error, retryBaseMs, attempt));
+      }
+    }
+    throw createGonkaError('gonka_model_call_failed', 'Gonka request retry loop exhausted.');
+  }
+
+  async requestJsonOnce({ role, stage, claimId, model, messages, temperature, stepId, parentStepId }) {
     const startedAt = Date.now();
     const inputHash = hashObject({ role, messages, model, provider: 'gonka' });
-    let response;
     try {
-      response = await fetchWithTimeout(this.resolveEndpoint(), {
+      const response = await fetchWithTimeout(this.resolveEndpoint(), {
         method: 'POST', timeoutMs: this.config.modelRequestTimeoutMs,
         headers: { 'content-type': 'application/json', authorization: `Bearer ${this.config.gonka.apiKey}` },
         body: JSON.stringify({ model, messages, temperature, response_format: { type: 'json_object' } }),
       });
-      const payload = await response.json();
-      const raw = stripThinking(payload.choices?.[0]?.message?.content || JSON.stringify(payload));
-      if (!response.ok) throw createGonkaError('gonka_model_call_failed', payload.error?.message || `Gonka request failed: ${response.status}`, { stage, role, model });
+      const responseText = await response.text();
+      let payload;
+      try {
+        payload = JSON.parse(responseText);
+      } catch (parseError) {
+        if (response.ok) throw parseError;
+        throw createGonkaError('gonka_model_call_failed', `Gonka request failed: HTTP ${response.status} returned a non-JSON response.`, {
+          stage, role, model, httpStatus: response.status,
+          retryAfterMs: parseRetryAfterMs(response.headers.get('retry-after')),
+          requestId: extractRequestId(response).requestId,
+        });
+      }
       const requestIdentity = extractRequestId(response, payload);
+      if (!response.ok) {
+        throw createGonkaError('gonka_model_call_failed', payload.error?.message || `Gonka request failed: ${response.status}`, {
+          stage, role, model, httpStatus: response.status,
+          retryAfterMs: parseRetryAfterMs(response.headers.get('retry-after')),
+          requestId: requestIdentity.requestId,
+        });
+      }
+      const raw = stripThinking(payload.choices?.[0]?.message?.content || JSON.stringify(payload));
       return {
         raw,
         trace: this.trace({ role, stage, claimId, model, stepId, parentStepId, requestId: requestIdentity.requestId, requestIdSource: requestIdentity.source, responseId: payload.id, shardId: response.headers.get('x-devshard-id') || undefined, usage: normalizeUsage(payload.usage), inputHash, raw, startedAt }),
@@ -261,6 +303,29 @@ function extractRequestId(response, payload = {}) {
   ];
   const body = bodyCandidates.find(([, value]) => typeof value === 'string' && value);
   return body ? { requestId: body[1], source: `response_body:${body[0]}` } : { requestId: undefined, source: undefined };
+}
+
+function isRetryableGonkaError(error) {
+  return error?.httpStatus === 429
+    || (error?.httpStatus >= 500 && error?.httpStatus <= 599)
+    || /rate limit|too many concurrent requests/i.test(String(error?.message || ''));
+}
+
+function resolveRetryDelayMs(error, baseMs, attempt) {
+  if (Number.isFinite(error?.retryAfterMs) && error.retryAfterMs > 0) return Math.min(60_000, error.retryAfterMs);
+  return Math.min(30_000, baseMs * (2 ** attempt));
+}
+
+function parseRetryAfterMs(value) {
+  if (!value) return undefined;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return Math.max(0, Math.round(seconds * 1_000));
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? Math.max(0, timestamp - Date.now()) : undefined;
+}
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function createStepId() {

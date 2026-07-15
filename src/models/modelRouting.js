@@ -63,6 +63,7 @@ export function resolveRoute(loadedRouting, role, explicitModel) {
 }
 
 export function buildV3ParticipantsFromRouting(config, warnings = []) {
+  if (config.modelProvider !== 'routing') return null;
   const loaded = loadModelRouting(config, warnings);
   if (!loaded) return null;
   const participants = loaded.routing.v3Participants || [];
@@ -76,16 +77,18 @@ export function buildV3ParticipantsFromRouting(config, warnings = []) {
       providerId: route.providerId,
       modelId: route.modelId,
       routeLabel: route.label,
-      realIdentity: participant.realIdentity ?? false,
-      independence: participant.independence || 'debug_same_model',
     };
   });
 
-  const unique = new Set(resolved.map((item) => `${item.providerId}/${item.modelId}`));
-  if (unique.size < resolved.length) {
-    warnings.push('V3 model routing uses repeated provider/model identities; marked as debug_same_model rather than independent vendors.');
-  }
-  return resolved;
+  const seen = new Set();
+  return resolved
+    .filter((participant) => !seen.has(participant.model) && seen.add(participant.model))
+    .map((participant, index) => ({
+      ...participant,
+      label: `judge_${String.fromCharCode(97 + index)}`,
+      realIdentity: true,
+      independence: 'unique_model',
+    }));
 }
 
 export function describeLoadedRouting(loadedRouting) {
@@ -103,13 +106,27 @@ export function describeLoadedRouting(loadedRouting) {
     }])),
     defaultRoute: sanitizeRouteSpec(routing.defaultRoute),
     roles: Object.fromEntries(Object.entries(routing.roles || {}).map(([role, spec]) => [role, sanitizeRouteSpec(spec)])),
-    v3Participants: (routing.v3Participants || []).map((participant) => ({
-      label: participant.label,
-      route: sanitizeRouteSpec(participant.route || participant.model || participant),
-      realIdentity: participant.realIdentity ?? false,
-      independence: participant.independence || 'debug_same_model',
-    })),
+    v3Participants: describeV3Participants(routing.v3Participants || []),
   };
+}
+
+function describeV3Participants(participants) {
+  const seen = new Set();
+  return participants
+    .map((participant, index) => ({
+      label: participant.label || `judge_${String.fromCharCode(97 + index)}`,
+      route: sanitizeRouteSpec(participant.route || participant.model || participant),
+    }))
+    .filter((participant) => {
+      const key = `${participant.route.providerId}/${participant.route.modelId}`;
+      return !seen.has(key) && seen.add(key);
+    })
+    .map((participant, index) => ({
+      ...participant,
+      label: `judge_${String.fromCharCode(97 + index)}`,
+      realIdentity: true,
+      independence: 'unique_model',
+    }));
 }
 
 function resolveRoutingPath(config) {

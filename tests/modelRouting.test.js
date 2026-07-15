@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadModelRouting, resolveRoute, buildV3ParticipantsFromRouting, describeLoadedRouting } from '../src/models/modelRouting.js';
 import { upsertProviderSecret } from '../src/models/modelSecretStore.js';
+import { buildV3Participants } from '../src/v3/adversarialProtocol.js';
 
 async function createRoutingFixture() {
   const cwd = await mkdtemp(join(tmpdir(), 'gta-routing-'));
@@ -37,6 +38,26 @@ async function createRoutingFixture() {
   return { cwd, routingPath };
 }
 
+test('V3 uses two unique model identities without simulated-seat degradation', () => {
+  const warnings = [];
+  const participants = buildV3Participants({
+    gonka: {
+      modelA: 'moonshotai/Kimi-K2.6',
+      modelB: 'MiniMaxAI/MiniMax-M2.7',
+      modelC: 'moonshotai/Kimi-K2.6',
+      modelVerifierA: 'moonshotai/Kimi-K2.6',
+      modelVerifierB: 'MiniMaxAI/MiniMax-M2.7',
+      modelAggregator: 'moonshotai/Kimi-K2.6',
+      defaultModel: 'moonshotai/Kimi-K2.6',
+    },
+  }, warnings);
+
+  assert.deepEqual(participants.map((item) => item.model), ['moonshotai/Kimi-K2.6', 'MiniMaxAI/MiniMax-M2.7']);
+  assert.equal(participants.length, 2);
+  assert.equal(participants.every((item) => item.realIdentity !== false), true);
+  assert.equal(warnings.length, 0);
+});
+
 test('model routing resolves roles from project config and sanitizes report description', async () => {
   const { cwd, routingPath } = await createRoutingFixture();
   const warnings = [];
@@ -46,9 +67,10 @@ test('model routing resolves roles from project config and sanitizes report desc
   assert.equal(route.modelId, 'deepseek-v4-flash');
   assert.equal(route.provider.apiKey, 'secret-key-must-not-leak');
 
-  const participants = buildV3ParticipantsFromRouting({ cwd, modelRoutingPath: routingPath }, warnings);
-  assert.equal(participants.length, 3);
+  const participants = buildV3ParticipantsFromRouting({ cwd, modelProvider: 'routing', modelRoutingPath: routingPath }, warnings);
+  assert.equal(participants.length, 1);
   assert.equal(participants.every((item) => item.model === 'deepseek/deepseek-v4-flash'), true);
+  assert.equal(buildV3ParticipantsFromRouting({ cwd, modelProvider: 'gonka', modelRoutingPath: routingPath }, warnings), null);
 
   const description = describeLoadedRouting(loaded);
   assert.equal(JSON.stringify(description).includes('secret-key-must-not-leak'), false);

@@ -133,11 +133,35 @@ function extractCanonicalValues({ claimText, evidenceText, claimedSlots }) {
     out.relationHints.causality = 'overclaim';
   }
 
+  const claimedMembers = claimedSlots.find((slot) => slot.slotType === 'members')?.claimedValue;
+  if (Array.isArray(claimedMembers)) {
+    const evidenceMembers = claimedMembers.filter((member) => containsEvidenceValue(evidenceText, member));
+    if (evidenceMembers.length > 0) {
+      out.members = evidenceMembers;
+      const claimedSubject = claimedSlots.find((slot) => slot.slotType === 'subject')?.claimedValue;
+      const claimedPredicate = claimedSlots.find((slot) => slot.slotType === 'predicate')?.claimedValue;
+      const claimedNumber = claimedSlots.find((slot) => slot.slotType === 'number')?.claimedValue;
+      if (claimedSubject && containsEvidenceValue(evidenceText, claimedSubject)) out.subject = claimedSubject;
+      if (claimedPredicate) out.predicate = claimedPredicate;
+      if (claimedNumber !== undefined && containsEvidenceValue(evidenceText, claimedNumber)) out.number = claimedNumber;
+    }
+  }
+
   if (/匿名账号|anonymous/i.test(claimText) || /某大型|某公司|下周|next week/i.test(claimText)) {
     for (const slot of claimedSlots) out.relationHints[slot.slotType] = slot.slotType === 'source' ? 'unsupported' : 'unverifiable';
   }
 
   return out;
+}
+
+function containsEvidenceValue(evidenceText, value) {
+  const normalizedEvidence = normalizeEvidenceText(evidenceText);
+  const normalizedValue = normalizeEvidenceText(value);
+  return Boolean(normalizedValue) && normalizedEvidence.includes(normalizedValue);
+}
+
+function normalizeEvidenceText(value) {
+  return String(value || '').replace(/[\s\u00a0]+/g, '').toLowerCase();
 }
 
 function canonicalSlotsForTypes(claimedSlots, valuesByType, evidenceIds) {
@@ -195,7 +219,7 @@ function estimateCanonicalConfidence(evidenceRoom = {}, hasSpecificCanonical) {
 
 function inferCoreSlots(slots) {
   const types = new Set(slots.map((slot) => slot.slotType));
-  return ['subject', 'event', 'location', 'number', 'causality', 'scope'].filter((type) => types.has(type));
+  return ['subject', 'event', 'location', 'number', 'members', 'causality', 'scope'].filter((type) => types.has(type));
 }
 
 function defaultCoreCaps() {
@@ -206,6 +230,7 @@ function defaultCoreCaps() {
     time: 30,
     number: 35,
     causality: 35,
+    members: 35,
     scope: 70,
   };
 }
