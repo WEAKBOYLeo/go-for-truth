@@ -520,9 +520,8 @@ function buildDegradationStatus({ config, traces, warnings, claimReports = [], v
   if (config.useMocks) overallMode = 'mock';
   else if (config.modelProvider === 'routing') overallMode = 'model_routing_debug';
   else if (config.modelProvider === 'pi') overallMode = 'pi_dev_fallback';
-  else if (degradedCalls.length > 0 || v3Participants.some((participant) => participant.realIdentity === false) || warnings.some((warning) => /falling back|incomplete|failed/i.test(warning))) overallMode = 'gonka_partial';
+  else if (degradedCalls.length > 0 || warnings.some((warning) => /falling back|incomplete|failed/i.test(warning))) overallMode = 'gonka_partial';
   const v3ProtocolDegradations = [];
-  if (v3Participants.some((participant) => participant.realIdentity === false)) v3ProtocolDegradations.push('simulated_third_identity');
   if (claimReports.some((claimReport) => claimReport.convergenceTraceV3?.stoppedByHardCap)) v3ProtocolDegradations.push('challenge_loop_hard_cap');
   return { overallMode, degradedCalls, jsonRepairCount, v3ProtocolDegradations };
 }
@@ -561,7 +560,6 @@ function buildReliabilityStatus({ config, traces, warnings, claimReports = [], v
   if (config.useMocks) limit('unreliable', 55, 0.45, 'mock 模式只能证明流程，不能作为真实核验结论。', 45);
   if (config.modelProvider === 'pi') limit('degraded', 70, 0.65, '使用 Pi 本地模型代理，非正式 Gonka live 路由。', 30);
   if (config.modelProvider === 'routing') limit('limited', 95, 0.9, '使用本地 model-routing debug，结论按真实模型基线解读，非 Gonka 合规证明。', 0);
-  if (v3Participants.some((participant) => participant.realIdentity === false)) limit('limited', 95, 0.9, '第三席位复用已有模型并采用独立 clean prompt，不等同于第三个独立模型身份。', 0);
   if (fallbackCalls > 0) limit('degraded', 70, 0.65, `${fallbackCalls} 次模型调用进入 fallback。`, 30);
   if (timeoutCalls > 0 || failedCalls > 0) limit('degraded', 70, 0.65, `${timeoutCalls + failedCalls} 次模型调用失败或超时。`, 30);
   if (requestIdMissingCalls > 0) limit('limited', 85, 0.85, `${requestIdMissingCalls} 次模型调用缺少可审计 request id。`, 15);
@@ -601,7 +599,6 @@ function buildReliabilityStatus({ config, traces, warnings, claimReports = [], v
       ...(config.useMocks ? ['mock_mode'] : []),
       ...(config.modelProvider === 'pi' ? ['pi_dev_fallback'] : []),
       ...(config.modelProvider === 'routing' ? ['routing_debug'] : []),
-      ...(v3Participants.some((participant) => participant.realIdentity === false) ? ['simulated_model_identity'] : []),
     ],
   };
 }

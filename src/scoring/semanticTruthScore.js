@@ -175,9 +175,13 @@ function buildLedgerResult({ claim, claimText, claimedSlots, canonicalBuild, ali
     { step: 'final_claim_score', score: finalScore, rationale: 'Final claim-level semantic truth score.' },
   ];
 
+  const semanticAvailable = ['complete', 'partial'].includes(canonicalBuild.ledgerStatus)
+    && canonicalBuild.canonicalSource !== 'unavailable'
+    && (canonicalBuild.canonicalSlots || []).some((slot) => slot.canonicalValue !== undefined);
+
   return {
     version: VERSION,
-    semanticAvailable: true,
+    semanticAvailable,
     ledgerStatus: canonicalBuild.ledgerStatus,
     canonicalSource: canonicalBuild.canonicalSource,
     claimId: claim?.id,

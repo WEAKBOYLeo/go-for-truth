@@ -23,8 +23,9 @@ test('verification report exposes v4 schema fields', async () => {
   assert.equal(report.compliance.status, 'non_compliant');
   assert.ok(report.degradationStatus);
   assert.equal(report.degradationStatus.overallMode, 'mock');
-  assert.equal(report.degradationStatus.v3ProtocolDegradations.includes('simulated_third_identity'), true);
-  assert.equal(report.reliabilityStatus.policyFlags.includes('simulated_model_identity'), true);
+  assert.equal(report.degradationStatus.v3ProtocolDegradations.includes('simulated_third_identity'), false);
+  assert.equal(report.reliabilityStatus.policyFlags.includes('simulated_model_identity'), false);
+  assert.equal(report.reliabilityStatus.reasons.some((reason) => reason.includes('第三席位复用')), false);
   assert.ok(report.gonkaNetwork);
   assert.ok(report.globalEvidenceSummary);
   assert.ok(report.convergenceSummary);

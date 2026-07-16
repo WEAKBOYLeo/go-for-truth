@@ -5,6 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { verify } from '../src/index.js';
 import { buildSemanticTruthScoreLedger } from '../src/scoring/semanticTruthScore.js';
+import { scoreClaim } from '../src/scoring/truthScore.js';
+import { runFinalAggregationV3 } from '../src/v3/finalAggregation.js';
+import { buildEventEvidenceIndexFromClaimReports } from '../src/evidence/eventEvidenceIndex.js';
 
 async function runMockVerification(text) {
   const cwd = await mkdtemp(join(tmpdir(), 'gta-semantic-score-'));
@@ -119,4 +122,111 @@ test('Truth Score v4 builds an evidence-derived ledger for a non-template fact',
   assert.equal(report.overallVerdict, 'supported');
   assert.equal(claim.slotBreakdown.some((slot) => slot.slotType === 'subject' && slot.relation === 'exact_match'), true);
   assert.equal(claim.slotBreakdown.some((slot) => slot.slotType === 'scope' && slot.relation === 'exact_match'), true);
+});
+
+test('Truth Score falls back to evidence and final models when canonical extraction is unavailable', async () => {
+  const claim = { id: 'claim_001', text: '辽宁橡皮艇事故导致多人死亡', importance: 'high' };
+  const evidenceRoom = {
+    evidences: [
+      {
+        id: 'ev_001',
+        title: '辽宁兴城发生橡皮艇闪爆事故致7人死亡1人失联',
+        url: 'https://example.com/people-kayak',
+        domain: 'example.com',
+        snippet: '辽宁兴城市一载有13人的橡皮艇发生闪爆，目前共造成7人死亡。',
+        relation: 'supports',
+        relationScore: 0.95,
+        relevanceScore: 0.97,
+        relevanceGate: 'model_selected',
+        qualityScore: 1,
+        sourceType: 'authority_media',
+      },
+      {
+        id: 'ev_002',
+        title: '辽宁兴城一橡皮艇发生闪爆 致7人死亡1人失联',
+        url: 'https://news.example.org/kayak',
+        domain: 'news.example.org',
+        snippet: '辽宁兴城市橡皮艇闪爆事故造成7人死亡、1人失联。',
+        relation: 'supports',
+        relationScore: 0.95,
+        relevanceScore: 0.97,
+        relevanceGate: 'model_selected',
+        qualityScore: 1,
+        sourceType: 'authority_media',
+      },
+      {
+        id: 'ev_003',
+        title: '辽宁一橡皮艇闪爆致7死1失联',
+        url: 'https://local.example.net/kayak',
+        domain: 'local.example.net',
+        snippet: '事故共造成7人死亡、1人失联。',
+        relation: 'supports',
+        relationScore: 0.92,
+        relevanceScore: 0.95,
+        relevanceGate: 'model_selected',
+        qualityScore: 0.55,
+      },
+    ],
+    evidenceQualityProfile: {
+      evidenceCount: 3,
+      supportCount: 3,
+      refuteCount: 0,
+      contextCount: 0,
+      primarySourceCount: 0,
+      independentDomainCount: 3,
+      averageQualityScore: 0.85,
+      averageRelevanceScore: 0.96,
+      conflictLevel: 0,
+    },
+  };
+  const challengeLedger = { suspiciousPoints: [], challenges: [] };
+  const claimQuality = { checkability: 0.76, ambiguityWarnings: ['time_scope_is_not_explicit'] };
+  const modelConsensus = { agreementLevel: 'high', consensusScore: 95, verifierResults: [] };
+  const score = scoreClaim(claim, evidenceRoom, challengeLedger, claimQuality, modelConsensus);
+
+  assert.equal(score.semanticTruthScore.ledgerStatus, 'evidence_insufficient');
+  assert.equal(score.semanticTruthScore.semanticAvailable, false);
+  assert.equal(score.priorSupportScore >= 85, true);
+
+  const claimReport = {
+    claim,
+    claimQuality,
+    evidenceRoom,
+    challengeLedger,
+    modelConsensus,
+    priorSupportScore: score.priorSupportScore,
+    priorSupportVerdict: score.priorSupportVerdict,
+    semanticTruthScore: score.semanticTruthScore,
+    verdictModifiers: score.verdictModifiers,
+  };
+  const eventEvidenceIndex = buildEventEvidenceIndexFromClaimReports([claimReport]);
+  const finalScores = [92, 88, 95];
+  const traces = [];
+  const modelProvider = {
+    async completeJson({ model }) {
+      const finalScore = finalScores.shift();
+      return {
+        json: { confidenceScore: finalScore, finalScore, summaryReasonClaim: '证据支持该事实。' },
+        trace: { provider: 'gonka', model, requestId: `req-${finalScore}`, stepId: `step-${finalScore}` },
+      };
+    },
+  };
+  const finalAggregation = await runFinalAggregationV3({
+    claimReports: [claimReport],
+    indictmentEntries: [],
+    participants: [
+      { label: 'judge_a', model: 'model-a', realIdentity: true },
+      { label: 'judge_b', model: 'model-b', realIdentity: true },
+      { label: 'judge_c_simulated', model: 'model-a', realIdentity: false },
+    ],
+    modelProvider,
+    traces,
+    config: { outputLanguage: 'zh', v3: { finalDisputedGap: 30, finalLowAgreementGap: 18 } },
+    eventEvidenceIndex,
+  });
+
+  assert.deepEqual(finalAggregation.modelVerdicts.map((item) => item.finalScore), [92, 88, 95]);
+  assert.equal(finalAggregation.truthScoreCalculation.modelWeight, 0.25);
+  assert.equal(finalAggregation.finalTruthScore >= 85, true);
+  assert.equal(finalAggregation.finalVerdict, 'supported');
 });
